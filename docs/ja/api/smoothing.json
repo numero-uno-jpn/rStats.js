@@ -605,9 +605,9 @@
     "ja": "平滑化パラメータです (lambda = r 256^(3 spar - 1))。`lambda` とは併用できません。"
   },
   "SmoothSplineOptions.tol#summary": {
-    "hash": "83ff3ffd8994",
-    "en": "x values closer than this are one value. Default 1e-6 IQR(x).",
-    "ja": "この値より近い x の値は、1 つの値として扱います。既定は 1e-6 IQR(x) です。"
+    "hash": "35f918354dd0",
+    "en": "The width of the bins about the mean of x: the x values in one bin are one value. Default 1e-6 IQR(x).",
+    "ja": "x の平均を基準にした区間の幅です。同じ区間に入る x の値は 1 つの値とみなします。既定は 1e-6 IQR(x) です。"
   },
   "SmoothSplineOptions.w#summary": {
     "hash": "063ecb7a29e2",

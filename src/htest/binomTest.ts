@@ -1,13 +1,14 @@
 // Exact binomial test (R's binom.test).
 //
 // Written for rStats.js from the textbook construction and R's documented behaviour. The two-sided p-value adds the
-// probabilities of all outcomes no more likely than the observed one, with a relative slack of 1e-7 on that
+// probabilities of all outcomes no more likely than the observed one, with a relative slack of 1e-11 on that
 // comparison so that outcomes of equal probability are not split by rounding (R's convention). The observed side is
 // taken as a tail of the distribution function and the opposite side as the tail made of the outcomes that pass the
 // comparison (counted one by one). The confidence interval is Clopper and Pearson's (Biometrika 26, 1934), from beta
 // quantiles.
 
 // generated: na-normalize.mjs (import)
+import { TIE_SLACK } from "./core/exactTies.js";
 import { naNumber, naVectorized } from "../internal/missing.js";
 import { dbinom1, pbinom1 } from "../distributions/binomial.js";
 import { qbeta1 } from "../distributions/beta.js";
@@ -51,7 +52,7 @@ export interface BinomTestResult extends HTest {
 }
 
 /** Relative slack when comparing outcome probabilities with the observed one */
-const SLACK = 1 + 1e-7;
+const SLACK = 1 + TIE_SLACK;
 
 /**
  * P[X >= x] under Binomial(n, p). Where x - 1 or n - (x - 1) is not exact (beyond 2^53), P[X > x] + dbinom(x):
@@ -94,6 +95,10 @@ function twoSidedP(x: number, n: number, p: number): number {
 /**
  * Exact test of a simple null hypothesis about the probability of success in Bernoulli trials. Equivalent to R's
  * `binom.test()`.
+ *
+ * The two-sided p-value sums the probabilities of the outcomes no more likely than the observed one, with a relative
+ * tolerance of `1e-11` for rounding. R's is `1e-7`, which can add one that is slightly more likely, so that in rare
+ * cases its p-value is larger (0.0517 for 0.0495 with `binomTest(1174, 3446, { p: 0.325 })`).
  *
  * @param x Number of successes, or `[successes, failures]`.
  * @param n Number of trials (ignored when `x` has two elements; may then be omitted and the options passed in its

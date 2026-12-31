@@ -1731,7 +1731,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "R: the negative p-value occurs without missing values (experiments/na143-chatgpt-check2.R), so it is D0263 (report R015); the missing values themselves are handled as rStats.js does"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, the same as R015"
       },
       "reports": [],
       "evidence": [
@@ -1838,8 +1838,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the documentation (runmed of the values left); the outside reader points to PR#19300, fixed in R 4.6.2 Patched (2026-11-15): NA not at the start under na.omit (experiments/na143-chatgpt-answer.md); whether it covers this case is to be checked on R-patched"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; endrule keep is corrected in R 4.6.2 patched (PR#19300), median is left"
       },
       "reports": [],
       "evidence": [
@@ -1874,8 +1874,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite values at some frequencies (two of\n  48, -7.524) and NA at the others, although every coefficient of the discrete Fourier transform depends on every\n  value; rStats.js returns NaN for all. experiments/fuzz1351-na-ts.R (1.43.0).",
-        "ja": "- **欠測のあるデータの fft** (`fft`、1.43.0): R の `fft` は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を\n  返します。離散フーリエ変換のどの係数もすべての値によるので、rStats.js はすべて NaN を返します。\n  experiments/fuzz1351-na-ts.R (1.43.0)。"
+        "en": "- **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite values at some frequencies (two of\n  48, -7.524) and NA at the others, although every coefficient of the discrete Fourier transform depends on every\n  value; rStats.js returns NaN for all. experiments/fuzz1351-na-ts.R (1.43.0). The finite value is only the real or the imaginary part, whose factor for the missing value is 0; `is.na()` is TRUE there too, so R marks every coefficient as missing as well.",
+        "ja": "- **欠測のあるデータの fft** (`fft`、1.43.0): R の `fft` は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を\n  返します。離散フーリエ変換のどの係数もすべての値によるので、rStats.js はすべて NaN を返します。\n  experiments/fuzz1351-na-ts.R (1.43.0)。 有限なのは、欠測値に掛かる係数が 0 になる実部か虚部の一方だけです。そこでも `is.na()` は TRUE なので、R もすべての係数を欠測としています。"
       },
       "functions": [
         "fft"
@@ -1885,11 +1885,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "every DFT coefficient depends on every value (the documented definition), yet two of 48 are finite with one NA; the outside reader finds no rule for missing values in the documentation and no earlier report (experiments/na143-chatgpt-answer.md)"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): R is right: is.na() is TRUE there, only one part of the number is finite"
       },
       "reports": [],
       "evidence": [
@@ -1938,7 +1938,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "the outside reading of forecast 8.24.0 (experiments/na143-chatgpt-answer.md) and R: the Diebold-Mariano statistic with the autocovariances of the k observed differences and the length n (with the missing one) in the variance and in the Harvey-Leybourne-Newbold correction equals dm.test to 12 digits (experiments/na143-chatgpt-check.R)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): corrected in forecast 9.1.0"
       },
       "reports": [],
       "evidence": [
@@ -1994,7 +1994,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "the documentation says use \"everything\" propagates NA; a column all missing has no variance; the outside reader finds no earlier report and rates it low (experiments/na143-chatgpt-answer.md)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): a disagreement with the help page, perhaps intended; to be reported as a matter of the documentation"
       },
       "reports": [],
       "evidence": [
@@ -2241,8 +2241,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor"
       },
       "reports": [],
       "evidence": [
@@ -6355,7 +6355,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R018); fixed in R-devel r91005 (2026-11-28): the one-sample interval is the classical one there"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): corrected in R-devel (r91005; R018)"
       },
       "reports": [],
       "evidence": [
@@ -6815,11 +6815,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R020)"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md) (an earlier outside reading: a bug)"
       },
       "reports": [
         "R020"
@@ -8945,7 +8945,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "an outside reading of the source (experiments/metafor135-chatgpt-answer.md, item 1; metafor 5.2-1): the estimates are centred at their unweighted mean before QE = y*'P y* is formed, which changes the model when it has no intercept; the centred QE reproduces R's 0.2368"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, the same as R123"
       },
       "reports": [],
       "evidence": [

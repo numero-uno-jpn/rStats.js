@@ -1256,6 +1256,7 @@
       "test/levels1451.test.ts",
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",
+      "test/night1227.test.ts",
       "test/resultWarnings134b.test.ts"
     ],
     "fixtures": [

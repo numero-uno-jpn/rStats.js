@@ -277,8 +277,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "cmprsk's variance is reproduced to 4e-16 by a linearisation that counts only the group's own failures, while the score's risk-set mean depends on the group's censoring curve through every failure (experiments/feat135-diag-cengroup1-4)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed (read, not run)"
       },
       "reports": [],
       "evidence": [

@@ -1,0 +1,8 @@
+missing | x | survfit | NA/NaN/Inf in foreign function call (arg 4) 
+missing | x | newdata | NA/NaN/Inf in foreign function call (arg 4) 
+missing | x + strata(s) | survfit | NA/NaN/Inf in foreign function call (arg 4) 
+missing | x + strata(s) | newdata | NA/NaN/Inf in foreign function call (arg 4) 
+row removed | x | survfit | surv 1 
+row removed | x | newdata | surv 1 
+row removed | x + strata(s) | survfit | surv 1 
+row removed | x + strata(s) | newdata | surv 1 

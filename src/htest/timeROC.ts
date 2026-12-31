@@ -12,6 +12,7 @@
 // tied times it equals R's iid; with ties R mixes a by-time jump with a positional compensator and depends on the
 // data order within ties, which is not followed here.
 // generated: na-normalize.mjs (import)
+import { norm2 } from "../internal/summary.js";
 import { naNumber, naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm, qnorm, pnorm1, qnorm1 } from "../distributions/normal.js";
@@ -544,12 +545,12 @@ function aalenWeights(data: Data, Z: number[][], times: readonly number[]): Cond
     const v = X.map((r) => r[j]!);
     const m = v.reduce((a, b) => a + b, 0) / n;
     const w = v.map((x) => x - m);
-    const norm0 = Math.hypot(...w);
+    const norm0 = norm2(w);
     for (const b of basis) {
       const dot = w.reduce((a, x, i) => a + x * b[i]!, 0);
       for (let i = 0; i < n; i++) w[i]! -= dot * b[i]!;
     }
-    const norm = Math.hypot(...w);
+    const norm = norm2(w);
     if (norm0 > 0 && norm > 1e-7 * norm0) {
       basis.push(w.map((x) => x / norm));
       keep.push(j);

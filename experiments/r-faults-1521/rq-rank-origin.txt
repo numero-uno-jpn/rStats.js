@@ -1,0 +1,39 @@
+2400000058p, y + 0 
+         coefficients  lower bd      upper bd
+gdrug2            6.9  1.246851 1.797693e+308
+gdrug3            8.8  2.657808 1.797693e+308
+gplacebo         -2.4 -8.212329 1.797693e+308
+2400000058p, y + 100 
+         coefficients  lower bd      upper bd
+gdrug2            6.9  1.246851 1.797693e+308
+gdrug3            8.8  2.657808 1.797693e+308
+gplacebo         -2.4 -8.212329 1.797693e+308
+2400000058p, y + -100 
+         coefficients  lower bd      upper bd
+gdrug2            6.9  1.246851 1.797693e+308
+gdrug3            8.8  2.657808 1.797693e+308
+gplacebo         -2.4 -8.212329 1.797693e+308
+the levels in another order of the reference (drug3 first), minus drug
+            coefficients       lower bd       upper bd
+(Intercept)         33.0   3.169542e+01  1.797693e+308
+hdrug               -8.8 -1.797693e+308  -3.446851e+00
+hdrug2              -1.9 -1.797693e+308  1.797693e+308
+hplacebo           -11.2 -1.797693e+308  1.797693e+308
+y ~ x, no ties, y + 0 
+coefficients     lower bd     upper bd 
+   0.9982993   -0.1718590    1.5518458 
+y ~ x, no ties, y + 100 
+coefficients     lower bd     upper bd 
+   0.9982993   -0.1718590    1.5518458 
+y ~ x, no ties, y + -100 
+coefficients     lower bd     upper bd 
+   0.9982993   -0.3025985    1.1560046 
+Warning messages:
+1: In rq.fit.br(x, y, tau = tau, ci = TRUE, ...) :
+  Solution may be nonunique
+2: In rq.fit.br(x, y, tau = tau, ci = TRUE, ...) :
+  Solution may be nonunique
+3: In rq.fit.br(x, y, tau = tau, ci = TRUE, ...) :
+  Solution may be nonunique
+y + 100 against y - 100, tau 0.5, one x, no ties: intervals of the slope that differ 202 of 400 
+R version 4.6.2 (2026-10-29) 6.1 

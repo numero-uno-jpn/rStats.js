@@ -37,6 +37,7 @@ const clmm: Entry = {
     if (start !== undefined && terms > 1) return draft.refuse("different-in-r", "with two random terms R's clmm refuses a start.", { option: "start", difference: "D1098" });
     if (typeof nAGQ === "number" && Math.abs(Math.round(nAGQ)) >= 99) return draft.refuse("different-in-r", "R's clmm stops with so many quadrature points.", { option: "nAGQ", difference: "D1478" });
     draft.packages.add("ordinal");
+    if (link === "cauchit" && !(typeof nAGQ === "number" && Math.abs(nAGQ) > 1)) draft.note("different-in-r", "R's search can end on a peak that only the Laplace approximation has, where rStats.js fits in another way and warns.", { option: "link", difference: "D1720" });
     draft.note("different-in-r", FAR.message, { difference: FAR.difference });
     draft.note("different-in-r", "on separated data both are only where the iterations stopped, and R gives no covariance.", { difference: "D1001" });
     return frame && callOf("ordinal::clmm", [

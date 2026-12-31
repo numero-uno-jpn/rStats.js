@@ -136,6 +136,7 @@
       "test/fix1492-review3-meta.test.ts",
       "test/fix1492-surv2-influence.test.ts",
       "test/fuzz135-models.test.ts",
+      "test/leverageOne1521.test.ts",
       "test/naaction143review.test.ts",
       "test/plotstats.test.ts"
     ],

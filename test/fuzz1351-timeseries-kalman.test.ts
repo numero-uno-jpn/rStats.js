@@ -104,6 +104,8 @@ const jsFit = (c: FuzzCase): ReturnType<typeof structTS> | undefined => {
 const rLoglik = (c: FuzzCase): number => nums(rValue(c).loglik)[0]!;
 /** rStats.js's log-likelihood is at least R's: R's optimiser stopped short (D0930) */
 const notWorse = (c: FuzzCase): boolean => { const f = jsFit(c); return f !== undefined && f.loglik >= rLoglik(c) - 1e-9; };
+/** A pgtol above 0 ends the search early, at a point that the rounding of the likelihood's differences moves; the log-likelihoods agree */
+const stoppedEarly = (c: FuzzCase): boolean => { const f = jsFit(c); return f !== undefined && Number((c.opts["optim.control"] as Opts)?.pgtol) > 0 && Math.abs(f.loglik - rLoglik(c)) < 1e-6; };
 /** R's loglik is rStats.js's with the first part times n / N (D0929: n the length, N the observed values) */
 const inflated = (c: FuzzCase): boolean => {
   const f = jsFit(c);
@@ -128,8 +130,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "StructTS",
-    when: (c) => notWorse(c),
-    reason: "D0930: R's L-BFGS-B stops at its relative tolerance (factr 1e7 eps): the variances up to about 1e-5 relative off, rStats.js's log-likelihood at least R's (checked here)",
+    when: (c) => notWorse(c) || stoppedEarly(c),
+    reason: "D0930: R's L-BFGS-B stops at its relative tolerance (factr 1e7 eps): the variances up to about 1e-5 relative off, rStats.js's log-likelihood at least R's (checked here), or within 1e-6 of it where a pgtol above 0 ends the search early",
   },
   {
     fn: "tsSmooth",

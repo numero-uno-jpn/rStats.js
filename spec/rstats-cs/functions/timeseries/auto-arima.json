@@ -737,7 +737,7 @@
     ]
   },
   "semantics": {
-    "summary": "Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal\ndifferences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with\n`stepwise: false`). A constant series (one observed value too, as forecast 9.1.0) is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,\nas R's.\nEquivalent to `forecast::auto.arima()` in R.\n\nWith approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin\nis not known (it does not change the choice), so the trace values here are the CSS AICc themselves.",
+    "summary": "Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal\ndifferences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with\n`stepwise: false`). A constant series (one observed value too, as forecast 9.1.0) is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,\nas R's.\nEquivalent to `forecast::auto.arima()` in R.\n\nWith approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin\nis not known (it does not change the choice), so the trace values here are the CSS AICc themselves.\n\nThe candidates and the model returned are fitted at the maximum of the likelihood beside their start, as R's; `arima`\nand `forecastArima` with the same order can find a higher one, often with a root on the unit circle, which the search\nrejects.",
     "details": [
       "A constant series is fitted as ARIMA(0,0,0) with the constant as its mean and sigma2 of 0, whatever the options are.",
       "d is truncated from a fraction above 1, and D likewise; a value between 0 and 1 for d (or for D when the model is seasonal) is an error, as in R.",
@@ -2323,6 +2323,7 @@
   },
   "verification": {
     "tests": [
+      "test/arimaMaxima.test.ts",
       "test/autoArima.test.ts",
       "test/check1351Fixes-p2f.test.ts",
       "test/fix1492-m3-arima.test.ts",

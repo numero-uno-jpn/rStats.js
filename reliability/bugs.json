@@ -12957,6 +12957,712 @@
      "result": "対数尤度が -117.35 のところ -130.80 になり、選ばれるモデルも違った"
     }
    }
+  },
+  {
+   "id": "RV488",
+   "since": null,
+   "fixed": "1.51.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "timeseries",
+   "en": "`ets` with multiplicative errors could stop below the best likelihood on a series with an outlier, or where smoothing parameters are at a bound",
+   "ja": "乗法誤差の `ets` が、外れ値のある系列や、平滑化係数が限界にあるときに、最良より低い尤度で止まることがあった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "ets"
+    ],
+    "en": {
+     "when": "multiplicative errors and an outlier far above its neighbours",
+     "result": "log-likelihood lower by 0.25 or more in 45 of 252 random series"
+    },
+    "ja": {
+     "when": "乗法誤差で、まわりより大きく上に外れた値がある系列",
+     "result": "乱数の 252 系列中 45 で、対数尤度が 0.25 以上低かった"
+    }
+   }
+  },
+  {
+   "id": "RV489",
+   "since": null,
+   "fixed": "1.51.0",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "tests",
+   "en": "`corTest` with Spearman's method and the continuity correction: a two-sided p-value a little below 1 where the correction takes rho across 0",
+   "ja": "Spearman の `corTest` の連続修正で、rho が 0 をまたぐとき、両側 p 値が 1 より少し小さかった",
+   "wrong": {
+    "kind": "formula",
+    "data": "special",
+    "functions": [
+     "corTest"
+    ],
+    "en": {
+     "when": "`continuity: true` with rho just below 0",
+     "result": "p = 0.986 for 1 (7 pairs, rho = -0.009)"
+    },
+    "ja": {
+     "when": "`continuity: true` で rho が 0 のすぐ下",
+     "result": "p が 1 のところ 0.986 (7 組、rho = -0.009)"
+    }
+   }
+  },
+  {
+   "id": "RV490",
+   "since": null,
+   "fixed": "1.51.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "emmeans",
+   "en": "`emtrends` with a covariate that a formula of `covReduce` predicts took the slopes at its mean",
+   "ja": "`covReduce` の式で予測する共変量があるとき、`emtrends` が平均での傾きを返した",
+   "wrong": {
+    "kind": "argument",
+    "data": "special",
+    "functions": [
+     "emtrends"
+    ],
+    "en": {
+     "when": "a formula in `covReduce`",
+     "result": "2.15 for 2.10 in one example"
+    },
+    "ja": {
+     "when": "`covReduce` に式を渡したとき",
+     "result": "ある例で、2.10 のところ 2.15"
+    }
+   }
+  },
+  {
+   "id": "RV491",
+   "since": null,
+   "fixed": "1.51.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "emmeans",
+   "en": "`contrast` and `pairs` with `simple` and `combine: true` kept the Tukey adjustment, which does not hold there",
+   "ja": "`simple` と `combine: true` の `contrast`・`pairs` が、成り立たない Tukey の補正のままだった",
+   "wrong": {
+    "kind": "formula",
+    "data": "ordinary",
+    "functions": [
+     "contrast",
+     "pairs"
+    ],
+    "en": {
+     "when": "`simple`, `combine: true` and `adjust: \"tukey\"`",
+     "result": "p = 0.437 for 0.287 in one example"
+    },
+    "ja": {
+     "when": "`simple`、`combine: true`、`adjust: \"tukey\"`",
+     "result": "ある例で、p が 0.287 のところ 0.437"
+    }
+   }
+  },
+  {
+   "id": "RV492",
+   "since": null,
+   "fixed": "1.51.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "mixed",
+   "en": "`lmer` and `glmer` with `subset` made the bases of `poly()`, `ns()`, `bs()` and `scale()` from the rows of the subset",
+   "ja": "`subset` を使う `lmer`・`glmer` が、`poly()`・`ns()`・`bs()`・`scale()` の基底を部分集合の行から作っていた",
+   "wrong": {
+    "kind": "formula",
+    "data": "ordinary",
+    "functions": [
+     "lmer",
+     "glmer"
+    ],
+    "en": {
+     "when": "`subset` together with such a term",
+     "result": "coefficients on another basis than R's"
+    },
+    "ja": {
+     "when": "`subset` とこれらの項を一緒に使ったとき",
+     "result": "係数が R と違う基底のものになった"
+    }
+   }
+  },
+  {
+   "id": "RV493",
+   "since": null,
+   "fixed": "1.52.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "meta",
+   "en": "`rmaMv` with three or more variance components could stop at a lower maximum of the likelihood",
+   "ja": "分散成分が 3 つ以上の `rmaMv` が、尤度の低いほうの山で止まることがあった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "rmaMv"
+    ],
+    "en": {
+     "when": "at most 40 estimates and an outlier",
+     "result": "log-likelihood lower by up to 0.7; a standard error of 0.53 for 1.62"
+    },
+    "ja": {
+     "when": "推定値が 40 個以下で外れ値があるとき",
+     "result": "対数尤度が最大 0.7 低く、標準誤差が 1.62 のところ 0.53"
+    }
+   }
+  },
+  {
+   "id": "RV494",
+   "since": null,
+   "fixed": "1.52.0",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "timeseries",
+   "en": "`ets`: \"no model able to be fitted\" for a series that a model fits exactly",
+   "ja": "モデルが完全に当てはまる系列で、`ets` が \"no model able to be fitted\" のエラーになった"
+  },
+  {
+   "id": "RV495",
+   "since": "1.52.0",
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "timeseries",
+   "en": "`ets`: the search of 1.52.0 stopped at a lower maximum than 1.51.1 on some series",
+   "ja": "1.52.0 の `ets` の探索が、一部の系列で 1.51.1 より低い山に止まった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "ordinary",
+    "functions": [
+     "ets"
+    ],
+    "en": {
+     "when": "some series with a trend",
+     "result": "log-likelihood -17.068 for -16.813 (17 values, AAN)"
+    },
+    "ja": {
+     "when": "トレンドのある一部の系列",
+     "result": "対数尤度が -16.813 のところ -17.068 (17 個の値、AAN)"
+    }
+   }
+  },
+  {
+   "id": "RV496",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`clm`, `clmm`: standard errors of NaN, or in `clmm` wrong ones without a warning, beside a covariate value far from the others",
+   "ja": "ほかから遠く離れた共変量の値があると、`clm`・`clmm` の標準誤差が NaN になり、`clmm` では警告なしに誤ることもあった",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "clm",
+     "clmm"
+    ],
+    "en": {
+     "when": "one value far from the others (10002 typed for 2)",
+     "result": "NaN, or 0.17 of the right standard error"
+    },
+    "ja": {
+     "when": "1 つだけ遠い値 (2 を 10002 と打ち間違えたなど)",
+     "result": "NaN、または正しい標準誤差の 0.17 倍"
+    }
+   }
+  },
+  {
+   "id": "RV497",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`glmnet`, `cvGlmnet`: with columns of very different units or nearly collinear ones a fit could run for minutes or end unconverged; the automatic path went on after R's had ended",
+   "ja": "単位が大きく違う列や、ほぼ共線の列があると、`glmnet`・`cvGlmnet` が何分もかかるか、収束せずに終わった。自動の系列も R より長く続いた"
+  },
+  {
+   "id": "RV498",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "timeseries",
+   "en": "`structTS`, `naKalman`: an error on ordinary series, and a search that stopped short of the maximum",
+   "ja": "`structTS`・`naKalman` が、ふつうの系列でエラーになったり、最大の手前で止まったりした",
+   "wrong": {
+    "kind": "optimum",
+    "data": "ordinary",
+    "functions": [
+     "structTS",
+     "naKalman"
+    ],
+    "en": {
+     "when": "where the likelihood is nearly level",
+     "result": "log-likelihood lower by up to 0.2"
+    },
+    "ja": {
+     "when": "尤度がほぼ平らなとき",
+     "result": "対数尤度が最大 0.2 低かった"
+    },
+    "sameInR": true
+   }
+  },
+  {
+   "id": "RV499",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "descriptive",
+   "en": "`omega` with three or more factors stopped short of the minimum, or at one that was not the lowest",
+   "ja": "因子が 3 つ以上の `omega` が、最小の手前か、最小ではない谷で止まった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "ordinary",
+    "functions": [
+     "omega"
+    ],
+    "en": {
+     "when": "factors that are nearly uncorrelated",
+     "result": "omegaH 0.170 for 0.206 in one case"
+    },
+    "ja": {
+     "when": "因子どうしの相関がほとんどないとき",
+     "result": "ある例で、omegaH が 0.206 のところ 0.170"
+    },
+    "sameInR": true
+   }
+  },
+  {
+   "id": "RV500",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "tests",
+   "en": "`smoothRoc` with a fitted density gave a meaningless area without a warning beside a far observation",
+   "ja": "遠く離れた観測値があるとき、密度を当てはめる `smoothRoc` が、意味のない面積を警告なしに返した",
+   "wrong": {
+    "kind": "extreme",
+    "data": "special",
+    "functions": [
+     "smoothRoc"
+    ],
+    "en": {
+     "when": "one observation far from the others (10000 among values near 2)",
+     "result": "an area of 0.0009 for 0.24; now with a warning"
+    },
+    "ja": {
+     "when": "1 つだけ遠い値 (2 前後の中に 10000)",
+     "result": "面積が 0.24 のところ 0.0009 (いまは警告が出る)"
+    }
+   }
+  },
+  {
+   "id": "RV501",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "mixed",
+   "en": "`clmm` with the cauchit link ended on a peak that only the Laplace approximation has",
+   "ja": "cauchit リンクの `clmm` が、ラプラス近似だけにある偽の山で終わった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "ordinary",
+    "functions": [
+     "clmm"
+    ],
+    "en": {
+     "when": "`link: \"cauchit\"` (about 9 % of random data sets)",
+     "result": "a log-likelihood several units too high, estimates that depend on the order of the rows"
+    },
+    "ja": {
+     "when": "`link: \"cauchit\"` (乱数のデータの約 9 %)",
+     "result": "対数尤度が数単位高すぎ、推定値が行の順で変わった"
+    }
+   }
+  },
+  {
+   "id": "RV502",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`clm`, `polr`, `clmm` and the binomial `glm` with the cauchit link ended on a lower maximum of the likelihood",
+   "ja": "cauchit リンクの `clm`・`polr`・`clmm` と二項の `glm` が、尤度の低いほうの山で終わった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "clm",
+     "polr",
+     "clmm",
+     "glm"
+    ],
+    "en": {
+     "when": "the cauchit link, with an observation far from the others or a small table",
+     "result": "log-likelihood -62.41 for -50.11 (`clm`), deviance 82.14 for 78.76 (`glm`)"
+    },
+    "ja": {
+     "when": "cauchit リンクで、遠く離れた観測値があるか、表が小さいとき",
+     "result": "対数尤度が -50.11 のところ -62.41 (`clm`)、逸脱度が 78.76 のところ 82.14 (`glm`)"
+    },
+    "sameInR": true
+   }
+  },
+  {
+   "id": "RV503",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`glm`: with collinear columns and separated data the rank changed during the iterations",
+   "ja": "共線の列があり分離したデータの `glm` で、反復の途中に階数が変わった",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "glm"
+    ],
+    "en": {
+     "when": "a column that is a combination of the others, and separated data",
+     "result": "coefficients of 1e10, or a deviance of 487.03 for 436.16"
+    },
+    "ja": {
+     "when": "ほかの列の組み合わせで表せる列があり、分離したデータ",
+     "result": "係数が 1e10 になる、または逸脱度が 436.16 のところ 487.03"
+    }
+   }
+  },
+  {
+   "id": "RV504",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "smoothing",
+   "en": "`smoothSpline`: nearly equal x values were not grouped as in R",
+   "ja": "`smoothSpline` の、ほぼ等しい x のまとめ方が R と違った",
+   "wrong": {
+    "kind": "formula",
+    "data": "special",
+    "functions": [
+     "smoothSpline"
+    ],
+    "en": {
+     "when": "x values within about `tol` of each other",
+     "result": "one unique value more or less"
+    },
+    "ja": {
+     "when": "x の値の差が `tol` 前後のとき",
+     "result": "異なる値の数が 1 つ増減した"
+    }
+   }
+  },
+  {
+   "id": "RV505",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`multinom`: a fit short of the maximum reported as converged, and the warning of separated data missing on many such data sets",
+   "ja": "`multinom` が最大の手前を収束と報告した。分離したデータの警告も、多くの場合に出なかった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "multinom"
+    ],
+    "en": {
+     "when": "`x` and `x^2` with a far outlier",
+     "result": "deviance 104.45 for 103.02"
+    },
+    "ja": {
+     "when": "`x` と `x^2` があり、遠い外れ値があるとき",
+     "result": "逸脱度が 103.02 のところ 104.45"
+    }
+   }
+  },
+  {
+   "id": "RV506",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`rlm`: wrong standard errors with nearly collinear columns",
+   "ja": "ほぼ共線の列があるとき、`rlm` の標準誤差が誤っていた",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "rlm"
+    ],
+    "en": {
+     "when": "a product or a square of covariates far from 0",
+     "result": "2,147,864 for 3,033,587"
+    },
+    "ja": {
+     "when": "0 から遠い共変量の積や 2 乗",
+     "result": "3,033,587 のところ 2,147,864"
+    }
+   }
+  },
+  {
+   "id": "RV507",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`geeglm`, `geeQIC`: standard errors off by up to 1 %, and a wrong CIC and QIC, with covariates far from 0",
+   "ja": "0 から遠い共変量があるとき、`geeglm` の標準誤差が最大 1 % ずれ、`geeQIC` の CIC と QIC が誤っていた",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "geeglm",
+     "geeQIC"
+    ],
+    "en": {
+     "when": "a product or a square of covariates far from 0",
+     "result": "a CIC of 124, or negative, for 3.2"
+    },
+    "ja": {
+     "when": "0 から遠い共変量の積や 2 乗",
+     "result": "CIC が 3.2 のところ 124 や負の値"
+    }
+   }
+  },
+  {
+   "id": "RV508",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "multivariate",
+   "en": "`factanal`: an error where another start has a solution, a search that stopped short of the maximum, and a lower maximum in models without degrees of freedom",
+   "ja": "`factanal` が、別の開始点なら解けるのにエラーになった。最大の手前や、自由度 0 のモデルでは低い山で止まることもあった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "factanal"
+    ],
+    "en": {
+     "when": "a model with no degrees of freedom",
+     "result": "a criterion of 0.1552 for 0.1451"
+    },
+    "ja": {
+     "when": "自由度が 0 のモデル",
+     "result": "規準が 0.1451 のところ 0.1552"
+    },
+    "sameInR": true
+   }
+  },
+  {
+   "id": "RV509",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "user",
+   "area": "general",
+   "en": "`lmer`, `timeROC`, `fisherTest`, `format` and long formulas: \"Maximum call stack size exceeded\" on large data",
+   "ja": "大きなデータや長い式で、`lmer`・`timeROC`・`fisherTest`・`format` などが \"Maximum call stack size exceeded\" で止まった"
+  },
+  {
+   "id": "RV510",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`geeglm`: a robust standard error of NaN, or 1e8, where its true value is 0 or the data are separated",
+   "ja": "真の値が 0 か、データが分離しているとき、`geeglm` の頑健標準誤差が NaN や 1e8 になった",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "geeglm"
+    ],
+    "en": {
+     "when": "a group that is a single cluster fitted exactly, or separated data",
+     "result": "NaN, or 1e8 for 1 to 10"
+    },
+    "ja": {
+     "when": "1 つのクラスターだけの群が完全に当てはまるとき、または分離したデータ",
+     "result": "NaN、または 1〜10 のところ 1e8"
+    }
+   }
+  },
+  {
+   "id": "RV511",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`step`, `stepAIC` without a `scope` searched in both directions, where R only drops terms",
+   "ja": "`scope` のない `step`・`stepAIC` が、項を除くだけの R と違い、両方向に探した",
+   "wrong": {
+    "kind": "argument",
+    "data": "ordinary",
+    "functions": [
+     "step",
+     "stepAIC"
+    ],
+    "en": {
+     "when": "no `scope` and no `direction`",
+     "result": "a dropped term could come back, and another model be chosen than in R"
+    },
+    "ja": {
+     "when": "`scope` も `direction` も渡さないとき",
+     "result": "除いた項が戻り、R と違うモデルを選ぶことがあった"
+    }
+   }
+  },
+  {
+   "id": "RV512",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "emmeans",
+   "en": "`emmeans` and what is computed from its grids: standard errors off with a covariate far from 0",
+   "ja": "0 から遠い共変量があるとき、`emmeans` とその格子から計算する関数の標準誤差がずれた",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "emmeans",
+     "contrast",
+     "pairs",
+     "emtrends",
+     "jointTests"
+    ],
+    "en": {
+     "when": "a covariate near 1e6 with a spread of 0.1",
+     "result": "standard errors off by up to 0.4 %"
+    },
+    "ja": {
+     "when": "1e6 前後で、ばらつきが 0.1 の共変量",
+     "result": "標準誤差が最大 0.4 % ずれた"
+    },
+    "sameInR": true
+   }
+  },
+  {
+   "id": "RV513",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "timeseries",
+   "en": "`arima` with `xreg` (method \"CSS-ML\") could stop far from the maximum",
+   "ja": "`xreg` のある `arima` (方法 \"CSS-ML\") が、最大から遠い所で止まることがあった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "arima"
+    ],
+    "en": {
+     "when": "the first value of a regressor far from the others",
+     "result": "log-likelihood -599.68 for -357.32, with a warning"
+    },
+    "ja": {
+     "when": "説明変数の最初の値がほかから遠いとき",
+     "result": "対数尤度が -357.32 のところ -599.68 (警告あり)"
+    }
+   }
+  },
+  {
+   "id": "RV514",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "meta",
+   "en": "`rmaMv` with a correlation ended at a correlation of 1 beside a higher maximum",
+   "ja": "相関のある `rmaMv` が、近くに高い山があるのに相関 1 で終わった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "rmaMv"
+    ],
+    "en": {
+     "when": "`AR`, `CS` and other structures with a correlation at its bound",
+     "result": "log-likelihood -21.322 at 1 for -21.113 at 0.966"
+    },
+    "ja": {
+     "when": "`AR`・`CS` などで、相関が限界にあるとき",
+     "result": "対数尤度が -21.113 (相関 0.966) のところ -21.322 (相関 1)"
+    }
+   }
+  },
+  {
+   "id": "RV515",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`nls`: \"step factor reduced below minFactor\" or \"singular gradient\" where R's `nls` has a result",
+   "ja": "R の `nls` が結果を返すデータで、`nls` が \"step factor reduced below minFactor\" か \"singular gradient\" で止まった"
+  },
+  {
+   "id": "RV516",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`glmNb` with the square-root link stopped where a fitted mean is 0",
+   "ja": "平方根リンクの `glmNb` が、当てはめた平均が 0 になるときに止まった"
+  },
+  {
+   "id": "RV517",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`geeglm`: \"singular working information matrix\" where geepack has a result",
+   "ja": "geepack が結果を返すデータで、`geeglm` が \"singular working information matrix\" で止まった"
+  },
+  {
+   "id": "RV518",
+   "since": null,
+   "fixed": "1.52.1",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "Cook's distances, `lmRstandard` and `lmRstudent` of a row alone in its factor level: a number like 5e-36 for NaN",
+   "ja": "水準に 1 行だけの行のクックの距離・`lmRstandard`・`lmRstudent` が、NaN ではなく 5e-36 のような値になった",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "lmCooksDistance",
+     "lmRstandard",
+     "lmRstudent",
+     "lmInfluenceMeasures"
+    ],
+    "en": {
+     "when": "a leverage of 1 that rounding left at 1 - 4e-15 (1 in 2,000 random data sets)",
+     "result": "5e-36 for NaN"
+    },
+    "ja": {
+     "when": "てこ比 1 が、丸めで 1 - 4e-15 になったとき (乱数のデータ 2,000 件に 1 件)",
+     "result": "NaN のところ 5e-36"
+    }
+   }
   }
  ]
 }

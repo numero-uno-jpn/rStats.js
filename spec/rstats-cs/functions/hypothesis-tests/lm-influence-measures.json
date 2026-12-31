@@ -246,6 +246,7 @@
       "test/fix1492-surv2-influence.test.ts",
       "test/fuzz1351-tests-Binf.test.ts",
       "test/guide07.test.ts",
+      "test/leverageOne1521.test.ts",
       "test/naaction143review.test.ts"
     ],
     "fixtures": [

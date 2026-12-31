@@ -1,0 +1,19 @@
+
+### the two fits: deviance 
+[1] 0.717787503 0.717787503
+
+### emmeans at x1 = 3.68e-8 
+  g      emmean         SE
+1 A 0.525394702 3.15235829
+2 B 0.771878341 3.11241617
+3 C 0.537563566 3.10082509
+
+### emmeans at z = 3.68e-8 / sd(x1) 
+  g      emmean           SE
+1 A          NA           NA
+2 B 0.771878341 0.0447829248
+3 C 0.537563566 0.1374801900
+
+### the mean of B as an intercept 
+    Estimate   Std. Error 
+0.7718783409 0.0447829248 

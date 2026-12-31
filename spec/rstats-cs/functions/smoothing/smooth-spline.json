@@ -466,7 +466,7 @@
                 "required": false,
                 "tsType": "number",
                 "default": 0.000001,
-                "description": "x values closer than this are one value. Default 1e-6 IQR(x).",
+                "description": "The width of the bins about the mean of x: the x values in one bin are one value. Default 1e-6 IQR(x).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
@@ -517,7 +517,7 @@
     ]
   },
   "semantics": {
-    "summary": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search).",
+    "summary": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search). The search finds a local minimum of\nthe criterion, as R's; where the criterion has two valleys, it need not be the lower one (compare `crit` over a grid of\n`spar`).",
     "details": [
       "With df given, spar is searched within the control range until the fitted equivalent degrees of freedom are close to the target; the reported df is that of the last point of the search, so it approximates the target (for example df 4 gives 4.00046 in the summary example).",
       "lambda is r times 256 to the power of (3 spar - 1), where r is the ratio over the diagonals 3 to nk - 3 as in R; spar and lambda are alternative ways of setting the same smoothing parameter.",
@@ -1489,10 +1489,14 @@
       "test/cs145Lib.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
       "test/degenerate134c-smooth.test.ts",
+      "test/farFromZero.test.ts",
       "test/fix1492-q5-newdata.test.ts",
       "test/fix1492-q9-blank.test.ts",
       "test/fix1492-smooth-loess.test.ts",
+      "test/fix1494.test.ts",
       "test/fuzz1351-smoothing-models.test.ts",
+      "test/fuzz1521.test.ts",
+      "test/fuzzNucbox1493.test.ts",
       "test/guide08.test.ts",
       "test/sizeedge.test.ts",
       "test/smooth130spline.test.ts"

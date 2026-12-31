@@ -1,0 +1,7 @@
+// structTS on the series of rstats-fuzz: the log-likelihood of three versions against the best of them.
+// node structts-again.mjs <rstats-fuzz> <1.51.1> <1.52.0> <now> <first seed> <seconds>
+const [F, ...v] = process.argv.slice(2), libs = await Promise.all(v.slice(0, 3).map((e) => import(e))), [from, seconds] = v.slice(3).map(Number), { makeCase } = await import(`${F}/src/cases.mjs`);
+libs.forEach((R) => R.setWarningHandler?.(() => {})); const ms = [0, 0, 0], err = [0, 0, 0], low = libs.map(() => [0, 0, 0]), worst = [0, 0, 0]; let n = 0, plain = 0; const plainLow = [0, 0, 0], end = Date.now() + 1000 * seconds;
+for (let s = from; Date.now() < end; s++) { const c = makeCase("structTS", s), y = Object.values(c.frames.d)[0]; const l = libs.map((R, i) => { const t = performance.now(); try { return R.structTS(y, { type: c.args.kind, frequency: c.args.period }).loglik; } catch { err[i]++; return NaN; } finally { ms[i] += performance.now() - t; } }), top = Math.max(...l.filter(Number.isFinite)); if (!Number.isFinite(top)) continue; n++; if (!c.quirks.length) plain++;
+  l.forEach((e, i) => { const d = top - e; if (d > 1e-5) low[i][0]++; if (d > 1e-3) low[i][1]++; if (d > 0.01) low[i][2]++; if (d > worst[i]) worst[i] = d; if (d > 1e-5 && !c.quirks.length) plainLow[i]++; }); }
+console.log(JSON.stringify({ n, plain, ...Object.fromEntries(["1.51.1", "1.52.0", "now"].map((k, i) => [k, { "lower by 1e-5/1e-3/0.01": low[i].join("/"), plain: plainLow[i], worst: +worst[i].toPrecision(3), errors: err[i], ms: +(ms[i] / n).toFixed(1) }])) }));

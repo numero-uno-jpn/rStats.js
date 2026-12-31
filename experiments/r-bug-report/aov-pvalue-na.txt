@@ -1,0 +1,19 @@
+subjects 3 
+            GG eps Pr(>F[GG]) HF eps Pr(>F[HF])
+(Intercept)     NA          0     NA          0
+t               NA          0     NA          0
+     Test statistic p-value
+subjects 8 
+     GG eps  Pr(>F[GG])    HF eps  Pr(>F[HF])
+t 0.6478652 0.006049088 0.8931751 0.001919285
+attr(,"na.action")
+(Intercept) 
+          1 
+attr(,"class")
+[1] "omit"
+  Test statistic p-value
+t        0.39671 0.38761
+Warning message:
+In summary.Anova.mlm(a, multivariate = FALSE) :
+  one or more error SSP matrix:
+corresponding non-sphericity tests and corrections not available

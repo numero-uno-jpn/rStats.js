@@ -67,8 +67,8 @@
       },
       "version": "1.32.0",
       "text": {
-        "en": "- **nextn**: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), returns 1 for negative n and, with factors\n  that are not coprime, a product that is not the smallest (nextn(91, c(2, 6)) is 128; 96 = 6 x 2^4 is smaller).\n  rStats.js: errors for negative and non-integer n and for factors below 2, and the smallest product.",
-        "ja": "- **nextn**: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を\n  返します (nextn(91, c(2, 6)) は 128。96 = 6 x 2^4 のほうが小さい)。rStats.js は負や整数でない n と 2 未満の因数を誤りにし、最小の積\n  を返します。"
+        "en": "- **nextn**: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), returns 1 for negative n and, with factors\n  that are not coprime, a product that is not the smallest (nextn(91, c(2, 6)) is 128; 96 = 6 x 2^4 is smaller; R's help page gives this example).\n  rStats.js: errors for negative and non-integer n and for factors below 2, and the smallest product.",
+        "ja": "- **nextn**: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を\n  返します (nextn(91, c(2, 6)) は 128。96 = 6 x 2^4 のほうが小さい。R のヘルプにある例)。rStats.js は負や整数でない n と 2 未満の因数を誤りにし、最小の積\n  を返します。"
       },
       "functions": [
         "nextn"
@@ -83,8 +83,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/ts132-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R053"
@@ -100,7 +100,8 @@
       },
       "notes": "",
       "tags": [
-        "area:time-series"
+        "area:time-series",
+        "pkg:base-r"
       ]
     },
     {
@@ -132,8 +133,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/ts132-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R054"
@@ -436,8 +437,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/ts132-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R055"
@@ -522,8 +523,8 @@
       },
       "version": "1.32.0",
       "text": {
-        "en": "- **Kalman functions and makeArima**: R checks nothing (wrong sizes recycle or crash, nit >= 1 has no documented meaning,\n  makeARIMA gives a negative or infinite Pn for a non-stationary AR part and ignores an unknown SSinit). rStats.js:\n  nit must be -1 or 0, the shapes of T, Z, V, a, P and Pn are checked, and makeArima is an error for a non-stationary\n  AR part and an unknown ssInit (both SSinit methods give the same Pn here).",
-        "ja": "- **Kalman の関数と makeArima**: R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA\n  は非定常な AR 部分に負や無限の Pn を与え、知らない SSinit を無視する)。rStats.js: nit は -1 か 0、T・Z・V・a・P・Pn の形を確かめ、\n  makeArima は非定常な AR 部分と知らない ssInit を誤りにします (2 つの SSinit はここでは同じ Pn)。"
+        "en": "- **Kalman functions and makeArima**: R checks almost nothing, as its help page warns (wrong sizes recycle or crash, nit >= 1 has no documented meaning,\n  makeARIMA gives a negative or infinite Pn for a non-stationary AR part and ignores an unknown SSinit). rStats.js:\n  nit must be -1 or 0, the shapes of T, Z, V, a, P and Pn are checked, and makeArima is an error for a non-stationary\n  AR part and an unknown ssInit (both SSinit methods give the same Pn here).",
+        "ja": "- **Kalman の関数と makeArima**: R はほとんど何も確かめず、ヘルプもそう断っています (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA\n  は非定常な AR 部分に負や無限の Pn を与え、知らない SSinit を無視する)。rStats.js: nit は -1 か 0、T・Z・V・a・P・Pn の形を確かめ、\n  makeArima は非定常な AR 部分と知らない ssInit を誤りにします (2 つの SSinit はここでは同じ Pn)。"
       },
       "functions": [
         "kalmanLike",
@@ -540,11 +541,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/ts132-log.md"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R056"
@@ -645,8 +646,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/ts132-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R057",

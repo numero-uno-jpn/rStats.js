@@ -1,5 +1,5 @@
 {
-  "recordCount": 178,
+  "recordCount": 181,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1941,7 +1941,7 @@
     },
     {
       "file": "src/models/clmm.ts",
-      "line": 892,
+      "line": 1144,
       "function": "clmm",
       "kind": "template",
       "text": "the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)",
@@ -2062,7 +2062,7 @@
     },
     {
       "file": "src/timeseries/structTS.ts",
-      "line": 291,
+      "line": 510,
       "function": "naKalman",
       "kind": "literal",
       "text": "the observed values are all equal: the missing values are filled with that value",
@@ -2143,6 +2143,43 @@
         "htest.mcreg.resamples-zero-covariance"
       ],
       "rationale": "1.50.0: a warning of 1.49.2 that the audit of the full suite found without a translation."
+    },
+    {
+      "file": "src/models/clmm.ts",
+      "line": 227,
+      "function": "EXPECTED_WARNING",
+      "kind": "literal",
+      "text": "the Laplace approximation has no ordinary maximum here (with the cauchit link the information at a conditional mode can come near 0, and the mode can jump): fitted with the expected information in its place; the log-likelihood is not comparable with that of other fits. nAGQ (10, say) avoids the approximation for one random intercept or slope",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.clmm.no-ordinary-maximum"
+      ],
+      "rationale": "1.52.1: a new warning."
+    },
+    {
+      "file": "src/models/gee.ts",
+      "line": 1238,
+      "function": "geeQIC",
+      "kind": "literal",
+      "text": "the fit with the independence correlation has no solution: QIC, CIC and QICC are NaN",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.gee.independence-no-solution"
+      ],
+      "rationale": "1.52.1: a new warning."
+    },
+    {
+      "file": "src/htest/smoothRoc.ts",
+      "line": 226,
+      "function": "smoothRoc",
+      "kind": "template",
+      "text": "the ${name} density fitted to the ${who} falls on one of the ${points} points of the curve or between them",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.smooth-roc.density-on-one-point-controls",
+        "htest.smooth-roc.density-on-one-point-cases"
+      ],
+      "rationale": "1.52.1: a new warning."
     }
   ]
 }

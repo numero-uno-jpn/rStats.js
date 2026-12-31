@@ -475,4 +475,8 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "timeseries.thetaf.nonpositive-additive": "la serie tiene valores iguales o menores que 0: el ajuste estacional es aditivo, no multiplicativo",
   "timeseries.na-kalman.all-equal": "los valores observados son todos iguales: los valores ausentes se rellenan con ese valor",
   "io.haven.ascii-read-as-utf8": "el archivo solo declara \"ASCII\"; las cadenas se leyeron como UTF-8",
+  "models.clmm.no-ordinary-maximum": "la aproximación de Laplace no tiene aquí un máximo ordinario (con el enlace cauchit, la información en una moda condicional puede acercarse a 0 y la moda puede saltar): se ajustó con la información esperada en su lugar; la log-verosimilitud no es comparable con la de otros ajustes. nAGQ (por ejemplo, 10) evita la aproximación con un solo intercepto o una sola pendiente aleatoria",
+  "models.gee.independence-no-solution": "el ajuste con la correlación de independencia no tiene solución: QIC, CIC y QICC son NaN",
+  "htest.smooth-roc.density-on-one-point-controls": "la densidad {family} ajustada a los controles cae en uno de los {count} puntos de la curva o entre ellos (¿hay una observación alejada de las demás?): la curva y su área no son fiables",
+  "htest.smooth-roc.density-on-one-point-cases": "la densidad {family} ajustada a los casos cae en uno de los {count} puntos de la curva o entre ellos (¿hay una observación alejada de las demás?): la curva y su área no son fiables",
 };

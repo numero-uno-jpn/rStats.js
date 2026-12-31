@@ -1,0 +1,42 @@
+== rows with an event: 0 
+x | coef NA | xlevels  
+  no newdata:        surv dim 10 x 1 last 1 
+  1 row:             surv dim 10 x 1 last 1 
+  2 rows, 2 levels:  surv dim 10 x 2 last 1 1 
+  2 rows, 1 level:   surv dim 10 x 2 last 1 1 
+g | coef NA NA | xlevels  
+  no newdata:        surv dim 10 x 1 last 1 
+  1 row:             ERROR: contrasts can be applied only to factors with 2 or more levels 
+  2 rows, 2 levels:  ERROR: length of 'dimnames' [2] not equal to array extent 
+  2 rows, 1 level:   ERROR: contrasts can be applied only to factors with 2 or more levels 
+x + g | coef NA NA NA | xlevels  
+  no newdata:        surv dim 10 x 1 last 1 
+  1 row:             ERROR: contrasts can be applied only to factors with 2 or more levels 
+  2 rows, 2 levels:  ERROR: non-conformable arguments 
+  2 rows, 1 level:   ERROR: contrasts can be applied only to factors with 2 or more levels 
+g + h | coef NA NA NA | xlevels  
+  no newdata:        surv dim 10 x 1 last 1 
+  1 row:             ERROR: contrasts can be applied only to factors with 2 or more levels 
+  2 rows, 2 levels:  ERROR: non-conformable arguments 
+  2 rows, 1 level:   ERROR: contrasts can be applied only to factors with 2 or more levels 
+== rows with an event: 3 
+x | coef 1.349 | xlevels  
+  no newdata:        surv dim 10 x 1 last 0.620644474806804 
+  1 row:             surv dim 10 x 1 last 0.708158469037226 
+  2 rows, 2 levels:  surv dim 10 x 2 last 0.708158469037226 0.264595288207921 
+  2 rows, 1 level:   surv dim 10 x 2 last 0.708158469037226 0.264595288207921 
+g | coef -0.8609 -0.7211 | xlevels g 
+  no newdata:        surv dim 10 x 1 last 0.454550727517961 
+  1 row:             surv dim 10 x 1 last 0.454550727517961 
+  2 rows, 2 levels:  surv dim 10 x 2 last 0.454550727517961 0.716531310574111 
+  2 rows, 1 level:   surv dim 10 x 2 last 0.454550727517961 0.454550727517961 
+x + g | coef  2.1561 -1.9391 -0.1886 | xlevels g 
+  no newdata:        surv dim 10 x 1 last 0.243950111162296 
+  1 row:             surv dim 10 x 1 last 0.431337028381882 
+  2 rows, 2 levels:  surv dim 10 x 2 last 0.431337028381882 0.351817064331138 
+  2 rows, 1 level:   surv dim 10 x 2 last 0.431337028381882 0.000700864181815714 
+g + h | coef -20.49 -20.83 -40.22 | xlevels g,h 
+  no newdata:        surv dim 10 x 1 last 0 
+  1 row:             surv dim 10 x 1 last 0 
+  2 rows, 2 levels:  surv dim 10 x 2 last 0 0 
+  2 rows, 1 level:   surv dim 10 x 2 last 0 0 

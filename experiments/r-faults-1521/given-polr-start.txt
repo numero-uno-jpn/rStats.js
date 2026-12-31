@@ -1,0 +1,18 @@
+
+### polr(factor(y) ~ x1 + offset(o)) 
+ERROR initial value in 'vmmin' is not finite 
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+
+### polr(factor(y) ~ z + offset(o)), z = standardized x1 
+ERROR initial value in 'vmmin' is not finite 
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+
+### polr(factor(y) ~ z) 
+ERROR initial value in 'vmmin' is not finite 
+Warning message:
+glm.fit: fitted probabilities numerically 0 or 1 occurred 
+
+### the likelihood written out: deviance, coefficient and SE of x1 
+[1]  1.09736656e+02 -7.65268264e-05  1.56569416e-04

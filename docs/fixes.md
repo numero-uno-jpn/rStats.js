@@ -14,6 +14,37 @@ Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list 202 items in 33 of 70 re
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV518 | Cook's distances, `lmRstandard` and `lmRstudent` of a row alone in its factor level: a number like 5e-36 for NaN | low | ? | 1.52.1 | comparison with R |
+| RV517 | `geeglm`: "singular working information matrix" where geepack has a result | medium | ? | 1.52.1 | comparison with R |
+| RV516 | `glmNb` with the square-root link stopped where a fitted mean is 0 | low | ? | 1.52.1 | comparison with R |
+| RV515 | `nls`: "step factor reduced below minFactor" or "singular gradient" where R's `nls` has a result | low | ? | 1.52.1 | comparison with R |
+| RV514 | `rmaMv` with a correlation ended at a correlation of 1 beside a higher maximum | medium | ? | 1.52.1 | comparison with R |
+| RV513 | `arima` with `xreg` (method "CSS-ML") could stop far from the maximum | high | ? | 1.52.1 | comparison with R |
+| RV512 | `emmeans` and what is computed from its grids: standard errors off with a covariate far from 0 | medium | ? | 1.52.1 | comparison with R |
+| RV511 | `step`, `stepAIC` without a `scope` searched in both directions, where R only drops terms | medium | ? | 1.52.1 | comparison with R |
+| RV510 | `geeglm`: a robust standard error of NaN, or 1e8, where its true value is 0 or the data are separated | medium | ? | 1.52.1 | comparison with R |
+| RV509 | `lmer`, `timeROC`, `fisherTest`, `format` and long formulas: "Maximum call stack size exceeded" on large data | medium | ? | 1.52.1 | user |
+| RV508 | `factanal`: an error where another start has a solution, a search that stopped short of the maximum, and a lower maximum in models without degrees of freedom | medium | ? | 1.52.1 | comparison with R |
+| RV507 | `geeglm`, `geeQIC`: standard errors off by up to 1 %, and a wrong CIC and QIC, with covariates far from 0 | high | ? | 1.52.1 | comparison with R |
+| RV506 | `rlm`: wrong standard errors with nearly collinear columns | high | ? | 1.52.1 | comparison with R |
+| RV505 | `multinom`: a fit short of the maximum reported as converged, and the warning of separated data missing on many such data sets | medium | ? | 1.52.1 | comparison with R |
+| RV504 | `smoothSpline`: nearly equal x values were not grouped as in R | low | ? | 1.52.1 | comparison with R |
+| RV503 | `glm`: with collinear columns and separated data the rank changed during the iterations | medium | ? | 1.52.1 | comparison with R |
+| RV502 | `clm`, `polr`, `clmm` and the binomial `glm` with the cauchit link ended on a lower maximum of the likelihood | medium | ? | 1.52.1 | comparison with R |
+| RV501 | `clmm` with the cauchit link ended on a peak that only the Laplace approximation has | high | ? | 1.52.1 | comparison with R |
+| RV500 | `smoothRoc` with a fitted density gave a meaningless area without a warning beside a far observation | low | ? | 1.52.1 | comparison with R |
+| RV499 | `omega` with three or more factors stopped short of the minimum, or at one that was not the lowest | medium | ? | 1.52.1 | comparison with R |
+| RV498 | `structTS`, `naKalman`: an error on ordinary series, and a search that stopped short of the maximum | medium | ? | 1.52.1 | comparison with R |
+| RV497 | `glmnet`, `cvGlmnet`: with columns of very different units or nearly collinear ones a fit could run for minutes or end unconverged; the automatic path went on after R's had ended | medium | ? | 1.52.1 | comparison with R |
+| RV496 | `clm`, `clmm`: standard errors of NaN, or in `clmm` wrong ones without a warning, beside a covariate value far from the others | high | ? | 1.52.1 | comparison with R |
+| RV495 | `ets`: the search of 1.52.0 stopped at a lower maximum than 1.51.1 on some series | medium | 1.52.0 | 1.52.1 | comparison with R |
+| RV494 | `ets`: "no model able to be fitted" for a series that a model fits exactly | low | ? | 1.52.0 | comparison with R |
+| RV493 | `rmaMv` with three or more variance components could stop at a lower maximum of the likelihood | medium | ? | 1.52.0 | comparison with R |
+| RV492 | `lmer` and `glmer` with `subset` made the bases of `poly()`, `ns()`, `bs()` and `scale()` from the rows of the subset | medium | ? | 1.51.0 | comparison with R |
+| RV491 | `contrast` and `pairs` with `simple` and `combine: true` kept the Tukey adjustment, which does not hold there | medium | ? | 1.51.0 | comparison with R |
+| RV490 | `emtrends` with a covariate that a formula of `covReduce` predicts took the slopes at its mean | medium | ? | 1.51.0 | comparison with R |
+| RV489 | `corTest` with Spearman's method and the continuity correction: a two-sided p-value a little below 1 where the correction takes rho across 0 | low | ? | 1.51.0 | comparison with R |
+| RV488 | `ets` with multiplicative errors could stop below the best likelihood on a series with an outlier, or where smoothing parameters are at a bound | medium | ? | 1.51.0 | comparison with R |
 | RV487 | `ets` (and `holt`, `hw`, `stlf`, `forecastEts`) with a trend could stop at the lower of two maxima, and another model was then chosen | high | ? | 1.50.0 | user |
 | RV486 | Group means were rounded before they were subtracted (`onewayTest`, `tTest`, the multiple comparisons, `cohensD`, `manova`, `prcomp` and others): lost digits for data far from 0 against their spread | high | ? | 1.50.0 | user |
 | RV485 | `loess`: where values of x are repeated often, the cells of the interpolated surface were not R's | high | ? | 1.50.0 | comparison with R |

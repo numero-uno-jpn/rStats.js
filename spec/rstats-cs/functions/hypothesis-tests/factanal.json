@@ -219,7 +219,7 @@
     ]
   },
   "semantics": {
-    "summary": "Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a\ncovariance matrix. Equivalent to R's `factanal()`. With `rotation` `\"varimax\"`, `\"promax\"` or `\"none\"`.",
+    "summary": "Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a\ncovariance matrix. Equivalent to R's `factanal()`. With `rotation` `\"varimax\"`, `\"promax\"` or `\"none\"`.\nThe likelihood can have several maxima: the highest is sought from several starts, unless `control.start` is given (R stays\nat the one beside its start).",
     "details": [
       "The default rotation is varimax; use \"none\" to obtain the unrotated maximum-likelihood loadings.",
       "Factor scores are computed from the data standardised by column with denominator n - 1, so they require x; with covmat, scores must stay \"none\".",
@@ -1069,8 +1069,10 @@
     "tests": [
       "test/degenerate134-mvsmooth.test.ts",
       "test/factanal.test.ts",
+      "test/factanalMaxima.test.ts",
       "test/fix1492-j8-descriptive.test.ts",
       "test/fuzz1351-gaps-models.test.ts",
+      "test/fuzz1521.test.ts",
       "test/issue21.test.ts",
       "test/review48.test.ts",
       "test/unknownOptions.test.ts"

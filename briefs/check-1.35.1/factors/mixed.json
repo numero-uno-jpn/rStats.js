@@ -275,7 +275,7 @@
     },
     "clmm": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","singular","optionsCombined"],
-      "groups": [],
+      "groups": [["link","nAGQ"]],
       "factors": {
         "link": {"levels":[{"level":"default","absent":true},{"level":"cauchit","eq":["cauchit"]},{"level":"cloglog","eq":["cloglog"]},{"level":"logit","eq":["logit"]},{"level":"loglog","eq":["loglog"]},{"level":"probit","eq":["probit"]}]},
         "threshold": {"levels":[{"level":"default","absent":true},{"level":"equidistant","eq":["equidistant"]},{"level":"flexible","eq":["flexible"]},{"level":"symmetric","eq":["symmetric"]},{"level":"symmetric2","eq":["symmetric2"]}]},

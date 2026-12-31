@@ -506,11 +506,22 @@
      "id": "jones1980_arma",
      "role": "algorithm-or-method-source",
      "appliesTo": "ARIMA state-space likelihood and Kalman filter/smoother; sources support different parts"
+    },
+    {
+     "id": "wheeler_ionides2025",
+     "role": "theoretical-background",
+     "appliesTo": "several maxima of the likelihood and the need for more than one starting point; not the source of how the points are chosen"
+    },
+    {
+     "id": "oleary_rust2013",
+     "role": "theoretical-background",
+     "appliesTo": "starting points from a search over the MA (and seasonal) coefficients alone, the others by regression"
     }
    ],
    "evidence": [
     "src/timeseries/arima.ts",
-    "src/timeseries/kalman.ts"
+    "src/timeseries/kalman.ts",
+    "src/timeseries/arimaStarts.ts"
    ]
   },
   "arima0": {
@@ -1761,6 +1772,16 @@
      "id": "christensen2019_ordinal",
      "role": "software-lineage",
      "appliesTo": "ordinal 2019.12-10 clm package interface and option semantics: threshold structures, nominal and scale effects, flexible links, profile likelihood, inference and prediction; not the original cumulative-link model theory."
+    },
+    {
+     "id": "pena_yohai1999",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "link = \"cauchit\" (polr: method = \"cauchit\"): starts of the search from fits without half of the rows along each principal component"
+    },
+    {
+     "id": "wood2001",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the cauchit link with at most 100 rows: starts of the search from fits to samples of the rows"
     }
    ],
    "evidence": [
@@ -1974,6 +1995,16 @@
      "id": "pinheiro_bates1995",
      "role": "algorithm-or-method-source",
      "appliesTo": "cumulative link mixed model; Pinheiro–Bates applies to adaptive Gauss–Hermite / likelihood approximation"
+    },
+    {
+     "id": "hartmann_vanhatalo2019",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "link = \"cauchit\" with the Laplace approximation, where the search ends on a peak that the likelihood does not have: the expected information in place of the observed one"
+    },
+    {
+     "id": "pena_yohai1999",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "link = \"cauchit\" (polr: method = \"cauchit\"): starts of the search from fits without half of the rows along each principal component"
     }
    ],
    "evidence": [
@@ -2959,6 +2990,11 @@
      "id": "simon_friedman_hastie_tibshirani2011",
      "role": "algorithm-or-method-source",
      "appliesTo": "family=cox only: lasso / elastic-net Cox partial-likelihood paths"
+    },
+    {
+     "id": "jin_lorenz_schiffler2009",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "family=gaussian/binomial/poisson: the direct solution for the nonzero coefficients"
     }
    ],
    "evidence": [
@@ -3710,6 +3746,11 @@
      "id": "dunnett1955",
      "role": "algorithm-or-method-source",
      "appliesTo": "Dunnett treatment-versus-control contrasts"
+    },
+    {
+     "id": "trefethen_weideman2014",
+     "role": "theoretical-background",
+     "appliesTo": "step and error estimate of the trapezoidal rule in the integral of the distribution"
     }
    ],
    "evidence": [
@@ -4439,10 +4480,16 @@
      "id": "hyndman2002_ets",
      "role": "algorithm-or-method-source",
      "appliesTo": "ETS state-space innovations models and automatic AIC model selection"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "initial states eliminated by least squares given the smoothing parameters (section 3.1 of the 2010 working paper), for the models with additive or multiplicative errors and no multiplicative trend or season"
     }
    ],
    "evidence": [
-    "src/timeseries/ets.ts"
+    "src/timeseries/ets.ts",
+    "src/timeseries/etsProfile.ts"
    ]
   },
   "ewma": {
@@ -4536,6 +4583,16 @@
      "id": "bartlett_mental_factors1937",
      "role": "algorithm-or-method-source",
      "appliesTo": "scores = \"Bartlett\": Bartlett weighted factor scores"
+    },
+    {
+     "id": "khamaru_mazumder2019",
+     "role": "theoretical-background",
+     "appliesTo": "the likelihood as a function of the uniquenesses alone, with several maxima; not the source of how the starting points are chosen"
+    },
+    {
+     "id": "joreskog1967",
+     "role": "theoretical-background",
+     "appliesTo": "improper solutions: starting points with one uniqueness at its lower bound"
     }
    ],
    "evidence": [
@@ -5140,10 +5197,16 @@
      "id": "bates_watts1988_book",
      "role": "theoretical-background",
      "appliesTo": "nonlinear least-squares estimation returned by getInitial (not R's initial-value algorithm)"
+    },
+    {
+     "id": "golub_pereyra1973",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "starting values by a search over the parameters of the shape alone, the linear ones by regression"
     }
    ],
    "evidence": [
-    "src/models/selfStart.ts"
+    "src/models/selfStart.ts",
+    "src/models/nlsStarts.ts"
    ]
   },
   "getRandomSeed": {
@@ -5184,6 +5247,11 @@
      "id": "dunnett1955",
      "role": "algorithm-or-method-source",
      "appliesTo": "Dunnett treatment-versus-control contrasts"
+    },
+    {
+     "id": "trefethen_weideman2014",
+     "role": "theoretical-background",
+     "appliesTo": "step and error estimate of the trapezoidal rule in the integral of the distribution"
     }
    ],
    "evidence": [
@@ -5201,6 +5269,16 @@
      "id": "williams1987",
      "role": "algorithm-or-method-source",
      "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+    },
+    {
+     "id": "pena_yohai1999",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "binomial families with link = \"cauchit\": starts of the iterations from fits without half of the rows along each principal component"
+    },
+    {
+     "id": "wood2001",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the cauchit link with at most 100 rows: starts of the search from fits to samples of the rows"
     }
    ],
    "evidence": [
@@ -5665,6 +5743,11 @@
      "id": "simon_friedman_hastie_tibshirani2011",
      "role": "algorithm-or-method-source",
      "appliesTo": "family=cox only: lasso / elastic-net Cox partial-likelihood paths"
+    },
+    {
+     "id": "jin_lorenz_schiffler2009",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "family=gaussian/binomial/poisson: the direct solution for the nonzero coefficients"
     }
    ],
    "evidence": [
@@ -5988,11 +6071,18 @@
      "id": "gardner1985",
      "role": "theoretical-background",
      "appliesTo": "general exponential-smoothing framework and initialization/forecasting context"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "initial states eliminated by least squares given the smoothing parameters, in the model fitted by ets (additive or no trend and season)"
     }
    ],
    "evidence": [
     "src/timeseries/holtWinters.ts",
-    "src/timeseries/forecastSimple.ts"
+    "src/timeseries/forecastSimple.ts",
+    "src/timeseries/ets.ts",
+    "src/timeseries/etsProfile.ts"
    ]
   },
   "holtWinters": {
@@ -6038,11 +6128,18 @@
      "id": "gardner1985",
      "role": "theoretical-background",
      "appliesTo": "general exponential-smoothing framework and initialization/forecasting context"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "initial states eliminated by least squares given the smoothing parameters, in the model fitted by ets (additive or no trend and season)"
     }
    ],
    "evidence": [
     "src/timeseries/holtWinters.ts",
-    "src/timeseries/forecastSimple.ts"
+    "src/timeseries/forecastSimple.ts",
+    "src/timeseries/ets.ts",
+    "src/timeseries/etsProfile.ts"
    ]
   },
   "icc": {
@@ -9172,6 +9269,21 @@
      "id": "hoerl_kennard1970",
      "role": "theoretical-background",
      "appliesTo": "L2 coefficient-decay penalty option; ridge penalty principle, not a multinomial-specific derivation"
+    },
+    {
+     "id": "cox_higham1998",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the Newton steps and standard errors where the information matrix is nearly singular: Householder QR with sorted rows and column pivoting"
+    },
+    {
+     "id": "albert_anderson1984",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the warning of separated data: whether the maximum of the likelihood exists"
+    },
+    {
+     "id": "lawson_hanson1995",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "nonnegative least squares, by which separation is decided"
     }
    ],
    "evidence": [
@@ -9670,7 +9782,7 @@
     {
      "id": "golub_pereyra1973",
      "role": "algorithm-or-method-source",
-     "appliesTo": "Only when the fitted model uses algorithm=\"plinear\": separable nonlinear least squares and pseudo-inverse differentiation."
+     "appliesTo": "algorithm=\"plinear\" (separable nonlinear least squares and pseudo-inverse differentiation), and the starting values of a self-starting model without start: a search over the parameters of the shape alone."
     },
     {
      "id": "bates_chambers1992",
@@ -9680,7 +9792,8 @@
    ],
    "evidence": [
     "src/models/nls.ts",
-    "src/models/nlsFormula.ts"
+    "src/models/nlsFormula.ts",
+    "src/models/nlsStarts.ts"
    ]
   },
   "nlsAnova": {
@@ -10862,6 +10975,16 @@
      "id": "agresti2002",
      "role": "algorithm-or-method-source",
      "appliesTo": "proportional-odds / cumulative-link ordinal regression"
+    },
+    {
+     "id": "pena_yohai1999",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "link = \"cauchit\" (polr: method = \"cauchit\"): starts of the search from fits without half of the rows along each principal component"
+    },
+    {
+     "id": "wood2001",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the cauchit link with at most 100 rows: starts of the search from fits to samples of the rows"
     }
    ],
    "evidence": [
@@ -14676,11 +14799,18 @@
      "id": "gardner1985",
      "role": "theoretical-background",
      "appliesTo": "general exponential-smoothing framework and initialization/forecasting context"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "initial states eliminated by least squares given the smoothing parameters, in the model fitted by ets (additive or no trend and season)"
     }
    ],
    "evidence": [
     "src/timeseries/holtWinters.ts",
-    "src/timeseries/forecastSimple.ts"
+    "src/timeseries/forecastSimple.ts",
+    "src/timeseries/ets.ts",
+    "src/timeseries/etsProfile.ts"
    ]
   },
   "setRandomSeed": {
@@ -14926,6 +15056,11 @@
      "id": "eilers_marx1996",
      "role": "theoretical-background",
      "appliesTo": "B-spline basis and difference-penalty smoothing context"
+    },
+    {
+     "id": "hutchinson_dehoog1985",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the entries of the inverse within the band, for the leverages and the trace of the smoother"
     }
    ],
    "evidence": [
@@ -15283,6 +15418,11 @@
      "id": "hyndman2002_ets",
      "role": "algorithm-or-method-source",
      "appliesTo": "ETS forecast of seasonally adjusted series"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "ETS forecast of the seasonally adjusted series: initial states eliminated by least squares given the smoothing parameters (section 3.1 of the 2010 working paper), for the models with additive or multiplicative errors and no multiplicative trend or season"
     }
    ],
    "evidence": [
@@ -15319,6 +15459,21 @@
      "id": "durbin_koopman2001_book",
      "role": "theoretical-background",
      "appliesTo": "state-space representation and Kalman filtering/smoothing"
+    },
+    {
+     "id": "koopman_shephard1992",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the exact derivatives of the log-likelihood by the variances in the search for them"
+    },
+    {
+     "id": "more_sorensen1983_trust_region",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the last search for the variances: Newton steps in a trust region"
+    },
+    {
+     "id": "kaminski_bryson_schmidt1971",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the square-root form of the Kalman filter for the first observations"
     }
    ],
    "evidence": [

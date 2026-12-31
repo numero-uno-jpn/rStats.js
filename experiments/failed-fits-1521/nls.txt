@@ -1,0 +1,138 @@
+
+## nls#2400006737 nls(logis)|fit|r-error|st#p factor # r#duc#d b#low 'minFacto
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 5.6, b = 5, c = 0.84))
+JS SSR 301.15409693255583 coef 158.61667528837623,14.079839199697036,2.309099930375714
+ERR step factor 0.000488281 reduced below 'minFactor' of 0.000976562 
+best of 60 searches 301.154096932556    158.616919533596    14.0798436164475    2.30910012554952    
+
+## nls#2400009189 nls(logis)|fit|r-error|st#p factor # r#duc#d b#low 'minFacto
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 5.6, b = 5, c = 1.2))
+JS SSR 242.78314844598407 coef 44.381962440856995,10.63064208135304,2.0591839072476907
+ERR step factor 0.000488281 reduced below 'minFactor' of 0.000976562 
+best of 60 searches 242.783148445984    44.3819610148449    10.6306419988861    2.05918392170963    
+
+## nls#2400013777 nls(logis)|fit|r-error|st#p factor # r#duc#d b#low 'minFacto
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 5.6, b = 5, c = 1.68))
+JS SSR 151.41091561833872 coef 8.93194770961104,4.838706496070699,0.1848623250866902
+ERR step factor 0.000488281 reduced below 'minFactor' of 0.000976562 
+best of 60 searches 1e+300              5.6                 5                   1.68                
+
+## nls#2400015729 nls(logis)|fit|r-error|st#p factor # r#duc#d b#low 'minFacto
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 8, b = 7, c = 1.2))
+JS SSR 314.6827684727358 coef 214.2086812937677,15.274855327992782,2.310159380323951
+ERR step factor 0.000488281 reduced below 'minFactor' of 0.000976562 
+best of 60 searches 314.682768472736    214.208917544315    15.2748583352075    2.31015947870933    
+
+## nls#2400035737 nls(logis)|fit|r-error|st#p factor # r#duc#d b#low 'minFacto
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 11.2, b = 7, c = 1.68))
+JS SSR 70.39877482044417 coef 8.326499097275327,2.6225429712611446,0.23132881166836303
+ERR step factor 0.000488281 reduced below 'minFactor' of 0.000976562 
+best of 60 searches 1e+300              11.2                7                   1.68                
+
+## nls#2400012790 nls(exp)|fit|r-error|numb#r of it#rations #xc#d#d maximum of
+nls(y ~ a * exp(-b * x), data = d, start = list(a = 3.5, b = 0.3))
+JS SSR 6.02881325210517 coef 15452051.028817335,7.81251627143294
+ERR number of iterations exceeded maximum of 50 
+best of 60 searches 6.02881325210518    15452055.4372337    7.81251642810336    
+
+## nls#2400016726 nls(exp)|fit|r-error|numb#r of it#rations #xc#d#d maximum of
+nls(y ~ a * exp(-b * x), data = d, start = list(a = 5, b = 0.21))
+JS SSR 5.990308471770992 coef 1.084430851659659e-7,-1.888879829000834
+ERR number of iterations exceeded maximum of 50 
+best of 60 searches  5.99030847177101     1.08443160889417e-07 -1.88887975259353    
+
+## nls#2400049421 nls(exp)|fit|r-error|numb#r of it#rations #xc#d#d maximum of
+nls(y ~ a * exp(-b * x), data = d, start = list(a = 7, b = 0.42))
+JS SSR 44.63721560537749 coef 2162326.2835846744,14.73752800046345
+ERR number of iterations exceeded maximum of 50 
+best of 60 searches 1e+300              7                   0.42                
+
+## nls#2400071557 nls(exp)|fit|r-error|numb#r of it#rations #xc#d#d maximum of
+nls(y ~ a * exp(-b * x), data = d, start = list(a = 5, b = 0.21))
+JS SSR 1.699346454556308 coef 1039943.0697391854,6.735020502956777
+ERR number of iterations exceeded maximum of 50 
+best of 60 searches 1.69934645455634    1039942.89640623    6.73502039673286    
+
+## nls#2400073040 nls(exp)|fit|r-error|numb#r of it#rations #xc#d#d maximum of
+nls(y ~ a * exp(-b * x), data = d, start = list(a = 3.5, b = 0.21))
+JS SSR 78.48152693846063 coef 309.6423227017824,4.912726922228871
+ERR number of iterations exceeded maximum of 50 
+best of 60 searches 1e+300              3.5                 0.21                
+
+## nls#2400016565 nls(logis)|fit|js-error|Error: st#p factor r#duc#d b#low min
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 8, b = 7, c = 0.84))
+JS Error: step factor reduced below minFactor
+R SSR            3.45983683274207 3.26558190360769 3.34421468577885 1.33856578718809 
+best of 60 searches 3.4598368325658     3.26551419289129    3.34415014541087    1.33854553638464    
+
+## nls#2400025501 nls(logis)|fit|js-error|Error: st#p factor r#duc#d b#low min
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 8, b = 7, c = 0.84))
+JS Error: step factor reduced below minFactor
+R SSR             334.983124547     10.5663821070927  4.77514715943304  0.627362428979341 
+best of 60 searches 333.479099913074    11.1918668942686    7.08369462303253    0.0550967545744368  
+
+## nls#2400025616 nls(logis)|fit|js-error|Error: st#p factor r#duc#d b#low min
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 5.6, b = 7, c = 1.68))
+JS Error: step factor reduced below minFactor
+R SSR             359.542639365849  10.7351351887255  6.00159510885526  0.296726188904652 
+best of 60 searches 359.542639350224    10.7351203881583    6.00157876876292    0.296730863746886   
+
+## nls#2400025888 nls(logis)|fit|js-error|Error: st#p factor r#duc#d b#low min
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 5.6, b = 3.5, c = 1.68))
+JS Error: step factor reduced below minFactor
+R SSR            116.531267596137 9.81677689881109 4.68950509746353 0.20709218530747 
+best of 60 searches 1e+300              5.6                 3.5                 1.68                
+
+## nls#2400041299 nls(logis)|fit|js-error|Error: st#p factor r#duc#d b#low min
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 11.2, b = 7, c = 1.2))
+JS Error: step factor reduced below minFactor
+R SSR            55.7192115997691 7.21425402175884 3.46798010959005 0.83536340021869 
+best of 60 searches 1e+300              11.2                7                   1.2                 
+
+## nls#2400029052 nls(logis)|summary|value|est
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 0.00008, b = 7, c = 0.84))
+JS SSR 3.4952248797968154e-10 coef 0.00007380000026674441,3.8166252917493395,0.10555299078048745
+R SSR                4.11165024559473e-10 7.87085660596144e-05 4.58348661180567     0.869091006989013    
+best of 60 searches  3.49522487979799e-10 7.3800002392234e-05  3.81662525132151     0.105552916207267    
+
+## nls#2400088605 nls(logis)|summary|value|est
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 11.2, b = 3.5, c = 1.2))
+JS SSR 272.92904586703884 coef 9.94162395268696,3.3839832795854026,0.11852384048427263
+R SSR             272.430609703133  10.0271810067229  3.78721596509572  0.315320966328336 
+best of 60 searches 239.71259316        11.2902502143848    4.90222658122275    0.00565015289848677 
+
+## nls#2400042089 nls(mm)|summary|value|est
+nls(y ~ a * x / (b + x), data = d, start = list(a = 0.00014, b = 2.8))
+JS SSR 3.253931125997999e-8 coef 0.00007192836290848318,-1.3164973519512544
+R SSR                3.47917180517801e-08 0.000108559255839637 0.485582210506379    
+best of 60 searches  3.253931125998e-08   7.19283608141311e-05 -1.31649740026861    
+
+## nls#2400048544 nls(mm)|summary|value|est
+nls(y ~ a * x / (b + x), data = d, start = list(a = 14, b = 2.8))
+JS SSR 19.757955949871423 coef 5.883886525643659,-0.9540213557953549
+R SSR             81.1578173066388  8.98414048303014  0.285032156194649 
+best of 60 searches 1e+300              14                  2.8                 
+
+## nls#2400101724 nls(mm)|summary|value|est
+nls(y ~ a * x / (b + x), data = d, start = list(a = 7, b = 2))
+JS SSR 138.34576627214045 coef 4.4156175722788875,-1.5866753200475614
+R SSR             208.916917766476  9.73299325106289  0.489893231211731 
+best of 60 searches 138.345766272141    4.41561741436275    -1.58667536925152   
+
+## nls#2400066538 nls(logis)|fit|js-error|Error: singular gradi#nt: singular g
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 8, b = 3.5, c = 1.2))
+JS Error: singular gradient: singular gradient matrix; parameters are not locally identifiable
+R SSR             266.907068975524  9.70794798615077  4.19190821378668  0.470677580083086 
+best of 60 searches  246.225600000001     10.5000001232433     5.70003380375464     0.000591407673681615 
+
+## nls#2400101046 nls(logis)|fit|js-error|Error: singular gradi#nt: singular g
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 5.6, b = 3.5, c = 1.68))
+JS Error: singular gradient: singular gradient matrix; parameters are not locally identifiable
+R SSR             603.391328623948  14.0863391069253  6.497397959558    0.548441683627706 
+best of 60 searches 603.391328612697    14.0863995093991    6.49740422868764    0.548452221221535   
+
+## nls#2400151804 nls(logis)|fit|js-error|Error: singular gradi#nt: singular g
+nls(y ~ a / (1 + exp((b - x) / c)), data = d, start = list(a = 5.6, b = 5, c = 1.68))
+JS Error: singular gradient: singular gradient matrix; parameters are not locally identifiable
+R SSR             276.013580040436  10.1331192458735  5.47961807927393  0.318851548405349 
+best of 60 searches 276.013580034057    10.1331343627884    5.4796208286328     0.318855987308695   

@@ -127,6 +127,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1494.test.ts",
       "test/helpers134.test.ts"
     ],
     "fixtures": [

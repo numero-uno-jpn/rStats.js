@@ -178,7 +178,9 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-multinom-1e18.txt"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",

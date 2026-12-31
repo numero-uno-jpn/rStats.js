@@ -715,6 +715,7 @@
       "test/guide14.test.ts",
       "test/netmetaExponentiate.test.ts",
       "test/review147.test.ts",
+      "test/stack1521.test.ts",
       "test/warningAudit.validate.test.ts"
     ],
     "fixtures": [],

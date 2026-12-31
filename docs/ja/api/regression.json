@@ -1719,6 +1719,11 @@
     "en": "Model-frame, design, and cluster information retained for downstream methods.",
     "ja": "後続のメソッドで使用するために保持されたモデルフレーム、計画、およびクラスター情報です。"
   },
+  "GeeResult.model.cic#summary": {
+    "hash": "5cbe205ba08d",
+    "en": "Correlation information criterion of the fit, the CIC of geeQIC.",
+    "ja": "この当てはめの相関情報量規準で、geeQIC の CIC です。"
+  },
   "GeeResult.model.corstr#summary": {
     "hash": "0924e900cbbb",
     "en": "Working correlation structure.",

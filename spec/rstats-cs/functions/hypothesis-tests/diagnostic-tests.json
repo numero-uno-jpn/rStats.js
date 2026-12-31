@@ -901,6 +901,7 @@
     "tests": [
       "test/diagnosticTests.test.ts",
       "test/fuzz1351-tests-roc.test.ts",
+      "test/rCode.test.ts",
       "test/rocScale.test.ts",
       "test/tests1443d.test.ts"
     ],

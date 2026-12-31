@@ -676,7 +676,7 @@ function positiveDefinite(a: number[][]): boolean {
 function fitCore(
   expr: NlsExpr, rows: Record<string, number>[], y: number[], weights: number[],
   names: string[], start: number[], algorithm: NlsAlgorithm,
-  lower: number[], upper: number[], control: Required<NlsControl>, newtonSteps = algorithm === "port",
+  lower: number[], upper: number[], control: Required<NlsControl>, newtonSteps = algorithm === "port", keepsFactor = false,
 ): { values: number[]; fitted: number[]; residuals: number[]; jacobian: number[][]; objective: number; iterations: number; converged: boolean; failureReason?: string; linear?: number } {
   let values = [...start];
   let current = algorithm === "plinear"
@@ -686,6 +686,8 @@ function fitCore(
   let failureReason = "number of iterations exceeded; nonlinear fit did not converge";
   // whether the last step brought less than half of the fall predicted for it, and the change to Newton's steps
   let short = false, newton = false;
+  // the first factor of the next step: 1, or with `keepsFactor` twice the one that the last step was cut to
+  let factor = 1;
   for (; iterations < control.maxiter; iterations++) {
     // The normal equations of the Jacobian with its columns scaled by powers of two (exact), so that the squares of
     // columns of very different sizes neither overflow nor underflow (x or y scaled by 1e+-100: 1.31.0); matrix, rhs
@@ -806,7 +808,7 @@ function fitCore(
       } catch { /* Keep the current point when the full step leaves the expression domain. */ }
       converged = true; break;
     }
-    let alpha = 1, accepted = false;
+    let alpha = factor, accepted = false;
     while (alpha >= control.minFactor) {
       const candidate = values.map((v, i) => Math.min(upper[i]!, Math.max(lower[i]!, v + alpha * projectedDelta[i]!)));
       if (candidate.every((v, i) => v === values[i])) { alpha /= 2; continue; }
@@ -823,6 +825,7 @@ function fitCore(
       } catch { /* A trial outside the function domain is rejected and the step is reduced. */ }
       alpha /= 2;
     }
+    if (keepsFactor) factor = Math.min(1, 2 * alpha);
     if (!accepted) {
       if (algorithm === "port" && boundedFall()) continue;
       if (stepNorm <= stepTolerance * 10) {
@@ -1082,7 +1085,7 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   if (!(control.minFactor > 0 && control.minFactor <= 1)) throw new RangeError("minFactor must be in (0, 1]");
   if (!(control.scaleOffset >= 0 && Number.isFinite(control.scaleOffset))) throw new RangeError("scaleOffset must be non-negative and finite");
 
-  const fitFrom = (from: number[], newtonSteps?: boolean) => fitCore(parsed.expression, dataRows, y, weights, parameterNames, from, algorithm, lower, upper, control, newtonSteps);
+  const fitFrom = (from: number[], newtonSteps?: boolean, keepsFactor?: boolean) => fitCore(parsed.expression, dataRows, y, weights, parameterNames, from, algorithm, lower, upper, control, newtonSteps, keepsFactor);
   // The generic starts suit a curve above 0, and SSweibull's a rising one. Where they fail, the start of the data
   // turned upside down is tried (a logistic with a negative asymptote). A falling SSweibull has two families of
   // solutions, Drop < 0 with pwr > 0 and Drop > 0 with pwr < 0: both starts are fitted and the smaller sum of squares
@@ -1100,11 +1103,15 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   // Beside large residuals (an outlier) Gauss-Newton steps pass to and fro about the solution, or come nearer too slowly
   // for the tolerance: "number of iterations exceeded" at the solution. Then again with Newton's steps (1.49.3). Not with a
   // maxiter below the default, which asks for the iterations themselves
+  // From a start far from the solution the longest step that lowers the sum of squares can lead to where no step does, or
+  // the gradient is singular. Then again with R's rule, a step not longer than twice the last one (1.52.1)
   if (!fitted?.converged && algorithm !== "port" && control.maxiter >= 100) {
-    try {
-      const other = fitFrom(start, true);
-      if (other.converged) fitted = other;
-    } catch { /* the first result or error stands */ }
+    for (const keepsFactor of [false, true]) {
+      try {
+        const other = fitFrom(start, true, keepsFactor);
+        if (other.converged) { fitted = other; break; }
+      } catch { /* the first result or error stands */ }
+    }
   }
   // The sum of squares can have several minima, and a start can lead nowhere: from the low points of a grid of the shape of
   // the curve too, for a clearly smaller sum of squares or where there is no fit yet (1.52.0; experiments/multimodal-survey)

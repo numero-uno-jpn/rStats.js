@@ -621,6 +621,7 @@
       "test/fix1492-q9-blank.test.ts",
       "test/fix1492-review3-mv.test.ts",
       "test/fuzz1351-multivariate-models.test.ts",
+      "test/fuzzNucbox1493.test.ts",
       "test/lda.test.ts",
       "test/levelsOrder1451.test.ts"
     ],

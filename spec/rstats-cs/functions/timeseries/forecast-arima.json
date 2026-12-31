@@ -1320,6 +1320,7 @@
   },
   "verification": {
     "tests": [
+      "test/arimaMaxima.test.ts",
       "test/check1351Fixes-p2f.test.ts",
       "test/fix1492-m3-arima.test.ts",
       "test/fix1492-p10-timeseries.test.ts",

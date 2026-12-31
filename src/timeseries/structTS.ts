@@ -12,6 +12,7 @@
 // values (R multiplies the first part by n / N, Decisions 11); lengths of `init` and `fixed` and their values are
 // checked; a constant series is a clear error.
 // generated: na-normalize.mjs (import)
+import { minimiseWithRestarts, type MinimiserSettings } from "../models/mixedMinimiser.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { optim, type OptimControl } from "../optim/optim.js";
 import { reported, reportWarnings, unreported } from "../internal/warnings.js";
@@ -110,18 +111,74 @@ function modelOf(type: "level" | "trend" | "BSM", f: number, v: readonly number[
   return { T, Z, h: v[v.length - 1]!, V, a: a0, P: P0, Pn: Array.from({ length: p }, () => new Array<number>(p).fill(0)) };
 }
 
+/** The share of the prior variance below which it counts as taken out of P by the observations */
+const PRIOR_LEFT = 1e-3;
+
+const trace = (P: Float64Array, p: number): number => { let sum = 0; for (let i = 0; i < p; i++) sum += P[i * p + i]!; return sum; };
+
+/** The column whose product with itself is a variance of the k-th state alone */
+function unitColumn(p: number, k: number, variance: number): Float64Array {
+  const c = new Float64Array(p);
+  c[k] = Math.sqrt(variance);
+  return c;
+}
+
+/** T c: the slope is added to the level, the seasonal effects move down by one and the first becomes minus their sum */
+function advance(c: Float64Array): void {
+  const p = c.length;
+  if (p > 1) c[0]! += c[1]!;
+  if (p < 3) return;
+  let sum = 0;
+  for (let j = 2; j < p; j++) sum += c[j]!;
+  for (let j = p - 1; j > 2; j--) c[j] = c[j - 1]!;
+  c[2] = -sum;
+}
+
 /**
  * sum log F, sum v^2 / F and N of the filter predicting before every observation. The transition adds the slope to the level
  * and moves the seasonal effects down by one, the first becoming minus their sum: T P T' is formed by these sums and moves
- * rather than by products of matrices (1.52.0)
+ * rather than by products of matrices (1.52.0).
+ *
+ * The first observations take the prior variance, 1e6 times the scale of the disturbances, out of P. By the subtraction of
+ * the update that leaves P with the rounding of the prior (1e-8 to 1e-4 in the sum, on which the last search went back and
+ * forth), so there P is kept as a sum of products of columns, C C', and the columns are updated (Potter's square-root
+ * filter; Kaminski, Bryson and Schmidt 1971): a disturbance is one more column, and no variance is subtracted
  */
-function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, number] {
+function pieces(y: readonly number[], mod: StateSpaceModel, seen?: (t: number, F: number, v: number, PZ: Float64Array) => void): [number, number, number] {
   const { Z, V, h } = mod, p = Z.length, seasonal = p > 2;
   const a = Float64Array.from(mod.a), P = Float64Array.from(mod.P.flat()), M = new Float64Array(p * p), PZ = new Float64Array(p), v0 = V[0]![0]!, v1 = p > 1 ? V[1]![1]! : 0, v2 = seasonal ? V[2]![2]! : 0;
   let S1 = 0, S2 = 0, N = 0;
-  for (const yt of y) {
-    if (p > 1) a[0]! += a[1]!;
-    if (seasonal) { let sum = 0; for (let j = 2; j < p; j++) sum += a[j]!; for (let j = p - 1; j > 2; j--) a[j] = a[j - 1]!; a[2] = -sum; }
+  const disturbances = [v0, v1, v2].slice(0, Math.min(p, 3)), prior = trace(P, p);
+  /** The columns of P's square root while the prior is in it: at first one, as every element of R's prior is the same */
+  let columns: Float64Array[] | undefined = [new Float64Array(p).fill(Math.sqrt(P[0]!))];
+  for (let t = 0; t < y.length; t++) {
+    const yt = y[t]!;
+    if (columns !== undefined) {
+      advance(a);
+      columns.forEach(advance);
+      disturbances.forEach((variance, k) => { if (variance > 0) columns!.push(unitColumn(p, k, variance)); });
+      if (!Number.isNaN(yt)) {
+        const seen0 = columns.map((c) => (seasonal ? c[0]! + c[2]! : c[0]!));
+        const F = seen0.reduce((sum, q) => sum + q * q, h), v = yt - (seasonal ? a[0]! + a[2]! : a[0]!);
+        PZ.fill(0);
+        columns.forEach((c, k) => { for (let i = 0; i < p; i++) PZ[i]! += c[i]! * seen0[k]!; });
+        S1 += Math.log(F);
+        S2 += (v * v) / F;
+        N++;
+        seen?.(t, F, v, PZ);
+        const shrink = 1 / (F * (1 + Math.sqrt(h / F)));
+        columns.forEach((c, k) => { for (let i = 0; i < p; i++) c[i]! -= shrink * PZ[i]! * seen0[k]!; });
+        for (let i = 0; i < p; i++) a[i]! += (PZ[i]! / F) * v;
+      }
+      // (one observation takes the prior out, except where it is not seen in the first one, as with 3 seasons; disturbances
+      // as large as the prior hide that it is gone: at most 4 p times)
+      if (N === 0 && t + 1 < 4 * p) continue;
+      P.fill(0);
+      for (const c of columns) for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) P[i * p + j]! += c[i]! * c[j]!;
+      if (t + 1 >= 4 * p || trace(P, p) < PRIOR_LEFT * prior) columns = undefined;
+      continue;
+    }
+    advance(a);
     // the rows (M = T P)
     for (let j = 0; j < p; j++) {
       M[j] = p > 1 ? P[j]! + P[p + j]! : P[j]!;
@@ -145,6 +202,7 @@ function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, nu
     S1 += Math.log(F);
     S2 += (v * v) / F;
     N++;
+    seen?.(t, F, v, PZ);
     for (let i = 0; i < p; i++) {
       const g = PZ[i]! / F;
       a[i]! += g * v;
@@ -154,9 +212,70 @@ function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, nu
   return [S1, S2, N];
 }
 
+/**
+ * The derivatives of the log-likelihood -(S1 + S2) / 2 of {@link pieces} by the variances of the states' disturbances
+ * (level, slope, season) and of the observation's, exact, from one pass of the filter and one backwards of the smoother
+ * (Koopman and Shephard 1992): the sum over t of (r^2 - N) / 2, with r and N the smoother's vector and matrix at the
+ * element of the disturbance, and of (u^2 - D) / 2 for the observation's
+ */
+function score(y: readonly number[], mod: StateSpaceModel): { value: [number, number, number]; gradient: number[] } {
+  const p = mod.Z.length, seasonal = p > 2, n = y.length;
+  const gains = new Float64Array(n * p), Fs = new Float64Array(n), vs = new Float64Array(n);
+  const value = pieces(y, mod, (t, F, v, PZ) => { Fs[t] = F; vs[t] = v; for (let i = 0; i < p; i++) gains[t * p + i] = PZ[i]! / F; });
+  const states = p === 1 ? 1 : seasonal ? 3 : 2;
+  const out = new Array<number>(states + 1).fill(0);
+  let r = new Float64Array(p), N = new Float64Array(p * p);
+  const NK = new Float64Array(p), M = new Float64Array(p * p);
+  for (let t = n - 1; t >= 0; t--) {
+    if (Fs[t]! > 0) {
+      // through the observation: r = Z v / F + (I - K Z')' r, N = Z Z' / F + (I - K Z')' N (I - K Z')
+      const F = Fs[t]!, o = t * p;
+      let Kr = 0, KNK = 0;
+      for (let i = 0; i < p; i++) {
+        let sum = 0;
+        for (let j = 0; j < p; j++) sum += N[i * p + j]! * gains[o + j]!;
+        NK[i] = sum;
+        Kr += gains[o + i]! * r[i]!;
+        KNK += gains[o + i]! * sum;
+      }
+      const u = vs[t]! / F - Kr, D = 1 / F + KNK;
+      out[states]! += (u * u - D) / 2;
+      for (const z of seasonal ? [0, 2] : [0]) {
+        r[z]! += u;
+        for (let i = 0; i < p; i++) { N[i * p + z]! -= NK[i]!; N[z * p + i]! -= NK[i]!; }
+      }
+      for (const i of seasonal ? [0, 2] : [0]) for (const j of seasonal ? [0, 2] : [0]) N[i * p + j]! += D;
+    }
+    for (let k = 0; k < states; k++) out[k]! += (r[k]! * r[k]! - N[k * p + k]!) / 2;
+    // through the transition: r = T' r, N = T' N T
+    const back = (from: Float64Array, to: Float64Array, start: number, step: number): void => {
+      const at = (j: number): number => from[start + j * step]!;
+      to[start] = at(0);
+      if (p > 1) to[start + step] = at(0) + at(1);
+      for (let j = 2; j < p; j++) to[start + j * step] = (j + 1 < p ? at(j + 1) : 0) - at(2);
+    };
+    const q = new Float64Array(p);
+    back(r, q, 0, 1);
+    r = q;
+    for (let j = 0; j < p; j++) back(N, M, j, p);
+    const next = new Float64Array(p * p);
+    for (let i = 0; i < p; i++) back(M, next, i * p, 1);
+    N = next;
+  }
+  return { value, gradient: out };
+}
+
 /** The ratios of the variances to the largest one that ratioStarts looks at, and the least of them */
 const LEAST_RATIO = 1e-6;
+
+/** The tolerances of the last search, whose Hessian comes from differences of the exact score */
+const TOP_SETTINGS: MinimiserSettings = { hessianStep: 1e-4, hessianStepFloor: 1e-4, stepTolerance: 1e-9, stepFloor: 1e-7, gradientTolerance: 1e-8, releaseTolerance: 1e-8 };
+
+/** The objective where the variances have no likelihood */
+const NO_LIKELIHOOD = 1e10;
 const RATIOS = [LEAST_RATIO, 1e-4, 1e-2, 1];
+/** The ratios at which a variance near 0 is tried again */
+const RAISED = [1e-5, 1e-4, 1e-3, 1e-2, 0.1];
 
 /**
  * Starts for the np variances: with the prior variance far above them the likelihood gives their common size for given
@@ -183,7 +302,7 @@ function ratioStarts(np: number, filter: (variances: number[]) => [number, numbe
 /**
  * Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.
  * Equivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search
- * reaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 0.01
+ * reaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 1e-5
  * is looked for and returned.
  *
  * @example
@@ -248,33 +367,63 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   };
   const objective = (th: number[]): number => {
     const [S1, S2, N] = pieces(y, modelOf(type, f, full(th), a0, P0));
-    return (0.5 * (S1 + S2)) / N;
+    const v = (0.5 * (S1 + S2)) / N;
+    // (no likelihood where every variance is 0, which the first line search can try: the search turns back from there)
+    return Number.isFinite(v) ? v : NO_LIKELIHOOD;
   };
   const start = init.filter((_, i) => free[i]).map((v) => v / vx);
   const nf = start.length;
   const search = (from: number[]) => unreported(() => optim(from, objective, { method: "L-BFGS-B", lower: new Array<number>(nf).fill(0), upper: new Array<number>(nf).fill(Infinity), ...(options.optimControl !== undefined ? { control: options.optimControl } : {}) }));
   let opt = search(start);
+  if (!(opt.value < NO_LIKELIHOOD)) throw new Error("L-BFGS-B needs finite values of 'fn'");
   // that search stops short where a variance (the slope's above all) is near its steps of 0.001 var(x) / 100, or at a lower
   // maximum: below the largest log-likelihood by more than 0.01 in 7% of random series (experiments/multimodal-survey).
-  // So the standard deviations are searched for too, each in units of its start, and a clearly more likely point is taken
+  // So the standard deviations are searched for too, each in units of its start, and a more likely point is taken
   if (options.init === undefined && options.optimControl === undefined && free.every(Boolean)) {
     const climb = (from: readonly number[], reltol: number): { th: number[]; value: number } => {
-      const best = unreported(() => optim(from.map(() => 1), (r) => {
-        const v = objective(r.map((q, k) => q * q * from[k]!));
-        return Number.isFinite(v) ? v : 1e300;
-      }, { method: "BFGS", control: { reltol, ndeps: from.map(() => 1e-5) } }));
+      const variancesAt = (r: readonly number[]): number[] => r.map((q, k) => q * q * from[k]!);
+      const best = unreported(() => optim(from.map(() => 1), (r) => objective(variancesAt(r)), {
+        method: "BFGS", control: { reltol, maxit: 500 },
+        gr: (r) => { const s = score(y, modelOf(type, f, full(variancesAt(r)), a0, P0)).gradient; return r.map((q, k) => (-2 * q * from[k]! * vx * s[k]!) / obs.length); },
+      }));
       return { th: best.par.map((q, k) => q * q * from[k]!), value: best.value };
+    };
+    // to the top by Newton steps in a trust region (the exact score, its differences for the curvature): the likelihood can
+    // be a long narrow ridge, on which BFGS came to its limit of iterations again and again
+    const climbToTop = (from: readonly number[]): { th: number[]; value: number } => {
+      const unit = from.map((v) => Math.sqrt(Math.max(v, LEAST_RATIO * Math.max(...from))));
+      const evaluate = (q: readonly number[]): { f: number; g: number[] } => {
+        const { value: [S1, S2], gradient } = score(y, modelOf(type, f, full(q.map((v, k) => (v * unit[k]!) ** 2)), a0, P0));
+        return { f: (S1 + S2) / 2, g: q.map((v, k) => -2 * v * unit[k]! ** 2 * vx * gradient[k]!) };
+      };
+      const { theta } = minimiseWithRestarts({
+        evaluate, diagonal: from.map(() => true), columns: from.map((_, k) => [k]), settings: TOP_SETTINGS, rejectNonFinite: false,
+        failure: "structTS: the search did not converge", robust: true, pure: true,
+      }, from.map((v, k) => Math.sqrt(v) / unit[k]!), [], { bestOnFailure: true });
+      const th = theta.map((v, k) => (v * unit[k]!) ** 2);
+      return { th, value: objective(th) };
     };
     const least = LEAST_RATIO * Math.max(...opt.par);
     const starts = [opt.par.map((v) => Math.max(v, least)), ...ratioStarts(np, (th) => pieces(y, modelOf(type, f, full(th), a0, P0)))];
     const [first] = starts.map((from) => climb(from, 1e-7)).sort((a, b) => a.value - b.value);
-    let { th, value } = climb(first!.th.map((v) => Math.max(v, LEAST_RATIO * Math.max(...first!.th))), 1e-12);
+    let { th, value } = climbToTop(first!.th);
+    // near 0 the likelihood is level in a standard deviation, so that no search leaves it: each small variance is tried at
+    // larger ratios to the largest, and the search goes on from the best of them
+    for (let round = 0; round < np; round++) {
+      const large = Math.max(...th), raised = th.flatMap((v, k) => (v < RAISED[0]! * large ? RAISED.map((q) => th.map((w, i) => (i === k ? q * large : w))) : []));
+      const [best] = raised.map((at) => ({ at, f: objective(at) })).sort((p, q) => p.f - q.f);
+      if (best === undefined || !(best.f < value - 1e-9)) break;
+      const next = climbToTop(best.at);
+      if (!(next.value < value)) break;
+      ({ th, value } = next);
+    }
     // a variance on its way to 0 is 0 where that is as likely
     for (let k = 0; k < np; k++) {
       const without = th.map((v, i) => (i === k ? 0 : v)), at = objective(without);
       if (at <= value + 1e-10) { th = without; value = Math.min(at, value); }
     }
-    if ((opt.value - value) * obs.length > 0.01) opt = { ...opt, par: th, value, convergence: 0 };
+    // (from 1e-5 on: the first search, which is R's, stops up to 0.001 below the maximum where the likelihood is level)
+    if ((opt.value - value) * obs.length > 1e-5) opt = { ...opt, par: th, value, convergence: 0 };
   }
   // (the search may leave the bound 0 by its rounding)
   const variances = full(opt.par.map((v) => Math.max(0, v)));

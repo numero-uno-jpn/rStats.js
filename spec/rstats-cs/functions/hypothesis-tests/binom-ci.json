@@ -776,6 +776,7 @@
       "test/dataUsage146.test.ts",
       "test/diagnosticTests.test.ts",
       "test/fuzz1351-tests-htestAprop.test.ts",
+      "test/rCode.test.ts",
       "test/tests1443b.test.ts"
     ],
     "fixtures": [

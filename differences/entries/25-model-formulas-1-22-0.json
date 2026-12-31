@@ -294,7 +294,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fix1492/Q15/log.md"
+        "experiments/fix1492/Q15/log.md",
+        "experiments/r-faults-1521/given-survfitcox-far.txt"
       ],
       "followUp": [],
       "review": {
@@ -335,8 +336,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R100"

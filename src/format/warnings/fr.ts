@@ -475,4 +475,8 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "timeseries.thetaf.nonpositive-additive": "la série a des valeurs inférieures ou égales à 0 : la désaisonnalisation est additive, et non multiplicative",
   "timeseries.na-kalman.all-equal": "les valeurs observées sont toutes égales : les valeurs manquantes sont remplacées par cette valeur",
   "io.haven.ascii-read-as-utf8": "le fichier ne déclare que « ASCII » ; les chaînes ont été lues en UTF-8",
+  "models.clmm.no-ordinary-maximum": "l’approximation de Laplace n’a pas ici de maximum ordinaire (avec le lien cauchit, l’information en un mode conditionnel peut s’approcher de 0 et le mode peut sauter) : l’ajustement utilise à la place l’information attendue ; la log-vraisemblance n’est pas comparable à celle d’autres ajustements. nAGQ (10, par exemple) évite l’approximation avec une seule ordonnée à l’origine ou une seule pente aléatoire",
+  "models.gee.independence-no-solution": "l’ajustement avec la corrélation d’indépendance n’a pas de solution : QIC, CIC et QICC valent NaN",
+  "htest.smooth-roc.density-on-one-point-controls": "la densité {family} ajustée aux témoins tombe sur un des {count} points de la courbe ou entre eux (une observation est-elle éloignée des autres ?) : la courbe et son aire ne sont pas fiables",
+  "htest.smooth-roc.density-on-one-point-cases": "la densité {family} ajustée aux cas tombe sur un des {count} points de la courbe ou entre eux (une observation est-elle éloignée des autres ?) : la courbe et son aire ne sont pas fiables",
 };

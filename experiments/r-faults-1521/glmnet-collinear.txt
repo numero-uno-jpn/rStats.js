@@ -1,0 +1,13 @@
+Loading required package: Matrix
+Loaded glmnet 5.1
+             x1           x2           x3
+x1 1.0000000000 0.1489189925 0.0876713722
+x2 0.1489189925 1.0000000000 0.9179480095
+x3 0.0876713722 0.9179480095 1.0000000000
+thresh 1e-07 lambdas 53 at 53 dev.ratio 0.00502527366145 distance from the optimality conditions / lambda 0.01591 
+thresh 1e-12 lambdas 53 at 53 dev.ratio 0.00502535507078 distance from the optimality conditions / lambda 0.0008662 
+thresh 1e-16 lambdas 67 at 53 dev.ratio 0.00502535938367 distance from the optimality conditions / lambda 9.217e-06 
+thresh 1e-20 lambdas 67 at 53 dev.ratio 0.00502535942904 distance from the optimality conditions / lambda 9.278e-08 
+Warning message:
+In .resolve_control(control = control, nvars = nvars, deprecated = list(thresh = if (!missing(thresh)) thresh,  :
+  Passing 'thresh' to glmnet() is deprecated. Use control = list(thresh = ...) instead.

@@ -305,7 +305,7 @@
     ]
   },
   "semantics": {
-    "summary": "Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,\nthe start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a\nseasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error.\nEquivalent to R's `HoltWinters()`.",
+    "summary": "Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,\nthe start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a\nseasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error. The SSE can have\nseveral minima: the smallest is sought from a grid of the parameters, where R stays at the one beside its start.\nEquivalent to R's `HoltWinters()`.",
     "details": [
       "Start values come from decompose() applied to the first startPeriods periods; they are not used when no seasonal component is fitted and the start values are given explicitly.",
       "Passing false for beta or gamma removes the trend or seasonal component; a seasonal fit (gamma not false) requires frequency above 1.",
@@ -1003,6 +1003,8 @@
       "test/fix1492-review3-ts.test.ts",
       "test/forecastSimple.test.ts",
       "test/fuzz1351-timeseries-expsmooth.test.ts",
+      "test/fuzzWatch150.test.ts",
+      "test/holtWintersMinima.test.ts",
       "test/resultWarnings134.test.ts",
       "test/statsTs.test.ts",
       "test/tsEdge120.test.ts"

@@ -197,6 +197,20 @@
         }
       },
       {
+        "id": "predicted",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The covariates predicted by a formula of `covReduce`: their value depends on the row, so that they have no levels to take means at",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "weights",
         "type": "numeric-vector",
         "tsType": "number[]",
@@ -272,6 +286,20 @@
         "tsType": "\"contrast\" | \"pairs\" | \"prediction\"",
         "description": "The kind of estimate (\"prediction\", \"contrast\", \"pairs\" for pairwise comparisons).",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "combined",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "The parts of simple contrasts as one family (contrast's `combine`)",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",

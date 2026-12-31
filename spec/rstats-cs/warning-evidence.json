@@ -80,6 +80,7 @@
     "htest.mcreg.jackknife-undefined": "the jackknife standard errors and intervals are not defined: without one of the points the regression is not defined",
     "htest.mcreg.nonconvergence-iterations": "no konvergence after {iterations} iterations",
     "htest.mcreg.passing-bablok-too-few-points": "the Passing-Bablok interval is not defined for so few points: its limits are -Inf and Inf",
+    "htest.mcreg.resamples-zero-covariance": "the covariance of x and y is 0 in {count} of the {total} resamples: the Deming slope is not defined there, and they are left out",
     "htest.mcreg.resampling-x-identical": "Resampling {method} regression: all x coordinates in subsample identical - regression coefficients undetermined!",
     "htest.mcreg.resampling-x-or-y-identical": "Resampling {method} regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
     "htest.means.constant-groups": "every group is constant: the residual variance is 0; equal means have the p-value NaN, other means 0",
@@ -122,6 +123,8 @@
     "htest.roc.venkatraman-different-direction": "Venkatraman's test should not be applied to ROC curves with different directions.",
     "htest.sample-size.optimal-near-nmax": "  Optimal sample size too close to nmax. \n  Try increasing nmax (current value = {nmax})\n",
     "htest.sample-size.too-few-designs": "only {count} designs with n at most {nmax}",
+    "htest.smooth-roc.density-on-one-point-cases": "the {family} density fitted to the cases falls on one of the {count} points of the curve or between them (is an observation far from the others?): the curve and its area cannot be relied on",
+    "htest.smooth-roc.density-on-one-point-controls": "the {family} density fitted to the controls falls on one of the {count} points of the curve or between them (is an observation far from the others?): the curve and its area cannot be relied on",
     "htest.tost-extra.bootstrap-no-statistic": "{omitted} of the {total} replicates have no statistic (a resample with no spread at the observed difference): left out of the p-values",
     "htest.tost.equivalence-interval-excludes-zero": "Equivalence interval does not include zero.",
     "htest.tost.met-higher-error-rate": "MET test may have higher error rates than a nil two-tailed test. Consider wider equivalence bounds.",
@@ -218,6 +221,8 @@
     "meta.rma-mh.one-study-na-omitted": "1 study with NAs omitted from model fitting.",
     "meta.rma-mh.some-yi-vi-na": "Some yi/vi values are NA.",
     "meta.rma-mh.studies-na-omitted": "{count} studies with NAs omitted from model fitting.",
+    "meta.rma-mv.combinations-never-occurred": "Some combinations of the levels of the inner factor never occurred. Corresponding {parameter} value(s) fixed to 0.",
+    "meta.rma-mv.fixed-correlation-shrunk": "No correlation matrix has the fixed value(s) of {parameter}. They were multiplied by {value}.",
     "meta.rma-mv.hessian-inversion-failed": "Error when trying to invert the Hessian.",
     "meta.rma-mv.inner-factor-single-level": "Inner factor has only a single level, so fixed value of rho to 0.",
     "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
@@ -270,6 +275,7 @@
     "models.clm.singular-hessian-relative-not-met": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
     "models.clmm.design-rank-deficient": "design is column rank deficient so dropping {count} coefs",
     "models.clmm.design-rank-deficient-one": "design is column rank deficient so dropping 1 coef",
+    "models.clmm.no-ordinary-maximum": "the Laplace approximation has no ordinary maximum here (with the cauchit link the information at a conditional mode can come near 0, and the mode can jump): fitted with the expected information in its place; the log-likelihood is not comparable with that of other fits. nAGQ (10, say) avoids the approximation for one random intercept or slope",
     "models.clmm.standard-errors-unreliable": "{message}: the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)",
     "models.clmm.variance-bound-zero": "a variance parameter is at its bound 0; it is left out of the covariance",
     "models.competing-risks.omitted-cases": "{count} cases omitted due to missing values",
@@ -290,6 +296,7 @@
     "models.formula-expr.df-too-small": "'df' was too small; have used {df}",
     "models.formula.response-dropped": "the response appeared on the right-hand side and was dropped",
     "models.formula.term-no-columns": "problem with term {term} in model.matrix: no columns are assigned",
+    "models.gee.independence-no-solution": "the fit with the independence correlation has no solution: QIC, CIC and QICC are NaN",
     "models.gee.nonconvergence-iterations": "geeglm did not converge in {iterations} iterations",
     "models.glm-anova.f-test-family-inappropriate": "using F test with a '{family}' family is inappropriate",
     "models.glm-anova.model-nonconvergence": "model {model} has not converged: its deviance is not that of the maximum likelihood fit",
@@ -3219,6 +3226,7 @@
         "models.clm.intercept-assumed",
         "models.clmm.design-rank-deficient",
         "models.clmm.design-rank-deficient-one",
+        "models.clmm.no-ordinary-maximum",
         "models.clmm.standard-errors-unreliable",
         "models.clmm.variance-bound-zero",
         "models.contrasts.variable-absent",
@@ -3597,6 +3605,8 @@
     "confintRmaMv": {
       "static": [
         "meta.nan-produced",
+        "meta.rma-mv.combinations-never-occurred",
+        "meta.rma-mv.fixed-correlation-shrunk",
         "meta.rma-mv.hessian-inversion-failed",
         "meta.rma-mv.inner-factor-single-level",
         "meta.rma-mv.nonpositive-sampling-variance",
@@ -5212,7 +5222,8 @@
     },
     "geeQIC": {
       "static": [
-        "meta.nan-produced"
+        "meta.nan-produced",
+        "models.gee.independence-no-solution"
       ],
       "runtime": [],
       "noWarnings": false
@@ -6925,9 +6936,9 @@
         "htest.mcreg.jackknife-undefined",
         "htest.mcreg.nonconvergence-iterations",
         "htest.mcreg.passing-bablok-too-few-points",
+        "htest.mcreg.resamples-zero-covariance",
         "htest.mcreg.resampling-x-identical",
-        "htest.mcreg.resampling-x-or-y-identical",
-        "models.warning.prefixed"
+        "htest.mcreg.resampling-x-or-y-identical"
       ],
       "runtime": [
         "htest.mcreg.analytical-intercept-undefined",
@@ -8849,6 +8860,8 @@
     "profileRmaMv": {
       "static": [
         "meta.nan-produced",
+        "meta.rma-mv.combinations-never-occurred",
+        "meta.rma-mv.fixed-correlation-shrunk",
         "meta.rma-mv.hessian-inversion-failed",
         "meta.rma-mv.inner-factor-single-level",
         "meta.rma-mv.nonpositive-sampling-variance",
@@ -9443,6 +9456,13 @@
       "runtime": [],
       "noWarnings": true
     },
+    "rCode": {
+      "static": [
+        "models.warning.prefixed"
+      ],
+      "runtime": [],
+      "noWarnings": false
+    },
     "rcond": {
       "static": [],
       "runtime": [],
@@ -9774,6 +9794,11 @@
       ],
       "noWarnings": false
     },
+    "ref": {
+      "static": [],
+      "runtime": [],
+      "noWarnings": true
+    },
     "refGrid": {
       "static": [
         "causal.mediate.rank-deficient-prediction",
@@ -10090,6 +10115,8 @@
     "rmaMv": {
       "static": [
         "meta.nan-produced",
+        "meta.rma-mv.combinations-never-occurred",
+        "meta.rma-mv.fixed-correlation-shrunk",
         "meta.rma-mv.hessian-inversion-failed",
         "meta.rma-mv.inner-factor-single-level",
         "meta.rma-mv.nonpositive-sampling-variance",
@@ -10645,6 +10672,9 @@
         "descriptive.density.bandwidth-ignores-weights",
         "descriptive.density.collapse-duplicate-grid",
         "descriptive.density.weights-not-normalized",
+        "htest.smooth-roc.density-on-one-point-cases",
+        "htest.smooth-roc.density-on-one-point-controls",
+        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",

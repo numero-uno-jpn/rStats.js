@@ -349,6 +349,40 @@
         }
       },
       {
+        "id": "meta.rma-mv.combinations-never-occurred",
+        "when": "(pending)",
+        "message": "Some combinations of the levels of the inner factor never occurred. Corresponding {parameter} value(s) fixed to 0.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "meta.rma-mv.fixed-correlation-shrunk",
+        "when": "(pending)",
+        "message": "No correlation matrix has the fixed value(s) of {parameter}. They were multiplied by {value}.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "meta.rma-mv.hessian-inversion-failed",
         "when": "cvvc is requested and the Hessian of the variance components cannot be inverted",
         "message": "Error when trying to invert the Hessian.",

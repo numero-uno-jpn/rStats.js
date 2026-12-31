@@ -92,12 +92,14 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
   const need = (ok: boolean, what: string): void => {
     if (!ok) throw new RangeError(`the ${d} density cannot be fitted: ${what}`);
   };
+  // (from the observations themselves: the standard deviation of equal logarithms can be rounding)
+  const varied = x.some((v) => v !== x[0]);
   if (n < 2) throw new RangeError("the density cannot be fitted to fewer than two observations");
   switch (d) {
     case "normal": {
       const m = mean(x);
       const s = sdMle(x);
-      need(s > 0, "the observations are all equal");
+      need(varied && s > 0, "the observations are all equal");
       return (g) => g.map((t) => Math.exp(-0.5 * ((t - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI)));
     }
     case "lognormal":
@@ -106,7 +108,7 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
       const l = x.map(Math.log);
       const m = mean(l);
       const s = sdMle(l);
-      need(s > 0, "the observations are all equal");
+      need(varied && s > 0, "the observations are all equal");
       return (g) => g.map((t) => dlnorm1(t, m, s, false));
     }
     case "exponential": {
@@ -141,7 +143,7 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
       need(x.every((v) => v > 0), "the observations must be positive");
       const m = mean(x);
       const v = x.reduce((s, t) => s + (t - m) ** 2, 0) / n;
-      need(v > 0, "the observations are all equal");
+      need(varied && v > 0, "the observations are all equal");
       const [lsh, lsc] = fit([Math.log((m * m) / v), Math.log(v / m)], (p) => -x.reduce((s, t) => s + dgamma1(t, Math.exp(p[0]!), Math.exp(p[1]!), true), 0));
       const shape = Math.exp(lsh!);
       const scale = Math.exp(lsc!);
@@ -151,7 +153,7 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
       need(x.every((v) => v > 0), "the observations must be positive");
       const l = x.map(Math.log);
       const sl = sdMle(l);
-      need(sl > 0, "the observations are all equal");
+      need(varied && sl > 0, "the observations are all equal");
       // the profile equation of the shape c on z = log(x), centred and in units of its standard deviation: with weights
       // exp(c z), the weighted mean of z is 1/c. Its left side less its right side increases in c, from below 0. (A search
       // of the likelihood over log c and log scale stops early for a small relative spread, where c is in the hundreds.)

@@ -42,9 +42,11 @@ function numbersOption(options: Options, key: string, name: string, draft: Draft
 
 /** A record of arrays as list(a = c(...), ...) */
 function listOption(options: Options, key: string, name: string, draft: Draft): Written {
-  const v = options[key];
+  let v = options[key];
   if (v === undefined) return "";
   if (isRef(v)) return rArg(name, v.text);
+  // (one value of `at` without a list)
+  if (key === "at" && isObject(v) && !isVector(v)) v = Object.fromEntries(Object.entries(v).map(([n, x]) => [n, ["number", "string", "boolean"].includes(typeof x) ? [x] : x]));
   if (!isObject(v) || !Object.values(v).every((x) => isVector(x) || isRef(x))) return draft.refuse("value", `'${key}' must be an object, an array per variable`, { option: key });
   return rArg(name, rCall("list", Object.entries(v).map(([n, x]) => rArg(rName(n), rVector(x)))));
 }

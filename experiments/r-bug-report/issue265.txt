@@ -1,0 +1,104 @@
+R version 4.6.2 (2026-10-29) x86_64-pc-linux-gnu 
+[1] 6
+          z 
+-2.61926992 
+Error in qr.qty(qr.e, resp) : 
+  'qr' and 'y' must have the same number of rows
+
+Error: block
+          Df Sum Sq Mean Sq F value Pr(>F)
+N          1   3.99    3.99   0.048  0.841
+x          1  66.14   66.14   0.791  0.439
+Residuals  3 250.83   83.61               
+
+Error: Within
+          Df Sum Sq Mean Sq F value Pr(>F)  
+N          1  151.5  151.47   6.873 0.0193 *
+x          1    5.3    5.31   0.241 0.6307  
+Residuals 15  330.6   22.04                 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Error: block
+          Df Sum Sq Mean Sq F value Pr(>F)
+N          1   54.0   54.00   0.750  0.450
+x          1  107.4  107.39   1.491  0.309
+Residuals  3  216.1   72.04               
+
+Error: Within
+          Df Sum Sq Mean Sq F value  Pr(>F)   
+N          1 194.41  194.41  11.931 0.00387 **
+x          1   7.93    7.93   0.487 0.49671   
+Residuals 14 228.13   16.29                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+     [,1]
+[1,]   16
+     [,1]
+[1,]   20
+           intercept
+intercept 0.02321103
+           intercept
+intercept 0.02323646
+
+Call:
+arima(x = z * 1e+10)
+
+Coefficients:
+        intercept
+      12170833333
+s.e.    235824265
+
+sigma^2 estimated as 1.293e+18:  log likelihood = -534.5,  aic = 1072.99
+R Under development (unstable) (2026-12-13 r91079) x86_64-pc-linux-gnu 
+[1] 6
+          z 
+-2.61926992 
+Error in qr.qty(qr.e, resp) : 
+  'qr' and 'y' must have the same number of rows
+
+Error: block
+          Df Sum Sq Mean Sq F value Pr(>F)
+N          1   3.99    3.99   0.048  0.841
+x          1  66.14   66.14   0.791  0.439
+Residuals  3 250.83   83.61               
+
+Error: Within
+          Df Sum Sq Mean Sq F value Pr(>F)  
+N          1  151.5  151.47   6.873 0.0193 *
+x          1    5.3    5.31   0.241 0.6307  
+Residuals 15  330.6   22.04                 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Error: block
+          Df Sum Sq Mean Sq F value Pr(>F)
+N          1   54.0   54.00   0.750  0.450
+x          1  107.4  107.39   1.491  0.309
+Residuals  3  216.1   72.04               
+
+Error: Within
+          Df Sum Sq Mean Sq F value  Pr(>F)   
+N          1 194.41  194.41  11.931 0.00387 **
+x          1   7.93    7.93   0.487 0.49671   
+Residuals 14 228.13   16.29                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+     [,1]
+[1,]   16
+     [,1]
+[1,]   20
+           intercept
+intercept 0.02321103
+           intercept
+intercept 0.02323646
+
+Call:
+arima(x = z * 1e+10)
+
+Coefficients:
+        intercept
+      12170833333
+s.e.    235824265
+
+sigma^2 estimated as 1.293e+18:  log likelihood = -534.5,  aic = 1072.99

@@ -689,8 +689,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "R's outputs (experiments/na143-review-probe2.txt); the documentation says na.omit drops the incomplete cases; the outside reader finds no earlier report, unchanged in MASS 7.3-66 (experiments/na143-chatgpt-answer.md)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R076"
@@ -1677,6 +1677,108 @@
       ]
     },
     {
+      "id": "D1745",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`coxme`'s variance stops short of the maximum** (`coxme`): R ends at 0.0163 with the integrated log-likelihood -61.98449, where its own value with the variance held at 0.0476 (rStats.js's estimate) is -61.97915. Where the maximum is at 0 it often returns about 0.0004.",
+        "ja": "- **`coxme` の分散が最大の手前で止まる** (`coxme`): R は分散 0.0163、積分した対数尤度 -61.98449 で終わりますが、分散を 0.0476 (rStats.js の推定値) に固定した R 自身の値は -61.97915 です。最大が 0 にあるときは、0.0004 前後を返すことがよくあります。"
+      },
+      "functions": [
+        "coxme"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:coxme"
+      ]
+    },
+    {
+      "id": "D1735",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The curves of a Cox fit without events and with a missing covariate** (`survfit` of a `coxph` fit, stratified or not): survival 3.8-12 stops with \"NA/NaN/Inf in foreign function call\" or \"subscript out of bounds\"; with the row removed beforehand it gives curves that stay at 1, as rStats.js does.",
+        "ja": "- **イベントがなく、共変量に欠測値のある Cox モデルの曲線** (`coxph` の当てはめの `survfit`。層別の有無によらない): survival 3.8-12 は \"NA/NaN/Inf in foreign function call\" か \"subscript out of bounds\" で止まります。欠測の行を先に除くと、rStats.js と同じく 1 のままの曲線を返します。"
+      },
+      "functions": [
+        "coxph",
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug, minor; R-bug-report 2026-12-31 (#264, second reply): the cause is the missing value, not the strata (checked here: experiments/r-faults-1521/coxph-no-events-missing.R); it works in survival 3.8-3"
+      },
+      "reports": [
+        "R133"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R",
+        "experiments/r-faults-1521/coxph-no-events-missing.R",
+        "experiments/r-faults-1521/coxph-no-events-missing.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1712",
       "kind": "item",
       "section": {
@@ -1726,6 +1828,107 @@
         "topic:cancellation",
         "topic:convergence",
         "topic:random"
+      ]
+    },
+    {
+      "id": "D1747",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The tolerance of the Paule-Mandel estimate** (`metabin` and the other functions of meta with `methodTau: \"PM\"`): the generalised Q equals its degrees of freedom at the estimate. For six 2 x 2 tables meta stops at tau2 1.923064, and the root is 1.923052 (rStats.js's value); the difference can be larger on other data.",
+        "ja": "- **Paule-Mandel 推定の許容差** (`metabin` など meta の関数の `methodTau: \"PM\"`): 推定値では、一般化した Q が自由度と等しくなります。6 つの 2 x 2 の表で、meta は tau2 1.923064 で止まりますが、方程式の解は 1.923052 (rStats.js の値) です。データによっては、差がもっと大きくなることがあります。"
+      },
+      "functions": [
+        "metabin"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1731",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Printing an `rma.mv` fit whose inner factor has one level** (`rmaMv` with struct \"UN\"): metafor 5.2.1 makes the fit, with rho fixed at 0, and its print method then stops (\"replacement has length zero\"). rStats.js prints the fit.",
+        "ja": "- **内側の因子が 1 水準だけの `rma.mv` の印字** (`rmaMv`、struct \"UN\"): metafor 5.2.1 は rho を 0 に固定して当てはめますが、印字の途中で止まります (\"replacement has length zero\")。rStats.js は印字できます。"
+      },
+      "functions": [
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug, minor"
+      },
+      "reports": [
+        "R132"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:output",
+        "topic:r-version"
       ]
     },
     {
@@ -4056,8 +4259,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor, for a missing x; NA for a missing y is no fault"
       },
       "reports": [],
       "evidence": [
@@ -5474,11 +5677,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): an invalid argument"
       },
       "reports": [],
       "evidence": [
@@ -5981,6 +6184,62 @@
         "pkg:car",
         "topic:degenerate",
         "topic:output"
+      ]
+    },
+    {
+      "id": "D1769",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The sphericity correction of `aov_ez` depends on the unit of the response** (`aovEz`): with 5 subjects and 4 conditions, a response of 1e8 to 3e8 gives F = 4.919 with p = 0; the same data divided by 2.35e8 give 3 and 12 degrees of freedom and p = 0.0187. With 4 subjects and a response near 1e-4 the correction of an interaction is missing (3 and 9 degrees of freedom, p = 0.406), and there after a multiplication by 1947 (1.157 and 3.470, p = 0.381). Where the correction cannot be computed, as with 3 subjects and 4 conditions, `summary()` gives the corrected p-value as 0 beside an epsilon of NA. car decides whether the error matrix is singular on the scale of the response. rStats.js gives the corrected test in every unit (p = 0.0647 and 0.381).",
+        "ja": "- **応答の単位で変わる `aov_ez` の球面性の補正** (`aovEz`): 5 人・4 条件で応答が 1e8〜3e8 のとき、F = 4.919 なのに p = 0 になります。同じデータを 2.35e8 で割ると、自由度 3 と 12 で p = 0.0187 です。4 人で応答が 1e-4 前後のときは、交互作用の補正が付かず (自由度 3 と 9、p = 0.406)、1947 倍すると付きます (1.157 と 3.470、p = 0.381)。3 人・4 条件のように補正を計算できないとき、`summary()` はイプシロンを NA、補正した p 値を 0 とします。単位で変わるのは、car が、誤差の行列が特異かどうかを応答の大きさのままで判定するためです。rStats.js は、どの単位でも補正した検定を返します (p = 0.0647 と 0.381)。"
+      },
+      "functions": [
+        "aovEz"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "p = 0 beside F = 4.919 on 3 and 12 degrees of freedom; the p-value changes with the unit of the response; R-bug-report 2026-12-31 (#264): a bug"
+      },
+      "reports": [
+        "R150"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/aov-units.R",
+        "experiments/r-faults-1521/aov-units.txt",
+        "experiments/r-bug-report/aov-pvalue-na.R",
+        "experiments/r-bug-report/aov-pvalue-na.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:car",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:p-values"
       ]
     },
     {
@@ -7601,8 +7860,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **The continuity correction of `propTest` for two groups with given `p`** (1.49.2): it does not exceed the distance, as R's help page says; `prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` gives X-squared 0.15 for a perfect fit, rStats.js 0 and p 1.",
-        "ja": "- **`p` を与えた 2 群の `propTest` の連続修正** (1.49.2): R のヘルプの説明どおり、修正は隔たりを超えません。`prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` は完全に合うデータで X-squared 0.15 を出しますが、rStats.js は 0、p 1 です。"
+        "en": "- **The continuity correction of `propTest` for two groups with given `p`** (1.49.2): it does not exceed the distance, as R does for one group (R's help page does not describe two groups with p given); `prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` gives X-squared 0.15 for a perfect fit, rStats.js 0 and p 1.",
+        "ja": "- **`p` を与えた 2 群の `propTest` の連続修正** (1.49.2): 1 群のときの R と同じく、修正は隔たりを超えません (`p` を与えた 2 群について、R のヘルプに記述はありません)。`prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` は完全に合うデータで X-squared 0.15 を出しますが、rStats.js は 0、p 1 です。"
       },
       "functions": [
         "propTest"
@@ -7617,8 +7876,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R088"
@@ -7668,8 +7927,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R085"
@@ -7976,8 +8235,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`boschlooTest`** (Exact's `exact.test(method = \"boschloo\")`) takes the 2 × 2 table with the groups in the rows and\n  the events in column 1, as Exact, and its `alternative` in Exact's orientation (`\"less\"`: pi1 < pi2; exact2x2's\n  `boschloo()` uses the odds ratio of group 2 to group 1, the opposite one). The default two-sided method is\n  `\"square\"` (Exact's; exact2x2's is `\"central\"`). Not offered: confidence intervals, Berger and Boos' restricted\n  nuisance range (`np.interval`), the mid-p version, and exact2x2's p-value (the maximum over 98 grid points, with ties\n  split by floating-point equality and the tables (0, 0) and (n1, n2) left out). The region keeps the tables whose\n  statistic is within a relative 1e-7 of the observed one (Exact compares the statistics rounded to 12 significant\n  digits); `statistic` is not rounded. The result has the one value `nuisanceParameter` (Exact's `np` may list\n  several) and not the sample sizes as `parameter`.",
-        "ja": "- **`boschlooTest`** (Exact の `exact.test(method = \"boschloo\")`) は Exact と同じく、行が群、1 列目が事象の 2 × 2 表を\n  とり、`alternative` も Exact の向きです (`\"less\"` は pi1 < pi2。exact2x2 の `boschloo()` は群 2 の群 1 に対するオッズ比を\n  使うので逆向き)。既定の両側の方法は `\"square\"` です (Exact の既定。exact2x2 は `\"central\"`)。信頼区間、Berger と Boos\n  の局外母数の範囲の制限 (`np.interval`)、mid-p 版、exact2x2 の p 値 (98 点の格子での最大。同順位を浮動小数点の等号で\n  分け、表 (0, 0) と (n1, n2) を除く) は提供しません。棄却域には統計量が観測値の相対 1e-7 以内の表も含めます (Exact は\n  有効数字 12 桁に丸めた統計量を比べる)。`statistic` は丸めません。結果は 1 つの値 `nuisanceParameter` を持ち (Exact の\n  `np` は複数のことがある)、標本の大きさを `parameter` には持ちません。"
+        "en": "- **`boschlooTest`** (Exact's `exact.test(method = \"boschloo\")`) takes the 2 × 2 table with the groups in the rows and\n  the events in column 1, as Exact, and its `alternative` in Exact's orientation (`\"less\"`: pi1 < pi2; exact2x2's\n  `boschloo()` uses the odds ratio of group 2 to group 1, the opposite one). The default two-sided method is\n  `\"square\"` (Exact's; exact2x2's is `\"central\"`). Not offered: confidence intervals, Berger and Boos' restricted\n  nuisance range (`np.interval`), the mid-p version, and exact2x2's p-value (the maximum over 98 grid points, with ties\n  split by floating-point equality and the tables (0, 0) and (n1, n2) left out). The region keeps the tables whose\n  statistic is within a relative 1e-11 of the observed one (Exact compares the statistics rounded to 12 significant\n  digits); `statistic` is not rounded. The result has the one value `nuisanceParameter` (Exact's `np` may list\n  several) and not the sample sizes as `parameter`.",
+        "ja": "- **`boschlooTest`** (Exact の `exact.test(method = \"boschloo\")`) は Exact と同じく、行が群、1 列目が事象の 2 × 2 表を\n  とり、`alternative` も Exact の向きです (`\"less\"` は pi1 < pi2。exact2x2 の `boschloo()` は群 2 の群 1 に対するオッズ比を\n  使うので逆向き)。既定の両側の方法は `\"square\"` です (Exact の既定。exact2x2 は `\"central\"`)。信頼区間、Berger と Boos\n  の局外母数の範囲の制限 (`np.interval`)、mid-p 版、exact2x2 の p 値 (98 点の格子での最大。同順位を浮動小数点の等号で\n  分け、表 (0, 0) と (n1, n2) を除く) は提供しません。棄却域には統計量が観測値の相対 1e-11 以内の表も含めます (Exact は\n  有効数字 12 桁に丸めた統計量を比べる)。`statistic` は丸めません。結果は 1 つの値 `nuisanceParameter` を持ち (Exact の\n  `np` は複数のことがある)、標本の大きさを `parameter` には持ちません。"
       },
       "functions": [
         "boschlooTest"
@@ -8013,6 +8272,67 @@
         "topic:interface",
         "topic:intervals",
         "topic:p-values",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1764",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`fisherTest`, `binomTest`, `poissonTest`, `mantelhaenTest` with `exact: true`** (R 4.6.2 and R-devel r91079: `fisher.test`, `binom.test`, `poisson.test`, `mantelhaen.test`): the two-sided p-value is the total probability of the outcomes no more likely than the observed one. To keep ties that rounding separates, R also counts outcomes up to 1 + 1e-7 times as likely, and so takes in some that are more likely. In rare cases the p-value crosses 0.05: 0.05246 for 0.04304 with `fisherTest([[82, 83], [177, 260]])`, 0.05166 for 0.04955 with `binomTest(1174, 3446, { p: 0.325 })`, 0.05228 for 0.04715 with `poissonTest(96, { r: 117.3427 })`, and 0.06251 for 0.04502 with `mantelhaenTest([[[15, 41], [20, 26]], [[10, 26], [9, 13]]], { exact: true })` (the smaller values are from whole numbers and fractions). rStats.js had R's tolerance up to 1.52.0. Since 1.52.1 `fisherTest`, `mantelhaenTest` and the exact p-value of `oddsRatio` compare close probabilities, which are ratios of whole numbers, in whole numbers and without a tolerance. The other tests, whose probabilities or means are given as decimals, have 1 + 1e-11: probabilities that are equal came out at most 5e-13 apart, so outcomes exactly as likely still count. So have `fisherTest` with an odds ratio other than 1, 2 × 2 tables with counts near 1e9 and above, and `mantelhaenTest` where the whole numbers would take too long. `boschlooTest` and the power of McNemar's test use the same 1 + 1e-11.",
+        "ja": "- **`fisherTest`、`binomTest`、`poissonTest`、`exact: true` の `mantelhaenTest`** (R 4.6.2 と R-devel r91079 の `fisher.test`、`binom.test`、`poisson.test`、`mantelhaen.test`): 両側 p 値は、観測された結果と同じか、それより起こりにくい結果の確率の合計です。丸めで分かれた同順位を残すため、R は 1 + 1e-7 倍まで起こりやすい結果も数えるので、観測より起こりやすい結果が入ることがあります。まれに p 値が 0.05 をまたぎます。`fisherTest([[82, 83], [177, 260]])` で 0.04304 に対して 0.05246、`binomTest(1174, 3446, { p: 0.325 })` で 0.04955 に対して 0.05166、`poissonTest(96, { r: 117.3427 })` で 0.04715 に対して 0.05228、`mantelhaenTest([[[15, 41], [20, 26]], [[10, 26], [9, 13]]], { exact: true })` で 0.04502 に対して 0.06251 です (小さいほうは整数と分数の計算による値)。rStats.js も 1.52.0 までは R と同じ許容幅でした。1.52.1 からの `fisherTest`、`mantelhaenTest`、`oddsRatio` の正確な p 値は、確率が整数の比なので、近い確率どうしを整数で比べ、許容幅を使いません。確率や平均が小数で渡されるほかの検定は 1 + 1e-11 倍です。等しい確率の計算値のずれは最大 5e-13 だったので、ちょうど同じ確率の結果は今までどおり数えます。オッズ比が 1 以外の `fisherTest`、度数がおよそ 10 億以上の 2 × 2 表、整数の計算に時間がかかりすぎる `mantelhaenTest` も 1 + 1e-11 倍です。`boschlooTest` と McNemar 検定の検出力も 1 + 1e-11 倍です。"
+      },
+      "functions": [
+        "fisherTest",
+        "binomTest",
+        "poissonTest",
+        "mantelhaenTest",
+        "boschlooTest",
+        "oddsRatio"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/exact-ties-1521/r.R",
+        "experiments/exact-ties-1521/r-4.6.2.txt",
+        "experiments/exact-ties-1521/r-devel.txt",
+        "test/exactTies.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:exact",
+        "topic:p-values",
+        "topic:r-version",
         "topic:ties"
       ]
     },
@@ -8606,8 +8926,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R087"
@@ -8625,6 +8945,56 @@
       "tags": [
         "area:linear-models-and-anova",
         "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1722",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The generalized eta squared of one within-subject factor with two equal error sums of squares** (`aovEz`): the sums of squares of the subjects and of the error both belong in the denominator. For 5 subjects with SS 0.4 (factor), 5.6 (subjects) and 5.6 (error) it is 0.4 / 11.6 = 0.0345; afex 1.5.1's `aov_ez` gives 0.0667 = 0.4 / 6.0, as if equal sums were counted once.",
+        "ja": "- **誤差の平方和が 2 つ等しいときの一般化イータ二乗** (`aovEz`、対象者内の 1 因子): 分母には、対象者の平方和と誤差の平方和が両方入ります。5 人で平方和が 0.4 (因子)・5.6 (対象者)・5.6 (誤差) のとき、値は 0.4 / 11.6 = 0.0345 です。afex 1.5.1 の `aov_ez` は 0.0667 = 0.4 / 6.0 で、等しい平方和を 1 度しか数えていないように見えます。"
+      },
+      "functions": [
+        "aovEz"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "the effect size against the sums of squares of the same data; R-bug-report 2026-12-31 (#264): a bug"
+      },
+      "reports": [
+        "R129"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:afex"
       ]
     },
     {
@@ -8710,8 +9080,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "TOSTER's p-values are reproduced in 180 of 180 two-sample, 59 of 59 paired and 58 of 58 one-sample calls and in the oracle's 53 cases (the two-sided one only where mu is not 0) by the statistic whose resample variance is about the null-shifted mean; moving one sample and its bounds by a constant changes TOSTER's p-values (oracle x8, x8 + 10, x8 - 5.5, seed 12), which a studentized statistic cannot do (experiments/feat135-boottost-log.md 1, 3, 7). The mechanism also from an outside reading of the source (experiments/feat135-boottost-chatgpt-answer.md); the judgement that it is an error is ours"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): corrected in the development version 0.9.0 of TOSTER (R067; read, not run)"
       },
       "reports": [
         "R067"
@@ -9109,11 +9479,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "R's output: mcr's two Theil-Sen algorithms disagree (methodlarge FALSE gives the median of the 190 pairwise slopes, TRUE the mean angle of the 94th and 95th); experiments/feat135-mcrfix1.json, r20big"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): the precision of a fast approximation (read, not run; an earlier outside reading: a bug)"
       },
       "reports": [],
       "evidence": [
@@ -9269,7 +9639,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "with 4 points mcr's PaBaLarge gives a slope interval [-0.566, -0.340] that does not contain its estimate 0.991"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): strongly suspected, not run yet; on hold"
       },
       "reports": [],
       "evidence": [
@@ -9444,8 +9814,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "TOSTER's own t_TOST converts with the glass SD; boot_t_TOST with the pooled or average SD whatever glass says (experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed (read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -9496,8 +9866,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R106"
@@ -9598,8 +9968,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor (read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -10770,8 +11140,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R098"
@@ -12743,11 +13113,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R121"
@@ -12849,8 +13219,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R120"
@@ -13707,8 +14077,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, already reported (hojsgaard/geepack #8, #9, open; #27, not merged)"
       },
       "reports": [],
       "evidence": [
@@ -13890,8 +14260,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **geeglm on covariates near 1e±300 or of 1e8 + x** (`geeglm` and its anova and QIC; 1.35.1): geepack's iterations lose the column near 1e±300 (NaN, Inf or zero covariances, estimates far off), and at 1e8 + x its rank check refuses the model matrix (\"Model matrix is rank deficient; geeglm can not proceed\"), its Wald test's solve fails (\"system is computationally singular\") or its sandwich loses digits (a standard error 0.0050007 against 0.0050367 of geepack's own fit of x − 1e8); rStats.js fits the column scaled by its power of 2 and is equivariant (as D0654).",
-        "ja": "- **共変量が 1e±300 付近または 1e8 + x の geeglm** (`geeglm` とその anova と QIC; 1.35.1): geepack の反復は 1e±300 付近の列を失い (共分散が NaN、Inf、ゼロで、推定値が大きくずれる)、1e8 + x ではランクの検査がモデル行列を拒否する (\"Model matrix is rank deficient; geeglm can not proceed\")、Wald 検定の solve が失敗する (\"system is computationally singular\")、またはサンドイッチ分散が桁を失います (x − 1e8 を geepack 自身で当てはめた標準誤差 0.0050367 に対して 0.0050007)。rStats.js は 2 のべきでスケーリングした列を当てはめ、同変です (D0654 と同じ)。"
+        "en": "- **geeglm on covariates near 1e±300 or of 1e8 + x** (`geeglm` and its anova and QIC; 1.35.1): geepack's iterations lose the column near 1e±300 (NaN, Inf or zero covariances, estimates far off), and at 1e8 + x its rank check refuses the model matrix (\"Model matrix is rank deficient; geeglm can not proceed\"), its Wald test's solve fails (\"system is computationally singular\") or its sandwich loses digits (a standard error 0.0050007 against 0.0050367 of geepack's own fit of x − 1e8), and those of a product of covariates far from 0 lose digits earlier (0.7% off for x1 * x2 with x1 near 2000 and x2 near 1000); rStats.js fits the columns scaled by their powers of 2 in an orthogonal basis (since 1.52.1) and is equivariant (as D0654).",
+        "ja": "- **共変量が 1e±300 付近または 1e8 + x の geeglm** (`geeglm` とその anova と QIC; 1.35.1): geepack の反復は 1e±300 付近の列を失い (共分散が NaN、Inf、ゼロで、推定値が大きくずれる)、1e8 + x ではランクの検査がモデル行列を拒否する (\"Model matrix is rank deficient; geeglm can not proceed\")、Wald 検定の solve が失敗する (\"system is computationally singular\")、またはサンドイッチ分散が桁を失います (x − 1e8 を geepack 自身で当てはめた標準誤差 0.0050367 に対して 0.0050007)。0 から離れた共変量の積では、もっと早く桁を失います (x1 が 2000 付近、x2 が 1000 付近の x1 * x2 で 0.7% のずれ)。rStats.js は 2 のべきでスケーリングした列を直交した座標で当てはめ (1.52.1 から)、同変です (D0654 と同じ)。"
       },
       "functions": [
         "geeglm"
@@ -14029,6 +14399,109 @@
         "pkg:geepack",
         "topic:degenerate",
         "topic:scale"
+      ]
+    },
+    {
+      "id": "D1757",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`geeglm` with very unequal weights and AR(1)**: with 29 rows and weights from 0.02 to 127, geepack does not converge (its error code is 1), and the estimates change with `maxit`: a slope of -42.51, -42.70 and -42.60 at 25, 100 and 1000. They do not solve the estimating equation at the correlation geepack reports (-43.13 there). rStats.js converges at a slope of -42.94, the solution at its correlation of 0.2356.",
+        "ja": "- **重みの差がとても大きい AR(1) の `geeglm`**: 29 行で重みが 0.02 から 127 の例では、geepack は収束せず (エラーコード 1)、推定値が `maxit` で変わります。傾きは 25・100・1000 回で -42.51・-42.70・-42.60 です。どれも、geepack が返す相関のもとでの推定方程式の解 (1000 回の例で -43.13) ではありません。rStats.js は傾き -42.94 に収束し、これは rStats.js の相関 0.2356 のもとでの解です。"
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-gee.R",
+        "experiments/r-faults-1521/given-gee.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:convergence",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1760",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`geeglm` with `corstr = \"ar1\"` that has not converged, without a warning**: on 24 ordinary rows (8 clusters of 3, weights 1 to 3, an offset) geepack stops at its 25 iterations with a standard error of 0.7448 and only the code `geese$error` 1 to tell it. The correlation goes back and forth between iterations (0.273, 0.024, 0.249, ...). With `maxit = 1000` it converges to 0.75938, the value of rStats.js, which converges at the default settings. See also D1262.",
+        "ja": "- **収束していないのに警告しない `corstr = \"ar1\"` の `geeglm`**: 24 行のふつうのデータ (3 行ずつの 8 クラスター、重みは 1〜3、offset あり) で、geepack は既定の 25 回で止まり、標準誤差は 0.7448 です。収束していないことは `geese$error` の 1 でしか分かりません。相関は反復のたびに行き来します (0.273、0.024、0.249、...)。`maxit = 1000` なら 0.75938 に収束し、これは既定の設定で収束する rStats.js の値です。D1262 も見てください。"
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-geeglm-ar1.R",
+        "experiments/r-faults-1521/given-geeglm-ar1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:convergence",
+        "topic:output",
+        "topic:weights"
       ]
     },
     {
@@ -14208,11 +14681,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): stopping no path early at a limit of 0 is intended; the settings left behind and the NaN were not seen in glmnet 5.1; cv.glmnet not examined"
       },
       "reports": [],
       "evidence": [
@@ -14277,6 +14750,115 @@
       "tags": [
         "area:regression",
         "pkg:glmnet"
+      ]
+    },
+    {
+      "id": "D1765",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The length of the path of `glmnet` with collinear columns**: glmnet stops its coordinate descent by the change of the deviance (`thresh`), so with correlated columns (0.92 in an example with a Poisson response) the solution can be short of the optimum: at `thresh = 1e-12` it is 9e-4 of lambda from the optimality conditions, and the path, which ends by the growth of the deviance ratio, has 53 values of lambda. With `thresh = 1e-16` R gives the 67 values that rStats.js gives, whose solutions meet the conditions to 2e-13.",
+        "ja": "- **共線の列での `glmnet` の経路の長さ**: glmnet は逸脱度の変化 (`thresh`) で座標降下を止めるので、相関の高い列 (ポアソン応答の例で 0.92) では、解が最適の手前で止まることがあります。`thresh = 1e-12` では最適条件から lambda の 9e-4 だけ離れ、逸脱度比の伸びで終わる経路は 53 個の lambda になります。`thresh = 1e-16` にすると、R も rStats.js と同じ 67 個になります。rStats.js の解は、最適条件を 2e-13 まで満たします。"
+      },
+      "functions": [
+        "glmnet",
+        "glmnet"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/glmnet-collinear.txt",
+        "experiments/r-faults-1521/glmnet-collinear.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:glmnet"
+      ]
+    },
+    {
+      "id": "D1766",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Rank intervals where the start of the path is not unique** (`rqSummary` with `se: \"rank\"`): where the restricted regression at the estimate has two optimal bases (tau times the number of rows is a whole number, in one group or in all; no ties are needed), quantreg takes the one that its simplex reaches from 0. The interval then depends on the origin of y and on the coding: with y ~ x at tau = 0.5, the intervals of the slope for y + 100 and y − 100 differ in 202 of 400 data sets without ties, and the limit of one contrast of a factor is 2.657808, or 3.446851 with the other level as the reference. rStats.js takes the same one whatever the origin of y (3.446851 here).",
+        "ja": "- **経路の出発点が 1 つに決まらない順位の区間** (`se: \"rank\"` の `rqSummary`): 推定値での制約つきの回帰に最適な基底が 2 つあるとき (全体か 1 つの群で、行数 × tau が整数になるとき。同順位がなくても起きます)、quantreg は単体法が 0 から近づいて着くほうを取ります。そのため、区間が y の原点と因子の符号化で変わります。y ~ x の tau = 0.5 では、同順位のない 400 組のうち 202 組で、y + 100 と y − 100 の傾きの区間が違います。ある因子の対比の端は 2.657808 ですが、もう一方の水準を基準にすると 3.446851 です。rStats.js は、y の原点によらず同じほうを取ります (この例では 3.446851)。"
+      },
+      "functions": [
+        "rqSummary",
+        "rqSummary"
+      ],
+      "rFunctions": [
+        "quantreg::summary.rq"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-31 (#264): within the design: R warns that the solution may not be unique"
+      },
+      "reports": [
+        "R147"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/rq-rank-origin.R",
+        "experiments/r-faults-1521/rq-rank-origin.txt",
+        "experiments/r-faults-1521/rq-rank-start.mjs"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:quantreg",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:r-version",
+        "topic:ties"
       ]
     },
     {
@@ -14355,8 +14937,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed"
       },
       "reports": [],
       "evidence": [
@@ -15257,7 +15839,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "From the outputs: with one weight 0 lme4's theta is 3.954 and logLik -Inf, the fit without that row theta 2.915 (experiments/w148/b3/01-lmer-weights.txt)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): known, the same as R118: lme4/lme4 #880, corrected in the development version"
       },
       "reports": [],
       "evidence": [
@@ -15310,7 +15892,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "From the outputs: simulate(use.u = TRUE) of a weighted fit is fitted + sigma z for every row; the sd of 4000 draws is that of unit weights (experiments/w148/b3/02-lmer-weights-downstream.txt)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): corrected (lme4/lme4 #1057; read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -15364,7 +15946,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "R's own refits with the coefficient held by an offset put the limits at rStats.js's, lme4's profile gives NA or narrow limits (experiments/w148/b3/05-profile-weights-check.txt)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): corrected in the development version of lme4 (#192, #1021)"
       },
       "reports": [],
       "evidence": [
@@ -15417,10 +15999,12 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "KR is invariant under the whitening of a weighted model; pbkrtest's values for weighted fits are neither those nor those of V without weights (unresolved)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; the fault is in pbkrtest, so lmerTest and emmeans have it too"
       },
-      "reports": [],
+      "reports": [
+        "R142"
+      ],
       "evidence": [
         "experiments/w148/b3/04-kr-weights-hypothesis.txt",
         "test/lmerWeights148.test.ts"
@@ -15572,11 +16156,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "From the outputs: the replicates of a weighted fit are the fitted values plus raw residuals at R's sample(), whatever the weights (experiments/w148/b3/15-bootmer-semiparametric.txt)"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): the help page describes it so and calls it experimental (read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -15776,12 +16360,17 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "From the outputs: the same fit at both scales, the rows of A and x:A the same, the row of x different (experiments/w148/b3b/03-nagq-weight0-typeII.txt)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; not the same as R119"
       },
-      "reports": [],
+      "reports": [
+        "R143"
+      ],
       "evidence": [
-        "experiments/w148/b3b/03-nagq-weight0-typeII.txt"
+        "experiments/w148/b3b/03-nagq-weight0-typeII.txt",
+        "experiments/lmer-type2-1521/lmertest.R",
+        "experiments/lmer-type2-1521/lmertest.txt",
+        "experiments/lmer-type2-1521/exact.txt"
       ],
       "followUp": [],
       "review": {
@@ -15975,7 +16564,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "From the outputs: se.fit of 24 values for a fit of 23 (fuzz1351-mixed-w148 case 2007)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): seen in lme4 2.0-6; on hold until the next release (its NEWS has a correction of the length of se.fit under na.exclude)"
       },
       "reports": [],
       "evidence": [
@@ -16989,8 +17578,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed"
       },
       "reports": [],
       "evidence": [
@@ -18350,8 +18939,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the same subdivisions, value, error and count as rStats.js's QUADPACK, whose trace shows the bad-integrand condition at the last step (experiments/w147/w3/02-integrate-codes.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, on finite intervals; the value and the error estimate are right"
       },
       "reports": [],
       "evidence": [

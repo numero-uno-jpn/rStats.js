@@ -1,0 +1,27 @@
+survival 3.8.12 
+== no events: survfit without and with newdata
+no missing | x | survfit                       ok 
+no missing | x | survfit(newdata)              ok 
+no missing | x + strata(s) | survfit           ok 
+no missing | x + strata(s) | survfit(newdata)  ok 
+no missing | g | survfit                       ok 
+no missing | g | survfit(newdata)              ERROR: contrasts can be applied only to factors with 2 or more levels 
+no missing | x + g | survfit                   ok 
+no missing | x + g | survfit(newdata)          ERROR: contrasts can be applied only to factors with 2 or more levels 
+x missing in 1 row | x | survfit               ERROR: NA/NaN/Inf in foreign function call (arg 4) 
+x missing in 1 row | x | survfit(newdata)      ERROR: NA/NaN/Inf in foreign function call (arg 4) 
+x missing in 1 row | x + strata(s) | survfit   ERROR: NA/NaN/Inf in foreign function call (arg 4) 
+x missing in 1 row | x + strata(s) | survfit(newdata) ERROR: NA/NaN/Inf in foreign function call (arg 4) 
+x missing in 1 row | g | survfit               ok 
+x missing in 1 row | g | survfit(newdata)      ERROR: contrasts can be applied only to factors with 2 or more levels 
+x missing in 1 row | x + g | survfit           ERROR: NA/NaN/Inf in foreign function call (arg 4) 
+x missing in 1 row | x + g | survfit(newdata)  ERROR: contrasts can be applied only to factors with 2 or more levels 
+== R151: a level only in a row left out for a missing value
+survfit                                        ERROR: factor g has new levels c 
+cox.zph                                        ERROR: factor g has new levels c 
+residuals                                      ok 
+residuals score                                ERROR: factor g has new levels c 
+basehaz                                        ERROR: factor g has new levels c 
+model.matrix                                   ERROR: factor g has new levels c 
+predict                                        ok 
+predict newdata                                ok 

@@ -14,6 +14,8 @@ import { makeFamily, type GlmFamilyName, type GlmFamilySpec, type GlmLink, type 
 import { predictionState, setFormulaState, checkNewLevels, blankCells } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design } from "./modelMatrix.js";
+import { covarianceOfDesign, designBasis, rowOnBasis, toBasis } from "./designBasis.js";
+import { solveUpper } from "./mixedBasis.js";
 import { parseFormula } from "./formula.js";
 import { addOffsets, offsetTerms } from "./offsets.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -198,6 +200,8 @@ export interface GeeResult extends NaActionResult {
     maxit: number;
     /** User-supplied or fixed pairwise working-correlation values. */
     zcor: number[][] | undefined;
+    /** Correlation information criterion of the fit, the CIC of geeQIC. */
+    cic: number;
     /** Data frame retained for prediction and model comparisons. */
     data: DataFrame;
     /** The levels of the factors of the fit, by variable, for the predictions on new data (1.43.0). */
@@ -526,7 +530,7 @@ function geeStep(
   zcor: readonly (readonly number[])[] | undefined,
 ) {
   const ev = evaluate(x, y, beta, offset, family, weights);
-  const p = beta.length, bread = zeros(p, p), meat = zeros(p, p), score = new Array<number>(p).fill(0);
+  const p = beta.length, bread = zeros(p, p), score = new Array<number>(p).fill(0);
   let pairOffset = 0;
   const locals: { bread: number[][]; score: number[] }[] = [];
   const positions = positionsOf(waves);
@@ -547,9 +551,8 @@ function geeStep(
     const localBread = multiply(multiply(transpose(D), Vi), D);
     locals.push({ bread: localBread, score: localScore });
     for (let j = 0; j < p; j++) for (let k = 0; k < p; k++) bread[j]![k] = bread[j]![k]! + localBread[j]![k]!;
-    for (let j = 0; j < p; j++) for (let k = 0; k < p; k++) meat[j]![k] = meat[j]![k]! + localScore[j]! * localScore[k]!;
   }
-  return { delta: solve(bread, score), bread, meat, eval: ev, locals };
+  return { delta: solve(bread, score), bread, eval: ev, locals };
 }
 
 /** The scale's moment estimate: the weighted mean of the squared Pearson residuals (sum(w r^2 / V) / sum(w)), as geepack's */
@@ -598,25 +601,53 @@ function roundingNoise(y: readonly number[], mu: readonly number[], naive: reado
   return [...naive.map((r, j) => 4 * nu * root * Math.sqrt(Math.max(0, r[j]!))), ...new Array<number>(alphaCount).fill(4 * nu), 4 * nu * scale];
 }
 
+/** The iterations of a second try, with short steps: more than the default number */
+const SHORT_STEPS = 200;
+
+/** A step of the coefficients, with `short` cut so that no linear predictor changes by more than 1 */
+function stepped(x: readonly (readonly number[])[], beta: readonly number[], delta: readonly number[], short: boolean): number[] {
+  const far = short ? maxOf(x.map((row) => Math.abs(dot(row, delta)))) : 0, share = far > 1 ? 1 / far : 1;
+  return beta.map((v, j) => v + share * delta[j]!);
+}
+
+/**
+ * Fisher scoring has no control of its steps: from a start at fitted means near 0 or 1 (an outlying covariate value, a
+ * group whose responses are all 0) one can pass far beyond the solution, to where the weights are 0 ("singular working
+ * information matrix"). Then again in short steps: the solution of the estimating equations is the same (1.52.1,
+ * geeglm#2400039855). `fit` gives undefined where the short steps do not converge, as on separated data, whose solution
+ * is at infinity: the error stands. Not with a maxit below the default, which asks for the iterations themselves
+ */
+function withShortSteps<T>(maxit: number, fit: (short: boolean, most: number) => T | undefined): T {
+  try {
+    return fit(false, maxit)!;
+  } catch (error) {
+    let again: T | undefined;
+    if (maxit >= 25) try { again = fit(true, Math.max(maxit, SHORT_STEPS)); } catch { /* the first error stands */ }
+    if (again === undefined) throw error;
+    return again;
+  }
+}
+
 /** Fit the independence working-correlation model used to construct Omega_I in QIC. */
 function fitIndependenceForQIC(
   x: number[][], y: number[], startBeta: readonly number[],
   offset: number[], weights: number[], family: Family,
   clusterGroups: number[][], waves: number[],
-  scaleFix: boolean, scaleValue: number, epsilon: number, maxit: number, toGiven: (b: readonly number[]) => number[],
-): { beta: number[]; scale: number } {
+  scaleFix: boolean, scaleValue: number, epsilon: number, maxit: number, toGiven: (b: readonly number[]) => number[], short: boolean,
+): { beta: number[]; scale: number } | undefined {
   let beta = Array.from(startBeta), scale = scaleFix ? scaleValue : 1;
   const startScale = scaleFix ? scale : scaleMoment(evaluate(x, y, beta, offset, family, weights).pearson, weights);
   for (let iteration = 1; iteration <= maxit; iteration++) {
     const step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves,
       "independence", [], scale, undefined);
-    const next = beta.map((v, j) => v + step.delta[j]!);
+    const next = stepped(x, beta, step.delta, short);
     if (next.some((v) => !Number.isFinite(v))) throw new Error("non-finite coefficient in independence GEE iteration");
     const oldBeta = beta, oldScale = iteration === 1 ? startScale : scale;
     beta = next;
     const ev = evaluate(x, y, beta, offset, family, weights);
     if (!scaleFix) scale = scaleMoment(ev.pearson, weights);
     if (changesWithin([...toGiven(oldBeta), oldScale], [...toGiven(beta), scale], epsilon)) break;
+    if (short && iteration === maxit) return undefined;
   }
   return { beta, scale: scaleFix ? scaleValue : scale };
 }
@@ -762,38 +793,21 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     return Math.abs(e) > 30 ? e : 0;
   }));
   const scaledX = colExp.some((e) => e !== 0) ? xRows.map((r) => r.map((v, j) => v * 2 ** -colExp[j]!)) : xRows;
-  // (with an intercept, a column whose mean is beyond 1024 times its spread, e.g. 1e8 + x, is fitted centred and the
-  // intercept, its covariances brought back: the working information of 1e8 + x was singular to the elimination
-  // (BUG-reg-10) and the sandwich lost digits; 1.35.1 P3/p3k, experiments/check1351-p3k-geeprobe1.txt)
-  const interceptColumn = d.colNames.indexOf("(Intercept)");
-  const shift = d.colNames.map((_, j) => {
-    if (interceptColumn < 0 || j === interceptColumn) return 0;
-    let mean = 0;
-    for (const r of scaledX) mean += r[j]! / scaledX.length;
-    let spread = 0;
-    for (const r of scaledX) spread = Math.max(spread, Math.abs(r[j]! - mean));
-    return Number.isFinite(mean) && spread > 0 && Math.abs(mean) > 1024 * spread ? mean : 0;
-  });
-  const centred = shift.some((m) => m !== 0);
-  const x = centred ? scaledX.map((r) => r.map((v, j) => v - shift[j]!)) : scaledX;
-  // the coefficients of the given columns are A b of those fitted (A: the powers of 2, and the intercept less the shifts)
-  const back = (b: readonly number[]): number[] => {
-    const out = b.map((v, j) => v * 2 ** -colExp[j]!);
-    if (centred) for (let j = 0; j < b.length; j++) if (shift[j] !== 0) out[interceptColumn] = out[interceptColumn]! - shift[j]! * b[j]!;
-    return out;
-  };
-  const backCov = (m: readonly (readonly number[])[]): number[][] => {
-    // A M A' (A's columns are back() of the unit vectors)
-    const rowsOfA = transpose(m.map((_, j) => back(m.map((__, k) => (k === j ? 1 : 0)))));
-    const left = rowsOfA.map((a) => m[0]!.map((_, k) => m.reduce((sum, r, i) => sum + a[i]! * r[k]!, 0)));
-    return left.map((r) => rowsOfA.map((a) => r.reduce((sum, v, k) => sum + v * a[k]!, 0)));
-  };
+  if (scaledX.some((row) => row.some((v) => !Number.isFinite(v)))) throw new RangeError("NA/NaN/Inf in 'x'");
+  // The fit is in an orthogonal basis of the columns, X = Q R with coefficients g = R b: the working information of the
+  // given columns is singular to the elimination for 1e8 + x (BUG-reg-10) and lost most digits of the covariances for a
+  // product of covariates far from 0 (standard errors off by up to 1 % at x1 near 2000 and x2 near 1000)
+  const basis = designBasis(scaledX);
+  const x = basis.q;
+  // the coefficients of the given columns from those of the basis, and their covariances
+  const back = (g: readonly number[]): number[] => solveUpper(basis.r, g).map((v, j) => v * 2 ** -colExp[j]!);
+  const backCov = (m: readonly (readonly number[])[]): number[][] =>
+    covarianceOfDesign(basis.r, m).map((r, i) => r.map((v, j) => v * 2 ** -colExp[i]! * 2 ** -colExp[j]!));
   const y = active.map((i) => d.y![i]!);
   const ids = active.map((i) => frameIds[i]!);
   let waves = active.map((i) => frameWaves[i]!);
   const weights = active.map((i) => frameWeights[i]!);
   const offset = active.map((i) => frameOffset[i]!);
-  if (x.some((row) => row.some((v) => !Number.isFinite(v)))) throw new RangeError("NA/NaN/Inf in 'x'");
   if (y.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in 'y'");
   if (offset.some((v) => !Number.isFinite(v))) throw new RangeError("offset must be finite");
   const clusterGroups = groups(ids);
@@ -860,45 +874,70 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     const startScale = scaleFix ? scale : scaleMoment(evaluate(x, y, beta, offset, family, weights).pearson, weights);
     let maxPairs = 0;
     for (const g of clusterGroups) maxPairs = Math.max(maxPairs, g.length * (g.length - 1) / 2);
-    let alpha: number[] = corstr === "exchangeable" || corstr === "ar1" ? [0] :
+    const alphaStart: number[] = corstr === "exchangeable" || corstr === "ar1" ? [0] :
       corstr === "unstructured" ? new Array<number>(maxPairs).fill(0) :
       corstr === "userdefined" ? new Array<number>(zcor?.[0]?.length ?? 0).fill(0) : [];
-    let bread = identity(p), meat = identity(p), converged = false, iteration = 0;
-    for (iteration = 1; iteration <= maxit; iteration++) {
-      const step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
-      const next = beta.map((v, j) => v + step.delta[j]!);
-      if (next.some((v) => !Number.isFinite(v))) throw new Error("non-finite coefficient in GEE iteration");
-      const before = [...back(beta), ...alpha, iteration === 1 ? startScale : scale];
-      beta = next;
-      bread = step.bread;
-      meat = step.meat;
-      const ev = evaluate(x, y, beta, offset, family, weights);
-      if (!scaleFix) scale = scaleMoment(ev.pearson, weights);
-      if (corstr === "exchangeable" || corstr === "ar1" || corstr === "unstructured" || corstr === "userdefined") {
-        alpha = pairMoments(ev.pearson, clusterGroups, waves, corstr, scale, zcor, weights).map((v) => Math.max(-0.99, Math.min(0.99, v)));
+    let alpha = alphaStart, bread = identity(p), converged = false, iteration = 0;
+    const betaStart = beta, scaleStart = scale;
+    // (an exact fit, as of a constant response, has no solution either: its scale is 0 but for rounding)
+    const settled = (): boolean => converged && (scaleFix || scale > 1e-10);
+    const iterate = (short: boolean, most: number) => {
+      beta = betaStart; scale = scaleStart; alpha = alphaStart; converged = false;
+      for (iteration = 1; iteration <= most; iteration++) {
+        const step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
+        const next = stepped(x, beta, step.delta, short);
+        if (next.some((v) => !Number.isFinite(v))) throw new Error("non-finite coefficient in GEE iteration");
+        const before = [...back(beta), ...alpha, iteration === 1 ? startScale : scale];
+        beta = next;
+        bread = step.bread;
+        const ev = evaluate(x, y, beta, offset, family, weights);
+        if (!scaleFix) scale = scaleMoment(ev.pearson, weights);
+        if (corstr === "exchangeable" || corstr === "ar1" || corstr === "unstructured" || corstr === "userdefined") {
+          alpha = pairMoments(ev.pearson, clusterGroups, waves, corstr, scale, zcor, weights).map((v) => Math.max(-0.99, Math.min(0.99, v)));
+        }
+        const after = [...back(beta), ...alpha, scale];
+        if (changesWithin(before, after, epsilon)) { converged = true; break; }
+        // (changes at the rounding noise of the residuals count as none: BUG-reg-12)
+        let noise: number[] = [];
+        try {
+          noise = roundingNoise(y, ev.mu, backCov(inverse(step.bread)), alpha.length, scale);
+        } catch {
+          noise = [];
+        }
+        if (noise.length > 0 && changesWithin(before, after, epsilon, noise)) { converged = true; break; }
       }
-      const after = [...back(beta), ...alpha, scale];
-      if (changesWithin(before, after, epsilon)) { converged = true; break; }
-      // (changes at the rounding noise of the residuals count as none: BUG-reg-12)
-      let noise: number[] = [];
-      try {
-        noise = roundingNoise(y, ev.mu, backCov(inverse(step.bread)), alpha.length, scale);
-      } catch {
-        noise = [];
-      }
-      if (noise.length > 0 && changesWithin(before, after, epsilon, noise)) { converged = true; break; }
+      if (short && !settled()) return undefined;
+      if (!converged) iteration = most;
+      return geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
+    };
+    let finalStep = withShortSteps(maxit, iterate);
+    // The fit with independence, for QIC. It can fail (separated data) where that with the correlation has a finite
+    // solution: the fit then has its result, if it converges, and only QIC has none (1.52.1; geeglm#2400013037)
+    let independentStep: ReturnType<typeof geeStep> | undefined;
+    try {
+      independentStep = corstr === "independence" ? finalStep : withShortSteps(maxit, (short, most) => {
+        const fit = fitIndependenceForQIC(x, y, startFit.coefficients, offset, weights, family, clusterGroups, waves,
+          scaleFix, options["scale.value"] ?? 1, epsilon, most, back, short);
+        return fit && geeStep(x, y, fit.beta, offset, weights, family, clusterGroups, waves, "independence", [], fit.scale, undefined);
+      });
+      inverse(independentStep.bread);
+    } catch (error) {
+      independentStep = undefined;
+      if (!converged && maxit >= 25) finalStep = iterate(false, Math.max(maxit, SHORT_STEPS)) ?? finalStep;
+      if (!settled()) throw error;
     }
-    if (!converged) warnings.add("geeglm did not converge in " + maxit + " iterations");
-    const finalStep = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
+    if (!converged) warnings.add("geeglm did not converge in " + iteration + " iterations");
     bread = finalStep.bread;
-    meat = finalStep.meat;
     const breadInv = inverse(bread);
-    let covariance = multiply(multiply(breadInv, meat), breadInv);
+    // The covariance as the sum over the clusters of the outer products of their influences, here in the basis and below
+    // in the given columns: a variance is a sum of squares. From the product of the matrices one that is 0 (a coefficient
+    // settled by clusters fitted exactly) came out below 0 by rounding, with a standard error of NaN (1.52.1,
+    // geeglm#2400005870)
+    let influences = finalStep.locals.map((l) => breadInv.map((r) => dot(r, l.score))), factor = 1;
     // the jackknife covariances (std.err "jack", "j1s", "fij"): (K - q) / K times the scatter of the K leave-one-cluster-out
     // estimates, q counting the coefficients, the scale (unless fixed) and the correlation parameters. R's "jack" and
     // "j1s" are one value: the one-step estimate of each deletion, with the correlation and scale held at the fit's
     // (experiments/w148/b7/05..07); "fij" refits every deletion
-    let covarianceGiven: number[][] | undefined;
     if (stdErr !== "san.se") {
       const K = clusterGroups.length;
       const q = p + 1 + alpha.length;
@@ -918,7 +957,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
           for (const key of ["id", "waves", "weights", "offset"]) if (subOptions[key] !== undefined && typeof subOptions[key] !== "string") subOptions[key] = pick(subOptions[key], kept);
           const refit = geeglmFit(formula, sub as DataFrame, subOptions as unknown as GeeOptions);
           if (refit.coefficients.length !== p) throw new RangeError('std.err = "fij": a deleted cluster changed the model matrix');
-          deltas.push(refit.coefficients.map((v, j) => v - back(beta)[j]!));
+          deltas.push(toBasis(basis.r, refit.coefficients.map((v, j) => v * 2 ** colExp[j]!)).map((v, j) => v - beta[j]!));
         }
       } else {
         for (const l of finalStep.locals) {
@@ -927,20 +966,24 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
         }
       }
       // (about the fit's own estimate, not the mean of the deletions: R's values differ from the mean-centred ones by 1e-4)
-      const scatter = zeros(p, p);
-      for (const d2 of deltas) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) scatter[a]![b]! += d2[a]! * d2[b]!;
-      const factor = (K - q) / K;
-      // (the one-step deletions are in the fitted columns, the refits' differences in the given ones: only the former go back)
-      covariance = scatter.map((r) => r.map((v) => v * factor));
-      if (stdErr === "fij") covarianceGiven = covariance;
+      influences = deltas;
+      factor = (K - q) / K;
     }
+    const scatterOf = (vectors: readonly (readonly number[])[]): number[][] => {
+      const scatter = zeros(p, p);
+      for (const v of vectors) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) scatter[a]![b]! += v[a]! * v[b]!;
+      return scatter.map((r) => r.map((v) => v * factor));
+    };
+    const covariance = scatterOf(influences);
     const modelCovariance = breadInv.map((r) => r.slice());
-    const independentFit = corstr === "independence" ? { beta, scale } :
-      fitIndependenceForQIC(x, y, startFit.coefficients, offset, weights, family, clusterGroups, waves,
-        scaleFix, options["scale.value"] ?? 1, epsilon, maxit, back);
-    const independentStep = geeStep(x, y, independentFit.beta, offset, weights, family, clusterGroups, waves,
-      "independence", [], independentFit.scale, undefined);
-    const independenceCovariance = inverse(independentStep.bread);
+    // CIC = trace(Omega_I V_R) (Pan 2001): Omega_I is the information of the independence model and V_R the robust
+    // covariance. The trace is the same in every basis; from the covariances of the given columns it had no digit left
+    // for a product of covariates far from 0 (124 for 3.2)
+    let independenceCovariance = zeros(p, p).map((row) => row.fill(NaN)), cic = NaN;
+    if (independentStep !== undefined) {
+      independenceCovariance = inverse(independentStep.bread);
+      cic = independentStep.bread.reduce((sum, row, i) => sum + dot(row, covariance.map((c) => c[i]!)), 0);
+    }
     const ev = evaluate(x, y, beta, offset, family, weights);
     // one value per row of the model frame (the input rows without a missing value, the rows of weight 0 included), as
     // geepack's fitted values (1.47.0, D1436: they were per input row with NaN at the rows left out, also under
@@ -950,18 +993,17 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     // The rows of weight 0 (in the model frame, out of the estimation): their fitted values and linear predictors at
     // their x, their response residuals, and Pearson residuals sqrt(0) (y - mu) / sqrt(V) = 0, as geepack's
     // (experiments/w147/w1num/02-zero-weights; NaN before 1.47.0, D1448). Their x is taken to the fitted columns as
-    // the other rows' (the powers of 2 and the centring above)
+    // the other rows' (the powers of 2 and the basis above)
     const activeSet = new Set(active);
     for (let i = 0; i < frameN; i++) {
       if (activeSet.has(i)) continue;
-      let xi = d.x[i]!.map((v, j) => v * 2 ** -colExp[j]!);
-      if (centred) xi = xi.map((v, j) => v - shift[j]!);
+      const xi = rowOnBasis(basis.r, d.x[i]!.map((v, j) => v * 2 ** -colExp[j]!));
       const z = evaluate([xi], [d.y![i]!], beta, [frameOffset[i]!], family, [0]);
       fitted[i] = z.mu[0]!; linear[i] = z.eta[0]!; residuals[i] = z.residuals[0]!; pearson[i] = z.pearson[0]!;
     }
     const result: GeeResult = {
       coefficients: back(beta), fittedValues: fitted, linearPredictors: linear, residuals, pearsonResiduals: pearson,
-      covariance: covarianceGiven ?? backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
+      covariance: scatterOf(influences.map(back)), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: iteration, converged, family: family.family,
       link: family.name, corstr, stdErr, columnNames: d.colNames, rows, clusterIds: ids, waves,
       warnings: warnings.list.slice(),
       model: { formula, meanFormula: formula, offsetTerms: offsetTerms(parsedMean.rhs),
@@ -970,7 +1012,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
         termLabels: d.terms.termLabels.slice(), responseVariable: d.terms.variables[d.terms.response]!,
         intercept: d.terms.intercept, x: xRows, y, ids, waves, weights, offset, family: options.family ?? "gaussian",
         link: options.link, corstr, scaleFix: options["scale.fix"] ?? false, scaleValue: options["scale.value"] ?? 1, epsilon, maxit,
-        zcor, data, factorLevels },
+        zcor, data, factorLevels, cic },
     };
     return setFormulaState(reported("geeglm", result), d.formulaState);
   });
@@ -1191,11 +1233,9 @@ export function geeQIC(fit: GeeResult): GeeQICResult {
     else throw new RangeError(`geeQIC: no quasi-likelihood for the family "${family.family}" with this variance function`);
   }
   const p = fit.coefficients.length;
-  // CIC = trace(Omega_I V_R) (Pan 2001): Omega_I is the information of the independence model, the inverse of its
-  // model-based covariance, and V_R the robust covariance
-  const cicMatrix = multiply(inverse(fit.independenceCovariance), fit.covariance);
-  let cic = 0;
-  for (let i = 0; i < cicMatrix.length; i++) cic += cicMatrix[i]![i]!;
+  const cic = fit.model.cic;
+  const warnings = fit.warnings.slice();
+  if (Number.isNaN(cic)) warnings.push("the fit with the independence correlation has no solution: QIC, CIC and QICC are NaN");
   const qic = -2 * q + 2 * cic;
   const qicu = -2 * q + 2 * p;
   const k = new Set(fit.clusterIds.map((v) => String(v))).size;
@@ -1204,5 +1244,5 @@ export function geeQIC(fit: GeeResult): GeeQICResult {
   // (with as few clusters as parameters plus one or fewer the correction is that formula's value, negative or infinite,
   // as R's: 3 clusters, 4 parameters give QIC - 20; 1.35.1 P3/p3k, experiments/check1351-p3k-geeprobe1.txt)
   return reported("geeQIC", { QIC: qic, QICu: qicu, Q: q, CIC: cic, params: p,
-    QICC: qic + 2 * totalParams * (totalParams + 1) / (k - totalParams - 1), warnings: fit.warnings.slice() }, fit);
+    QICC: qic + 2 * totalParams * (totalParams + 1) / (k - totalParams - 1), warnings }, fit);
 }

@@ -125,7 +125,7 @@ export interface StepOptions {
   /**
    * The range of models: a one-sided formula for the largest (`"~ x1 + x2 + f"`), or `{ lower, upper }` (either may be
    * left out: lower default no terms, upper default the start model). Without a scope only terms of the start
-   * model can be dropped.
+   * model can be dropped, and with `direction: "both"` a dropped one can come back; with a lower formula alone none does.
    */
   scope?:
     | string
@@ -135,7 +135,9 @@ export interface StepOptions {
         /** The largest model, a one-sided formula (default the start model): terms are added from it. */
         upper?: string;
       };
-  /** `"both"` (default), `"backward"` or `"forward"`. */
+  /**
+   * `"both"`, `"backward"` or `"forward"`. Default `"both"` with a `scope`, otherwise `"backward"`, as in R.
+   */
   direction?: "both" | "backward" | "forward";
   /** The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC. */
   k?: number;
@@ -730,7 +732,8 @@ export function add1(fit: StepModel, data: DataFrame, options: AddDropOptions = 
 
 function search<F extends StepModel>(fit: F, data: DataFrame, options: StepOptions, caller: "step" | "stepAIC"): StepResult<F> {
   const ctx = contextOf(fit, data, caller);
-  const direction = options.direction ?? "both";
+  // R's default without a scope is "backward" (its help; before 1.52.1 rStats.js took "both" there)
+  const direction = options.direction ?? (options.scope === undefined ? "backward" : "both");
   if (!["both", "backward", "forward"].includes(direction)) throw new RangeError(`'direction' should be one of "both", "backward", "forward"`);
   const k = checkNumber(options.k ?? 2, "k");
   const scale = checkNumber(options.scale ?? 0, "scale", true);
@@ -752,7 +755,9 @@ function search<F extends StepModel>(fit: F, data: DataFrame, options: StepOptio
   for (const t of model0) if (!upper.some((u) => u.key === t.key)) throw new RangeError(`upper scope has term ‘${t.label}’ not included in model`);
   for (const t of lower) if (!model0.some((u) => u.key === t.key)) throw new RangeError(`lower scope has term ‘${t.label}’ not included in model`);
   const backward = direction !== "forward";
-  const forward = direction !== "backward";
+  // (with a scope of a lower formula alone nothing is added in R either, whatever the direction:
+  // experiments/step-direction-1521)
+  const forward = direction !== "backward" && !(typeof scope === "object" && scope !== null && scope.upper === undefined);
 
   const warnings = new Warnings();
   addWarnings(warnings, fit);

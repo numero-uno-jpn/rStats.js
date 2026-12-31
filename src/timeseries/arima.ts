@@ -1450,6 +1450,12 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
         }
       }
     }
+    // (CSS leaves out the first p innovations: with a value of a regressor far from the others among them its minimum can be
+    // far from the maximum of the likelihood, and the search from there ended 242 units below it. The search is
+    // made from the starting regression, where that of method "ML" begins, as well: also with a lower likelihood than that
+    // of the CSS estimates it can lead to the higher maximum, 7.4 above in one of 2,082 series; 1.52.1, given#2400124789,
+    // arima#2400001907. The candidates of autoArima stay beside their start)
+    if (method === "CSS-ML" && !isExact && mask.some(Boolean) && (isSearching() || loglikAt(init) > loglikAt(start))) improve(highestOf([() => init]));
     const { ar, ma, sar, sma, reg } = split(coefNat); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
     const f = filtered(reg, phi, theta);
     sigma2 = f.ssq / f.nu; nobs = f.nu;

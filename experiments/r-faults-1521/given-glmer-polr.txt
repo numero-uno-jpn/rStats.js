@@ -1,0 +1,36 @@
+
+### glmer 
+ERROR error in evaluating the argument 'x' in selecting a method for function 'print': error in evaluating the argument 'object' in selecting a method for function 'summary': (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate 
+Warning message:
+Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+
+### glmer, z = (x1 - 7e6) / 1e6, bobyqa 
+               Estimate   Std. Error
+(Intercept) 0.987781090 0.1886538226
+z           0.127056812 0.0810609904
+
+### its logLik 
+[1] -47.843948
+
+### the Laplace approximation written out: logLik, estimates, sd 
+[1] -47.843849740   0.987576148   0.127055598   0.340618526
+
+### its standard errors (z) 
+[1] 0.1894727944 0.0815921313
+
+### polr 
+              Value     Std. Error
+x1   0.000877980647 0.000945598335
+1|2 -0.419066361293 0.243255352558
+2|3  0.740553728712 0.251037210358
+
+### polr, x1 / 100 
+            Value  Std. Error
+x1   0.0877980727 0.188713629
+1|2 -0.4190663622 0.244247716
+2|3  0.7405537270 0.252032223
+
+### the Hessian of the likelihood written out (x1 / 100) 
+         x1         1|2         2|3 
+0.188738588 0.244248081 0.252032607 

@@ -974,6 +974,7 @@
     "tests": [
       "test/argumentErrorTypes.test.ts",
       "test/degenerate134-htest.test.ts",
+      "test/farFromZero.test.ts",
       "test/fix1492-p3-typed.test.ts",
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",
@@ -985,6 +986,7 @@
       "test/rev60.test.ts",
       "test/scaleInvariance.test.ts",
       "test/scaleInvarianceAll.test.ts",
+      "test/splitMoments.test.ts",
       "test/unknownOptions.test.ts"
     ],
     "fixtures": [

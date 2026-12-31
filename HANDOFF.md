@@ -4,6 +4,56 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
+## ここから再開 (2026-12-31 06:55 時点): 1.52.1 の公開の準備
+
+**方針 (ユーザー、2026-12-31)**: 1.52.1 をいったん公開する。これから見つかる修正は 1.52.2 に入れる。1.52.1 で新しく壊れたものが出たときだけ、公開の前に直す。#254 (関数の題名の 8 言語化) は 1.52.2 以降。
+
+- **済んだ準備**: 新しい警告 4 件の登録と 8 言語の訳。`step`・`stepAIC` の仕様と訳 (`scope` があれば both、なければ backward)。日本語 API の訳 (stale 0)。`docs/reliability.md` の R との比較の表 (#259。印は `reliability:random`、元は `reliability/random.json`)。誤りの一覧 `reliability/bugs.json` に 1.51.0〜1.52.1 の 31 件 (RV488〜RV518)。版の番号、CHANGELOG の見出し (日付は公開の日に合わせる)、ROADMAP、大きさの表。関係する試験と検査 (differences・spec・demo・fuzz-coverage) は合格。
+- `glm` と `arima` の新しい選択肢の組は、154 通りを R と比べた (`experiments/combos-1521/`)。
+- **CI の全体の試験は合格** (2026-12-31 09:21、`14fa4236522812c9f523758baa80f7c5136e2e26`、run 52848116627、Node 22・24 とも 22,238 件)。試験の件数と R との比較の数 (延べ 145,264,650 件) は文書に入れた。**main のコミットには `CI-Passed: 14fa4236522812c9f523758baa80f7c5136e2e26` を入れる。`src`・`spec`・`scripts`・`package.json`・`tsconfig*.json` を変えると、この結果は使えなくなる。**
+- **残り**: (1) ブランチの push、main・タグ (その都度了承、下の「公開の手順」)、(2) npm の承認 (ユーザー)、(3) 公開後の確認、(4) #55 へ版の番号、#259 へ印の名前と表の形を知らせる。
+- **常時運転**: 2026-12-31 06:24 に `~/fuzz/watch1521n` へ差し替えた (版 `428ae5c2a`、種は 2600000000 から、`--before` は公開版の 1.52.0、`--changed geeglm,nls,arima,glmNb,influence,given,rmaMv`)。その後の計算のコードの変更は、警告の一覧だけ。09:22 で約 296 万件。新しく出た 4 種類は、どれも 1.52.0 でも同じ結果 (台帳に `open` で記入、1.52.2 で判定)。cauchit の `glm` は、開始点を増やした分だけ遅い (CHANGELOG に記載)。 `multinom` を 1.52.0 と約 3.9 万件比べ、逸脱度が 0.01〜0.17 大きい所で止まる例が 4 件 (どれも分離したデータで、最大がなく、警告も出る。種 2703002060・2704002098・2704014383・2704016927)、小さくなった例が 83 件。1.52.2 で見る。前の `watch1521m` は約 1,144 万件で終えた。公開の前に報告を読む。
+- **97 種類の判定は済んだ** (`experiments/fuzz-data-again/`)。例を 3〜5 件ずつ見た判定。R の誤りは D1766〜D1771 (報告の候補 R147〜R152、未送信)。
+- **#264・#265 (R-bug-report)**: 新しい候補 19 件の検証結果を台帳に反映した (`experiments/r-bug-report/log.ja.md` の最後)。12 件がバグで報告の候補、7 件は報告しない (R148 は既報)。#265 の再現の出力も返信済み。作者への投稿はユーザーが行う。
+- **1.52.2 以降へ**: `arima` の ML で単位円上に MA の根が 2 つある例、`clmConfint` の 20〜30 秒、`rlm` の完全な共線、分離したデータの `coxZph`、`multinom` と `geeglm` で 1 件だけ極端に遅い例 (`multinom#2600001367`・`geeglm#2600001728`)、台帳の未判定 (R との比較 61、R を使わない検査 200)、D1660 の sigma2、件数の少ない関数を増やす案。
+
+### ここまでの経緯 (2026-12-30 16:10 から)
+
+- **目的**: 1.52.1 を、自信を持てるまで煮詰める。急いで公開しない (直すたびに公開を提案しない)。
+- **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
+- **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。すべて nucbox へ反映済み。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
+- **動いているもの**: nucbox の全関数の運転 `~/fuzz/watch1521m` (`fuzz-watch`、2026-12-30 13:56 から、版 `fbaa76e57`、`rstats-fuzz` は `e2b32d3`、種は 2400000000 から、`--changed given,glm,clm,polr,clmm,ets,structTS`)。丸 1 日は 12-31 13:56 ごろ。`given` は流れ始めた (13:58 に確認)。未確認が 5 種類になると自動で止まる。`given` は 580 件で一度止まり、12 種類を R の側と判定した (D1751〜D1754、報告の候補 R139・R140。`experiments/fuzz-data-again/log.ja.md` の最後)。**台帳 `e56fb06` を nucbox へ反映し、14:29 に `given` が再開した** (ユーザーの了承済み。運転はそのまま。台帳は自動で読み直される)。その後 `given` はまた 5 種類を超えて停止中。16:07 で全体は 1,655,942 件、台帳にない種類は 16。**16 種類はすべて判定済み**: 15 種類は R の側など (D1755〜D1757 を登録)、`geeglm` の標準誤差の NaN だけが rStats.js の誤りで、`aa452ef65` で直した (手元だけ)。**台帳 `9206a0e` を nucbox へ反映し、16:19 に `given` が再開した** (ユーザーの了承済み。3,520 件から)。16:24 で 15,352 件、新しい種類は 13。**13 種類とも判定済み**: `step`・`stepAIC` の既定の向き (`scope` なしで `"both"`、R は `"backward"`) だけが rStats.js の誤りで、手元で直した。17,400 件でまた止まり、**台帳 `e56bc0e` を反映して 16:37 に再開した** (ユーザーの了承済み。16:38 に 20,339 件)。その後の 2 種類 (`lmerTypes` の Type II、`ets(ANA)`) は判定済みで、台帳は `rstats-fuzz` の `a180f71` (手元だけ)。16:40 に `given` は 27,312 件で運転中、そのとき出ていた 4 種類も判定済みで、すべて R の側 (D1758・D1759 を登録、`survreg` の D1758 は報告の候補 R145、未送信)。台帳 `80ab15e` は 16:47 に nucbox へ反映した (ユーザーの了承済み)。`given` は 45,616 件で運転中。そのとき出ていた 5 種類と、16:52 までに出た `glmerOffset` のエラーも判定済み。**rStats.js の誤りは 1 つ** (`emmAt`: 原点から遠い共変量での `lm`・`glm` の `emmeans` の標準誤差。手元で直した)、残りは R の側。続けて出た `geeOffset` も R の側 (D1760)。台帳は nucbox へ送ってある (送付は確認不要)。21:03 に読んだ 18 種類も判定済み (`given` は 176,600 件で止まっていた)。**rStats.js の誤りは 2 つ** (`arima` の xreg の 1 行目に外れ値がある CSS-ML、`rmaMv` の相関 1 の端のそばの最大)。手元で直した。R の側は D1761 (`coxph` の頑健標準誤差、報告の候補 R146、未送信)・D1762・D1763 を登録。差し替えで入る直しは `geeglm`・`step`・`emmeans`・`arima`・`rmaMv` の 5 つ。**次の一手**: 新しく出る種類を判定し、12-31 14:00 ごろに報告を読む。`geeglm`・`step`・`emmeans` の直しは差し替えのときに入る。12-31 14:00 ごろの報告を読んだ後に、`geeglm` と `step` を直した版への差し替えを相談する。弱点として残すもの: `clm` の `scale` の係数が無限大へ向かうデータでは、ほかの係数の標準誤差もすべて NaN になる (警告は出る。1.52.0 と同じ。ふつうのデータでも 15,352 件中 3 件)。`geeglm`・`step` を直した版への差し替えは、ほかの直しとまとめてよい。12-31 14:00 ごろに報告を読む。`watch1521l` は 1,064,452 件で終了、記録は残してある。
+- **延べ件数の記録** (ユーザーの指示 2026-12-30: 信頼性の指標として残す): `rstats-fuzz` の `records/totals.ja.md` と `records/runs.json`。`ops/totals.sh` が nucbox を読むだけで書き直す。運転を差し替えるときと公開の前に実行してコミットする。2026-12-30 13:57 で延べ 130,844,057 件、R と比べたのは 117,630,510 件。公開の文書 (`docs/reliability.md` の「Random comparison with R」、今は 1.49.2 の 10 万件のまま) に載せるかは、1.52.1 の公開のときにユーザーに聞く。
+- **#55 の直し (nucbox へ反映済み)**: claude-code-work #55 (大きなデータで `Maximum call stack size exceeded`) の直し。`lmer`・`timeROC`・`fisherTest`・`format`・長い式など。試験は `test/stack1521.test.ts`、調べる道具は `CONTRACT_ONLY=large node scripts/contract-run.mjs <out> ...` (スタックを 200 KB にして 3 万行で呼ぶ)。直す前後で値の違いは 0。**1.52.1 を公開したら #55 に番号を知らせる** (rStats-Sheets の頼み)。
+- **ファジングの網の目の見直し** (`experiments/fuzz-mesh/log.ja.md`): 一通り済み。`rstats-fuzz` の `given` は 31 種類の呼び出し (`84f4b09`、nucbox へ反映済み)。過去の重大な誤り 235 件のうち、ファジングが呼ぶ関数のものは 94 件、前後の版の差と種類が合う**候補**は 28 件 (1 件ずつ捕まえたと確かめた数ではない)。まだ呼ばない関数: `mediate`、`clogit`、`netmeta`、`mcreg`、`nlminb`、予測と区間の多く。
+- **`cauchit` の 100 行以下 (`69fe1d0a5`、nucbox へ反映済み)**: `glm`・`clm`・`polr` で、行を復元抽出した 40 組への当てはめからも探す (Wood 2001)。`clmm` には入れない。`given` の 14 種類は R の側として台帳に入れた。
+- **R の不具合の検証結果** (claude-code-work #59〜#252、R-bug-report から): 194 件の判定を台帳に反映した (`experiments/r-bug-report/log.ja.md`)。確定した分の報告の文面は先方が作り、送るのはユーザー。rStats.js の側からは送らない。Bugzilla などへの報告と Issue の close は R-bug-report 側が行う (ユーザーの決定 2026-12-30)。こちらは台帳へ反映し、close はしない。**R-bug-report からの要望には、確認なしで対応して返信してよい** (ユーザーの指示 2026-12-30)。報告済みの連絡は R081・R123・R142〜R144 と、開発版で修正済みの R141・D1601 まで反映した。公開の issue は開かない。**2026-12-30 に R-bug-report が、ユーザーの確認なしに公開の issue 6 件を投稿した** (pROC #265 は取り下げ、残り 5 件は残すとユーザーが決めた)。R の作者への投稿・返信は 1 件ずつユーザーの確認が要る。#255 の返事 (2026-12-30): 公開中の 5 件は最新の開発版でもすべて再現し、今後は投稿も返信もユーザーの確認を得てから行う。再現の実行の依頼 #253・#256・#257・#258 には返信済み。R045 (てこ比 1 の行の `sigma`: rStats.js は s、R のヘルプは NaN) の値を変えるかもユーザーに聞く。
+- **`watch1521l` の `clmNominal` (js-nan) と `survfitCox` は調べた**: 前者は分離して両者とも「無効」とする当てはめ、後者は D1713。
+- **R の誤りの記録** (ユーザーの指示 2026-12-30: R のバグやエラーはすべて記録する): ファジングで R の側とした違いのうち番号のなかった 26 件を再現し、D1722〜D1747 に登録した (`experiments/r-faults-1521/`)。疑いの濃い 9 件は報告の候補 R129〜R137 (未送信。送るのはユーザー)。今後も、R の側と判定したら同じ形で登録する。
+- **`clmm` (cauchit) と `emmeans` の `at`** (`d3614ae7e`、nucbox へ反映済み): 行の順で答えが変わる例を、普通の最大を探し直す形で直した (`experiments/fuzz-data-again/log.ja.md` の最後)。`at: { x: 0.5 }` を受け付ける。
+- **`watch1521k` の違いが多い理由**: `smoothRoc` を重点に加えて件数が増えただけ (割合は前と同じ 1.83 %)。
+- **#254 (関数の題名を 8 言語で、rStats-Sheets から)**: rstats-ui のセッションが担当する (ユーザーの決定 2026-12-30)。説明は #254 のコメントに書いた。元は rStats.js の `spec/rstats-cs/locales/` で、この側の変更も要る。1.52.1 に入れるかは未定。
+- **#259 (rStats-Sheets から、2026-12-30)**: `docs/reliability.md` の「乱数のデータでの R との比較」を常時運転の総数に更新し、`scripts/reliability.mjs` が書く表にしてほしいという依頼。急ぎではない。**1.52.1 の公開準備に入れる** (ユーザーの了承済み、返信済み)。載せる数は Issue の本文のとおりで、公開の直前に `ops/totals.sh` で確定する。試験の件数も直す。表の印と形が決まったら #259 に書く。
+- **#260 (正確検定の許容幅、R-bug-report から)**: ユーザーの了承 (2026-12-30) で、両側 p 値の同順位の許容幅を 1e-7 から 1e-11 に狭め、`fisherTest` (r × c も)・`oddsRatio`・`mantelhaenTest` は近い組を整数で比べて許容幅をなくした (D1764、`experiments/exact-ties-1521/log.ja.md`)。`fisherTest`・`binomTest`・`poissonTest`・`mantelhaenTest` (exact)・`boschlooTest`・`oddsRatio`・McNemar の検出力。手元だけで、nucbox の版には未反映。差し替えた後は、R との違いとしてごくまれに出る (D1764 と判定する)。R・SciPy・fexact には投稿しない (先方の依頼)。`docs/ja/api/` にほかの関数の古くなった訳 (stale) が残っている (公開準備で訳す)。
+- **D1660 (欠測のある `ets` の sigma2、#247)**: R-bug-report が「仕様の可能性が高い」に訂正し、台帳を直した。rStats.js の sigma2 も alpha が大きいと大きすぎる (alpha = 1、欠測 32% で約 1.5)。欠測の直後の残差を調整する案は `experiments/r-bug-report/log.ja.md` の最後。**1.52.1 には入れず、その後の課題にする (ユーザーの決定 2026-12-31)**。下の「次にやること」を参照。
+- **`lmer` の結果の写し**: `structuredClone` や Worker の `postMessage` を通すと、`lmerSummary` と `ranova` がエラーになる (claude-code-work #58 で知らせた)。直すかは未定。
+- **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。台帳は `cc55a39`。
+- **`ets` に残る弱点**: 乗法誤差で、中央値の数十倍以上の外れ値がある系列。初期状態の側に山が複数あり、最良より 0.25 以上低いことがある (新しい種 1,977 件で 5 件)。R も同じ種類で止まる。直すなら、初期状態の解き方から。
+- **次の一手**
+  0. (2026-12-30) `watch1521j` の 531 万件の種類を調べ、`ets` と `smoothRoc` を直した (`6dbd52f4e`、手元だけ)。この版は `watch1521k` で運転中 (ユーザーの了承済み)。未調査: `coxph#2100030554` (8 行、外れ値 34300、標準誤差が R と 13 % 違う。R は収束しないと警告)。
+     - 公開の準備に残すもの: 1.52.1 で足した警告 (`clmm` の cauchit、`smoothRoc` の 1 点) は 8 言語の訳と警告の一覧 (`src/format/warnings/`、`src/format/warningCatalog.ts`、`experiments/w147/`) が未登録。
+     - `step`・`stepAIC` の仕様 (`spec/rstats-cs/functions/hypothesis-tests/step.json`・`step-aic.json`) の既定値 `"both"` と、8 言語の「(既定)」の文を、直した動き (`scope` があれば both、なければ backward) に合わせる。rstats-ui が既定値を明示して渡していないかも見る。
+     - Qiita の記事の下書き: `drafts-articles/article-fuzzing.ja.md` (第 2 稿、未追跡、ユーザーの確認待ち)。公開後に件数などを更新して投稿する。
+  1. `watch1521k` の報告を読む (丸 1 日が目安、2026-12-31 07:40 ごろ)。台帳の「誤り」の種類 (`omega`・`factanal`・`glm`) は未確認に数えられないので、件数と例を直接見る。直しの要る種類がなければ 1.52.1 の公開を相談する。残る弱点: 分離したデータの `cauchit` で、反復の後半に階数が落ちて収束しない例 (警告は出る)。
+  1. `watch1521i` の報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。`ets` を 10 万件に届かせるには 1 日以上かかるので、小さな直しのたびには差し替えない。
+  3. 残った小さなもの: `clmm#1950001019` (最大より 1.8e-5 低い、原因未確認)、台帳の「open」、下の「次にやること」。
+- **1.52.1 の完成の目安** (Claude が出した案): `ets` が 10 万件に届く。1.52.0 から変えた関数に rStats.js の誤りが残っていない。最後に直した版で丸 1 日流して、直しが必要な種類が新しく出ない。
+- **承認**: 手元のコミットと次の作業へ進むことは不要。`rstats-fuzz` の新しいコミットを nucbox の `~/repos/rstats-fuzz` に送ることも不要 (ユーザー、2026-12-30)。push・main・タグ・npm・Issue・nucbox へのほかの書き込み (差し替えなど)・worktree やブランチの削除は、その都度聞く。
+- **直し方**: 場合分けで済ませず、先に原因を測り、論文を調べて、どの場合にも同じ方法を使う。取り入れた論文は参考文献へ。
+- **記事の更新原稿** (Qiita と dev.to、反映はユーザー): `drafts-articles/` (未コミット。リポジトリに入れるかは未確認なので、消さない)。
+
+- **ファジング (2026-12-31 05:01 の 19 種類)**: すべて判定済み (`experiments/fuzz-data-again/log.ja.md` の最後)。新しい rStats.js の誤りはなし (`emmAt` の 1 種類は、直し済みの D1110)。`glmnet` の経路の長さを D1765 に登録。台帳 `c030a22` を nucbox に送付済み。
+
 ## 今の状態: 1.52.0 を公開済み (2026-12-29)
 
 main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最新は rStats.js 1.52.0。中身は CHANGELOG の 1.52.0。
@@ -16,7 +66,7 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 - 独立レビュー (1 体): 値の誤りはなし。指摘は 1 つを除いて直した。残り: `includeMean: false` の `arima` を 0 から遠いデータに使うと、どの版でも不安定 (120 件中、1.51.1 より良い 31、悪い 17)。
 - **CI で落ちた例**: `stlf` の 1 例 (値 1e8、変動 1e-5) は、Node 22 の Linux だけ A と M の選択が入れ替わる。既知の差異を Mac で「もう違わない」と消すときは、Linux の Node 22 でも確かめる (違うなら `optional: true`)。
 - 作業は worktree `.claude/worktrees/w-1.52` (ブランチ `dev/w-1.52`)。公開済み。消すのはユーザーに聞いてから。
-- 比較記事 (Qiita と dev.to) の更新原稿を作った (2026-12-29)。反映はユーザー。
+- 比較記事 (Qiita と dev.to) の更新原稿を作った (2026-12-29)。`drafts-articles/` にある。反映はユーザー。
 
 ### 1.51.1 でしたこと
 
@@ -58,8 +108,14 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 
 ### 次にやること
 
+**1.52.1 の後の課題: 欠測のある `ets` の `sigma2` と予測区間** (ユーザーの決定 2026-12-31。1.52.1 では計算を変えない)
+- 今の `sigma2` は観測できた値の数を元に割るので、alpha が大きいと大きすぎる (ANN、欠測 32% で、平均は alpha 0.3 で 1.08、0.6 で 1.20、1 で約 1.5。真の値は 1)。
+- 案: 欠測の直後の残差の二乗を 1 + (直前の欠測の数) × alpha² で割る。ANN の模擬実験では、どの alpha でも平均 1.01〜1.03。
+- 先に文献を調べる: 傾向・季節・乗法の型では式が変わる。試したのは ANN だけ。
+- 系列の末尾が欠測のときは、予測区間も一緒に直す (`sigma2` だけ直すと、区間に入る割合が 90% ほどに下がる場合がある)。
+- 直したら D1660 の本文も合わせる。道具と結果は `experiments/ets-missing-sigma2/`、経緯は `experiments/r-bug-report/log.ja.md` の最後の方。
+
 - **大きさ**: 設定の検査用の一覧 (`src/internal/nullableOptions.ts`、gzip で約 2.3 KB) は全関数の分が 1 つの表で、`pnorm` だけでも入る。関数ごとに分ければ減らせる (候補。ユーザーに未確認)。
-- nucbox のファジングは 1.51.1 のまま。1.52.0 に差し替えるときはユーザーに聞く。
 
 0. **1.51.1 の照合で見つかった問題** (詳しくは `experiments/r-code-1511/findings.md`。直すかどうかはユーザーに未確認):
    - `ets` の探索 (ets#400005385) は 1.52.0 で作り直した (縮小した例で R より高い解に着く)。
@@ -85,10 +141,32 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 
 ### 差分ファジングの常時運転 (nucbox)
 
-- 2026-12-28 16:10 から、公開版 1.51.1 (`lib/v1.51.1-bd8cde53c.mjs`)、種 500000000 から、出力は `~/fuzz/watch1511`、上限は 1 つの関数で 5 種類、全体で 20 種類。`rstats-fuzz` は a855f48 (GitHub へは未 push で 5 コミット先)。
+- 2026-12-29 01:17 から、公開版 1.52.0 (`lib/v1.52.0-f15ade66e.mjs`)、種 600000000 から、出力は `~/fuzz/watch1520`、上限は 1 つの関数で 5 種類、全体で **100 種類** (ユーザーの決定 2026-12-29。それまでは 20)。`rstats-fuzz` は GitHub へは未 push で 6 コミット先。
+- **公開前の確かめ (2026-12-29、ユーザーの決定)**: 1.52.1 は急がない。手元で直す → ファジングで確かめる、を自信を持てるまで繰り返してから公開を相談する。今の運転は、`ets` の後退 2 種類を直した版 (`50392518a`、`lib/v1.52.0-fix-50392518a.mjs`)、種は 700000000 から、記録は `~/fuzz/watch1521a`、`--changed ets,nls,arima,glmer,loess`。1.52.0 の運転 (`watch1520`) は約 1,768 万件で終え、11 種類のうち 10 種類を台帳に判定済み。残りは `groupTest(ansari)` の推定値。`ets` の直しの記録は `experiments/ets-profile/log.ja.md`。
+- **ファジングに 7 関数を追加 (2026-12-29)**: `structTS`・`factanal`・`omega`・`rmaMv`・`glmnet`・`clmm`・`smoothRoc` (`rstats-fuzz` の `src/searches.mjs`)。見つかった `structTS` のエラー、`clm`・`clmm` の外れ値での標準誤差、`glmnet` の系列の終わりは直した (手元のコミット)。`smoothRoc` の「not enough points」は以前に決めた仕様で、直さない。`clmm#227` は rStats.js が正しい。原因と規則は `experiments/fuzz-data-again/log.ja.md`。残り: `clmm` の cauchit で標準誤差が NaN になる `clmm#137`。
+- **前の版より極端に遅くなった関数を知らせる** (2026-12-29、ユーザーの依頼): `rstats-fuzz` の `watch --before <前の版の bundle>`。バッチの 5 % で同じ例を両方の版で交互に計算し、平均 2 倍以上か、1 件で 5 倍かつ 50 ms 以上遅い関数を報告に出す (`src/speed.mjs`)。上限には数えない。
+- **今の運転 (2026-12-29 16:27 から)**: `lib/v1.52.0-fix-012aca55f.mjs` (`structTS` の尤度の丸めと `omega` の一般因子の直しを含む)、`--before` は公開版の 1.52.0、種は 1700000000 から、記録は `~/fuzz/watch1521h`、`--changed ets,structTS,omega`。`rstats-fuzz` は `5a2cd78` (`glm` に `cauchit`、`omega` に一般因子の残差を追加)。8 CPU・8 GB・並列 8。
+- 前の運転 (2026-12-29 15:41〜16:27、約 37 万件): `lib/v1.52.0-fix-45a6e07e7.mjs` (`cauchit` の最も高い山 (`clm`・`polr`・`clmm`・二項の `glm`)、`clmm`・`structTS` の探索、`smoothSpline` の近い x のまとめ方の直しを含む)、`--before` は公開版の 1.52.0、種は 1600000000 から、記録は `~/fuzz/watch1521g`、`--changed ets,structTS,clmm,polr`。`rstats-fuzz` は `018f7b6`。8 CPU・8 GB・並列 8。
+- 前の運転 (2026-12-29 14:49〜15:41、約 78 万件): `lib/v1.52.0-fix-49325bd0e.mjs` (`rlm`・`multinom` の分離・`geeglm`・`structTS`・`smoothRoc` の直しを含む)、`--before` は公開版の 1.52.0、種は 1500000000 から、記録は `~/fuzz/watch1521f`、`--changed ets,structTS,geeglm`。`rstats-fuzz` は `a178007`。上限を 5 → 8 CPU・6 → 8 GB・並列 8 に緩めた (20 スレッド・15 GB の機械、優先度は低いまま。ユーザーの了承、2026-12-29)。
+- 前の運転 (2026-12-29 12:56〜14:49、約 116 万件): `lib/v1.52.0-fix-9507eb0ba.mjs` (`factanal` を最大まで続ける直しと、`glmnet` の有効集合の方法を含む)、`--before` は公開版の 1.52.0、種は 1300000000 から、記録は `~/fuzz/watch1521e`、`--changed` は前と同じ。`rstats-fuzz` は `a476ea5`。`multinom` は精度のために遅くなったので「遅くなった関数」に載ることがある (想定内)。
+- 前の運転 (2026-12-29 12:31 から 12:56、約 25 万件、未確認は `structTS` の 1 種類だけで判定済み): `lib/v1.52.0-fix-be5966059.mjs` (`multinom` と `factanal` の直し込み)、`--before` は公開版の 1.52.0、種は 1200000000 から、記録は `~/fuzz/watch1521d`、`--changed` に `multinom,factanal` を追加。`rstats-fuzz` は `9387a8d`。`factanal` を最大まで続ける直しは、まだ入っていない。
+- **`glmnet` の時間切れ (直した、nucbox へ反映済み)**: 有効集合の方法 (Jin ほか 2009) を座標降下に常に組み合わせた。経緯は `experiments/fuzz-data-again/log.ja.md`。**ユーザーの方針: 姑息的な場合分けで対応せず、論文を調べて、より正しくスマートな方法を使う。**
+- 前の運転 (2026-12-29 12:06 から 12:31、約 19 万件): `lib/v1.52.0-fix-c5a5acfe7.mjs` (`cauchit` と `structTS` の直し込み)、`--before` は公開版の 1.52.0、種は 1000000000 から、記録は `~/fuzz/watch1521c`、`--changed ets,structTS,clm,clmm,glmnet`。`rstats-fuzz` は `2c9d9ac`。
+- 前の運転 (2026-12-29 11:18 から 12:06): `lib/v1.52.0-fix-b0fa798fe.mjs` (7 関数の直し込み)、`--before` は公開版の 1.52.0、種は 800000000 から、記録は `~/fuzz/watch1521b`、`--changed ets,structTS,clm,clmm,glmnet`。`watch1521a` は約 92 万件で終えた (`ets` は約 3,600 件、未確認は `rma` の 4 種類。未仕分け)。
+- **`clmm` の `cauchit`: 直した** (2026-12-29、手元のみ、nucbox へは反映済み)。偽の山に着いたときだけ期待情報量で当てはめ直して警告する (D1720)。`structTS` も直した: 尤度が平らな所で手前に止まる、傾きの分散が 0 の近くから離れられない。`watch1521b` の `structTS` の違いはこの 2 つと、R のエラー。記録は `experiments/fuzz-data-again/log.ja.md`。
+- **`rstats-fuzz` の規則と台帳**: `watch1521b` の `omega`・`clmm`・`glmnet`・`rmaMv`・`smoothRoc`・`structTS` の分を足した (手元のコミット、nucbox へは反映済み)。未仕分けで残るのは `nls(logis)` の R のエラー、`loess`、`influence`、`glmNb` の se、`aovEz` など。
+- **行の順番で結果が変わる例を調べて直した (2026-12-29)**: `rlm` の標準誤差 (直交基底)、`multinom` の分離の判定 (Albert・Anderson 1984)。続けて `geeglm` の標準誤差と `geeQIC` の CIC (直交基底、`9010cab66`)、`structTS` の探索 (厳密なスコア、`49325bd0e`)、`smoothRoc` の一定の群の検査も直した。`rstats-fuzz` の規則は `f5db23f`。**次の運転**: 束ねた版は `v1.52.0-fix-49325bd0e.mjs`。`ets` を 10 万件に届かせるため、`--changed` は `ets,structTS,geeglm` に絞る (この枠は全体の時間の 2 割で、7 関数で分けると `ets` が 1 日 3 万件ほどにしかならない)。手元のコミットと次の作業へ進むことは承認不要 (ユーザー、2026-12-29)。push・公開・nucbox への書き込みは都度確認。記録は `experiments/fuzz-data-again/log.ja.md`。
+- **`cauchit`・`structTS`・`smoothSpline` (2026-12-29)**: `f8076fe6a` (`clm`・`polr`・`clmm`)、`a7aac4538` (`glm`)、`4aec6db63` (`structTS` の信頼領域法)、`45a6e07e7` (`smoothSpline`)。中身と測定は `experiments/fuzz-data-again/log.ja.md`。ファジングの `glm` は `cauchit` を引かないので、一時的な写しで 450 件を R と照合した (変更による違いは 0)。常時運転の `glm` に `cauchit` を足すのは未対応。
+- **`watch1521b` の残りの種類を調べた (2026-12-29)**。rStats.js の問題は 2 つ、どちらも 1.51.1 から同じ。**どちらも直した** (nucbox へ反映済み。`multinom` は Cox・Higham 1998 の QR、`factanal` は別の開始点)。台帳と規則も `rstats-fuzz` に書いた (反映済み):
+  - `multinom`: 遠い外れ値のある x と x^2 で、最大の手前で「収束」とし、警告もない (`multinom#800000620`: 逸脱度 104.452、R を厳しくすると 103.021)。変数を標準化して比べると、35,246 件中 14 件で逸脱度が 1e-4 以上違う (1 件は 5.6)。
+  - `factanal`: 最初の探索が収束しないと、ほかの開始点を試さずエラー (7,203 件中 11 件、うち 5 件は 0.5 から始めれば解ける)。四因子で 1e-6 ほど手前に止まる例もある (`#800002212`)。
+  - rStats.js の誤りではないもの: `nls(logis)` (二乗和は格子で見た最小以下)、`lowess` (局所の直線が点を通り、R は丸め誤差から頑健の重みを作る)、`arima` の CSS と欠損 (D1705)、`aovEz` の ges (`#800000451` は手計算で .0345、R の .0667 は被験者と誤差の平方和が等しい例)、`clm` の confint (R の端の尤度は切る値に届かない)、`holtWinters`、`loess` (D1673)、`influence` (1 - hat が 1e-14 で両側とも桁落ち)、`glmNb` の theta の se (theta が無限大へ)、`clmm#920000000`・`#920000024` (R の側)、`structTS#1000001135` (尤度が平ら)。
+- **参考文献 (ユーザーの指示、2026-12-29)**: 計算に取り入れてうまくいった論文は `docs/references/references.json` と `api-map.json` に加える。1.52.0 の分の 7 本は追加済み。測定だけに使った論文は載せない。
+- 前の運転 `~/fuzz/watch1511` (公開版 1.51.1、約 685 万件) は差し替えで終えた。未確認は 7 種類 (`wilcoxTest`・`geeglm`・`ets`)、未仕分け。
+- 1.52.0 の `arima` で、より高い山が MA の単位円の上にあり、標準誤差が NaN になる例がある (`arima#600000016`、(2,0,2))。どのくらい出るかを見てから扱いを決める。
 - 前の運転 `~/fuzz/watch151b` (`dev/w-1.51` の 1ff8dcf58、約 2,137 万件) は、未確認が 20 種類になって止まった。`hclust` の 3 種類のほかは台帳に書いていないので、新しい運転でもまた数えられる。
 - 前の運転: `~/fuzz/watch150g` (約 702 万件)、`~/fuzz/watch151a` (約 417 万件、`ets` は 5 種類に達して早くに止まった)。
-- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch1511/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
+- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch1521h/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
 - 仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
 - 縮小した例は、単位・原点・収束の条件を変えて R で計算し直すと、どちらが正しいか分かることが多い。R の尤度が高い `ets` は、R の予測の平均が負になっていないかを先に見る。
 - 版の差し替え: `experiments/fuzz-nucbox-tools/bundle.sh <フォルダ>` で束ね、`lib/` に置いて `FUZZ_OUT=… FUZZ_LIB=/fuzz/lib/… ops/watch.sh start --from <種>` (ユーザーに確認してから)。
@@ -122,7 +200,7 @@ survival の `survfit(coxph)` の曲線の丸め (D1713、experiments/night-1227
 
 ### 進め方 (ユーザーの指示)
 - **1 つずつ短いコマンドに分ける。** 長い heredoc や複数の調査を 1 つに詰めると、許可の判定で止められる。ファイルは Write・Edit で作る。
-- コードの変更・コミット・push・npm・Issue への書き込みは、その都度確認する。説明は短く、分かりやすく、日本語で。
+- push・npm・Issue・nucbox への書き込みは、その都度確認する (`rstats-fuzz` のコミットを nucbox へ送ることは確認不要、2026-12-30)。手元のコードの変更とコミットは確認不要 (2026-12-29)。説明は短く、分かりやすく、日本語で。
 - 機能を増やすよりバグ探しを優先する (2026-12-23。`/r-code` は例外としてユーザーが決めた)。日本語を別格にしない (英語が原文、7 言語は対等)。
 - 全体の試験は同じコードで 1 回だけ。CI の試験を分けて同時に流すことはしない。
 

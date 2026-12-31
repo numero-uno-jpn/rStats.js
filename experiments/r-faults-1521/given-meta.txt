@@ -1,0 +1,27 @@
+
+### metagen 
+ERROR Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies. 
+
+### metagen, stepadj 0.5 
+          est            se          tau2 
+0.62823584018 0.17859441902 0.04800582945 
+
+### the REML likelihood written out 
+          est            se          tau2 
+0.62823583925 0.17859441842 0.04800582866 
+
+### metagen b 
+ERROR Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies. 
+
+### trim and fill of b 
+ERROR Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies. 
+
+### trim and fill of b, DerSimonian-Laird 
+ERROR Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies. 
+
+### trim and fill of b, stepadj 0.5 
+ERROR Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies. 
+
+### metafor, common effect: k0, then REML of the filled data 
+           k0           est            se          tau2 
+ 5.0000000000 -1.5755841270  0.3830408016  1.2721449090 

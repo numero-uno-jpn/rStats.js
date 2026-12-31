@@ -1,0 +1,12 @@
+lme4 2.0.6 
+z, first: -47.84394797 
+columns unchanged: TRUE TRUE TRUE TRUE TRUE 
+x1: error in evaluating the argument 'x' in selecting a method for function 'format': (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate 
+columns unchanged: TRUE TRUE TRUE FALSE TRUE 
+d$o before: 0.18 0.31 0.04 -0.11 -0.8 0.77 
+d$o now:    671.1297 631.2088 991.3962 520.6491 329.7177 701.7578 
+z, again: error in evaluating the argument 'x' in selecting a method for function 'format': PIRLS loop resulted in NaN value 
+z, on the copy made before: -47.84394797 
+after a fit that succeeds, unchanged: TRUE TRUE TRUE TRUE TRUE 
+offset() in the formula: error in evaluating the argument 'x' in selecting a method for function 'format': (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate 
+unchanged: TRUE TRUE TRUE TRUE TRUE 

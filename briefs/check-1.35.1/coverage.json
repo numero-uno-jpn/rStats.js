@@ -515,8 +515,8 @@
   "uncoveredValues": 0,
   "pairs": 512928,
   "uncoveredPairs": 90118,
-  "triples": 276433,
-  "uncoveredTriples": 76064,
+  "triples": 288078,
+  "uncoveredTriples": 77476,
   "axisGaps": 3434,
   "functionsWithAxisGaps": 606
  },
@@ -614,8 +614,8 @@
    "uncoveredValues": 0,
    "pairs": 33299,
    "uncoveredPairs": 3097,
-   "triples": 15690,
-   "uncoveredTriples": 1520,
+   "triples": 17190,
+   "uncoveredTriples": 1820,
    "axisGaps": 14,
    "functionsWithAxisGaps": 14
   },
@@ -670,8 +670,8 @@
    "uncoveredValues": 0,
    "pairs": 62664,
    "uncoveredPairs": 8074,
-   "triples": 31203,
-   "uncoveredTriples": 3607,
+   "triples": 40588,
+   "uncoveredTriples": 4634,
    "axisGaps": 57,
    "functionsWithAxisGaps": 45
   },
@@ -712,8 +712,8 @@
    "uncoveredValues": 0,
    "pairs": 183437,
    "uncoveredPairs": 50037,
-   "triples": 67458,
-   "uncoveredTriples": 24945,
+   "triples": 67810,
+   "uncoveredTriples": 25028,
    "axisGaps": 1483,
    "functionsWithAxisGaps": 234
   },
@@ -726,8 +726,8 @@
    "uncoveredValues": 0,
    "pairs": 59075,
    "uncoveredPairs": 296,
-   "triples": 19642,
-   "uncoveredTriples": 776,
+   "triples": 20050,
+   "uncoveredTriples": 778,
    "axisGaps": 204,
    "functionsWithAxisGaps": 27
   }
@@ -2538,6 +2538,10 @@
     9,
     "09d1dbe5bd2e"
    ],
+   "clmm": [
+    300,
+    "6aa2093218cf"
+   ],
    "confintGlmer": [
     157,
     "26a8b273b065"
@@ -2579,16 +2583,16 @@
     "ee09a2ff4f07"
    ],
    "clm": [
-    160,
-    "79d4cb89a922"
+    392,
+    "07b516600b3d"
    ],
    "clmPredict": [
     41,
     "55f80d38057e"
    ],
    "cvGlmnet": [
-    170,
-    "39fa124b2ae5"
+    334,
+    "b15d5eb67178"
    ],
    "geeglm": [
     899,
@@ -2599,8 +2603,8 @@
     "9ef50eada147"
    ],
    "glmnet": [
-    170,
-    "6f93cfb3e645"
+    332,
+    "43f7e0f266a3"
    ],
    "mle": [
     222,
@@ -2609,6 +2613,10 @@
    "mleProfile": [
     209,
     "005e0b0dcbc1"
+   ],
+   "multinom": [
+    84,
+    "1189007d1e07"
    ],
    "nls": [
     761,
@@ -2619,8 +2627,8 @@
     "999da991c966"
    ],
    "polr": [
-    40,
-    "25e9bf6fd02b"
+    425,
+    "1c75e8f797dc"
    ],
    "polrPredict": [
     15,
@@ -2713,6 +2721,10 @@
    "escalc": [
     213,
     "af918499186f"
+   ],
+   "glm": [
+    83,
+    "dbb25ad385aa"
    ],
    "glmPredict": [
     60,
@@ -2847,8 +2859,8 @@
     "952ae17fae28"
    ],
    "arima": [
-    111,
-    "b245d95ccd4a"
+    113,
+    "197566a5142c"
    ],
    "autoArima": [
     9,
@@ -15429,14 +15441,14 @@
     "single"
    ],
    "factors": 24,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 1767,
     "uncovered": 190
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 1500,
+    "uncovered": 300
    }
   },
   "clmmAnova": {
@@ -19212,14 +19224,14 @@
    },
    "axisGaps": [],
    "factors": 26,
-   "groups": 2,
+   "groups": 3,
    "pairs": {
     "total": 2004,
     "uncovered": 267
    },
    "triples": {
-    "total": 1193,
-    "uncovered": 160
+    "total": 2753,
+    "uncovered": 392
    }
   },
   "clmAnova": {
@@ -19605,14 +19617,14 @@
    },
    "axisGaps": [],
    "factors": 40,
-   "groups": 5,
+   "groups": 6,
    "pairs": {
     "total": 4940,
     "uncovered": 364
    },
    "triples": {
-    "total": 3496,
-    "uncovered": 170
+    "total": 6100,
+    "uncovered": 334
    }
   },
   "dummyCoef": {
@@ -20129,14 +20141,14 @@
    },
    "axisGaps": [],
    "factors": 36,
-   "groups": 5,
+   "groups": 6,
    "pairs": {
     "total": 3653,
     "uncovered": 306
    },
    "triples": {
-    "total": 2978,
-    "uncovered": 170
+    "total": 5162,
+    "uncovered": 332
    }
   },
   "glmnetCoef": {
@@ -20678,14 +20690,14 @@
    },
    "axisGaps": [],
    "factors": 22,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 1132,
     "uncovered": 159
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 492,
+    "uncovered": 84
    }
   },
   "multinomAnova": {
@@ -21199,14 +21211,14 @@
    },
    "axisGaps": [],
    "factors": 25,
-   "groups": 1,
+   "groups": 2,
    "pairs": {
     "total": 1762,
     "uncovered": 235
    },
    "triples": {
-    "total": 330,
-    "uncovered": 40
+    "total": 2875,
+    "uncovered": 425
    }
   },
   "polrAnova": {
@@ -28472,14 +28484,14 @@
     "separation"
    ],
    "factors": 32,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 4041,
     "uncovered": 1334
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 352,
+    "uncovered": 83
    }
   },
   "glmAnova": {
@@ -38858,14 +38870,14 @@
    },
    "axisGaps": [],
    "factors": 24,
-   "groups": 1,
+   "groups": 2,
    "pairs": {
     "total": 1939,
     "uncovered": 0
    },
    "triples": {
-    "total": 2045,
-    "uncovered": 111
+    "total": 2453,
+    "uncovered": 113
    }
   },
   "arima0": {

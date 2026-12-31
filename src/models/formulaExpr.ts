@@ -96,8 +96,35 @@ const BIN: Record<string, number> = {
   "==": 8, "!=": 8, "<": 8, ">": 8, "<=": 8, ">=": 8, "&": 6, "&&": 6, "|": 5, "||": 5,
 };
 
+/**
+ * The depth of the tree of a formula or an expression, bounded: the functions that read the tree call themselves for its
+ * parts, and a tree too deep ended in the engine's "Maximum call stack size exceeded". Each parser counts the parentheses,
+ * calls and signs within one another (`enter` and `leave`), and the operators of one chain (a - b - c is (a - b) - c)
+ */
+export class TreeDepth {
+  private level = 0;
+  /** The height of the tree read last */
+  height = 0;
+  constructor(private readonly most: number, private readonly fail: (text: string) => Error) {}
+  private check(height: number): void {
+    if (height > this.most) throw this.fail(`too many operations or parentheses within one another (at most ${NESTED} parentheses or calls, or ${this.most} operators in a row)`);
+  }
+  enter(): void { this.check((++this.level / NESTED) * this.most); }
+  leave(): void { this.level--; }
+  /** A leaf, or a node over the tree of `height` (parentheses, a call, a sign) */
+  leaf(): void { this.height = 0; }
+  over(height: number): void { this.check((this.height = height + this.most / NESTED)); }
+  /** An operator over the trees of the heights `left` and of the one read last */
+  link(left: number): number { const h = Math.max(left, this.height) + 1; this.check(h); return h; }
+}
+/** Parentheses, calls and signs within one another */
+const NESTED = 1000;
+/** Operators of one chain in an expression */
+export const EXPR_DEPTH = 4000;
+
 /** Parses an R expression (a call's text, or a left-hand side). */
 export function parseExpr(src: string): Expr {
+  const depth = new TreeDepth(EXPR_DEPTH, invalid);
   const toks = lex(src);
   let p = 0;
   const peek = (): Tok => toks[p]!;
@@ -105,12 +132,14 @@ export function parseExpr(src: string): Expr {
   const isOp = (t: Tok, s: string): boolean => t.k === "op" && t.s === s;
   function primary(): Expr {
     const t = next();
+    depth.leaf();
     if (t.k === "num") return { t: "num", v: t.v! };
     if (t.k === "str") return { t: "str", v: t.s };
     if (t.k === "name") {
       if (isOp(peek(), "(")) {
         next();
         const args: { name?: string; value: Expr }[] = [];
+        let highest = 0;
         if (!isOp(peek(), ")")) {
           for (;;) {
             const a = peek();
@@ -119,6 +148,7 @@ export function parseExpr(src: string): Expr {
               p += 2;
               args.push({ name: a.s, value: expr(0) });
             } else args.push({ value: expr(0) });
+            highest = Math.max(highest, depth.height);
             if (isOp(peek(), ",")) {
               next();
               continue;
@@ -127,6 +157,7 @@ export function parseExpr(src: string): Expr {
           }
         }
         if (!isOp(next(), ")")) throw invalid(`missing ')' in the call ${t.s}()`);
+        depth.over(highest);
         return { t: "call", fn: t.s, args };
       }
       if (t.s === "TRUE") return { t: "bool", v: true };
@@ -138,14 +169,19 @@ export function parseExpr(src: string): Expr {
     if (isOp(t, "(")) {
       const arg = expr(0);
       if (!isOp(next(), ")")) throw invalid("missing ')'");
+      depth.over(depth.height);
       return { t: "paren", arg };
     }
-    if (isOp(t, "-") || isOp(t, "+")) return { t: "un", op: t.s as "-", arg: expr(13) };
-    if (isOp(t, "!")) return { t: "un", op: "!", arg: expr(7) };
+    if (isOp(t, "-") || isOp(t, "+") || isOp(t, "!")) {
+      const arg = expr(t.s === "!" ? 7 : 13);
+      depth.over(depth.height);
+      return { t: "un", op: t.s as "-", arg };
+    }
     throw invalid(t.k === "end" ? "unexpected end of input" : `unexpected '${t.s}'`);
   }
   function expr(min: number): Expr {
-    let l = primary();
+    depth.enter();
+    let l = primary(), height = depth.height;
     for (;;) {
       const t = peek();
       if (t.k !== "op") break;
@@ -154,7 +190,10 @@ export function parseExpr(src: string): Expr {
       next();
       const r = expr(t.s === "^" ? bp - 1 : bp);
       l = { t: "bin", op: t.s, l, r };
+      height = depth.link(height);
     }
+    depth.leave();
+    depth.height = height;
     return l;
   }
   const e = expr(0);

@@ -1,6 +1,7 @@
 // Sample-size and power calculations: epiR parallel designs, exact McNemar power, Freedman/Schoenfeld and Simon designs.
 // Written for rStats.js from the published formulae and public package documentation (no R or GPL package source ported).
 
+import { TIE_SLACK } from "./core/exactTies.js";
 import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
@@ -516,13 +517,13 @@ export function powerPaired2x2(pb: number, pc: number, npairs: number, options: 
     for (let x = 0; x <= m; x++) { lower += nul[x]!; lowerTail[x] = lower; }
     for (let x = m; x >= 0; x--) { upper += nul[x]!; upperTail[x] = upper; }
     // the two-sided p-values of "minlike" (the outcomes no more likely than x) and "blaker" (the outcomes whose smaller
-    // tail is no larger than x's), with exactci's relative tolerance 1 + 1e-7 for ties
+    // tail is no larger than x's), with a relative slack of 1e-11 for ties (exactci: 1e-7)
     const twoSided = useBoth && tsmethod !== "central"
       ? (() => {
           const score = tsmethod === "minlike" ? nul : nul.map((_, y) => Math.min(lowerTail[y]!, upperTail[y]!));
           return score.map((sx) => {
             let pv = 0;
-            for (let y = 0; y <= m; y++) if (score[y]! <= sx * (1 + 1e-7)) pv += nul[y]!;
+            for (let y = 0; y <= m; y++) if (score[y]! <= sx * (1 + TIE_SLACK)) pv += nul[y]!;
             return Math.min(1, pv);
           });
         })()

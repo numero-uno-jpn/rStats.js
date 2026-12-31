@@ -8,6 +8,7 @@
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
 // generated: na-normalize.mjs (import)
+import { DRAWN, rowsDrawn, rowsKept } from "../internal/deletions.js";
 import { cellNumber, matrixRows } from "../internal/missing.js";
 import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
@@ -486,6 +487,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
     const tol = inp.qrTol ?? Math.min(1e-7, epsilon / 1000);
     const guard = deviationGuard(fam, y, w);
     let rankPrevious: number | undefined;
+    let rankFirst: number | undefined;
     let lowest = Infinity;
 
     for (iter = 1; iter <= maxit; iter++) {
@@ -518,6 +520,10 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         xw.push(x[i]!.map((v) => v * s));
       }
       q = qr(xw, { tol });
+      // (positive weights do not raise the rank of the rows: where they become small, on separated data, the rounding of a
+      // column that is a combination of the others can pass for a direction of its own, with coefficients of 1e10)
+      rankFirst ??= q.rank;
+      if (q.rank > rankFirst) q = withoutCombinations(q, rows.map((i) => x[i]!), tol);
       const size = maxOf(rows.map((i) => sqrtW[i]! * Math.max(1, Math.abs(eta[i]!))));
       const byScore = previous !== undefined && UNITLESS_ETA.has(fam.name) && pearson.some((r) => Math.abs(r) > HUGE_PEARSON * size);
       const b = byScore ? scoreStep(q, xw, pearson, previous!) : qrCoef(q, zw);
@@ -557,12 +563,17 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         warnings.add("step size truncated: out of bounds");
         let halvings = 0;
         while (!allOk(eta, mu)) {
-          if (halvings >= maxit) throw new Error("inner loop 2; cannot correct step size");
+          if (halvings >= maxit && !inp.untilCoefficients) throw new Error("inner loop 2; cannot correct step size");
+          // (a row whose fitted mean is on its way to 0, the edge of what the link allows: halving ends at the double beside
+          // the previous coefficient, still outside. The previous iterate itself is inside, and the fit ends there: glmNb,
+          // 1.52.1, glmNb#2400002911)
+          const back = halvings >= maxit;
           halvings++;
           halved = true;
-          coef = coef.map((v, j) => (v + previous![j]!) / 2);
+          coef = back ? previous.slice() : coef.map((v, j) => (v + previous![j]!) / 2);
           eta = linearPredictor(x, coef, offset);
           mu = eta.map((e) => fam.linkinv(e));
+          if (back) break;
         }
         boundary = true;
         dev = totalDeviance(fam, y, mu, w);
@@ -665,6 +676,27 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       workingResiduals: y.map((v, i) => reportedWorkingResidual(fam, v, mu[i]!, eta[i]!, me[i]!)),
     };
   });
+}
+
+/** The rounding of a row of a combination of columns, relative to its terms, that still counts as 0 */
+const ROUNDING_OF_ROW = 1e-12;
+
+/**
+ * The decomposition `q` of the weighted rows with the rank of the rows `x` themselves, where that is lower, the same columns
+ * lead and each other column is a combination of them in every row (the reflections of those columns are left out). By the rank alone, a
+ * column whose own part is small beside a row of huge values would be lost, which the weights bring out
+ */
+function withoutCombinations(q: QR, x: readonly number[][], tol: number): QR {
+  const design = qr(x.map((r) => r.slice()), { tol }), k = design.rank, lead = design.pivot.slice(0, k);
+  if (k >= q.rank || lead.some((j, i) => j !== q.pivot[i])) return q;
+  const combined = q.pivot.slice(k, q.rank).every((j) => {
+    const c = qrCoef(design, x.map((r) => r[j]!));
+    return x.every((r) => {
+      const terms = [r[j]!, ...lead.map((l) => -c[l]! * r[l]!)];
+      return Math.abs(terms.reduce((a, b) => a + b, 0)) <= ROUNDING_OF_ROW * terms.reduce((a, b) => a + Math.abs(b), 0);
+    });
+  });
+  return combined ? { ...q, rank: k } : q;
 }
 
 /** The halvings of a step whose deviance is not finite: from the largest double to 1 */
@@ -775,11 +807,10 @@ export function refit(
     untilCoefficients: control.untilCoefficients,
     qrTol: control.qrTol,
   };
-  const own = new Warnings();
+  let own = new Warnings();
   let fit: IrlsFit;
   try {
     fit = irls(input, own);
-    own.list.forEach((m) => warnings.add(m));
   } catch (e) {
     const from = start === undefined && e instanceof Error && /no valid set of coefficients/.test(e.message)
       ? constantStart(input) : undefined;
@@ -795,10 +826,47 @@ export function refit(
     // sqrt: 78 % of those at the edge), and the answer would depend on the order of the rows (1.49.2, review 7)
     // (a fit whose full steps only ran out of `maxit` is returned with the warning of any other such fit)
     if (fit.halved) throw e;
-    again.list.forEach((m) => warnings.add(m));
+    own = again;
   }
+  // (with fewer iterations than R's default the one search is what was asked for)
+  if (start === undefined && control.etastart === undefined && input.maxit >= 25 && fam.name === "cauchit" && /binomial$/.test(fam.family)) {
+    const higher = higherMaximum(input, fit);
+    if (higher !== undefined) ({ fit, warnings: own } = higher);
+  }
+  own.list.forEach((m) => warnings.add(m));
   finalWarnings(fit, fam, warnings, cols.length === 0);
   return { fit, fam, y: prep.y, w: prep.weights, size: prep.size, offset };
+}
+
+/**
+ * The likelihood of the cauchit link can have several maxima, and with a far observation in a covariate the iterations can
+ * end at a lower one: the best of those from the fits to half of the rows ({@link rowsKept}), and in a small table from
+ * the fits to samples of them ({@link rowsDrawn}), where it is above `first`
+ */
+function higherMaximum(input: IrlsInput, first: IrlsFit): { fit: IrlsFit; warnings: Warnings } | undefined {
+  const { x, y, w, offset } = input, used = x.map((_, i) => i).filter((i) => w[i]! > 0);
+  let best: { fit: IrlsFit; warnings: Warnings } | undefined;
+  const halves = rowsKept(used.map((i) => x[i]!)).map((rows) => {
+    const times = used.map(() => 0);
+    for (const r of rows) times[r] = 1;
+    return times;
+  });
+  const drawn = used.length > DRAWN.rows || !(used.length > first.rank) ? []
+    : rowsDrawn(used.map((i) => [...x[i]!, offset[i]!, y[i]!, w[i]!]), DRAWN.samples);
+  for (const times of [...halves, ...drawn]) {
+    const part = w.map(() => 0);
+    used.forEach((i, r) => { part[i] = w[i]! * times[r]!; });
+    try {
+      const half = irls({ ...input, w: part }, new Warnings());
+      const start = half.coefficients.map((v) => (Number.isNaN(v) ? 0 : v)), warnings = new Warnings(), fit = irls({ ...input, start, etastart: undefined }, warnings);
+      const least = best?.fit.deviance ?? first.deviance;
+      // (a first fit that ran off can have lost a column of the model, which is no reason to keep it)
+      if (fit.converged && (fit.rank === first.rank || (!first.converged && fit.rank > first.rank)) && fit.deviance < least - 1e-6 * Math.max(1, Math.abs(least))) best = { fit, warnings };
+    } catch {
+      // (no fit from there)
+    }
+  }
+  return best;
 }
 
 /**

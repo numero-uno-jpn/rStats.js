@@ -157,6 +157,163 @@
       ]
     },
     {
+      "id": "D1759",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A weighted `coxph` with one far value of the covariate**: with x1 between 35 and 38 and one value of 3680 on 30 rows, survival stops (\"infinite argument in coxph.wtest\"). With x1 near 1e12 and one value of 1e16, the only row of its group, both coefficients are NA. rStats.js gives the maximum of the partial likelihood written out in both (log-likelihoods -92.12855 and -78.45019), in the second with the warning that a coefficient may be infinite.",
+        "ja": "- **遠く離れた値が 1 つある共変量の、重み付きの `coxph`**: 30 行で x1 が 35〜38 の中に 3680 が 1 つあると、survival は \"infinite argument in coxph.wtest\" で止まります。x1 が 1e12 前後で、群に 1 行だけの行が 1e16 の例では、係数が両方とも NA になります。rStats.js はどちらも、式どおりに書いた部分尤度の最大 (対数尤度 -92.12855 と -78.45019) を返します。2 つ目では、係数が無限大かもしれないと警告します。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-cox-outlier.R",
+        "experiments/r-faults-1521/given-cox-outlier.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:interface",
+        "topic:large",
+        "topic:output",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1768",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **An unweighted `coxph` with one covariate value far from the others**: with 10242 among 33 values of 1 to 25, survival runs out of iterations at a log-likelihood of −48.20697, with a warning; with `eps = 1e-14` and more iterations it reports −47.90151 at a coefficient whose log-likelihood, by the formula, is −48.16834. The maximum is −47.93798, which rStats.js returns.",
+        "ja": "- **遠く離れた値が 1 つある共変量の、重みのない `coxph`**: 1〜25 の 33 個の値の中に 10242 が 1 つあると、survival は対数尤度 -48.20697 のところで反復を使い切り、警告を出して止まります。`eps = 1e-14` で反復を増やすと -47.90151 と報告しますが、その係数の対数尤度は、式どおりに計算すると -48.16834 です。最大は -47.93798 で、rStats.js はこれを返します。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "the reported log-likelihood (-47.90151) is above the maximum of the partial likelihood (-47.93798) and differs from the formula at R's own coefficient (-48.16834); R-bug-report 2026-12-31 (#264): extreme data only, and R warns that the fit did not converge"
+      },
+      "reports": [
+        "R149"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/coxph-outlier.R",
+        "experiments/r-faults-1521/coxph-outlier.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:convergence",
+        "topic:output",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1761",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Robust standard errors of `coxph` beside a far value of the covariate**: 26 rows, weights 0.003 to 22, x1 mostly below 65 and one 149. survival gives 0.3923 for x1; with x1 divided by its standard deviation the same fit gives 0.1230 in the first units. The score residuals summed with 60 digits give 0.0802584586, the value of rStats.js in both. Coefficients, model-based standard errors and likelihood agree, and there is no warning.",
+        "ja": "- **遠く離れた値のある共変量での `coxph` の頑健標準誤差**: 26 行で、重みは 0.003〜22、x1 はほとんどが 65 以下で 1 つだけ 149 の例です。survival は x1 に 0.3923 を返し、x1 を標準偏差で割った同じ当てはめでは、元の単位で 0.1230 になります。スコア残差を 60 桁で足すと 0.0802584586 で、rStats.js の値と一致します。係数・モデルによる標準誤差・尤度は一致し、警告はありません。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug, with extreme data only"
+      },
+      "reports": [
+        "R146"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/given-cox-robust.txt",
+        "experiments/r-faults-1521/given-cox-robust.R",
+        "experiments/r-faults-1521/given-cox-robust-exact.py",
+        "experiments/r-faults-1521/given-cox-robust-exact.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:output",
+        "topic:scale",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1641",
       "kind": "item",
       "section": {
@@ -1181,8 +1338,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, already reported (runehaubo/ordinal #76, open; #77, not merged)"
       },
       "reports": [],
       "evidence": [
@@ -1249,6 +1406,1124 @@
         "topic:degenerate",
         "topic:interface",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1720",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **clmm with the cauchit link and the Laplace approximation** (`clmm`, 1.52.1): the log-density of the cauchit link is not concave, the information at a conditional mode can come near 0, and the approximation then has a peak that the likelihood does not have. R's clmm can end on it, with a log-likelihood several units too high. Where the search ends there, `clmm` fits with the expected information in place of the observed one (Hartmann and Vanhatalo 2019) and warns. `nAGQ` above 1 avoids the approximation, in both.",
+        "ja": "- **cauchit リンクと Laplace 近似での clmm** (`clmm`、1.52.1): cauchit リンクの対数密度は凹でないため、条件付きモードでの情報量が 0 に近づくことがあり、そのとき近似には、尤度にはない偽の山ができます。R の clmm はそこで終わることがあり、対数尤度が数単位高く出ます。探索がそこで終わった場合、`clmm` は観測情報量の代わりに期待情報量を使って当てはめ (Hartmann・Vanhatalo 2019)、警告します。`nAGQ` を 1 より大きくすれば、どちらでもこの近似を避けられます。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz-data-again/log.ja.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-29"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:base-r",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1721",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The highest maximum of the cauchit link** (`clm`, `polr`, `clmm`, binomial `glm`, 1.52.1): the likelihood of the cauchit link can have several maxima, one for each way of giving up the rows that do not fit. R's `clm`, `polr` and `glm` search from one start, and with a far observation in a covariate they can end on a lower maximum (60 rows, one of them at x = 300: a log-likelihood of -62.41 for -50.11 with `clm`, a deviance of 82.14 for 78.76 in another such set with `glm`). rStats.js also searches from the fits without the half of the rows that is lowest, highest or farthest out in each principal component of the covariates (in the way of Peña and Yohai 1999), for `glm`, `clm` and `polr` with at most 100 rows also from fits to 40 samples of them (Wood 2001), and keeps the highest. With `start` (or an iteration limit) only the one search is made, as in R.",
+        "ja": "- **cauchit リンクの最も高い山** (`clm`・`polr`・`clmm`・二項の `glm`、1.52.1): cauchit リンクの尤度には、当てはまらない行をどう見限るかに応じて、複数の山ができることがあります。R の `clm`・`polr`・`glm` は 1 つの開始点から探すため、共変量に遠く離れた観測値があると、低い山で終わることがあります (60 行のうち 1 行が x = 300 の例で、`clm` の対数尤度は -50.11 に対して -62.41。同じような別の例で、`glm` の逸脱度は 78.76 に対して 82.14)。rStats.js は、共変量の主成分ごとに、最も小さい側、大きい側、または中心から遠い側の半数の行を除いた当てはめからも探し (Peña・Yohai 1999 にならう)、`glm`・`clm`・`polr` で 100 行以下なら、行を復元抽出した 40 組への当てはめからも探して (Wood 2001)、最も高い山を採ります。`start` (または反復回数の上限) を指定したときは、R と同じく 1 回だけ探します。"
+      },
+      "functions": [
+        "clm",
+        "clmm",
+        "glm",
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz-data-again/log.ja.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-29"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:mixed-models",
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1743",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A mean that is not estimable, with a covariate in large units** (`emmeans`): a group with a single row in `y ~ x1 * g + h` has no mean at another x1. emmeans gives 0.914 (SE 0.238) for it with x1 near 2e10 and \"nonEst\" with x1 divided by 1e10; the standard errors of the other means differ too (0.0800 and 0.0652). rStats.js gives NaN and 0.0652 in both units.",
+        "ja": "- **大きな単位の共変量があるときの、推定できない平均** (`emmeans`): `y ~ x1 * g + h` で 1 行しかない群の平均は、別の x1 では推定できません。x1 が 2e10 前後だと、emmeans は 0.914 (標準誤差 0.238) を返し、x1 を 1e10 で割ると \"nonEst\" とします。ほかの平均の標準誤差も変わります (0.0800 と 0.0652)。rStats.js はどちらの単位でも NaN と 0.0652 です。"
+      },
+      "functions": [
+        "emmeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1755",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A mean that is not estimable, with a covariate in small units** (`emmeans`): the same as with large units above. With x1 near 4e-8 and a group of one row in `y ~ x1 * g + h`, emmeans gives 0.525 (SE 3.15) for that group and SEs of 3.11 and 3.10 for the others, without a message. With x1 divided by its standard deviation it gives \"nonEst\", 0.0448 and 0.137, as rStats.js does in both units.",
+        "ja": "- **小さな単位の共変量があるときの、推定できない平均** (`emmeans`): 上の大きな単位の場合と同じ現象です。x1 が 4e-8 前後で、`y ~ x1 * g + h` に 1 行しかない群があると、emmeans はその群に 0.525 (標準誤差 3.15) を、ほかの群に標準誤差 3.11 と 3.10 を、メッセージなしで返します。x1 を標準偏差で割ると \"nonEst\"、0.0448、0.137 になり、rStats.js はどちらの単位でもこの結果です。"
+      },
+      "functions": [
+        "emmeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-emm-tiny.R",
+        "experiments/r-faults-1521/given-emm-tiny.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:output",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1741",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`multinom` with a covariate in small units**: with x near 1e-4, nnet's `multinom` stops at the deviance 77.949 with the slopes -103 and 63 and the standard errors 3.7e-5 and 4.0e-5. With x divided by 1e-4 it reaches 77.002, with the slopes -17563 and -2159 and the standard errors 24722 and 26880 in the first units: rStats.js's values in both units.",
+        "ja": "- **小さな単位の共変量をもつ `multinom`**: x が 1e-4 前後のとき、nnet の `multinom` は逸脱度 77.949 で止まり、傾きは -103 と 63、標準誤差は 3.7e-5 と 4.0e-5 です。x を 1e-4 で割ると 77.002 に着き、元の単位での傾きは -17563 と -2159、標準誤差は 24722 と 26880 です。rStats.js はどちらの単位でもこの値です。"
+      },
+      "functions": [
+        "multinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-31 (#264): a known limit: the help page asks for covariates scaled to about [0, 1]"
+      },
+      "reports": [
+        "R137"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:nnet",
+        "topic:convergence",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1740",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The standard errors of `glmer` with a covariate in large units**: with x near 1e12 lme4 gives 0.342 and 1.99e-6 for the intercept and the slope, and 2.745 and 2.18e-12 (rStats.js's in both units) with x divided by 1e12. The estimates agree; lme4 warns of the scales.",
+        "ja": "- **大きな単位の共変量をもつ `glmer` の標準誤差**: x が 1e12 前後のとき、lme4 の標準誤差は切片が 0.342、傾きが 1.99e-6 です。x を 1e12 で割ると 2.745 と 2.18e-12 になり、rStats.js はどちらの単位でもこの値です。推定値は一致し、lme4 は尺度について警告します。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1753",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A `glmer` that stops overwrites the offset in the caller's data**: where lme4 2.0-6's `glmer(..., offset = o)` ends with an error of its penalised IRLS, the column `o` of the data frame it was given holds other numbers afterwards (0.18 became 671.13), without a message. Later fits on that data frame use them: a model that converges on a copy made before stops. A fit that succeeds, and `offset(o)` in the formula, leave the data as they were. rStats.js does not change its input.",
+        "ja": "- **止まった `glmer` が、渡したデータのオフセットを書き換える**: lme4 2.0-6 の `glmer(..., offset = o)` が罰則つき IRLS のエラーで終わると、渡したデータフレームの列 `o` が、何の知らせもなく別の数になります (0.18 が 671.13 になった例)。その後の当てはめはこの値を使うので、前もって取った写しでは収束するモデルも止まります。成功した当てはめと、式の中の `offset(o)` では、データは変わりません。rStats.js は入力を変えません。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [
+        "offset"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): does not occur in the current lme4 on CRAN, 2.1.0"
+      },
+      "reports": [
+        "R139"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/given-glmer-offset.R",
+        "experiments/r-faults-1521/given-glmer-offset.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:interface",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1752",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A Poisson `glmer` with an offset and a covariate in the millions**: on 24 rows with x from 3.3e6 to 1.2e7 lme4 stops (\"PIRLS step-halvings failed to reduce deviance\"). With x less 7e6 and divided by 1e6 it gives the log-likelihood -47.84395; rStats.js gives -47.84385 in the original units, the maximum of the Laplace approximation written out. The same happens with x near 100120 (\"Downdated VtV is not positive definite\").",
+        "ja": "- **オフセットと、数百万の大きさの共変量をもつポアソンの `glmer`**: x が 3.3e6 から 1.2e7 の 24 行の例で、lme4 は \"PIRLS step-halvings failed to reduce deviance\" で止まります。x から 7e6 を引いて 1e6 で割ると、対数尤度は -47.84395 です。rStats.js は元の単位のまま -47.84385 で、式どおりに書いた Laplace 近似の最大と一致します。x が 100120 前後の例でも止まります (\"Downdated VtV is not positive definite\")。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-glmer-polr.R",
+        "experiments/r-faults-1521/given-glmer-polr.txt",
+        "experiments/r-faults-1521/given-glmer-far.R",
+        "experiments/r-faults-1521/given-glmer-far.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1739",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Cross-validated `lda` of a row far from the others**: MASS's `lda(CV = TRUE)` gives NaN for the posterior probabilities of a row at x1 = 370 among values near 36. The fit without that row predicts 1.2e-23, 9e-234 and 1, as rStats.js's cross-validation.",
+        "ja": "- **遠く離れた行の、交差検証つきの `lda`**: x1 がほぼ 36 のデータの中に 370 の行があると、MASS の `lda(CV = TRUE)` は、その行の事後確率を NaN とします。その行を除いた当てはめで予測すると 1.2e-23、9e-234、1 で、rStats.js の交差検証も同様です。"
+      },
+      "functions": [
+        "lda"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R",
+        "experiments/r-faults-1521/given-lda-cv-far.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:MASS"
+      ]
+    },
+    {
+      "id": "D1738",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The summary of `polr` with a covariate in large units**: with x near 1e10 the Hessian of MASS's `polr` holds NA and its `summary` stops (\"infinite or missing values in 'x'\"); with x divided by 1e10 it gives the table. rStats.js gives it in both units.",
+        "ja": "- **大きな単位の共変量をもつ `polr` の要約**: x が 1e10 前後だと、MASS の `polr` のヘッセ行列に NA が入り、`summary` が止まります (\"infinite or missing values in 'x'\")。x を 1e10 で割れば表が出ます。rStats.js は、どちらの単位でも表を返します。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:missing",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1754",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The standard errors of `polr` with a covariate that has a far value**: with one x at 4250 among values mostly below 100, MASS's `polr` gives 0.000946 for the coefficient, and 0.00189 with x divided by 100, at the same deviance. The Hessian of the likelihood written out gives 0.00189, as rStats.js does in both units.",
+        "ja": "- **遠く離れた値のある共変量をもつ `polr` の標準誤差**: ほとんどが 100 未満の x の中に 4250 が 1 つある例で、MASS の `polr` の係数の標準誤差は 0.000946 です。x を 100 で割ると、同じ逸脱度で 0.00189 になります。式どおりに書いた尤度のヘッセ行列からも 0.00189 で、rStats.js はどちらの単位でもこの値です。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-glmer-polr.R",
+        "experiments/r-faults-1521/given-glmer-polr.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1756",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`polr` with one far value of the covariate**: with 50 rows, x1 near 1000024 and one value at 1010024.7, MASS's `polr` stops (\"initial value in 'vmmin' is not finite\"), also with x1 standardized and without the offset. rStats.js gives the deviance 109.73666 and the coefficient -7.65266e-5 (SE 1.56569e-4), the maximum of the likelihood written out.",
+        "ja": "- **遠く離れた値が 1 つある共変量の `polr`**: 50 行で、x1 が 1000024 前後、1 つだけ 1010024.7 の例では、MASS の `polr` は \"initial value in 'vmmin' is not finite\" で止まります。x1 を標準化しても、オフセットを除いても同じです。rStats.js は逸脱度 109.73666、係数 -7.65266e-5 (標準誤差 1.56569e-4) を返し、これは式どおりに書いた尤度の最大と一致します。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-polr-start.R",
+        "experiments/r-faults-1521/given-polr-start.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "D1287 と同じ現象 (開始値) の、外れ値による別の例",
+      "tags": [
+        "area:regression",
+        "pkg:MASS"
+      ]
+    },
+    {
+      "id": "D1763",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`summary` of `rlm` with a covariate of large units**: with x2 near 1e14, MASS stops with \"system is computationally singular\". With x2 divided by 1e14 it gives the estimates and standard errors that rStats.js gives in both units.",
+        "ja": "- **単位の大きい共変量での `rlm` の `summary`**: x2 が 1e14 前後のとき、MASS は \"system is computationally singular\" で止まります。x2 を 1e14 で割ると、rStats.js がどちらの単位でも返す推定値と標準誤差になります。"
+      },
+      "functions": [
+        "rlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-rlm-units.txt",
+        "experiments/r-faults-1521/given-rlm-units.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:degenerate",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1762",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The estimates of `polr` beside a far value of the covariate**: 296 rows, x1 near 26 and one 225.6. The probability of that row is a difference of two values next to 1 in MASS, which loses its digits; polr then ends away from the maximum, at places that depend on the units (coefficient of x1 -0.1669, log-likelihood shown -452.826; standardized -451.847, where the exact one is -453.032). With 50 digits the gradient is 0 at the estimates of rStats.js (-0.16976, log-likelihood -452.85309).",
+        "ja": "- **遠く離れた値のある共変量での `polr` の推定値**: 296 行で、x1 は 26 前後、1 つだけ 225.6 の例です。MASS はその行の確率を 1 に近い 2 つの値の差で求めるので桁を失い、最大から離れた、単位で変わる所で終わります (x1 の係数 -0.1669、表示の対数尤度 -452.826。標準化すると表示は -451.847 で、正確な値は -453.032)。50 桁の計算では、rStats.js の推定値 (-0.16976、対数尤度 -452.85309) で傾きが 0 です。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/polr-far-tail.txt",
+        "experiments/r-faults-1521/polr-far-tail.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:cancellation",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1750",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`polr` with a covariate in small units**: on 56 rows with x near 1e-4 and an offset, MASS's `polr` stops at the deviance 125.066 with the coefficient -12344 (convergence code 0, no message). With x less its mean and divided by its standard deviation it reaches 124.239, with 2274, the values of rStats.js in the original units.",
+        "ja": "- **小さな単位の共変量をもつ `polr`**: x が 1e-4 前後でオフセットのある 56 行の例で、MASS の `polr` は逸脱度 125.066、係数 -12344 で止まります (収束の符号は 0 で、メッセージもありません)。x から平均を引いて標準偏差で割ると、逸脱度 124.239、係数 2274 に届きます。これは、元の単位のままの rStats.js の値と同じです。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-polr.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:convergence",
+        "topic:output",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1737",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A Poisson `glm` with a small `epsilon`, a group of zeros and a column that depends on the others**: `y ~ x1 * g` with one row in a group and another group all 0 has the least deviance 15.1997, that of the third group alone. With `epsilon = 1e-10` R counts one coefficient more (rank 6 for 5) and gives 14.9959, below what the model can reach, with the warning that it did not converge; with 1e-8 it gives 15.1997, as rStats.js does with both.",
+        "ja": "- **小さい `epsilon`、すべて 0 の群、ほかの列で決まる列がそろったポアソンの `glm`**: `y ~ x1 * g` で、ある群が 1 行だけ、別の群がすべて 0 のとき、最小の逸脱度は残る 1 群だけで決まる 15.1997 です。`epsilon = 1e-10` の R は係数を 1 つ多く数え (階数が 5 ではなく 6)、モデルでは届かない 14.9959 を返します (収束しなかったという警告つき)。1e-8 では 15.1997 で、rStats.js はどちらでもこの値です。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1736",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`aov` with `Error()` and missing values**: R stops with \"'qr' and 'y' must have the same number of rows\" on 54 rows, 2 without y and 3 without the covariate. Where the covariate and the variable in `Error()` are missing in equally many, different rows it does not stop, and gives another table without a warning (F 6.873 for 11.931 on `npk`). With these rows removed beforehand it gives rStats.js's table (F 4.892 for the covariate within subjects).",
+        "ja": "- **欠損値のある `Error()` つきの `aov`**: 54 行のうち 2 行で y、3 行で共変量が欠けたデータで、R は \"'qr' and 'y' must have the same number of rows\" で止まります。共変量と `Error()` の中の変数が、別々の行で同じ数だけ欠けているときは、止まらずに、違う表を警告なしに返します (`npk` の例で F が 11.931 のところ 6.873)。その行を先に除くと、rStats.js と同じ表 (対象者内の共変量の F は 4.892) になります。"
+      },
+      "functions": [
+        "aov"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R's own result with the rows removed beforehand; R-bug-report 2026-12-31 (#264): a bug; the same on R 4.6.2 and R-devel r91079 (#265)"
+      },
+      "reports": [
+        "R134"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R",
+        "experiments/r-bug-report/issue265.R",
+        "experiments/r-bug-report/issue265.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1734",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`loess` with a neighbourhood of no width**: where many rows have one x, a small span holds only that x. R warns \"zero-width neighborhood. make span bigger\" and returns 0 as the fitted value of these rows (residual scale 292.6); rStats.js returns their mean (272.6).",
+        "ja": "- **幅が 0 の近傍をもつ `loess`**: 同じ x の行が多いと、小さい span の近傍にはその x しか入りません。R は \"zero-width neighborhood. make span bigger\" と警告し、その行の当てはめ値を 0 とします (残差の尺度 292.6)。rStats.js は、その行の平均 (272.6) を返します。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing"
+      ]
+    },
+    {
+      "id": "D1729",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Gamma curves of `smoothRoc` with values far from 0**: MASS's `fitdistr`, which pROC's `smooth(method = \"fitdistr\")` uses, stops before the maximum. For one class it gives the shape 97066 (log-likelihood -77.4242) where the score equation gives 104469 (-77.4057). rStats.js takes the maximum.",
+        "ja": "- **0 から遠い値での `smoothRoc` のガンマ分布の曲線**: pROC の `smooth(method = \"fitdistr\")` が使う MASS の `fitdistr` は、最大に着く前に止まります。ある群では形状が 97066 (対数尤度 -77.4242) ですが、尤度方程式の解は 104469 (-77.4057) です。rStats.js は最大の点を使います。"
+      },
+      "functions": [
+        "smoothRoc"
+      ],
+      "rFunctions": [
+        "smooth"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:smoothing",
+        "pkg:MASS",
+        "pkg:base-r",
+        "pkg:pROC"
+      ]
+    },
+    {
+      "id": "D1728",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The standard errors of `clmm` depend on the units of a covariate**: with a far observation ordinal's `clmm` gives 0.00283 for a coefficient, and 0.00397 (rStats.js's, and that of numerical integration) with the covariate divided by its standard deviation. In another set of 112 rows every standard error is NaN, and all are there once the covariates are standardised.",
+        "ja": "- **`clmm` の標準誤差が共変量の単位で変わる**: 遠く離れた観測値があるデータで、ordinal の `clmm` の標準誤差は 0.00283 ですが、共変量を標準偏差で割ると 0.00397 (rStats.js の値で、数値積分とも一致) になります。112 行の別のデータでは標準誤差がすべて NaN になり、共変量を標準化するとすべて求まります。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:ordinal",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1748",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`clm` with a covariate in small units**: on 6 to 40 rows with x near 1e-5 or 1e-9 ordinal finds the estimates but warns \"Hessian is numerically singular\", and every standard error and Wald limit is NaN; with x divided by its standard deviation they are there, at the same likelihood. rStats.js gives them in both units.",
+        "ja": "- **小さな単位の共変量をもつ `clm`**: x が 1e-5 や 1e-9 前後の 6〜40 行ほどのデータで、ordinal は推定値を求めますが、\"Hessian is numerically singular\" と警告し、標準誤差と Wald 型の区間はすべて NaN になります。x を標準偏差で割ると、同じ尤度ですべて求まります。rStats.js は、どちらの単位でも値を返します。"
+      },
+      "functions": [
+        "clm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-units.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:ordinal",
+        "topic:degenerate",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1727",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The log-likelihood of `clmm` with the Laplace approximation**: it can differ from the approximation at `clmm`'s own estimates. On 37 rows ordinal reports -39.4254, and the Laplace formula at its estimates gives -39.4286 (as rStats.js), so that a comparison of the two reported values can seem to favour R.",
+        "ja": "- **Laplace 近似による `clmm` の対数尤度**: `clmm` 自身の推定値での近似の値と違うことがあります。37 行のデータで ordinal は -39.4254 と報告しますが、その推定値で Laplace 近似を式どおり計算すると -39.4286 (rStats.js も同じ) です。報告された値どうしを比べると、R のほうが高く見えることがあります。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:ordinal"
+      ]
+    },
+    {
+      "id": "D1726",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The log-likelihood of `clm` with the cauchit link**: on 60 rows, one of them far out, ordinal's `clm` reports -50.1192 where the likelihood written out at its own estimates is -50.1150 (rStats.js's value); at another maximum it reports -62.4055 for -62.4051.",
+        "ja": "- **cauchit リンクの `clm` の対数尤度**: 1 行だけ遠く離れた 60 行のデータで、ordinal の `clm` は -50.1192 と報告しますが、その推定値で尤度を式どおり計算すると -50.1150 (rStats.js の値) です。別の山では、-62.4051 のところを -62.4055 と報告します。"
+      },
+      "functions": [
+        "clm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug, minor"
+      },
+      "reports": [
+        "R136"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:ordinal"
       ]
     },
     {

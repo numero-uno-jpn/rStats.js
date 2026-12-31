@@ -2096,6 +2096,7 @@
       "test/fix1492-review-format.test.ts",
       "test/fix1492-review-plot.test.ts",
       "test/fix1492-review3-meta.test.ts",
+      "test/fix1493-triage.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",
       "test/formatB2146-stage3.test.ts",
@@ -2111,11 +2112,13 @@
       "test/metaAnalysis.test.ts",
       "test/metaEdge120.test.ts",
       "test/metafor135.test.ts",
+      "test/night1227.test.ts",
       "test/numerics15.test.ts",
       "test/options134.test.ts",
       "test/plot.test.ts",
       "test/plotEdge121.test.ts",
       "test/resultWarnings134b.test.ts",
+      "test/review150.test.ts",
       "test/w148b6.test.ts"
     ],
     "fixtures": [

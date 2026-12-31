@@ -358,6 +358,7 @@
   "verification": {
     "tests": [
       "test/fuzz1351-tests-htestAagree.test.ts",
+      "test/rCode.test.ts",
       "test/tableTests.test.ts",
       "test/tests1443b.test.ts"
     ],

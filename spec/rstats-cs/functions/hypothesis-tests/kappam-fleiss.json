@@ -394,6 +394,7 @@
       "test/degenerate134c-htest2.test.ts",
       "test/fuzz1351-tests-htestAagree.test.ts",
       "test/numberLevels.test.ts",
+      "test/rCode.test.ts",
       "test/tests1443f.test.ts"
     ],
     "fixtures": [

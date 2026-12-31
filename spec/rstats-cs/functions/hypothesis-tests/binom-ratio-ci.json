@@ -885,6 +885,7 @@
   "verification": {
     "tests": [
       "test/fuzz1351-tests-htestAprop.test.ts",
+      "test/rCode.test.ts",
       "test/twoByTwo.test.ts"
     ],
     "fixtures": [

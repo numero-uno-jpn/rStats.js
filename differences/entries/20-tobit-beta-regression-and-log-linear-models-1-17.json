@@ -268,6 +268,60 @@
       ]
     },
     {
+      "id": "D1758",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`survreg` with `strata()` for the scale can end far from the maximum, without a warning**: on 35 ordinary rows (times 1 to 56, one covariate, two strata, Weibull) survival gives the log-likelihood -1584.5, a scale of 2.8e-151 in one stratum and standard errors near 1e-107. The maximum of the likelihood written out is -83.477, with the scales 0.292 and 1.152, as in rStats.js; survreg stays there when started from it. At its own estimates the likelihood is 0 (a log of minus infinity). See also D1300.",
+        "ja": "- **`strata()` で尺度を分けた `survreg` が、警告なしに最大から遠い所で終わることがある**: 35 行のふつうのデータ (時間は 1〜56、共変量 1 つ、層 2 つ、Weibull) で、survival は対数尤度 -1584.5、片方の層の尺度 2.8e-151、標準誤差 1e-107 前後を返します。式どおりに書いた尤度の最大は -83.477 (尺度 0.292 と 1.152) で、rStats.js と一致します。この値から始めれば survreg もそこに留まります。survreg の推定値での尤度は 0 (対数は負の無限大) です。D1300 も見てください。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [
+        "strata"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug"
+      },
+      "reports": [
+        "R145"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/given-survreg-strata.R",
+        "experiments/r-faults-1521/given-survreg-strata.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D1301",
       "kind": "item",
       "section": {
@@ -1178,8 +1232,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the outside reader's account of the method (experiments/glmnb142-chatgpt-answer2.md, from MASS 7.3-66 in words and formulas) reproduces R's iterates to 1e-14 (probe 6); the likelihoods at both values computed"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R071",
@@ -1249,11 +1303,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the outside reader (experiments/glmnb142-chatgpt-answer2.md): the fit's prior weights are not taken, probably an oversight; probe 6 and 10 cases of the covering arrays to 1e-14"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R072"
@@ -1318,8 +1372,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "probe 6: R's path follows the outside reader's account of the method to 1e-14 up to 1e12, where the signs are lost in cancellation; the deviance is increasing in theta with no root"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R073"
@@ -1385,11 +1439,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the outside reader (experiments/glmnb142-chatgpt-answer3.md: the deviance takes y log(max(1, y)/mu), no earlier report, unchanged in 7.3-66) and probe 8: the unit deviance at mu = y is 0.693 at y = 0.5, a saturated fit has deviance 2.03"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R075"
@@ -2098,6 +2152,155 @@
       ]
     },
     {
+      "id": "D1725",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The continuity correction where the sum of the differences is exactly 1/2** (`mantelhaenTest`): the corrected statistic is 0. R's `mantelhaen.test` decides by the rounded sum: for the 2 x 2 x 2 table of 1, 2, 9, 24, 6, 11, 8, 17 it gives 0.0871, and 0 for the same table with its columns exchanged.",
+        "ja": "- **差の和がちょうど 1/2 のときの連続修正** (`mantelhaenTest`): 修正した統計量は 0 です。R の `mantelhaen.test` は丸めた和で判断するので、1、2、9、24、6、11、8、17 の 2 x 2 x 2 の表では 0.0871、列を入れ替えただけの同じ表では 0 になります。"
+      },
+      "functions": [
+        "mantelhaenTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1724",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Mood's test where every score is equal** (`moodTest`): with the values 1, 2, 2, 2, 1 and 1 every squared distance from the mean rank is the same, and the statistic is 0 / 0: NaN in rStats.js. R's `mood.test` gives Z = -Inf and p = 0, the rounding of the two zeros.",
+        "ja": "- **すべてのスコアが等しい Mood の検定** (`moodTest`): 値が 1、2、2、2、1、1 のとき、平均順位からの距離の二乗はすべて同じで、統計量は 0 / 0 です。rStats.js は NaN とします。R の `mood.test` は、2 つの 0 の丸めのために Z = -Inf、p = 0 を返します。"
+      },
+      "functions": [
+        "moodTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1723",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Kendall's test with values that differ only by rounding** (`corTest`): rStats.js ranks the values as they are given and counts the ties of the same values (z 1.2945 on 37 computed values, as the formula written out). R's `cor.test(method = \"kendall\")` gives 1.2874: its statistic and the ties in its variance do not go by the same rule. With the values rounded to 12 digits first, where the sums meant to be equal are ties, both give 1.4071.",
+        "ja": "- **丸めだけが違う値のある Kendall の検定** (`corTest`): rStats.js は渡された値のまま順位を付け、同じ値だけを同順位と数えます (計算で作った 37 個の値で z は 1.2945 で、式どおりの計算と一致)。R の `cor.test(method = \"kendall\")` は 1.2874 で、統計量と、その分散に入る同順位の数え方がそろっていません。先に 12 桁に丸めて、等しいはずの値を同順位にすると、どちらも 1.4071 です。"
+      },
+      "functions": [
+        "corTest"
+      ],
+      "rFunctions": [
+        "cor.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "the formula written out on the same values (experiments/r-faults-1521); R-bug-report 2026-12-31 (#264): a bug, minor; the same on R 4.6.2 and R-devel r91079 (#265)"
+      },
+      "reports": [
+        "R130"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:ties"
+      ]
+    },
+    {
       "id": "D1651",
       "kind": "item",
       "section": {
@@ -2128,8 +2331,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R128"

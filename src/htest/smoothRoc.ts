@@ -79,7 +79,10 @@ export interface SmoothRocResult extends DataUsageResult {
   coefficients?: [number, number];
   /** `"density"`: the bandwidth used (before `adjust`). */
   bw?: number;
-  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  /**
+   * Warnings (an empty array when there are none): with `"fitdistr"`, that a fitted density falls on one point of the
+   * curve, as beside an observation far from the others, so that the area means nothing (pROC does not warn).
+   */
   warnings: string[];
 }
 
@@ -214,7 +217,15 @@ export function smoothRoc(curve: RocResult, options: SmoothRocOptions = {}): Smo
       const at = d.findIndex((v) => !Number.isFinite(v));
       if (at >= 0) throw new RangeError(`the ${name} density fitted to the ${who} is infinite at ${grid[at]}, a value of the data: the curve cannot be computed (use another density)`);
     }
-    return reported("smoothRoc", inheritUsage({ ...cumulate(dc, dk, points, direction), method, direction, warnings: [] }, [curve]));
+    // one observation far from the others: the points lie farther apart than a class is wide, and the area can be anything
+    // (0.0009 for 0.24, pROC 0.5). More points do not help, the densities being cut at the smallest and largest value
+    const warnings: string[] = [];
+    if (!discrete[0]) for (const [name, d, who] of [[dcName, dc, "controls"], [dkName, dk, "cases"]] as const) {
+      let sum = 0, most = 0;
+      for (const v of d) { sum += v; most = Math.max(most, v); }
+      if (!(most <= sum / 2) || sum === 0) warnings.push(`the ${name} density fitted to the ${who} falls on one of the ${points} points of the curve or between them (is an observation far from the others?): the curve and its area cannot be relied on`);
+    }
+    return reported("smoothRoc", inheritUsage({ ...cumulate(dc, dk, points, direction), method, direction, warnings }, [curve]));
   }
   const bwIn = naNumber(options.bw) ?? "nrd0";
   let bw: number;

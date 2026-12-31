@@ -13,6 +13,7 @@ import { chol, chol2inv } from "../linalg/chol.js";
 import { eigen } from "../linalg/eigen.js";
 import { qr, qrCoef, qrResid } from "../linalg/qr.js";
 import { maxOf, minOf } from "../internal/extremes.js";
+import { DRAWN, rowsDrawn, rowsKept } from "../internal/deletions.js";
 
 /**
  * The link of a cumulative link model: the inverse of the cumulative distribution of the latent variable (logistic,
@@ -446,6 +447,18 @@ export function eigenRange(H: readonly (readonly number[])[]): { min: number; ma
   return { min: minOf(values), max: maxOf(values) };
 }
 
+/**
+ * The centre and the exponent of the scale of the bulk of a column (between its 10% and 90% points), where its range is
+ * more than 16 times that: beside a value typed 10002 for 2, the middle of the range and its half leave the other values
+ * a constant, and the information on the coefficient next to nothing. Else undefined.
+ */
+export function bulkScale(c: readonly number[]): { centre: number; exp: number } | undefined {
+  const s = c.slice().sort((a, b) => a - b), m = s.length - 1;
+  if (m < 1) return undefined;
+  const lo = s[Math.round(0.1 * m)]!, hi = s[Math.round(0.9 * m)]!, half = hi / 2 - lo / 2;
+  return half > 0 && s[m]! / 2 - s[0]! / 2 > 16 * half ? { centre: lo / 2 + hi / 2, exp: Math.round(Math.log2(half)) } : undefined;
+}
+
 export interface NewtonResult {
   psi: number[];
   evaluation: ClmEvaluation;
@@ -512,6 +525,34 @@ export function newtonFit(
     } else small = 0;
   }
   return { psi, evaluation: ev, niter: [iter, halvings], status };
+}
+
+/**
+ * The highest of the maxima that the search comes to from `start` and from the fits to half of the rows of {@link rowsKept},
+ * for the cauchit link, whose likelihood has several: with a far observation in a covariate the search from the probit fit
+ * (R's) ends at a lower one in about 1 of 10 random data sets. In a small table the starts are also the fits to samples of
+ * the rows ({@link rowsDrawn}), unless `draw` is false (clmm: a higher maximum without its random effects led it lower).
+ */
+export function highestFit(problem: ClmProblem, start: readonly number[], first: NewtonResult, ridge: number, draw = true): NewtonResult {
+  const { N, X, S } = problem, evaluate = (psi: readonly number[]) => clmEvaluate(problem, psi);
+  let best = first;
+  const columns = problem.y.map((_, i) => [...N[i]!, ...X[i]!, ...S[i]!]), once = columns.map(() => 1);
+  const drawn = !draw || columns.length > DRAWN.rows ? []
+    : rowsDrawn(columns.map((r, i) => [...r, problem.offset[i]!, problem.scaleOffset[i]!, problem.y[i]!, problem.weights[i]!]), DRAWN.samples);
+  const parts = [...rowsKept(columns).map((rows) => ({ rows, times: once })),
+    ...drawn.map((times) => ({ rows: times.flatMap((t, i) => (t > 0 ? [i] : [])), times }))];
+  for (const { rows, times } of parts) {
+    const of = <T>(v: readonly T[]): T[] => rows.map((i) => v[i]!), y = of(problem.y), weights = rows.map((i) => problem.weights[i]! * times[i]!);
+    if (new Set(y.filter((_, i) => weights[i]! > 0)).size < problem.J) continue;
+    const half: ClmProblem = { ...problem, y, weights, N: of(N), X: of(X), S: of(S), offset: of(problem.offset), scaleOffset: of(problem.scaleOffset) };
+    try {
+      const { psi } = newtonFit((v) => clmEvaluate(half, v), start, { ridge, maxIter: 30 }), fit = newtonFit(evaluate, psi, { ridge });
+      if (fit.status === 0 && fit.evaluation.value < best.evaluation.value - 1e-9 * Math.max(1, Math.abs(best.evaluation.value))) best = fit;
+    } catch {
+      // (a start without a likelihood)
+    }
+  }
+  return best;
 }
 
 /**

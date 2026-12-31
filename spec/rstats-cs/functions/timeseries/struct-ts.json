@@ -540,7 +540,7 @@
     ]
   },
   "semantics": {
-    "summary": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative (R's default start and optimiser;\nother starts can end at other local optima, as R's).",
+    "summary": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search\nreaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 1e-5\nis looked for and returned.",
     "details": [
       "The default type is \"BSM\" when frequency is above 1 and \"trend\" otherwise; the default frequency is 1.",
       "init and fixed give one value per variance in coefficient order and must have exactly as many entries as there are free or fixed variances; a NaN in fixed marks that variance for estimation, and at least one variance must remain free.",
@@ -1493,6 +1493,7 @@
       "test/fix1492-review3-ts.test.ts",
       "test/fuzz1351-timeseries-arima.test.ts",
       "test/fuzz1351-timeseries-kalman.test.ts",
+      "test/fuzz1521.test.ts",
       "test/guide10.test.ts",
       "test/resultWarnings134.test.ts",
       "test/resultWarnings134b.test.ts",

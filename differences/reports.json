@@ -599,7 +599,7 @@
       "found": "2026-10-24",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -611,7 +611,7 @@
       "D0244"
     ],
     "summary": "With both samples under 50, ties and conf.int = TRUE the exact branch refers to an undefined variable.",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R010).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R010). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found in 0.7.0; no report recorded. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -866,14 +866,14 @@
     "component": "JonckheereTerpstraTest",
     "channel": "github",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-10-26",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -882,8 +882,8 @@
       "D0263"
     ],
     "summary": "The two-sided p-value can exceed 1; the exact p-value is negative (-1.727) for three groups on R 4.6.",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R015).",
-    "fixedIn": null,
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R015). R-bug-report 2026-12-30: the -1.727 comes from dwilcox of R 4.6 (PR#19375), corrected in R-devel and not yet in R 4.6.x; DescTools keeps negative values near -4e-16 by rounding.",
+    "fixedIn": "R-devel (PR#19375)",
     "followUp": [],
     "notes": "",
     "bugReport": {
@@ -926,7 +926,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -935,7 +935,7 @@
       "D0068"
     ],
     "summary": "The score interval of the odds ratio is searched in steps from 1.1 times the estimate, so for large tables it is exactly [est/1.1, 1.1 est] whatever the data",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R016).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R016). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -978,7 +978,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -987,7 +987,7 @@
       "D0071"
     ],
     "summary": "The rejection region is completed by Barnard's convexity, which the two-sided Boschloo statistic does not have: tables with Fisher p-value 1 enter it",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R017).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R017). R-bug-report 2026-12-30: confirmed (small effect). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1141,14 +1141,14 @@
     "component": "step-wise adjustments (holm, hs, hochberg, bh, by)",
     "channel": "email",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -1156,7 +1156,7 @@
       "D0086"
     ],
     "summary": "Tied p-values are ranked in the order of the comparisons, so equal p-values get different adjusted values that change when the groups are relabelled",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R020).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R020). R-bug-report 2026-12-30: not a bug (the output follows the formulas of the help page; a request at most).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1302,7 +1302,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1313,7 +1313,7 @@
       "D0102"
     ],
     "summary": "The deviance residuals are 0 for every row when there are no residual degrees of freedom, also for a fit that has not converged",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R023).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R023). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1356,7 +1356,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1367,7 +1367,7 @@
       "D0106"
     ],
     "summary": "cgmin overwrites the start's value with the accepted one before fitting the parabola, so its trial point is always the midpoint of the accepted step",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R024).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R024). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1410,7 +1410,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1419,7 +1419,7 @@
       "D0134"
     ],
     "summary": "A value whose pnorm rounds to 1 falls in class k + 1, which tabulate drops, so the class counts sum to less than n",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R025).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R025). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1462,7 +1462,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1472,7 +1472,7 @@
       "D0136"
     ],
     "summary": "fa passes L-BFGS-B the gradient of an objective with the diagonal, not of the off-diagonal one it minimises (Heywood fits stop above the minimum); smc's pseudo-inverse and clamp give an item predicted exactly an SMC of 0, so alpha's G6 is wrong for singular correlation matrices",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R026).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R026). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1515,7 +1515,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1526,7 +1526,7 @@
       "D0192"
     ],
     "summary": "qbinom(-1e10, 1e5, 0.01, log.p = TRUE) returns 37 although F(0) already exceeds p (the search stops early)",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R027).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R027). R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1569,7 +1569,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1579,8 +1579,8 @@
     "entries": [
       "D0220"
     ],
-    "summary": "qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns the largest value 5000 where the quantile is 617",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R028).",
+    "summary": "qhyper(1 - 1e-15, 14402, 8728, 1228) returns the largest value 1228, where P(X > 893) is 8.0e-16 (R 4.6.2 on Linux and R 4.5.2 on Windows). qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns the largest value 5000 where the quantile is 620",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R028). R-bug-report 2026-12-30: confirmed (depends on the platform; another example given (14402, 8728, 1228)). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1677,7 +1677,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1688,7 +1688,7 @@
       "D0261"
     ],
     "summary": "The keys of several columns are pasted with \"\\r\", so keys containing \"\\r\", or NA against the text \"NA\", match although they differ",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R031).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R031). R-bug-report 2026-12-30: confirmed (only with several key columns). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1731,7 +1731,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1742,7 +1742,7 @@
       "D0280"
     ],
     "summary": "A block with a missing value is dropped but still counted in b, so F and its degrees of freedom are wrong",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R032).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R032). R-bug-report 2026-12-30: confirmed (the help page says that the block is removed). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1779,14 +1779,14 @@
     "component": "expm(method = \"Pade\" | \"Taylor\" | ..., order = 0)",
     "channel": "email",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -1794,7 +1794,7 @@
       "D0286"
     ],
     "summary": "order = 0 silently returns the identity matrix instead of an error or the exponential",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R033).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R033). R-bug-report 2026-12-30: not a bug (order 0 of the approximation is the identity; a missing check at most).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1891,7 +1891,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1904,7 +1904,7 @@
       "D0989"
     ],
     "summary": "The point masses are checked before q <= 0, so pbeta(-1, 0, 2) is 1 (and pbeta(-1, 0, 0) is 0.5): the distribution function is positive left of its support. And qbeta(0.25, 0, 0, lower.tail = FALSE) is 0, the lower-tail quantile; it should be 1",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R036).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R036). R-bug-report 2026-12-30: confirmed (both points). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R). D0989 (qbeta's upper tail at shapes 0, 0, found in the 1.34.0 check from R's output only, not reviewed from the source) added on 2026-12-03. 2026-12-03: both parts confirmed by an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 1), unfixed in the latest R-devel.",
@@ -1948,7 +1948,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1959,7 +1959,7 @@
       "D0374"
     ],
     "summary": "integrate(f, 0, -Inf), integrate(f, Inf, 1) and the like return the integral over the forward range (the sign of the reversal is lost)",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R037).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R037). R-bug-report 2026-12-30: confirmed (reported on R-devel in July 2019, not corrected). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -2002,7 +2002,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2013,7 +2013,7 @@
       "D0661"
     ],
     "summary": "Sample size and power for trial designs: equivalence power can be negative, internal errors (object 'n.treat' / 'rval' not found), a superiority power with unequal allocation that follows no formula for the design",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R038).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R038). R-bug-report 2026-12-30: confirmed (three points). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -2056,7 +2056,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2065,7 +2065,7 @@
       "D0663"
     ],
     "summary": "The power at errbound = 0 is not the exact power",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R039).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R039). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -2163,7 +2163,7 @@
       "found": "2026-11-27",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2173,7 +2173,7 @@
     "entries": [
       "D0805"
     ],
-    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version.",
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version. R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Split from R009 on 2026-12-01 (one report per error).",
@@ -2217,7 +2217,7 @@
       "found": "2026-11-27",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2227,7 +2227,7 @@
     "entries": [
       "D0805"
     ],
-    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version.",
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version. R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Split from R009 on 2026-12-01 (one report per error).",
@@ -2401,7 +2401,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2410,7 +2410,7 @@
       "D0893"
     ],
     "summary": "For a row with hat value 1, lm.influence()$sigma is sqrt(d / (d - 1)) times the residual standard error, though leaving the row out leaves the residual sum of squares and the residual degrees of freedom unchanged",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The help page says NaN for sigma and coefficients of such a row. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2455,7 +2455,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2464,7 +2464,7 @@
       "D0898"
     ],
     "summary": "When a q > 0 has probability 0, psmirnov(..., log.p = TRUE) warns that the exact computation failed and returns a simulation (B = 2000) for every element, also for the q whose exact value is available",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2506,7 +2506,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2515,7 +2515,7 @@
       "D0904"
     ],
     "summary": "loess's help page says that for span > 1 the 'neighbourhood' includes all points and the tricube weights use the maximum distance times span^(1/p); the fits reproduce sqrt(span) for p = 1, 2 and 3 instead",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (help page against output). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2557,7 +2557,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2566,7 +2566,7 @@
       "D0907"
     ],
     "summary": "smooth(x, kind = \"S\") can change values and report changed = FALSE; the compound kinds then skip the stages after S. Also endrule = \"copy\" does not copy in the S stage of the compound kinds, and do.ends = TRUE switches the S end rule off",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: 'changed' is corrected in R 4.6.2 patched (PR#19280); do.ends and the endrule attribute confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [
       "When R 4.7.0 is released: compare tukeySmooth with R again (the changed flag and the 3RS3R stages); recheck the copy / do.ends part on R-devel"
@@ -2665,14 +2665,14 @@
     "component": "nlm and nlminb at a non-finite start",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -2680,7 +2680,7 @@
       "D0913"
     ],
     "summary": "With an objective that is NaN at the start, nlm returns the start with the largest double as the minimum and code 1, and nlminb returns objective Inf with convergence 0 and \"X-convergence (3)\"",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (documented behaviour).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2716,14 +2716,14 @@
     "component": "nlminb on an exactly quadratic objective",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -2731,7 +2731,7 @@
       "D0915"
     ],
     "summary": "Minimising sum((x - 1)^2) (five parameters) without a gradient, nlminb ends within 3e-8 of the optimum but returns convergence 1 with \"false convergence (8)\"",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (not reproduced on R 4.5.2 (Windows): depends on the platform).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2773,7 +2773,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2782,7 +2782,7 @@
       "D0917"
     ],
     "summary": "constrOptim returns convergence 7 (\"Barrier algorithm ran out of iterations and did not converge\") whenever the loop reaches outer.iterations, even when the convergence test held at that iteration: the same par is reported with convergence 0 for outer.iterations one larger",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2824,7 +2824,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2833,7 +2833,7 @@
       "D0923"
     ],
     "summary": "nextn(10.5) returns 10, smaller than n; nextn(-5) returns 1; nextn(91, c(2, 6)) returns 128 although 96 = 6 * 2^4 is a smaller product of the factors",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed for a non-integer n only; the other two points are documented. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2875,7 +2875,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2884,7 +2884,7 @@
       "D0924"
     ],
     "summary": "type = \"filter\" should return the middle n - m + 1 values of the open convolution; with m = 1 it drops the first and last value, with n = m = 1 it returns numeric(0), and y longer than x gives numeric(0) silently",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed for y of length 1 only (reported on R-devel in 2007 and 2017, not corrected). The report is written there. R-bug-report 2026-12-30: already reported: PR#16135 (January 2015, open in October 2020); a supplement there, not a new report.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2926,7 +2926,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2935,7 +2935,7 @@
       "D0929"
     ],
     "summary": "With N of the n values observed, StructTS's loglik is -0.5 (n/N) (sum log F + sum v^2/F) - 0.5 N log(2 pi); the Gaussian log-likelihood of the same filter is -0.5 (sum log F + sum v^2/F) - 0.5 N log(2 pi)",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed, against an independent Kalman filter too. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2972,14 +2972,14 @@
     "component": "makeARIMA (non-stationary phi, SSinit)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -2987,7 +2987,7 @@
       "D0931"
     ],
     "summary": "makeARIMA(1.1, numeric(0), numeric(0))$Pn is -4.76 (a negative variance), phi = 1 gives Inf, and SSinit = \"foo\" is silently the default",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the help page says that arguments are hardly checked).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3023,14 +3023,14 @@
     "component": "ARMAacf (lag.max = 0, pacf; stationarity)",
     "channel": "r-bugzilla",
     "url": "https://bugs.r-project.org/show_bug.cgi?id=19400",
-    "status": "sent",
+    "status": "fixed",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": "2026-12-06",
-      "lastChecked": "2026-12-15",
-      "resolved": null
+      "lastChecked": "2026-12-29",
+      "resolved": "2026-12-29"
     },
     "drafts": [],
     "reproductions": [],
@@ -3038,10 +3038,10 @@
       "D0933"
     ],
     "summary": "ARMAacf with lag.max = 0 and pacf = TRUE ends R with \"caught segfault ... memory not mapped\"; with pacf = FALSE it returns two values (named \"0\" and NA); a non-stationary AR part gives the formal solution (values above 1) without a warning",
-    "response": "Bugzilla status UNCONFIRMED with no comment as of 2026-12-15 (sent with 19401 to 19404 on 2026-12-05/06; 19402 and 19404 are fixed).",
-    "fixedIn": null,
+    "response": "Fixed in the trunk with c91184 (2026-12-29); the user passed on the comments. The crash was reported before as PR#19305, to be closed with it.",
+    "fixedIn": "R-devel svn r91184 (2026-12-29); not yet in a release",
     "followUp": [
-      "Early January 2027, if still no answer: rebuild the R-devel image, check that the segfault remains, then one short comment saying so."
+      "When the fix reaches a release: compare ARMAacf with lag.max = 0, and a pure MA model with lag.max below its order, with R again, and revisit D0933 (R's error for pacf = TRUE and lag.max = 0; armaAcf returns an empty array)"
     ],
     "notes": "Drafted by Claude on 2026-12-01 (session 51); found from R outputs only (clean room). Sent 2026-12-06 (session 59) without the stationarity part of the draft (ARMAacf(1.1) above 1: likely answered as documented behaviour); the segfault re-checked on R 4.6.2 aarch64 that day (x86_64 emulation hangs).",
     "bugReport": {
@@ -3076,7 +3076,15 @@
       "ref": "PR#19400",
       "url": "https://bugs.r-project.org/show_bug.cgi?id=19400",
       "text": "differences/reports/sent/R057-2026-12-06.md"
-    }
+    },
+    "correspondence": [
+      {
+        "on": "2026-12-29",
+        "from": "maintainer",
+        "summary": "Fixed in the trunk with c91184 (Kurt Hornik), after a patch by Adam Berkeš (comment 1, 2026-12-28): pacf = TRUE with lag.max below 1 is an error, and the acf always ends at lag.max, for a pure MA model with lag.max below its order too. The crash is the same as the earlier PR#19305.",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19400"
+      }
+    ]
   },
   {
     "id": "R058",
@@ -3085,14 +3093,14 @@
     "component": "acf2AR (a sequence that is not positive definite)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -3100,7 +3108,7 @@
       "D0933"
     ],
     "summary": "acf2AR(c(1, 0.9, 0.1)) returns AR(2) coefficients (4.26, -3.74) from a sequence whose Durbin-Levinson partial autocorrelation exceeds 1 in modulus; acf2AR(c(1, 1.2)) returns 1.2",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the input is not an autocorrelation sequence, which the help page asks for).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3142,7 +3150,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3151,7 +3159,7 @@
       "D0936"
     ],
     "summary": "splineDesign(knots, x, derivs = -1) returns the values (derivs = 0) without an error, while derivs >= ord is an error",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3193,7 +3201,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3202,7 +3210,7 @@
       "D0937"
     ],
     "summary": "interpSpline(x * 1e8, y) fails with \"system is computationally singular\" (1e3 and 1e5 work); the documented argument period is accepted and ignored; ord = 3 or 5 fails with \"object 'derivs' not found\"",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed for the units of x and for period; ord is documented. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3244,7 +3252,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3252,8 +3260,8 @@
     "entries": [
       "D0938"
     ],
-    "summary": "For a strictly decreasing spline, backSpline returns a polySpline whose first coefficient row is (8, NA, NA, NA) and whose predictions are wrong (NA at y = 2, 76.26 at y = 4)",
-    "response": "",
+    "summary": "For a strictly decreasing spline (x 1 to 6, y 20, 15, 11, 8, 6, 5) predict(backSpline(s), y) gives 1.02, 1.88, 2.16, 4.78, NA, NA instead of 1 to 6",
+    "response": "R-bug-report 2026-12-30: confirmed with a monotone example (y 20, 15, 11, 8, 6, 5): the spline of the first example was not monotone. PR#14386 (2010) corrected it in part. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3295,7 +3303,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3304,7 +3312,7 @@
       "D0943"
     ],
     "summary": "With options(contrasts = c(\"contr.helmert\", \"contr.poly\")), summary(free1way(v ~ g), test = \"Permutation\") gives Perm Z 0.7522, half of the 1.5045 under the default contrasts, while the coefficient, logLik and the Wald, LRT and Rao statistics are unchanged",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed from the source, not run. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3347,7 +3355,7 @@
       "found": "2026-12-03",
       "drafted": "2026-12-03",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3358,7 +3366,7 @@
       "D0990"
     ],
     "summary": "With two groups (one comparison) dunnettTest and williamsTest stop with \"subscript out of bounds\" instead of giving the single comparison",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": " 2026-12-03: confirmed by an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 2); unfixed in PMCMRplus 1.9.13 (2026-11-29).",
@@ -3395,14 +3403,14 @@
     "component": "metacont(sm = \"ROM\"), metamean(sm = \"MLN\") with a mean of 0",
     "channel": "github",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-03",
       "drafted": "2026-12-03",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -3412,8 +3420,8 @@
       "D0962"
     ],
     "summary": "A study with a mean of 0 gets TE -Inf and weight 0; Q's df and tau2 leave it out, but the prediction interval's df, Hartung-Knapp's df and scale and the subgroups' df.Q.w count it, and trimfill fails",
-    "response": "",
-    "fixedIn": null,
+    "response": "R-bug-report 2026-12-30: corrected in meta 9.0-0 (2026-11-13; guido-s/meta #103).",
+    "fixedIn": "meta 9.0-0",
     "followUp": [],
     "notes": " 2026-12-03 (hold): an outside reading (experiments/reports135-chatgpt-answer.md, item 3) confirms the cause in 8.5.0 and says meta 9.0-0 (2026-11-13) leaves non-finite TE and seTE out of k, while trimfill still keeps them. Before sending: run the reproduction on meta 9.0-0 (the oracle image has 8.5.0) and narrow the report to what remains (trimfill).",
     "bugReport": {
@@ -3449,14 +3457,14 @@
     "component": "profile(<mle>, which = \"name\")",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-03",
       "drafted": "2026-12-03",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -3466,7 +3474,7 @@
       "D0968"
     ],
     "summary": "profile(fit, which = \"xhalf\") stops with \"subscript out of bounds\" (only numbers work), while confint(fit, parm = \"xhalf\") accepts the name",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the help page does not offer names).",
     "fixedIn": null,
     "followUp": [],
     "notes": " 2026-12-03: an outside reading (experiments/reports135-chatgpt-answer.md, item 4): the help page does not promise names; confint turns names into positions and profile does not. Sent, if at all, as a wish (names or a clear error), not as a bug.",
@@ -3556,14 +3564,14 @@
     "component": "boot_t_TOST (the studentized resampled statistic)",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-03",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -3573,8 +3581,8 @@
       "D1082"
     ],
     "summary": "boot_t_TOST (TOSTER 0.8.6) studentizes each resample with its variance about the mean moved to the null (x̄* − x̄ + z̄ for two samples, x̄* − x̄ for one sample and pairs) instead of about its own mean, as Efron and Tibshirani's algorithm 16.2 (cited by the vignette) does. This adds n(x̄ − z̄)²/(n − 1) or n x̄²/(n − 1) to every resample's variance, so the p-values depend on the location of one sample or of pairs and on the observed difference of two samples. Smallest example: x8 = c(5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1), set.seed(12), R = 50, boot_ci = \"stud\": boot_t_TOST(x8, eqb = c(5, 6)) and boot_t_TOST(x8 + 10, eqb = c(15, 16)) give the lower bound's p-value 0, boot_t_TOST(x8 - 5.5, eqb = c(-0.5, 0.5)) gives 0.02 (the same data and bounds moved by a constant; the studentized statistic gives 0.02 for all three).",
-    "response": "",
-    "fixedIn": null,
+    "response": "R-bug-report 2026-12-30: corrected in the development version 0.9.0, not on CRAN (0.8.6; read, not run).",
+    "fixedIn": "TOSTER 0.9.0 (development version, not on CRAN)",
     "followUp": [],
     "notes": "Candidate from the 1.35.0 work on bootTTOST (briefs/features-1.35/boottost-done.ja.md 2 and 8; experiments/feat135-boottost-log.md 1, 3, 5, 7). The mechanism was described by an outside reader of TOSTER's source (experiments/feat135-boottost-chatgpt-answer.md) and checked on R's output; that it is an error is our judgement (location invariance; the vignette's reference), not the reader's. No text drafted yet: the user decides whether to send it (another LLM writes the text); then report draft and report repro."
   },
@@ -3705,8 +3713,8 @@
   {
     "id": "R070",
     "title": "bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults)",
-    "package": "e1071",
-    "component": "bclust() with the default arguments on values whose squared distances overflow",
+    "package": "class",
+    "component": "knn1() on values whose squared distances overflow (reached through e1071's bclust)",
     "channel": "email",
     "url": null,
     "status": "draft",
@@ -3715,7 +3723,7 @@
       "found": "2026-12-09",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3723,8 +3731,8 @@
     "entries": [
       "D1400"
     ],
-    "summary": "bclust() on 111 values near 1e300 (squared distances overflow) stops in its hclust call with \"NA/NaN/Inf in foreign function call\", and R's heap is left damaged: the next gc() segfaults (x86_64 and aarch64, R 4.6.2, e1071 1.7-17). Reached through classInt's classIntervals(style = \"bclust\").",
-    "response": "",
+    "summary": "class::knn1(matrix(as.double(1:20)), matrix(1e200 * (1:200)), factor(1:20)); gc() ends R 4.6.2 with \"memory not mapped\"; with 1e150 it returns. bclust() on 111 values near 1e300 (squared distances overflow) stops in its hclust call with \"NA/NaN/Inf in foreign function call\", and R's heap is left damaged: the next gc() segfaults (x86_64 and aarch64, R 4.6.2, e1071 1.7-17). Reached through classInt's classIntervals(style = \"bclust\").",
+    "response": "R-bug-report 2026-12-30: confirmed (the fault is in class (knn1), not in e1071). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found 2026-12-09 through classInt (1.38.0 edge check, experiments/clusteredge-log.md 2.3); narrowed 2026-12-10 (session 69, experiments/clusteredge-probe12 and -probe13): bclust() alone on the 37 values in three jittered copies times 1e300 (seed 2) damages the heap, hclust() alone on distances with Inf does not, the same values unscaled are clustered normally (20 seeds). The earlier note that bclust alone does not crash was for the 37 values unjittered. Two intermediate probes of session 69 used trace() and saveRDS/readRDS, which the clean-room check forbids; they were removed and are not evidence (their crash tracebacks showed internal call lines of e1071, not used). e1071 has no BugReports or URL: e-mail to the maintainer. Before sending: check with an outside reader (ChatGPT) whether it is known or fixed (memory feedback-r-report-chatgpt-precheck). Clean room: from outputs only.",
@@ -3769,7 +3777,7 @@
       "found": "2026-12-10",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3780,7 +3788,7 @@
       "D1406"
     ],
     "summary": "For a Poisson glm whose fitted means differ widely, the likelihood of theta can have an inner maximum and a second local maximum at the Poisson limit. `theta.ml()` takes Newton steps without checking the likelihood, so a step can jump past the inner maximum (here to a negative value, replaced by its",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog R-bug-report 2026-12-30: confirmed (rare). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "",
@@ -3820,14 +3828,14 @@
     "component": "theta.ml, theta.md, theta.mm with a fitted model",
     "channel": "email",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-10",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -3837,7 +3845,7 @@
       "D1407"
     ],
     "summary": "Given a fitted model, `theta.ml()`, `theta.md()` and `theta.mm()` take its responses and fitted means but not its prior weights, so for a weighted fit they estimate theta with every weight 1. `glm.nb()` itself passes the prior weights to `theta.ml()`, so `theta.ml()` of a weighted `glm.nb` fit does ",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog R-bug-report 2026-12-30: not a bug (the help page says that missing weights are taken as 1).",
     "fixedIn": null,
     "followUp": [],
     "notes": "",
@@ -3884,7 +3892,7 @@
       "found": "2026-12-10",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3895,7 +3903,7 @@
       "D1408"
     ],
     "summary": "When the deviance at the Poisson limit is below dfr (no overdispersion), the equation deviance(theta) = dfr has no root: the deviance increases with theta, from 0 near theta = 0 to the Poisson deviance. The Newton iterations of `theta.md()` correctly go up, but at theta of 1e10 to 1e16 the terms of ",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "",
@@ -3941,7 +3949,7 @@
       "found": "2026-12-10",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3952,7 +3960,7 @@
       "D1406"
     ],
     "summary": "`theta.ml()` with `limit = 1` stops with an error instead of returning the estimate after one step (or the start).",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found by probe 6 (session 73) while checking the outside reader's account of theta.ml.",
@@ -3992,14 +4000,14 @@
     "component": "negative.binomial()$dev.resids, glm.nb",
     "channel": "email",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-10",
       "drafted": "2026-12-11",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [
       "experiments/glmnb142-chatgpt-request3.md"
@@ -4011,7 +4019,7 @@
       "D1409"
     ],
     "summary": "`negative.binomial(theta)$dev.resids` takes y log(max(1, y)/mu) for the term of the saturated model. For 0 < y < 1 this is not y log(y/mu): the unit deviance at mu = y is 2 y log(1/y) instead of 0 (0.693 at y = 0.5), so a saturated fit has a positive deviance and other fits can have a negative one. ",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer3.md, 2026-12-11, MASS 7.3-66): no earlier report found; unchanged in 7.3-66",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer3.md, 2026-12-11, MASS 7.3-66): no earlier report found; unchanged in 7.3-66 R-bug-report 2026-12-30: not a bug (responses between 0 and 1 are outside the distribution).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate (session 73) drafted on 2026-12-11 after the outside reader's check and probe 8.",
@@ -4057,7 +4065,7 @@
       "found": "2026-12-11",
       "drafted": "2026-12-11",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [
@@ -4070,7 +4078,7 @@
       "D1449"
     ],
     "summary": "`lda(x, grouping, na.action = na.omit)` (and `na.exclude`) on a matrix with a missing value in x or in the grouping warns \"groups p q are empty\" and stops with \"non-conformable arrays\", also through predict; the formula method with na.omit fits the complete rows.",
-    "response": "the outside reading of the source (experiments/na143-chatgpt-answer.md, 2026-12-11, MASS 7.3-66): no earlier report found; unchanged in 7.3-66; the cause not identified (a guess: the dimensions of the group levels and the group means after the rows are dropped)",
+    "response": "the outside reading of the source (experiments/na143-chatgpt-answer.md, 2026-12-11, MASS 7.3-66): no earlier report found; unchanged in 7.3-66; the cause not identified (a guess: the dimensions of the group levels and the group means after the rows are dropped) R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted on 2026-12-11 after the outside reader's check (found by the second independent review of 1.43.0). To be added to the e-mail to MASS's maintainer with R071-R075.",
@@ -4120,7 +4128,7 @@
       "found": "2026-12-14",
       "drafted": "2026-12-14",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4129,7 +4137,7 @@
       "D1219"
     ],
     "summary": "smooth(x, kind = \"3\") of three values: the left end is median(x[1], y[2], 3 y[2]) as if the third smoothed value were 0, so smooth(c(5, 1, 1), \"3\") is 3 1 1 and c(105, 101, 101) is 105 101 101 (the result does not shift with the data); kind \"3R\" and n >= 4 follow Tukey's rule",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [
       "Before sending: recheck on R-devel (the reproduction) if possible"
@@ -4170,7 +4178,7 @@
       "found": "2026-12-14",
       "drafted": "2026-12-14",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4179,7 +4187,7 @@
       "D1472"
     ],
     "summary": "cpgram drops the last periodogram ordinate when their number n %/% 2 + 1 is even: a Fourier frequency is dropped for n = 3 (mod 4) and the Nyquist kept for n = 0 (mod 4); the band uses m = points kept - 1",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: undecided: the help page states no rule; the user decides whether to ask.",
     "fixedIn": null,
     "followUp": [
       "Before sending: decide Analyses or Models; perhaps ask on R-devel first (the outside reader's suggestion)"
@@ -4270,7 +4278,7 @@
       "found": "2026-12-21",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4279,7 +4287,7 @@
       "D1548"
     ],
     "summary": "The trends of a clm with a scale model in the latent and linear.predictor modes are the location slope at every level of the scale model, not the derivative of emmeans' own estimates in the same mode, which divide by the scale.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21).",
@@ -4315,18 +4323,18 @@
   },
   {
     "id": "R081",
-    "title": "emtrends of a clm with a scale model in mode mean.class: wrong trends, one row, the trend variable named as averaged",
+    "title": "emtrends of a clm in mode mean.class: wrong trends, one row, the trend variable named as averaged",
     "package": "emmeans",
-    "component": "emtrends with mode \"mean.class\" on a clm with scale = ~ ...",
+    "component": "emtrends with mode \"mean.class\" on a clm",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-12-21",
       "drafted": null,
-      "sent": null,
-      "lastChecked": null,
+      "sent": "2026-12-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4334,11 +4342,11 @@
     "entries": [
       "D1548"
     ],
-    "summary": "With a scale model, emtrends() in mode mean.class gives one row instead of one per level, a trend 30 to 40 times the difference quotients of emmeans(), and the note that the results are averaged over the trend variable x.",
-    "response": "",
+    "summary": "Without a scale model too, by the order of the terms: clm(y ~ x * B) gives one row (45.41), clm(y ~ B * x), the same model, 0.1598 and 0.1975, the difference quotients of emmeans(). With a scale model, emtrends() in mode mean.class gives one row instead of one per level, a trend 30 to 40 times the difference quotients of emmeans(), and the note that the results are averaged over the trend variable x.",
+    "response": "R-bug-report 2026-12-30: confirmed (wider than recorded: no scale model is needed, and it depends on the order of the terms; also seen here on R 4.6.2). Reported by R-bug-report on 2026-12-30 as emmeans' GitHub issue #600; open. Reproduced on 2.0.4 and the development version 2.0.6. Mode prob is wrong as well where the covariate stands before the factor in the formula; with the factor first the values are the difference quotients of emmeans.",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21).",
+    "notes": "Do not open the public issue: it quotes the package's source. R-bug-report passes on its state (claude-code-work #125).",
     "bugReport": {
       "title": "emtrends() of a clm with a scale model in mode \"mean.class\": a wrong trend, one row, and x named as averaged over",
       "body": "For a clm() fit with a scale model, emtrends(fit, ~ B, var = \"x\", mode = \"mean.class\") prints one row (b1) instead of one per level of B, with x.trend 8.62 (SE 5.15) and the note \"Results are averaged over the levels of: x\". The difference quotients of emmeans() in mode mean.class at the mean of x are 0.282 (b1) and 0.195 (b2). Without the scale model the trend is the quotient (0.213 and 0.2128).",
@@ -4380,7 +4388,7 @@
       "found": "2026-12-21",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4389,7 +4397,7 @@
       "D1554"
     ],
     "summary": "When no row of a clm grid is estimable (an aliased covariate set to other values), the probability modes stop with \"Argument eta must be a nonempty numeric vector\" instead of giving nonEst rows.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21).",
@@ -4428,14 +4436,14 @@
     "component": "the help of emmeans()'s offset argument",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-21",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -4443,7 +4451,7 @@
       "D1549"
     ],
     "summary": "emmeans()'s offset is added to the predictions on the grid's current scale (after regrid), while ref_grid()'s offset and a model offset() are on the linear predictor; the help does not say on which scale.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the output follows the help page; at most a request for a clearer one).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21).",
@@ -4489,7 +4497,7 @@
       "found": "2026-12-22",
       "drafted": "2026-12-22",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4498,7 +4506,7 @@
       "D1564"
     ],
     "summary": "grubbs.test(two.sided = TRUE) doubles the one-sided p-value and, where that is above 1, gives 2 minus it, so a one-sided p-value above 0.5 becomes a small two-sided one: a sample without outliers (one-sided p 1) gets p 0. The same in types 10, 11 and 20 (outliers 0.15).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found 2026-12-21 by rStats Studio (a user of rStats.js) in rStats.js 1.47.0, which copied R's value (experiments/w148/studio/FEEDBACK_1.47.0.ja.md, item 1); checked on R 2026-12-22 (experiments/w148/b9/01-grubbs-types-two-sided.txt). rStats.js takes min(1, 2p) from 1.48.0 (D1564). outliers has no BugReports field (DESCRIPTION: maintainer Lukasz Komsta, experiments/w148/b9/01b-outliers-description.txt): e-mail to the maintainer. Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21). Before sending: check with an outside reader (ChatGPT) whether it is known or fixed (memory feedback-r-report-chatgpt-precheck). Clean room: from the outputs and the help page only.",
@@ -4543,7 +4551,7 @@
       "found": "2026-12-23",
       "drafted": "2026-12-23",
       "sent": null,
-      "lastChecked": "2026-12-23",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4558,7 +4566,7 @@
       "D1657"
     ],
     "summary": "poisson.test(x, T, r) with two counts returns n r T1 / (T1 + r T2) as the expected count of the first sample; under the null hypothesis it is n r T1 / (r T1 + T2). They agree only for r = 1 or T1 = T2. The p-value, interval and estimate are right.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found 2026-12-23 by the third review (experiments/review3/htest6.md, H7), from the binomial distribution. Reproduced on 4.6.2 and on R-devel 2026-12-19 r91121 (experiments/fix1492/R085). A web search for an earlier report found none, but its result page quoted two lines of R's source (the parameter and the binomial call), after the right formula had been derived; nothing was taken from them. rStats.js returns the right value from 1.49.2. Before sending: the outside reader's check (R085-chatgpt-precheck.ja.md); the user sends it. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R-devel r91121.",
@@ -4595,14 +4603,14 @@
     "component": "glm, lm, qr (rank with several nearly equal columns)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -4620,7 +4628,7 @@
       "D1670"
     ],
     "summary": "glm judges the rank with a QR tolerance 10000 times smaller than lm (1e-11 for 1e-7): with date = 10000 year + 100 month + day beside year, month and day, an exact dependence of whole numbers, 32 of 100 random data sets have full rank and coefficients near 1e13 where lm drops the column.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the help page of glm.control gives the default tolerance).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): no judgement, asked again with the data. glm on R 4.6.2 x86_64 keeps rank 5 where lm has 4; R-devel r91121 aarch64 has 4 for both: version or processor, not known. Second round: the default QR tolerance of glm is min(1e-7, epsilon / 1000) = 1e-11, that of lm 1e-7; with equal tolerances they agree, at 1e-11 the processor decides (x86_64 5, aarch64 4), not the version."
@@ -4638,7 +4646,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4654,7 +4662,7 @@
       "D1697"
     ],
     "summary": "the third term of the p-value expansion has 3 times the number of measurements where the dimension tested belongs; the same hypothesis tested on the contrasts gives another p.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4672,7 +4680,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4686,8 +4694,8 @@
     "entries": [
       "D1656"
     ],
-    "summary": "the continuity correction is used although it exceeds the difference: prop.test(c(5, 10), c(10, 20), p = c(.5, .5)) gives X-squared 0.15 where the help page asks for 0.",
-    "response": "",
+    "summary": "the continuity correction is used although it exceeds the difference: prop.test(c(5, 10), c(10, 20), p = c(.5, .5)) gives X-squared 0.15 for a perfect fit, where the test of one group gives 0.",
+    "response": "R-bug-report 2026-12-30: confirmed (the help page says nothing for two groups with p given: the ground is the disagreement with one group). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4705,7 +4713,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4721,7 +4729,7 @@
       "D1677"
     ],
     "summary": "the scores leave out the correlations of the rotated factors: mean squared error against simulated factors 0.437, with them 0.198.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (asked on R-help in May 2003, not corrected). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
@@ -4739,7 +4747,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4755,7 +4763,7 @@
       "D1659"
     ],
     "summary": "the first psi weight is not 1: the interval one step ahead is narrower than the one-step errors (AirPassengers half-width 19.75 for 21.79).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
@@ -4803,7 +4811,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4818,7 +4826,7 @@
       "D0106"
     ],
     "summary": "the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (PR#8786 (2006) corrected it in part). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4836,7 +4844,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4851,7 +4859,7 @@
       "D1671"
     ],
     "summary": "with unequal weights one.delta and two.delta are tr((I-S)(I-S)') and the trace of its square, without the factors W^(1/2) and W^(-1/2) that the residual scale sum(w e^2) needs: 33.878 for 32.549, so s^2 is biased (mean 0.964 for 1 in 400 simulations, expected 0.961).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): our wording was wrong (S does use the weights); asked again. Reproduced on R 4.6.2 and R-devel r91121. Second round: confirmed, the exact path has no such factors; the help calls the weights arbitrary and does not say what they mean for the variance."
@@ -4869,7 +4877,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4888,7 +4896,7 @@
       "D1672"
     ],
     "summary": "a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: undecided (a limitation, with a warning); not reported for now.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): probably an error; asked again with a line of slope 2 and two outliers: fitted 0, 0, 0 for 2, 4, 6. Reproduced on R 4.6.2 and R-devel r91121. Second round: 0 is no documented rule; R warns (\"all data on boundary of neighborhood. make span bigger\"), so the report must not say silently."
@@ -4900,14 +4908,14 @@
     "component": "fligner.test, quade.test (ties)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -4921,7 +4929,7 @@
       "D1650"
     ],
     "summary": "ranks of computed deviations and ranges are split by rounding: 3.31562 for whole numbers, 3.50597 for the same data / 10; there is no digits.rank as in wilcox.test.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (a request for an option such as digits.rank).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4939,7 +4947,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4954,7 +4962,7 @@
       "D1596"
     ],
     "summary": "a table in which every block is tied gives p 9.9e-08 instead of no test.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4972,7 +4980,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4989,7 +4997,7 @@
       "D1680"
     ],
     "summary": "types 1 and 2: an n p that exceeds a whole number by one unit in the last place counts as beyond it: quantile(1:100, 0.07, type = 1) is 8 for 7, also with fuzz = 1e-12; wrong at k = 7, 14, 28, 55, 56 of k/100, type 3 right.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there. R-bug-report 2026-12-30: related: PR#15811 (2014), whose example is right in R 4.5.2; to be cited.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): said to be repaired in R 4.5.0 (PR#15811, PR#17683), but R 4.6.2 and R-devel r91121 still give 8; asked again. Second round: the reader withdrew \"repaired\": the fuzz does not enter the comparison that decides whether n p exceeds the whole number."
@@ -5001,14 +5009,14 @@
     "component": "predict.lm, predict.glm (non-estimable predictions)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5022,7 +5030,7 @@
       "D1700"
     ],
     "summary": "the check is relative to the norm of the row of the design, which mixes the intercept with covariates in their units: no warning for a covariate near 1e-9, a warning for the same data in units up to 1e-6; the same prediction.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the help page states the tolerance).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): the check is relative to the norm of the row, not absolute; asked again. Reproduced on R 4.6.2 and R-devel r91121. Second round: confirmed, not invariant to the unit of one column."
@@ -5040,7 +5048,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5055,7 +5063,7 @@
       "D1676"
     ],
     "summary": "a missing value gives a number (0.2).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -5073,7 +5081,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5085,7 +5093,7 @@
       "D1696"
     ],
     "summary": "the standard error of the restricted mean is not robust: weights times 100 make it 10 times smaller (2.0778, 0.2078) while std.err of the curve is unchanged.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed; no repair in the news up to 3.8-15."
@@ -5133,7 +5141,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5145,7 +5153,7 @@
       "D1596"
     ],
     "summary": "manyOneUTest: groups larger than the control get a negative z, so \"greater\" gives p 0.999; pageTest: the correction goes the same way for both directions (z 1.423 for L = 65 and -1.739 for its mirror image L = 55).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (both points). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): both confirmed; no repair found."
@@ -5163,7 +5171,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5175,7 +5183,7 @@
       "D1628"
     ],
     "summary": "p is twice the one-sided probability, not that of the largest |T|: 0.8387 for 0.7772 (multcomp).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed, still so in 1.9.13: twice the one-sided probability of the largest t."
@@ -5193,7 +5201,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5207,7 +5215,7 @@
       "D1658"
     ],
     "summary": "only the upward statistic is used: p 0.0705 for x and 0.7628 for -x.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): the result says two.sided and changes a one-sided request to it, yet p of the highest dose is 0.001 for x and 0.0995 for -x."
@@ -5219,14 +5227,14 @@
     "component": "roc.test (method = \"venkatraman\") with ties",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5238,7 +5246,7 @@
       "D1645"
     ],
     "summary": "with ties the test depends on whether the rows of the controls or of the cases come first (ties.method \"first\"): one paired data set gives p 0.122, 0.072 and 0.888; size at 5 % with the controls first 29 of 100 (paired) and 19 of 100 (unpaired).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (ties.method = \"first\" is the documented default; at most a request for another default).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader (issue 15): first is the documented default for ties. Run on pROC 1.19.1: the order within a class does not matter, that of the classes does; asked for an option or a warning in the documentation."
@@ -5256,7 +5264,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5269,7 +5277,7 @@
       "D1655"
     ],
     "summary": "the interval can miss the estimate: 0.99925 with [0.3724, 0.5212]; coverage 74 % for 90 %.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (also in the development version 0.9.0). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: the factor from the noncentral t back to the effect lacks the ratio of the standard deviations."
@@ -5319,7 +5327,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5331,7 +5339,7 @@
       "D1679"
     ],
     "summary": "the calibration centre 6 is used for groups whose centre is 12: false violating runs.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: the centre of the calibration is kept and p is estimated again from old and new groups together."
@@ -5349,7 +5357,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5363,7 +5371,7 @@
       "D1678"
     ],
     "summary": "the degrees of freedom lack a square: a 95 % interval covers 100 % at a distance of 2 sd from the target.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): the interval is reproduced exactly with 55.56 degrees of freedom, n (1 + d^2) / (1 + 2 d^2); with the square it is 277.8. The reader confirms the missing square. Fourth round (issue 15, the reader read the source): confirmed."
@@ -5381,7 +5389,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5393,7 +5401,7 @@
       "D1665"
     ],
     "summary": "the residual degrees of freedom are n - lag - df instead of n - 2 lag - 1 - df.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): only terasvirta.test was run: df2 11 for 8 at n 20, lag 2. Fourth round (issue 15, the reader read the source): confirmed: only the nonlinear terms are taken off the rows left after the lag."
@@ -5411,7 +5419,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5425,7 +5433,7 @@
       "D1668"
     ],
     "summary": "the coordinates of supplementary categories are multiplied by the singular value once too often: a supplementary twin of an active category is elsewhere.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): a supplementary copy of an active column has the same standard coordinates and principal coordinates times the singular value once more. Fourth round (issue 15, the reader read the source): confirmed: the squared singular value takes the place of the singular value."
@@ -5437,14 +5445,14 @@
     "component": "predict.naiveBayes (densities that underflow)",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5459,7 +5467,7 @@
       "D1666"
     ],
     "summary": "an underflowing density is replaced by 0.001, more than the density in nearer classes: the class farther away is predicted.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (threshold and eps work as documented).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): at x = 5 the log densities are -14.7 (a) and -1644 (b), b is predicted with 0.9996; whether the manual describes the replacement is asked. Fourth round (issue 15, the reader read the source): the manual describes the replacement of probabilities within eps by threshold: a suggestion, not a fault."
@@ -5471,14 +5479,14 @@
     "component": "Ckmeans.1d.dp (weights of 0 and the choice of k)",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5489,7 +5497,7 @@
       "D1667"
     ],
     "summary": "values of weight 0 count in the choice: 5 clusters where the data without them give 1.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the help page advises against weights of 0 (read, not run)).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): supported: points of weight 0 stay candidates."
@@ -5507,7 +5515,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5519,7 +5527,7 @@
       "D1636"
     ],
     "summary": "fixedBreaks are thrown away when the default number of classes reaches the number of distinct values.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): R warns that n equals the number of different values, but the given breaks are lost."
@@ -5563,14 +5571,14 @@
     "component": "clm (nominal covariate) and clmm (random slope), origin of a covariate",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5583,7 +5591,7 @@
       "D1641"
     ],
     "summary": "the thresholds are judged at the value 0 only (\"fit is invalid\" for z - 50); clmm fails to converge at t + 200.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (a numerical weakness, with warnings).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): the thresholds are judged where the covariate is 0, outside the data after a shift; over the data the smallest step is 0.926 as before (own run)."
@@ -5595,14 +5603,14 @@
     "component": "isSingular (units of a random slope)",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5613,7 +5621,7 @@
       "D0544"
     ],
     "summary": "theta is compared with 1e-4 in the units of the data: TRUE for x in a unit 1e5 times larger, FALSE for the same fit.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (tol is documented).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: an absolute tolerance on parameters with units; the tolerance is documented, the dependence on units is not."
@@ -5625,14 +5633,14 @@
     "component": "glmer (rows of weight 0)",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5643,7 +5651,7 @@
       "D1643"
     ],
     "summary": "sigma, BIC and nobs count them: sigma 0.30926, without the rows 0.34757.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: known: lme4/lme4 #880 (corrected in the development version) and #1060 (open, gaussian glmer); look at glmer's sigma in the next release.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): the count of rows of weight 0 is confirmed; whether it is wrong depends on the meaning of the weights."
@@ -5661,7 +5669,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5673,7 +5681,7 @@
       "D1644"
     ],
     "summary": "a degree of freedom is lost: NumDF 1 for units of 1 and 50000, 2 (F 54.497) when rescaled.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: a relative tolerance on eigenvalues that change with the units."
@@ -5691,7 +5699,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5703,7 +5711,7 @@
       "D1648"
     ],
     "summary": "anova(fit) uses the san.se covariance, anova(a, b) the fit's own: two answers for one test.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: the sequential test always uses the robust covariance."
@@ -5715,14 +5723,14 @@
     "component": "rlm (wt.method = \"inv\", weights of 0)",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5734,7 +5742,7 @@
       "D1647"
     ],
     "summary": "residuals of rows of weight 0 enter the scale as 0: s 0.2116 for 0.4116.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (inv.var is documented as the inverse of the variance; weights near 0 have the same limit).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: rows of weight 0 enter the median absolute deviation as residuals 0."
@@ -5776,13 +5784,13 @@
     "component": "rma (intercept = FALSE, equal estimates); predict (dropped moderators)",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
-      "sent": null,
-      "lastChecked": null,
+      "sent": "2026-12-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5799,15 +5807,15 @@
       "D1691"
     ],
     "summary": "without an intercept QE is not the weighted residual sum of squares: 5.1386 for 1.7376 with one moderator, 0 for 2.8286 with equal estimates; right only when the columns span a constant. tau2 (DL, REML, ML, PM, SJ) is affected as well: both are those of yi - mean(yi).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (the newmods point (D1690) is documented and left out). Reported by R-bug-report on 2026-12-30 as metafor's GitHub issue #115; open. Reproduced on 5.2-1 and the development version 5.3-7.",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): the reader called QE 0 right; own run: without an intercept QE is not the weighted residual sum of squares on ordinary data either, unless the columns span a constant. The newmods part is documented and dropped. The same fault was recorded for rStats.js 1.47.0 (experiments/w147/w3/21-rema-shift): QE and tau2 do not change when a constant is added to yi."
+    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): the reader called QE 0 right; own run: without an intercept QE is not the weighted residual sum of squares on ordinary data either, unless the columns span a constant. The newmods part is documented and dropped. The same fault was recorded for rStats.js 1.47.0 (experiments/w147/w3/21-rema-shift): QE and tau2 do not change when a constant is added to yi. Do not open the public issue: it quotes the package's source. R-bug-report passes on its state (claude-code-work #147)."
   },
   {
     "id": "R124",
     "title": "sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale",
-    "package": "interactions",
+    "package": "jtools, interactions",
     "component": "sim_slopes (weighted fit)",
     "channel": "github",
     "url": null,
@@ -5817,7 +5825,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5831,7 +5839,7 @@
       "D1612"
     ],
     "summary": "the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (the fault is in jtools (wtd.sd); a supplement to jacob-long/interactions #74). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): weights times 0.05, 1 and 10 give 0.7755, 0.7110 and 0.7083 for the mean + 1 sd. Fourth round (issue 15, the reader read the source): confirmed; related, not the same: issue 74 of interactions."
@@ -5843,14 +5851,14 @@
     "component": "mcreg (Passing-Bablok, decimals)",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5861,7 +5869,7 @@
       "D1681"
     ],
     "summary": "slopes are compared exactly, so the slope and its interval change with the unit.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (rounding of decimals (read, not run)).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
@@ -5869,7 +5877,7 @@
   {
     "id": "R126",
     "title": "read_excel (escapes in formula text, quotes in a sheet name of range): \"a_x000D_b\" is left in the text of a formula; the range \"'John''s'!A1",
-    "package": "readxl",
+    "package": "cellranger, readxl",
     "component": "read_excel (escapes in formula text, quotes in a sheet name of range)",
     "channel": "github",
     "url": null,
@@ -5879,7 +5887,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5893,7 +5901,7 @@
       "D1685"
     ],
     "summary": "the range \"'John''s'!A1:A3\" is an error for a sheet called John's.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (minor; the fault is in cellranger (as.cell_limits)). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): the escapes are repaired in the development version; the quoted sheet name remains."
@@ -5911,7 +5919,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5925,7 +5933,7 @@
       "D1606"
     ],
     "summary": "power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader (issue 15): confirmed, the sign of the critical correlation is lost above 0.5. pwr 1.3.0: 0.6 gives the power of 0.4, 0.9 that of 0.1."
@@ -5937,14 +5945,14 @@
     "component": "wilcox.test (conf.int = TRUE, normal approximation)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5959,9 +5967,724 @@
       "D1651"
     ],
     "summary": "tol.root is absolute (1e-4): for two samples of 10 the interval is [-14, -1]; the same data times 1e-6 give the whole range, [-24, 12] in that unit, with the estimate 12 for -7.5, without a warning. The p-value is right.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (tol.root is documented).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error (tol.root can be set, and its help says it is a tolerance). Found by the mechanical search for 1.49.2 (experiments/fix1492/K, K6). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
+  },
+  {
+    "id": "R129",
+    "title": "aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345)",
+    "package": "afex",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1722"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready. Second reply (2026-12-31): with equal error sums of squares it is wrong only about half of the time, by rounding.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R130",
+    "title": "cor.test (method = \"kendall\"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula)",
+    "package": "R (stats)",
+    "component": "",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1723"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; the report is ready. Reproduced on R 4.6.2 and R-devel r91079. Second reply (2026-12-31): the effect is very small, so R-bug-report advises not to send it (the user decides).",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R131",
+    "title": "ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable",
+    "package": "forecast",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1730"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): may be by design; not reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R132",
+    "title": "print of an rma.mv fit (struct = \"UN\") whose inner factor has one level stops: replacement has length zero",
+    "package": "metafor",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1731"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; no report is prepared, because of metafor's policy on AI.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R133",
+    "title": "survfit of a coxph fit without events and with a missing covariate value stops (NA/NaN/Inf in foreign function call; subscript out of bounds)",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1735"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R151 and R152 is ready, on hold. Second reply (2026-12-31): the cause is a missing covariate, not the strata; met in survival 3.8-12, not in 3.8-3 (their reply names R152, which is met without missing values: asked).",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R134",
+    "title": "aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows",
+    "package": "R (stats)",
+    "component": "",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1736"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready. Reproduced on R 4.6.2 and R-devel r91079.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R135",
+    "title": "optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14",
+    "package": "R (stats)",
+    "component": "",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1744"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug of R's optimHess, not of forecast; a report to R is ready. Reproduced on R 4.6.2 and R-devel r91079. Second reply (2026-12-31): noted before on the R-devel mailing list in 2005 and 2023, without an answer that was found; the report says so.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R136",
+    "title": "clm (link = \"cauchit\"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150)",
+    "package": "ordinal",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1726"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; the report is ready.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R137",
+    "title": "multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002",
+    "package": "nnet",
+    "component": "",
+    "channel": "email",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1741"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a known limit (the help page asks for covariates scaled to about [0, 1]); not reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R138",
+    "title": "simulate(re.form = <partial>) draws the omitted random effects with another term's theta",
+    "package": "lme4",
+    "component": "simulate.merMod, bootMer (re.form keeping some of the random terms)",
+    "channel": "github",
+    "url": "https://github.com/lme4/lme4/issues/1025",
+    "status": "fixed",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-18",
+      "drafted": null,
+      "sent": "2026-11-18",
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-11-21"
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1105"
+    ],
+    "summary": "With re.form = ~ (1 | S) of y ~ A + (1 | S) + (1 | I), lme4 draws the effects of I with the theta of S.",
+    "response": "Closed 2026-11-21. R-bug-report 2026-12-30: corrected in the development version.",
+    "fixedIn": "lme4 (development version)",
+    "followUp": [
+      "Compare simulateLmer and bootMerLmer again when the next lme4 is on CRAN"
+    ],
+    "notes": "Sent before this list had it; added 2026-12-30."
+  },
+  {
+    "id": "R139",
+    "title": "glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame",
+    "package": "lme4",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/given-glmer-offset.R",
+      "experiments/r-faults-1521/given-glmer-offset.txt"
+    ],
+    "entries": [
+      "D1753"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): does not occur in lme4 2.1.0 on CRAN; not reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R140",
+    "title": "trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = \"DL\"",
+    "package": "meta",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/given-meta.R",
+      "experiments/r-faults-1521/given-meta.txt"
+    ],
+    "entries": [
+      "D1751"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): mostly corrected in the development version of meta, 9.1-0; not reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R141",
+    "title": "power.roc.test of two curves with method = \"bootstrap\": the power is off and depends on the seed",
+    "package": "pROC",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "fixed",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": "2026-12-30",
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1353"
+    ],
+    "summary": "",
+    "response": "Reported by R-bug-report on 2026-12-30 as pROC's GitHub issue #265, then withdrawn and closed the same day: corrected in the development version 1.19.9999 (R-bug-report read the source), not released. The released 1.19.1 has the fault.",
+    "fixedIn": "pROC 1.19.9999 (development version, not released)",
+    "followUp": [
+      "Compare powerRocTest with method bootstrap again when the next pROC is on CRAN"
+    ],
+    "notes": "Do not open the public issue: it quotes the package's source and a correction. R-bug-report passes on the answers and the version with the correction (claude-code-work #193)."
+  },
+  {
+    "id": "R142",
+    "title": "Kenward-Roger degrees of freedom of a weighted lmer fit are wrong",
+    "package": "pbkrtest",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": "2026-12-30",
+      "lastChecked": "2026-12-30",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1570"
+    ],
+    "summary": "",
+    "response": "Reported by R-bug-report on 2026-12-30 as pbkrtest's GitHub issue #22; open. Reproduced in the development version as well.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Do not open the public issue: it quotes the package's source and a correction. R-bug-report passes on the answers and the version with the correction (claude-code-work #229)."
+  },
+  {
+    "id": "R143",
+    "title": "Type I and II tests of a covariate in an interaction depend on its units",
+    "package": "lmerTest",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": "2026-12-30",
+      "lastChecked": "2026-12-30",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1576",
+      "D1749"
+    ],
+    "summary": "",
+    "response": "Reported by R-bug-report on 2026-12-30 as lmerTest's GitHub issue #74; open. Reproduced on 3.2-1 and the development version. The F of Type I changes with the units as well; Type III does not.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Do not open the public issue: it quotes the package's source. R-bug-report passes on its state (claude-code-work #231)."
+  },
+  {
+    "id": "R144",
+    "title": "Robust variance of coxph with tt(): the rows split at the event times are taken as independent",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": "2026-12-30",
+      "lastChecked": "2026-12-30",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1609"
+    ],
+    "summary": "",
+    "response": "Reported by R-bug-report on 2026-12-30 as survival's GitHub issue #382; open. Reproduced on 3.8-3 and the development version 3.8-15. It is met without robust where the weights are not integers.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Do not open the public issue: it quotes the package's source. R-bug-report passes on its state (claude-code-work #243)."
+  },
+  {
+    "id": "R145",
+    "title": "survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/given-survreg-strata.R",
+      "experiments/r-faults-1521/given-survreg-strata.txt"
+    ],
+    "entries": [
+      "D1758"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready, on hold.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R146",
+    "title": "coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/given-cox-robust.R",
+      "experiments/r-faults-1521/given-cox-robust.txt"
+    ],
+    "entries": [
+      "D1761"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug with extreme data only; not reported for now.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R147",
+    "title": "summary.rq(se = \"rank\"): the interval of a slope changes when a constant is added to y (untied data)",
+    "package": "quantreg",
+    "component": "",
+    "channel": "email",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/rq-rank-origin.R",
+      "experiments/r-faults-1521/rq-rank-origin.txt"
+    ],
+    "entries": [
+      "D1766"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): within the design (R warns that the solution may not be unique); not reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R148",
+    "title": "survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group)",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/coxph-curve-steps.R",
+      "experiments/r-faults-1521/coxph-curve-rotterdam.R"
+    ],
+    "entries": [
+      "D1767"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, reported before by others (survival's public issue 326, open); no new report.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R149",
+    "title": "coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/coxph-outlier.R"
+    ],
+    "entries": [
+      "D1768"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): extreme data only (R warns that the fit did not converge); not reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R150",
+    "title": "summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9)",
+    "package": "car",
+    "component": "",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/aov-units.R"
+    ],
+    "entries": [
+      "D1769"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R151",
+    "title": "survfit.coxph(newdata=): \"factor g has new levels\" for a level that only incomplete rows of the data have",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/coxph-lost-level.R"
+    ],
+    "entries": [
+      "D1770"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R133 and R152 is ready, on hold. Second reply (2026-12-31): not minor, a report of its own (works in survival 3.8-3, stops in 3.8-13 and 3.8-15).",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R152",
+    "title": "survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-31",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/coxph-no-events.R"
+    ],
+    "entries": [
+      "D1771"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R133 and R151 is ready, on hold.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

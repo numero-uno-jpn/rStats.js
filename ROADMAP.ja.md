@@ -29,6 +29,18 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.52.1: 誤りの直しだけ。乱数のデータでの R との比較を昼夜続けて見つけたもの: 尤度の低い山での停止 (`xreg` のある `arima`、`rmaMv`、
+cauchit リンクの `clm`・`polr`・`clmm`・`glm`)、尺度の悪いデータでの標準誤差 (`rlm`・`geeglm`・`clm`・`emmeans`)、エラーで止まる
+当てはめ (`nls`・`glmNb`・`geeglm`・`structTS`)、`step` の既定の向き。
+
+1.52.0: 数値の探索で解く関数を、多数の開始点と比べて測り、低い山に止まるものを直した (`ets`・`arima`・`holtWinters`・`factanal`・
+`structTS`・`omega`・`nls`・`rmaMv`)。`glmnet`・`glmer`・`clmm`・`smoothSpline`・`loess`・`fisherTest` の高速化。
+
+1.51.1: すべての公開関数の呼び出しの R のコード (`/r-code`。947 のうち 871 がコードを返し、残りは理由を返す)。
+
+1.51.0: 呼び出しの R のコード (`/r-code`: `glm`、分割表の効果量、メタ分析、推定周辺平均、混合モデル) と、R との照合で見つけた誤りの
+直し (`ets`・`corTest`・`emmeans`、`subset` のある `lmer`・`glmer`)。
+
 1.50.0: 推定した重みを考えに入れた因果推論のモデル (`lmWeightit`・`glmWeightit`・`coxphWeightit`)、`survfit` の `cluster`、長いデータの
 平均・分散・検定・並べ替え・`lm` の高速化、R との照合で見つけた誤りの直し (`rq`・`ets`・`smoothSpline`・`loess`・`coxph`・`rma` など)。
 

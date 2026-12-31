@@ -3,6 +3,7 @@
 // equations in oracle/rlm-behaviour.md; no MASS or R implementation was used.
 
 // generated: na-normalize.mjs (import)
+import { covarianceOfDesign, designBasis } from "./designBasis.js";
 import { distinctNames } from "./coefficientNames.js";
 import { naOptions, naVectorized } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
@@ -493,7 +494,11 @@ function unscaledCovariance(x: readonly (readonly number[])[], weights: readonly
    return m > 0 && Number.isFinite(m) ? 2 ** Math.min(1023, Math.round(Math.log2(m))) : 1;
  });
  const scaled = x.map((row) => row.map((v, j) => v / scales[j]!));
- const inverse = chol2inv(chol(crossProduct(scaled, weights)));
+ // (from an orthogonal basis of the weighted columns: X'WX loses twice the digits where they are nearly collinear, as
+ // with a product of covariates far from 0; standard errors were up to 30% off, rstats-fuzz rlm#1100003923, 1.52.1)
+ const basis = designBasis(scaled.map((row, i) => row.map((v) => v * Math.sqrt(weights[i]!))));
+ const inverse = basis.aliased.size > 0 ? chol2inv(chol(crossProduct(scaled, weights)))
+   : covarianceOfDesign(basis.r, basis.r.map((_, j) => basis.r.map((__, k) => (j === k ? 1 / x.length : 0))));
  return {
    covUnscaled: inverse.map((row, j) => row.map((v, k) => v / scales[j]! / scales[k]!)),
    times: (sd) => inverse.map((row, j) => row.map((v, k) => ((v * sd) / scales[j]!) * sd / scales[k]!)),

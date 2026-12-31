@@ -3155,6 +3155,7 @@
       "test/fix1492-surv-frailty.test.ts",
       "test/fix1492-surv-tt.test.ts",
       "test/fix1492-surv2-coxres.test.ts",
+      "test/fix1493-triage.test.ts",
       "test/format.test.ts",
       "test/formatAnova1451.test.ts",
       "test/formula122.test.ts",
@@ -3174,6 +3175,7 @@
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",
       "test/naaction143review.test.ts",
+      "test/night1227.test.ts",
       "test/numberLevels.test.ts",
       "test/resultAliases.test.ts",
       "test/review16.test.ts",
@@ -3182,7 +3184,8 @@
       "test/survfitCoxStrata.test.ts",
       "test/survival126.test.ts",
       "test/survival126edge.test.ts",
-      "test/unknownOptions.test.ts"
+      "test/unknownOptions.test.ts",
+      "test/weightitModels.test.ts"
     ],
     "fixtures": [
       "test/fixtures/coxph.json",

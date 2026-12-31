@@ -2092,9 +2092,11 @@
       "test/fix1492-r10-rest.test.ts",
       "test/fix1492-review-smooth.test.ts",
       "test/fix1492-smooth-loess.test.ts",
+      "test/fix1493-triage.test.ts",
       "test/fuzz1351-smoothing-models.test.ts",
       "test/glm1443-smoothing.test.ts",
       "test/guide08.test.ts",
+      "test/loessCells.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/smooth130loess.test.ts"
     ],

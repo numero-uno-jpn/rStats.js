@@ -764,6 +764,9 @@
       ],
       "examples": [
         "```ts\nconst y = [[10.5, 9.8, 8.8], [11.2, 10.1, 9.9], [9.7, 9.5, 9.0], [10.9, 10.6, 9.1], [10.1, 9.2, 9.4]];\nconst r = mauchlyTest(y, { X: \"~1\" });\nr.statistic; // 0.64938\nr.pValue;    // 0.5233\n```"
+      ],
+      "throws": [
+        "RangeError Where the contrasts are the same for every subject of a group, up to rounding."
       ]
     },
     "provenance": {
@@ -772,6 +775,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-r12-mauchly.test.ts",
       "test/fuzz1351-tests-htestAmisc.test.ts",
       "test/issue342.test.ts",
       "test/mauchlyTest.test.ts",

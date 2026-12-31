@@ -206,8 +206,8 @@
                 "id": "at",
                 "type": "typescript-type",
                 "required": false,
-                "tsType": "Record<string, readonly GridValue[]>",
-                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "tsType": "Record<string, GridValue | readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values, one or several (R's `at`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -819,8 +819,8 @@
                 "id": "at",
                 "type": "typescript-type",
                 "required": false,
-                "tsType": "Record<string, readonly GridValue[]>",
-                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "tsType": "Record<string, GridValue | readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values, one or several (R's `at`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -1432,8 +1432,8 @@
                 "id": "at",
                 "type": "typescript-type",
                 "required": false,
-                "tsType": "Record<string, readonly GridValue[]>",
-                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "tsType": "Record<string, GridValue | readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values, one or several (R's `at`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -1920,6 +1920,22 @@
         }
       },
       {
+        "id": "predicted",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The covariates predicted by a formula of `covReduce`: their value depends on the row, so that they have no levels to take means at",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "weights",
         "type": "numeric-vector",
         "tsType": "number[]",
@@ -2005,6 +2021,22 @@
         "tsType": "\"contrast\" | \"pairs\" | \"prediction\"",
         "description": "The kind of estimate (\"prediction\", \"contrast\", \"pairs\" for pairwise comparisons).",
         "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "combined",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "The parts of simple contrasts as one family (contrast's `combine`)",
+        "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
           "conditional": "typescript",
@@ -4309,17 +4341,20 @@
       "test/emmeans123edge.test.ts",
       "test/emmeans124.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeans151.test.ts",
       "test/emtrendsOrdinalModes.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-p8-coxph.test.ts",
       "test/fix1492-regression-emm.test.ts",
       "test/fix1492-review-formula.test.ts",
+      "test/fix1493-triage.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",
       "test/guide02.test.ts",
       "test/ordinal125.test.ts",
-      "test/resultWarnings134b.test.ts"
+      "test/resultWarnings134b.test.ts",
+      "test/subsetBasis151.test.ts"
     ],
     "fixtures": [
       "test/fixtures/emmeans123edge.json",

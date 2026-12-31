@@ -1,0 +1,360 @@
+
+### ges: aov_ez, one within factor 
+Anova Table (Type 3 tests)
+
+Response: y
+  num Df den Df MSE       F         ges  Pr(>F)
+a      1      4 1.4 0.28571 0.066666667 0.62131
+
+Error: factor(id)
+          Df Sum Sq Mean Sq F value Pr(>F)
+Residuals  4    5.6     1.4               
+
+Error: Within
+          Df Sum Sq Mean Sq F value  Pr(>F)
+factor(a)  1    0.4     0.4 0.28571 0.62131
+Residuals  4    5.6     1.4                
+SS a, subjects, error 0.4 5.6 5.6 ges 0.03448275862 
+
+### kendall: ties up to rounding 
+warning: cannot compute exact p-value with ties 
+$statistic
+         z 
+1.28743971 
+
+$p.value
+[1] 0.1979410708
+
+warning: cannot compute exact p-value with ties 
+$statistic
+          z 
+1.407058161 
+
+$p.value
+[1] 0.1594101433
+
+warning: cannot compute exact p-value with ties 
+$statistic
+          z 
+1.407058161 
+
+$p.value
+[1] 0.1594101433
+
+distinct y 13 at 15 digits 10 
+
+### mood: every score equal 
+    g y
+1 yes 1
+2  no 1
+3  no 2
+4  no 2
+5  no 2
+6  no 1
+$statistic
+   Z 
+-Inf 
+
+$p.value
+[1] 0
+
+
+### ansari: interval 
+        g     y
+1 placebo -1.42
+2 placebo -0.26
+3    drug  1.48
+4    drug  0.66
+warning: no non-missing arguments to min; returning Inf 
+warning: no non-missing arguments to max; returning -Inf 
+warning: samples differ in location: cannot compute confidence set, returning NA 
+ERROR: invalid 'xmin' value 
+
+### mantelhaen: |sum(a - E)| exactly 1/2 
+[1]  1  2  9 24  6 11  8 17
+Mantel-Haenszel X-squared 
+             0.0870781782 
+Mantel-Haenszel X-squared 
+             0.0870781782 
+Mantel-Haenszel X-squared 
+          6.869257048e-32 
+Mantel-Haenszel X-squared 
+                        0 
+Mantel-Haenszel X-squared 
+                        0 
+Mantel-Haenszel X-squared 
+             0.0870781782 
+[1] -3.330669074e-16
+
+### clmm: log-likelihood by the Laplace formula 
+reported -39.42538421 Laplace at R's estimates -39.42860805 sd 0.9354465742 
+
+### clmm: SE with a far observation 
+warning: Non finite negative log-likelihood
+  at iteration 56 
+warning: Non finite negative log-likelihood
+  at iteration 56 
+warning: Non finite negative log-likelihood
+  at iteration 132 
+warning: step factor reduced below minimum when updating the random effects
+  at iteration 156 
+        Estimate       Std. Error 
+-0.0003351987855  0.0028278843587 
+        Estimate       Std. Error 
+-0.0003352435339  0.0039655166268 
+
+### clmm: Hessian 
+warning: Variance-covariance matrix of the parameters is not defined 
+          Estimate Std. Error z value Pr(>|z|)
+1|2  7.42466394701        NaN     NaN      NaN
+2|3  8.74153317126        NaN     NaN      NaN
+3|4 10.12160849922        NaN     NaN      NaN
+x1   0.05737016887        NaN     NaN      NaN
+x2   0.04882036209        NaN     NaN      NaN
+                 Estimate   Std. Error        z value        Pr(>|z|)
+1|2       -1.308026064814 0.2965976180 -4.41010306637 1.033214314e-05
+2|3        0.008842677124 0.2660643533  0.03323510652 9.734871026e-01
+3|4        1.388921749107 0.3018590049  4.60122681903 4.200097508e-06
+scale(x1)  0.622958468963 0.1876316034  3.32011482952 8.998042892e-04
+scale(x2)  0.647802626874 0.1957467295  3.30939182744 9.349888763e-04
+'log Lik.' -142.8754966 (df=6)
+
+### fitdistr gamma 
+warning: NaNs produced 
+group 0 fitdistr 97066.42608 4.927265481 logLik -77.42418291 | score equation: shape 104468.616 logLik -77.40573422 
+group 1 fitdistr 10714.59266 0.5395116094 logLik -32.89069047 | score equation: shape 13311.62772 logLik -32.8358488 
+
+### ets MNN: means below 0 
+           alpha                l 
+ 1.000062563e-04 -1.043192304e-06 
+smallest one-step mean -1.043192304e-06 logLik 128.4849029 data 3.64e-05 0.0100365 
+
+### rma.mv: one level of the inner factor 
+
+ b 
+10 
+warning: Inner factor has only a single level, so fixed value of rho to 0. 
+fit made, tau2 0.1330752554 rho 0 
+
+Multivariate Meta-Analysis Model (k = 10; method: REML)
+
+Variance Components:
+
+outer factor: f   (nlvls = 5)
+inner factor: arm (nlvls = 1)
+
+        estim    sqrt  k.lvl  fixed  level 
+tau^2  0.1331  0.3648      5     no      b 
+
+ERROR: replacement has length zero 
+
+### arima CSS: predict 
+          ar1           ar2           ma1 
+-3.0181739749  0.7862533278 -1.1145379536 
+sigma 1.986638747e-05 
+warning: MA part of model is not invertible 
+Time Series:
+Start = 83 
+End = 85 
+Frequency = 1 
+[1]  223384388.6  606203261.1 2105741589.9
+one step ahead, from a long past: sigma |theta| 2.214184283e-05 
+
+### HoltWinters 
+ERROR: L-BFGS-B needs finite values of 'fn' 
+
+### loess on 7 points 
+warning: zero-width neighborhood. make span bigger 
+[1] 9
+[1]   215 10228   318   322     0     0     0     0     0
+[1] 292.6496033
+
+### coxph without events, strata 
+[1] 0
+ERROR: subscript out of bounds 
+
+### aov Error() with missing values 
+missing 2 3 0 0 
+ERROR: 'qr' and 'y' must have the same number of rows 
+
+### aov Error(), rows removed first 
+
+Error: id
+          Df   Sum Sq   Mean Sq F value  Pr(>F)
+h          1  3493.38  3493.383 0.30097 0.61246
+x1         1  6453.92  6453.919 0.55604 0.49730
+Residuals  4 46427.91 11606.977                
+
+Error: Within
+          Df   Sum Sq  Mean Sq F value   Pr(>F)  
+h          1     3.52    3.525 0.00247 0.960580  
+x1         1  6970.93 6970.935 4.89206 0.032756 *
+Residuals 40 56997.96 1424.949                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+### glm: a deviance below the least one 
+epsilon 1e-08 deviance 15.1996681 converged TRUE rank 5 deviance of its own fitted values 15.1996681 
+warning: step size truncated due to divergence 
+warning: glm.fit: algorithm did not converge 
+warning: glm.fit: fitted rates numerically 0 occurred 
+epsilon 1e-10 deviance 14.99588649 converged FALSE rank 6 deviance of its own fitted values 14.99588649 
+the rows of b alone (a: one row, fitted exactly; c: all 0) 15.19966806 
+
+### clm cauchit: the log-likelihood reported 
+reported -62.40552893 at its estimates -62.40514651 estimates -1.327171623 0.5610198618 -0.009389886392 convergence 0 
+reported -50.11917333 at its estimates -50.11495895 estimates -2.799507882 1.544366293 1.308525542 convergence 0 
+
+### polr: summary in large units 
+    x1         1|2         2|3
+x1  NA          NA          NA
+1|2 NA 16.23475808 13.48185775
+2|3 NA 13.48185775 30.75506362
+ERROR: infinite or missing values in 'x' 
+
+### polr: the same in units of 1e10 
+          Value  Std. Error     t value
+x1  5.233154045 1.741666259 3.004682452
+1|2 4.712207397 1.990454234 2.367403036
+2|3 5.946522626 2.038396692 2.917254844
+
+### lda CV: posterior NaN for a far row 
+
+     no unknown     yes 
+     30       1      38 
+    no unknown yes
+64 NaN     NaN NaN
+the row predicted by the fit without it
+                no          unknown yes
+64 1.152427028e-23 9.027571906e-234   1
+
+### glmer nAGQ = 7: SE by unit 
+warning: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+warning: Model failed to converge with max|grad| = 12.6741 (tol = 0.002, component 1)
+  See ?lme4::convergence and ?lme4::troubleshooting. 
+warning: Model is nearly unidentifiable: very large eigenvalue
+ - Rescale variables?;Model is nearly unidentifiable: large eigenvalue ratio
+ - Rescale variables? 
+                    Estimate      Std. Error
+(Intercept)  6.299306352e+00 3.419650286e-01
+x1          -4.490685515e-12 1.986042529e-06
+                    Estimate      Std. Error
+(Intercept)  6.299306406e+00 2.744664453e+00
+x1          -4.490685555e-12 2.177141077e-12
+
+### multinom without decay: SE by unit 
+deviance 77.9485603289 
+          [,1]         [,2]
+2 1.3075308523 -103.0054553
+3 0.6880550662   63.4443972
+          [,1]            [,2]
+2 0.4605653511 3.690782136e-05
+3 0.4999990545 4.009496037e-05
+deviance 77.0019572516 
+          [,1]          [,2]
+2 2.7183607733 -17563.012953
+3 0.8737049032  -2159.101127
+         [,1]        [,2]
+2 2.097242657 24721.98731
+3 2.306176010 26880.09380
+
+### lmerTest: df of type I far from 0 
+warning: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+warning: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+Type I Analysis of Variance Table with Satterthwaite's method
+        Sum Sq   Mean Sq NumDF      DenDF F value   Pr(>F)  
+x1   508886.91 508886.91     1 22.4949837 6.72089 0.016449 *
+g    192161.15  64053.72     3  4.7667191 0.84596 0.527272  
+x1:g 432798.41 144266.14     3  2.4981819 1.90533 0.329670  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Type I Analysis of Variance Table with Satterthwaite's method
+        Sum Sq   Mean Sq NumDF     DenDF F value   Pr(>F)  
+x1   508938.49 508938.49     1 41.519392 6.72128 0.013097 *
+g    192220.15  64073.38     3  8.818447 0.84618 0.503168  
+x1:g 432862.46 144287.49     3 40.396147 1.90553 0.144035  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+### arima xreg far from 0 
+             ar1        intercept               x1 
+ 1.594312158e-01 -5.159383691e+01  8.823496431e-04 
+warning: NaNs produced 
+            ar1       intercept              x1 
+            NaN 1.724158682e+01 2.088578712e-04 
+[1] -41.08169661
+            ar1       intercept              x1 
+1.594312158e-01 3.679541065e+01 8.823496431e-04 
+            ar1       intercept              x1 
+0.1134387692222 0.0536552928966 0.0002393784952 
+[1] -41.08169661
+
+### lowess: exact local lines 
+        [,1]      [,2]            [,3]      [,4]            [,5]      [,6]      [,7]            [,8]            [,9]     [,10]     [,11]     [,12]     [,13]
+x  1000006.1 1000006.5 1000006.8000000 1000006.9 1000007.0000000 1000007.4 1000007.4 1000007.6000000 1000007.7000000 1000008.5 1000008.5 1000009.1 1000010.3
+y      101.0     111.0     109.0000000     104.0     120.0000000     121.0     113.0     120.0000000     127.0000000     141.0     139.0     130.0     115.0
+r3     101.0     111.0     109.0000001     104.0     119.9999998     121.0     121.0     120.0000000     127.0000001     141.0     141.0     130.0     115.0
+r0     101.0     111.0     108.9999999     104.0     119.9999999     117.0     117.0     119.9999999     126.9999999     140.0     140.0     130.0     115.0
+
+### emmeans: a combination that is not estimable, by unit 
+NOTE: Results may be misleading due to involvement in interactions
+ g             emmean            SE df     lower.CL     upper.CL
+ group 1 0.7302838447 0.08805345217 18 0.5452904063 0.9152772831
+ Group 1 0.8369773628 0.08000683525 18 0.6688892393 1.0050654863
+ Group 2 0.9139743439 0.23806591434 18 0.4138164174 1.4141322704
+
+Results are averaged over the levels of: h 
+Confidence level used: 0.95 
+NOTE: Results may be misleading due to involvement in interactions
+ g             emmean            SE df     lower.CL     upper.CL
+ group 1 0.7302838447 0.08814952599 18 0.5450885627 0.9154791267
+ Group 1 0.8369773628 0.06518634869 18 0.7000259261 0.9739287995
+ Group 2       nonEst            NA NA           NA           NA
+
+Results are averaged over the levels of: h 
+Confidence level used: 0.95 
+
+### auto.arima by unit 
+ARIMA(0,0,0) with zero mean logLik in the units of y -811.7132962 
+ARIMA(0,0,0) with non-zero mean logLik in the units of y -757.1856915 
+
+### coxme: variance 
+variance 0.016318955 integrated logLik -61.9844877934 
+held at 0.02 -61.9832841558 
+held at 0.03 -61.9808097925 
+held at 0.0476 -61.9791541198 
+held at 0.07 -61.9816577611 
+
+### arima xreg: generalised least squares and other units 
+[1] 0.0536513321888 0.0002081496336
+sd x 216.1268837 
+            ar1       intercept              x1 
+0.1134387692222 0.0536552928966 0.0002393784952 
+            ar1       intercept              x1 
+0.1134149578162 0.0536552772873 0.0002108371962 
+            ar1       intercept              x1 
+0.1134149577966 0.0536552772880 0.0002108371656 
+            ar1       intercept              x1 
+0.1134147199030 0.0536530343557 0.0002111409724 
+
+### kendall: the formula written out 
+             S              z 
+98.00000000000  1.29448756905 
+              S               z 
+106.00000000000   1.40705816062 
+              S               z 
+106.00000000000   1.40705816062 
+
+### arima beside a unit root, no mean: the likelihood 
+warning: possible convergence problem: optim gave code = 1 
+ar1 0.999997516718 sigma2 0.6565246808 reported -48.84799766 written out -58.22322019 at its best sigma2 -57.90623722 
+
+### metabin PM: the equation 
+tau2 1.923064462 Q(tau2) 4.999971785 df 5 root 1.923051717 
+
+### emmeans dunnettx 
+[1] 0.6265925126 0.8682853904 0.9942343963
+[1] 0.6307836709 0.8920568618 0.9985827943

@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.52.1: faults only, found by comparing with R on random data day and night: lower maxima of the likelihood (`arima` with `xreg`,
+`rmaMv`, the cauchit link of `clm`, `polr`, `clmm` and `glm`), standard errors on badly scaled data (`rlm`, `geeglm`, `clm`, `emmeans`),
+fits that stopped with an error (`nls`, `glmNb`, `geeglm`, `structTS`), and the default direction of `step`.
+
 1.52.0: the functions solved by a numerical search, measured against many starts and corrected where they stopped at a lower
 maximum (`ets`, `arima`, `holtWinters`, `factanal`, `structTS`, `omega`, `nls`, `rmaMv`), and faster `glmnet`, `glmer`, `clmm`,
 `smoothSpline`, `loess` and `fisherTest`.

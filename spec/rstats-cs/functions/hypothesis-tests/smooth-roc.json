@@ -436,7 +436,7 @@
         "id": "warnings",
         "type": "string-vector",
         "tsType": "string[]",
-        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "description": "Warnings (an empty array when there are none): with `\"fitdistr\"`, that a fitted density falls on one point of the\ncurve, as beside an observation far from the others, so that the area means nothing (pROC does not warn).",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -912,6 +912,54 @@
         }
       },
       {
+        "id": "htest.smooth-roc.density-on-one-point-cases",
+        "when": "(pending)",
+        "message": "the {family} density fitted to the cases falls on one of the {count} points of the curve or between them (is an observation far from the others?): the curve and its area cannot be relied on",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.smooth-roc.density-on-one-point-controls",
+        "when": "(pending)",
+        "message": "the {family} density fitted to the controls falls on one of the {count} points of the curve or between them (is an observation far from the others?): the curve and its area cannot be relied on",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "numerics.integrate.inf-replaced-positive",
         "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
@@ -1214,6 +1262,7 @@
       "test/fix1492-p7-tests.test.ts",
       "test/fix1492-review-roc.test.ts",
       "test/fuzz1351-tests-roc.test.ts",
+      "test/fuzz1521.test.ts",
       "test/rocCi.test.ts",
       "test/smoothRoc.test.ts",
       "test/tests1443d.test.ts"

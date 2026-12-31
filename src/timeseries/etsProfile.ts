@@ -18,7 +18,9 @@ const LO = 1e-4, HI = 0.9999, PHI_LO = 0.8, PHI_HI = 0.98;
 /** The grid: alpha; beta and gamma as shares of the range they have at that alpha; phi. */
 const ALPHA = [1e-4, 0.003, 0.015, 0.05, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 0.95, 0.9999], SHARE = [0, 0.02, 0.1, 0.35, 0.7, 1], PHI = [0.8, 0.9, 0.98];
 /** How many local minima of the grid are refined. */
-const KEEP = 6;
+const KEEP = 12;
+/** Around how many of its best points the grid is halved, and how many further local minima found there are refined. */
+const HALVED = 8, FURTHER = 3;
 
 /** What is fitted: the model, the smoothing parameters held fixed, and the criterion. */
 export interface ProfileModel {
@@ -260,13 +262,55 @@ export function profileFit(y: Float64Array, model: ProfileModel): ProfileFit | n
       stride *= size[j]!; return ok;
     });
   };
-  const minima = [...value.keys()].filter((i) => value[i]! < Infinity && lowest(i)).sort((p, q) => value[p]! - value[q]!).slice(0, KEEP);
+  const order = [...value.keys()].filter((i) => value[i]! < Infinity).sort((p, q) => value[p]! - value[q]!);
+  // The first points of a list, up to `count` different ones. Where a range is a single value (beta at the least alpha)
+  // points of the grid are one and the same, and took all the places. Of another value they are other tops in the states
+  const same = (u: readonly number[], v: number): string => [...theta(u), v.toPrecision(9)].join();
+  const first = (list: readonly number[], count: number, twins: boolean): number[] => {
+    const seen = new Set<string>(), out: number[] = [];
+    for (const i of list) {
+      const key = same(indices(i).map((q, j) => levels[j]![q]!), value[i]!);
+      if (!seen.has(key)) { if (seen.size === count) break; seen.add(key); } else if (!twins) continue;
+      out.push(i);
+    }
+    return out;
+  };
+  // where to start: the point, its states, and the box of its neighbours
+  interface Start { u: number[]; x: Float64Array; lo: number[]; hi: number[] }
+  const kept = first(order.filter(lowest), KEEP, false);
+  const starts: Start[] = kept.map((i) => {
+    const c = indices(i);
+    return { u: c.map((q, j) => levels[j]![q]!), x: found[i]!, lo: c.map((q, j) => levels[j]![Math.max(0, q - 1)]!), hi: c.map((q, j) => levels[j]![Math.min(size[j]! - 1, q + 1)]!) };
+  });
+  // the grid of half the width around its best points: a top narrower than the grid shows there. A point
+  // is c, in half steps; it is a start when no point beside it, diagonals too, is better. So is a point of the grid
+  // itself that was no start for a better one beside it, where the points between them show a valley
+  const level = (j: number, q: number): number => (levels[j]![q >> 1]! + levels[j]![(q + 1) >> 1]!) / 2;
+  const half = new Map<string, { c: number[]; v: number; x: Float64Array }>();
+  for (const i of order) half.set(indices(i).map((q) => 2 * q).join(), { c: indices(i).map((q) => 2 * q), v: value[i]!, x: found[i]! });
+  const beside = (c: readonly number[]): number[][] => c.reduce<number[][]>((all, q, j) => all.flatMap((e) =>
+    [q - 1, q, q + 1].filter((p) => p >= 0 && p <= 2 * (size[j]! - 1)).map((p) => [...e, p])), [[]]);
+  const added: { c: number[]; v: number; x: Float64Array }[] = [];
+  const halved = names.length > 0 ? first(order, HALVED, true) : [];
+  for (const i of halved) for (const c of beside(indices(i).map((q) => 2 * q))) {
+    if (half.has(c.join())) continue;
+    const th = theta(c.map((q, j) => level(j, q))), v = allowed(th) ? states(th, [found[i]!], !wide ? 3 : k <= 2 ? 25 : 5, wide && k <= 2) : Infinity;
+    const e = { c, v, x: x.slice() }; half.set(c.join(), e); if (v < Infinity) added.push(e);
+  }
+  const again = halved.filter((i) => !kept.includes(i)).map((i) => half.get(indices(i).map((q) => 2 * q).join())!);
+  const tops = [...added, ...again].filter((e) => beside(e.c).every((c) => !(half.get(c.join())! && half.get(c.join())!.v < e.v))).sort((p, q) => p.v - q.v);
+  // the best ones, and as many different ones: at the least alpha points of any beta are one and the same, and took all
+  // the places here too (they differ in the box searched first, so that they stay)
+  const taken = new Set(kept.map((i) => same(indices(i).map((q, j) => levels[j]![q]!), value[i]!)));
+  const others = tops.filter((e) => { const key = same(e.c.map((q, j) => level(j, q)), e.v), other = !taken.has(key); taken.add(key); return other; }).slice(0, FURTHER);
+  const further = [...new Set([...tops.filter((e) => added.includes(e)).slice(0, FURTHER), ...others])];
+  for (const { c, x: from } of further) starts.push({ u: c.map((q, j) => level(j, q)), x: from, lo: c.map((q, j) => level(j, Math.max(0, q - 1))), hi: c.map((q, j) => level(j, Math.min(2 * (size[j]! - 1), q + 1))) });
 
   // from the best local minima of the grid
   halvings = 45;
   let best: { u: number[]; x: Float64Array; v: number } | null = null;
-  for (const i of minima) {
-    let warm = found[i]!; const end = { u: indices(i).map((q, j) => levels[j]![q]!), x: warm, v: Infinity };
+  for (const start of starts) {
+    let warm = start.x; const end = { u: start.u, x: warm, v: Infinity };
     const f = (u: number[]): number => {
       const th = theta(u); if (!allowed(th)) return 1e10;
       const v = states(th, [warm], 30);
@@ -282,7 +326,8 @@ export function profileFit(y: Float64Array, model: ProfileModel): ProfileFit | n
           const slope = (side(c + h) - side(c - h)) / (2 * h); return Number.isFinite(slope) ? slope : 0;
         });
       };
-      const bfgs = (): void => { try { unreported(() => optim(end.u, f, { method: "L-BFGS-B", gr, lower, upper, control: { factr: 10 } })); } catch { /* the best so far stays */ } warm = end.x; };
+      const bfgs = (lo = lower, hi = upper): void => { try { unreported(() => optim(end.u, f, { method: "L-BFGS-B", gr, lower: lo, upper: hi, control: { factr: 10 } })); } catch { /* the best so far stays */ } warm = end.x; };
+      bfgs(start.lo, start.hi); // first between its neighbours: a first step over the whole range can leave a good top for a lower one
       for (let round = 0; round < 3; round++) { const before = end.v; bfgs(); if (!(before - end.v > 1e-9)) break; }
       // where this may be the best, Nelder-Mead: L-BFGS-B stops at the edge where the limit of beta changes
       if (!best || end.v < best.v + 1) for (let round = 0; round < 6; round++) {

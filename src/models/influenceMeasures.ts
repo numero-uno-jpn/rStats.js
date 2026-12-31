@@ -22,7 +22,7 @@ import { ldexp } from "../internal/summary.js";
 import { qrQy, type QR } from "../linalg/qr.js";
 import { pf } from "../distributions/f.js";
 import type { LmResult } from "./lm.js";
-import { lmCooksDistanceRows, checkLmFit, leftOutRatio } from "./lmInfluence.js";
+import { lmCooksDistanceRows, checkLmFit, leftOutRatio, wholeLeverages } from "./lmInfluence.js";
 import {
   familyOf,
   glmCooksDistanceRows,
@@ -78,14 +78,14 @@ function lmBase(fit: LmResult): InfluenceBase {
     if (!(wi > 0)) return;
     const row = k++;
     const hi = (Q[row] ?? []).reduce((s, v) => s + v * v, 0);
-    h.push(hi > 1 - 10 * EPS ? 1 : hi);
+    h.push(hi);
     r.push(Math.sqrt(wi) * e);
     qrRow.push(row);
   });
   const piv = fit.qr.pivot.slice(0, fit.rank).sort((a, b) => a - b);
   const names = (fit as LmResult & { coefNames?: string[] }).coefNames;
   return {
-    h, r: zeroTiny(r, fit.rank), rs: r, qrRow, qr: fit.qr, Q, rank: fit.rank, d: fit.dfResidual, fixed: false, coefScale: 1,
+    h: wholeLeverages(h, r, fit.sigma), r: zeroTiny(r, fit.rank), rs: r, qrRow, qr: fit.qr, Q, rank: fit.rank, d: fit.dfResidual, fixed: false, coefScale: 1,
     coefNames: piv.map((j) => names?.[j] ?? (fit.intercept && j === 0 ? "(Intercept)" : `x${fit.intercept ? j : j + 1}`)),
   };
 }

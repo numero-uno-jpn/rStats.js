@@ -716,11 +716,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): the help page advises against offset in emtrends"
       },
       "reports": [],
       "evidence": [
@@ -1101,8 +1101,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **emtrends of a clm with a scale model** (`emtrends`; 1.47.0): emmeans' trends in the latent, linear.predictor and\n  mean.class modes are not the difference quotients of its own `emmeans` at x0 and x0 + h (`at`): for one data set\n  the mean-class trends −22.7, 32.4, −28.2 (standard errors 18 to 65) against quotients −0.0033, 0.34, 0.23; in the\n  latent and linear.predictor modes every level of the scale model's factor gets the trend at its first level; and the\n  note names the variable of the trends (\"averaged over the levels of: x\") where the averaging is over the scale\n  model's factor. Its cum.prob, exc.prob and prob trends are the quotients. rStats.js's trends are the difference\n  quotients of its `emmeans` in every mode, which agree with emmeans' (but for linear.predictor averaged over the scale\n  model's factor, where the means themselves differ: unresolved). experiments/w147/w4/13-emtrends-clm-scale.txt and\n  13b-emtrends-clm-scale-365.txt.",
-        "ja": "- **尺度のモデルのある clm の emtrends** (`emtrends`; 1.47.0): emmeans の latent・linear.predictor・mean.class の\n  モードの傾きは、自身の `emmeans` の x0 と x0 + h (`at`) での値の差分商になりません: あるデータで mean.class の傾き\n  −22.7、32.4、−28.2 (標準誤差 18〜65) に対して差分商は −0.0033、0.34、0.23。latent と linear.predictor では尺度の\n  モデルの因子のどの水準にも最初の水準での傾きを返し、平均したのは尺度のモデルの因子なのに注記は傾きの変数を挙げます\n  (\"averaged over the levels of: x\")。cum.prob・exc.prob・prob の傾きは差分商です。rStats.js の傾きはどのモードでも\n  自身の `emmeans` の差分商で、emmeans のそれと一致します (尺度のモデルの因子で平均した linear.predictor は除く。そこでは\n  平均そのものが違い、未解明)。experiments/w147/w4/13-emtrends-clm-scale.txt と 13b-emtrends-clm-scale-365.txt。"
+        "en": "- **emtrends of a clm** (`emtrends`; 1.47.0): in the mean.class mode emmeans' trends can be wrong without a scale model too,\n  by the order of the terms: `y ~ x * B` gives one row, 45.41, where `y ~ B * x`, the same model, gives 0.1598 and 0.1975, the\n  difference quotients (experiments/r-bug-report/emtrends.R). With a scale model, emmeans' trends in the latent, linear.predictor and\n  mean.class modes are not the difference quotients of its own `emmeans` at x0 and x0 + h (`at`): for one data set\n  the mean-class trends −22.7, 32.4, −28.2 (standard errors 18 to 65) against quotients −0.0033, 0.34, 0.23; in the\n  latent and linear.predictor modes every level of the scale model's factor gets the trend at its first level; and the\n  note names the variable of the trends (\"averaged over the levels of: x\") where the averaging is over the scale\n  model's factor. Its cum.prob, exc.prob and prob trends are the quotients. rStats.js's trends are the difference\n  quotients of its `emmeans` in every mode, which agree with emmeans' (but for linear.predictor averaged over the scale\n  model's factor, where the means themselves differ: unresolved). experiments/w147/w4/13-emtrends-clm-scale.txt and\n  13b-emtrends-clm-scale-365.txt.",
+        "ja": "- **clm の emtrends** (`emtrends`; 1.47.0): emmeans の mean.class の傾きは、尺度のモデルがなくても、項の順番によって誤ります。\n  `y ~ x * B` では 1 行だけで 45.41、同じモデルの `y ~ B * x` では差分商どおりの 0.1598 と 0.1975 です (experiments/r-bug-report/emtrends.R)。\n  尺度のモデルがあるとき、emmeans の latent・linear.predictor・mean.class の\n  モードの傾きは、自身の `emmeans` の x0 と x0 + h (`at`) での値の差分商になりません: あるデータで mean.class の傾き\n  −22.7、32.4、−28.2 (標準誤差 18〜65) に対して差分商は −0.0033、0.34、0.23。latent と linear.predictor では尺度の\n  モデルの因子のどの水準にも最初の水準での傾きを返し、平均したのは尺度のモデルの因子なのに注記は傾きの変数を挙げます\n  (\"averaged over the levels of: x\")。cum.prob・exc.prob・prob の傾きは差分商です。rStats.js の傾きはどのモードでも\n  自身の `emmeans` の差分商で、emmeans のそれと一致します (尺度のモデルの因子で平均した linear.predictor は除く。そこでは\n  平均そのものが違い、未解明)。experiments/w147/w4/13-emtrends-clm-scale.txt と 13b-emtrends-clm-scale-365.txt。"
       },
       "functions": [
         "emmeans",
@@ -1116,8 +1116,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "emmeans emtrends disagrees with the difference quotients of its own emmeans at x0 and x0 + h (two data sets, probe 13)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R080",
@@ -1605,8 +1605,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **emmeans with a covariate at 1e8 + x** (1.35.1; a limitation): the grid's covariance is held as an explicit matrix whose entries are 1e16 times the variances of the means, so l'Vl cancels and the standard errors keep only a few digits (in R too, whose lm and glm lose digits there, D0121, D0122, D0839), and rows whose covariate is nearly aliased with the intercept (a relative spread of 2e-8) are not estimable in rStats.js's check.",
-        "ja": "- **共変量が 1e8 + x の emmeans** (1.35.1; 制限事項): グリッドの共分散は、成分が平均の分散の 1e16 倍の明示的な行列で保持されるので、l'Vl が桁落ちし、標準誤差は数桁しか保てません (R でも同じで、その lm と glm はそこで桁を失います。D0121、D0122、D0839)。共変量が切片とほぼ別名になる行 (相対的な広がり 2e-8) は、rStats.js の検査では推定できません。"
+        "en": "- **emmeans with a covariate at 1e8 + x** (1.35.1; limitation): the grid's covariance was kept as an explicit matrix whose entries are up to 1e16 times the variance of a mean, so that l'Vl cancels and standard errors keep few digits (R too, whose lm and glm lose digits there: D0121, D0122, D0839). Since 1.52.1 the grids of lm and glm take the variance from the triangular factor of the fit: at 1e6 + x with a spread of 0.15, emmeans gives a standard error of 3.2006 and rStats.js 3.2076, which is also that of the centred covariate in both. Rows whose covariate is nearly aliased with the intercept (a relative spread of 2e-8) are not estimable by rStats.js's check.",
+        "ja": "- **共変量が 1e8 + x の emmeans** (1.35.1; 制限事項): グリッドの共分散は、成分が平均の分散の最大 1e16 倍の明示的な行列で保持していたので、l'Vl が桁落ちし、標準誤差は数桁しか保てませんでした (R でも同じで、その lm と glm はそこで桁を失います。D0121、D0122、D0839)。1.52.1 から、lm と glm のグリッドは当てはめの三角行列から分散を求めます。1e6 + x (広がり 0.15) の例で emmeans の標準誤差は 3.2006、rStats.js は 3.2076 で、これは共変量を中心化したときの両者の値でもあります。共変量が切片とほぼ別名になる行 (相対的な広がり 2e-8) は、rStats.js の検査では推定できません。"
       },
       "functions": [],
       "rFunctions": [],

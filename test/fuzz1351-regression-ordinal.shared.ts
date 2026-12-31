@@ -612,7 +612,7 @@ const FOLLOW: KnownFuzz[] = [
 export const KNOWN: KnownFuzz[] = [
   // (polr and its follow-ups (R's start fails: NEW-reg-35) and the multinom fits, predictions and tables: R fits or
   // rStats.js agrees there)
-  ...Object.keys(CALLS).filter((fn) => ![...POLR_FOLLOW, "polr", "multinom", "predict.multinom", "anova.multinom"].includes(fn)).map(SCALEHUGE),
+  ...Object.keys(CALLS).filter((fn) => ![...POLR_FOLLOW, "polr", "multinom", "predict.multinom", "anova.multinom", "vcov.multinom"].includes(fn)).map(SCALEHUGE),
   ...FOLLOW,
   {
     fn: "polr",
@@ -770,19 +770,6 @@ export const KNOWN: KnownFuzz[] = [
     fn: "polr",
     when: (c) => c.r.error === undefined && emptyResponseLevel(c) && /^length of 'start' must be/.test(thrownBy(c)),
     reason: "D0979's kind (design): a level of the response whose rows are all dropped (a missing x1 on the only row of y1: seed 1351012, #466) stays a level of R's factor, with a cut-point that has no estimate (R's stays at its start, -11.77); rStats.js's levels are those of the rows used (with levels given, the empty one is an error, D0979), so the given start of R's length is one too long",
-  },
-  {
-    fn: "confint.multinom",
-    when: (c) => {
-      // separated data that rStats.js does not flag: a variance above 1e6 (a flat direction), R's estimates where its
-      // optimiser stopped (seed 1351007: 10 rows, y4 in 6 of them)
-      try {
-        return multinomVcov(multinom(`y ~ ${rhs(c.input)}`, dataOf(c.input))).vcov.some((r, i) => r[i]! > 1e6);
-      } catch {
-        return false;
-      }
-    },
-    reason: "D0743's kind (separated data, no maximum) without rStats.js's warning: a coefficient variance above 1e6 (checked); R's limits are where its optimiser stopped",
   },
 
 ];

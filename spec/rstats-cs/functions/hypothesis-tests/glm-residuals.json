@@ -456,6 +456,7 @@
       "test/issue169.test.ts",
       "test/naaction143review.test.ts",
       "test/positionalOrOptions.test.ts",
+      "test/rCode.test.ts",
       "test/review1444.test.ts",
       "test/review26.test.ts",
       "test/review64.test.ts",

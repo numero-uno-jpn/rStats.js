@@ -1948,6 +1948,7 @@
       "test/formatAnova1451.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",
       "test/fuzz1351-plot-emmip.test.ts",
+      "test/fuzz1521.test.ts",
       "test/guide03.test.ts",
       "test/levels146Same.test.ts",
       "test/levels146Widen.test.ts",
@@ -1955,6 +1956,7 @@
       "test/options134.test.ts",
       "test/ordinal125.test.ts",
       "test/ordinal125edge.test.ts",
+      "test/rCode.test.ts",
       "test/regression1443b.test.ts"
     ],
     "fixtures": [

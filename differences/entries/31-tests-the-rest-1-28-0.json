@@ -360,11 +360,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): the help page describes it so; at most a request"
       },
       "reports": [],
       "evidence": [
@@ -414,14 +414,16 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; small where the two standard deviations are equal; corrected in the development version 1.19.9999, not released (the released 1.19.1 has the fault), so not reported"
       },
       "reports": [],
       "evidence": [
         "experiments/fix1492/B/04-roc.R"
       ],
-      "followUp": [],
+      "followUp": [
+        "Compare the Obuchowski variances again when the next pROC is on CRAN"
+      ],
       "review": {
         "status": "reviewed",
         "by": "claude",
@@ -623,8 +625,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; no word of it in the help page"
       },
       "reports": [],
       "evidence": [
@@ -670,8 +672,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the statistic changes with the order of two curves of different sizes (0.1920 and 0.1639), which a pooled proportion over both curves (0.1866) does not; pROC's values are reproduced with (m1 + m2)/(2 N1)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed"
       },
       "reports": [],
       "evidence": [
@@ -769,11 +771,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R105"
@@ -927,8 +929,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "with best.policy \"omit\" the bootstrap's columns are misaligned (the warning \"'drop' argument will be ignored\" and a specificity interval [0.5, 1, 8])"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed"
       },
       "reports": [],
       "evidence": [
@@ -1199,11 +1201,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): a limitation with a warning"
       },
       "reports": [],
       "evidence": [
@@ -1249,8 +1251,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "outputs only: multcomp gives 0.777203 where PMCMRplus gives 0.838653, and PMCMRplus gives 1 where the probability is 0.99966"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R103"
@@ -1349,10 +1351,12 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, wider than recorded: the power depends on the seed and more replicates do not help"
       },
-      "reports": [],
+      "reports": [
+        "R141"
+      ],
       "evidence": [
         "experiments/check1351-p3u-powboot1.txt"
       ],

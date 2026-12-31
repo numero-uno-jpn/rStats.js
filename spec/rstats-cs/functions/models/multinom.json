@@ -1335,6 +1335,7 @@
   "verification": {
     "tests": [
       "test/cs145Lib.test.ts",
+      "test/day1227.test.ts",
       "test/degenerate134-followups.test.ts",
       "test/degenerate134-models2.test.ts",
       "test/fix1492-cat-misc.test.ts",
@@ -1345,6 +1346,8 @@
       "test/fix1492-review-cat.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
+      "test/fuzz1521.test.ts",
+      "test/fuzzWatch150.test.ts",
       "test/levels146Same.test.ts",
       "test/levels146Widen.test.ts",
       "test/multinomEdge.test.ts",

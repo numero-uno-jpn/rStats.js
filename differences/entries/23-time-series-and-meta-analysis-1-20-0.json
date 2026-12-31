@@ -82,8 +82,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R090"
@@ -121,8 +121,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- `ets` with missing values (1.49.2): sigma2 divides by the number of observed values less the parameters; forecast divides by the length less the parameters, so that sigma2 and the intervals shrink with the share of missing values.",
-        "ja": "- 欠測値のある `ets` (1.49.2): sigma2 は、観測された値の数から母数の数を引いた数で割ります。forecast は系列の長さから引いた数で割るので、欠測の割合だけ sigma2 と区間が小さくなります。"
+        "en": "- `ets` with missing values (1.49.2): sigma2 divides by the number of observed values less the parameters; forecast 9.0.2 to 9.1.0.9000 divides by the length less the parameters, which may be intended. Neither is right for every series: with 32 of 100 values missing and errors of variance 1 (ETS(A,N,N)), sigma2 averages 1.01 here and 0.68 in forecast at alpha = 0, but about 1.5 and 1.0 at alpha = 1, where the first residual after a gap also holds the errors within the gap. The 95% interval of the next value held 94.0% to 96.6% here, and 88% to 94% with forecast's divisor.",
+        "ja": "- 欠測値のある `ets` (1.49.2): sigma2 は、観測された値の数から母数の数を引いた数で割ります。forecast 9.0.2〜9.1.0.9000 は系列の長さから引いた数で割ります (仕様の可能性があります)。どちらも、すべての系列で正しいわけではありません。誤差の分散が 1 の ETS(A,N,N) で 100 個のうち 32 個が欠測のとき、sigma2 の平均は、alpha = 0 では rStats.js が 1.01、forecast が 0.68 ですが、alpha = 1 では約 1.5 と 1.0 です。欠測の直後の残差に、欠測の間の誤差も入るためです。次の値が 95% 区間に入った割合は、rStats.js で 94.0〜96.6%、forecast の割り方で 88〜94% でした。"
       },
       "functions": [
         "ets",
@@ -135,21 +135,22 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "n/a",
+        "basis": "R-bug-report 2026-12-30, corrected (claude-code-work #247): unclear, probably intended; not reported"
       },
       "reports": [],
       "evidence": [
-        "experiments/fix1492/J6/01-ts.txt"
+        "experiments/fix1492/J6/01-ts.txt",
+        "experiments/ets-missing-sigma2/coverage.txt"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-24"
+        "date": "2026-12-30"
       },
       "notes": "",
       "tags": [
@@ -399,8 +400,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): a limit of the optimiser; auto.arima drops such fits and the model chosen is the same"
       },
       "reports": [],
       "evidence": [
@@ -451,8 +452,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor"
       },
       "reports": [],
       "evidence": [
@@ -560,8 +561,8 @@
       "classification": "matched",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): resolved before: the same behaviour now"
       },
       "reports": [],
       "evidence": [
@@ -727,8 +728,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from the output: QE and tau2 without intercept unchanged by a shift of yi and equal to those of yi - mean(yi) (experiments/w147/w3/21-rema-shift.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R123"
@@ -781,8 +782,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R123"
@@ -886,8 +887,8 @@
       "classification": "r-fails",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): years before 1000"
       },
       "reports": [],
       "evidence": [
@@ -936,8 +937,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed as missing data, minor; the fault is in timeDate (holidayNYSE)"
       },
       "reports": [],
       "evidence": [
@@ -982,11 +983,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): degenerate data"
       },
       "reports": [],
       "evidence": [
@@ -1036,8 +1037,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor"
       },
       "reports": [],
       "evidence": [
@@ -1085,8 +1086,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor"
       },
       "reports": [],
       "evidence": [
@@ -1292,8 +1293,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R110"
@@ -1826,6 +1827,55 @@
       ]
     },
     {
+      "id": "D1746",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The log-likelihood of `arima` with an AR part beside a unit root and no mean** (method \"ML\"): on a random walk of 40 values from 1000 R reports -48.848 at ar1 0.9999975, where the likelihood written out at its estimates is -58.223 (it also warns of a possible convergence problem). rStats.js reports the likelihood of the data: -55.957, at ar1 0.99999966.",
+        "ja": "- **単位根のそばの AR 部分をもち、平均のない `arima` の対数尤度** (method \"ML\"): 1000 から始まる 40 点のランダムウォークで、R は ar1 0.9999975 での対数尤度を -48.848 と報告しますが、その推定値で尤度を式どおり計算すると -58.223 です (収束に問題があるかもしれないという警告も出ます)。rStats.js が報告するのはデータの尤度で、ar1 0.99999966 での -55.957 です。"
+      },
+      "functions": [
+        "arima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1663",
       "kind": "item",
       "section": {
@@ -1906,8 +1956,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "R's estimates do not change when the values after the first missing one are multiplied by 5"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; the help page says only that many innovations may be missing, so it may be judged as intended"
       },
       "reports": [],
       "evidence": [
@@ -2027,6 +2077,206 @@
       ]
     },
     {
+      "id": "D1744",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`auto.arima` leaves out the mean of a series in large units** (`autoArima`): for 24 values from 9.9e13 to 1.4e14 forecast 9.1.0 chooses ARIMA(0,0,0) with zero mean (AICc 1625.6); divided by 1e14 the same series gets a mean, with a log-likelihood 54.5 higher in the same units. rStats.js chooses the mean in both units (AICc 1518.9).",
+        "ja": "- **`auto.arima` が大きな単位の系列の平均を落とす** (`autoArima`): 9.9e13 から 1.4e14 までの 24 個の値に対し、forecast 9.1.0 は平均 0 の ARIMA(0,0,0) を選びます (AICc 1625.6)。同じ系列を 1e14 で割ると平均が入り、同じ単位に直した対数尤度は 54.5 高くなります。rStats.js はどちらの単位でも平均を入れます (AICc 1518.9)。"
+      },
+      "functions": [
+        "autoArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "forecast's own result on the series in other units; R-bug-report 2026-12-31 (#264): a bug, but of R's own optimHess and not of forecast; the same on R 4.6.2 and R-devel r91079 (#265)"
+      },
+      "reports": [
+        "R135"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1742",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The standard errors of `arima` with a regressor far from 0**: with x near 100050 R gives NaN for the AR coefficient and 0.000209 for x; less the mean of x 0.1134 and 0.000239, and with x also divided by 1000 0.1134 and 0.000211. rStats.js gives the last two for every origin and unit; generalised least squares at the same estimates gives 0.000208.",
+        "ja": "- **0 から遠い説明変数をもつ `arima` の標準誤差**: x が 100050 前後のとき、R の標準誤差は AR 係数が NaN、x が 0.000209 です。x から平均を引くと 0.1134 と 0.000239、さらに 1000 で割ると 0.1134 と 0.000211 になります。rStats.js は、原点や単位によらず最後の 2 つの値です。同じ推定値での一般化最小二乗法では 0.000208 です。"
+      },
+      "functions": [
+        "arima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1732",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Prediction from a conditional-sum-of-squares fit whose MA part is not invertible** (`arima` with method \"CSS\", `predictArima`): one step ahead the standard error is sigma |theta|. For sigma 1.99e-5 and theta -1.1145 it is 2.21e-5 in rStats.js, and 2.2e8 in R's `predict`, which warns that the MA part is not invertible.",
+        "ja": "- **反転できない MA 部分をもつ、条件つき平方和の当てはめからの予測** (`arima` の method \"CSS\"、`predictArima`): 1 期先の標準誤差は sigma |theta| です。sigma が 1.99e-5、theta が -1.1145 のとき、rStats.js は 2.21e-5、R の `predict` は 2.2e8 です (R は MA 部分が反転できないと警告します)。"
+      },
+      "functions": [
+        "arima",
+        "predict",
+        "predictArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:time-series",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1730",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Multiplicative errors with a mean below 0** (`ets`): such a model needs one-step means above 0. forecast's `ets` can return a fit without them: for 22 positive values (3.6e-5 to 0.0100), model \"MNN\", its level is -1.04e-6, with fitted values below 0, and the log-likelihood it reports cannot be compared with that of a valid fit. The automatic choice of the model can also fall on such a fit. rStats.js keeps the means above 0.",
+        "ja": "- **平均が負になる乗法誤差のモデル** (`ets`): このモデルでは、1 期先の平均が正でなければなりません。forecast の `ets` は、そうでない当てはめを返すことがあります。正の値 22 個 (3.6e-5 から 0.0100) の \"MNN\" で水準が -1.04e-6 になり、当てはめ値も負です。その対数尤度は、正しい当てはめの値とは比べられません。モデルの自動選択で、このような当てはめが選ばれることもあります。rStats.js は平均を正に保ちます。"
+      },
+      "functions": [
+        "ets"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "the fitted values of forecast's own object; R-bug-report 2026-12-31 (#264): may be by design"
+      },
+      "reports": [
+        "R131"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast"
+      ]
+    },
+    {
       "id": "D1715",
       "kind": "item",
       "section": {
@@ -2076,6 +2326,55 @@
       ]
     },
     {
+      "id": "D1733",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Holt-Winters where the search leaves the finite values** (`holtWinters`): on a multiplicative quarterly series of 24 values R's `HoltWinters` stops with \"L-BFGS-B needs finite values of 'fn'\"; rStats.js returns the fit (SSE 7.294).",
+        "ja": "- **探索が有限でない値に出る Holt-Winters** (`holtWinters`): 24 個の四半期の値の乗法モデルで、R の `HoltWinters` は \"L-BFGS-B needs finite values of 'fn'\" で止まります。rStats.js は当てはめを返します (SSE 7.294)。"
+      },
+      "functions": [
+        "holtWinters"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
       "id": "D1716",
       "kind": "item",
       "section": {
@@ -2090,8 +2389,8 @@
       },
       "version": "1.52.0",
       "text": {
-        "en": "- **Several maxima of the likelihood of a factor analysis** (`factanal`, 1.52.0): R searches from one start by default and\n  stops at the maximum beside it. Without `control.start` rStats.js also searches from starts with one uniqueness at its lower\n  bound, where most of the highest maxima are, and returns the highest. On 2,514 random data sets the default start stopped at a\n  lower one on 66, now 1. R's `control = list(nstart = 15)` reached the best on 98 of 200 such data sets.",
-        "ja": "- **因子分析の尤度に山が複数ある場合** (`factanal`、1.52.0): R は既定で 1 つの開始点から探し、その近くの山で止まります。\n  `control.start` の指定がなければ、rStats.js は独自性の 1 つを下限に置いた開始点からも探し (最も高い山の多くはそこにあります)、\n  最も高いものを返します。乱数のデータ 2,514 件で、既定の開始点だけでは 66 件が低い山で止まり、今は 1 件です。R の\n  `control = list(nstart = 15)` は、そうしたデータ 200 件のうち 98 件で最良に着きました。"
+        "en": "- **Several maxima of the likelihood of a factor analysis** (`factanal`, 1.52.0): R searches from one start by default and\n  stops at the maximum beside it. Without `control.start` rStats.js also searches from starts with one uniqueness at its lower\n  bound, where most of the highest maxima are, and returns the highest. On 2,514 random data sets the default start stopped at a\n  lower one on 66, now 1. R's `control = list(nstart = 15)` reached the best on 98 of 200 such data sets. Where the search\n  from the default start breaks off, R stops with \"unable to optimize from this starting value\"; rStats.js goes on from other\n  starts (1.52.1). Where the likelihood is\n  nearly level R's search ends short of the maximum with its default tolerance (`control = list(opt = list(factr = 1000))`\n  brings it to the values of rStats.js; 1.52.1).",
+        "ja": "- **因子分析の尤度に山が複数ある場合** (`factanal`、1.52.0): R は既定で 1 つの開始点から探し、その近くの山で止まります。\n  `control.start` の指定がなければ、rStats.js は独自性の 1 つを下限に置いた開始点からも探し (最も高い山の多くはそこにあります)、\n  最も高いものを返します。乱数のデータ 2,514 件で、既定の開始点だけでは 66 件が低い山で止まり、今は 1 件です。R の\n  `control = list(nstart = 15)` は、そうしたデータ 200 件のうち 98 件で最良に着きました。既定の開始点からの\n  探索が途中で終わると、R は \"unable to optimize from this starting value\" で止まりますが、rStats.js はほかの開始点から続けます (1.52.1)。尤度がほぼ平らな所では、\n  R の探索は既定の許容差だと最大の手前で終わります (`control = list(opt = list(factr = 1000))` とすると rStats.js の値に\n  着きます。1.52.1)。"
       },
       "functions": [
         "factanal"
@@ -2140,8 +2439,8 @@
       },
       "version": "1.52.0",
       "text": {
-        "en": "- **Several minima of the minres fit** (`omega`, 1.52.0): psych searches from one start and can stop at a minimum of the\n  residual sum of squares that is not the smallest, as `factanal` (D1716). rStats.js also starts with each uniqueness at its\n  lower bound in turn and returns the smallest sum. On 6,173 random data sets one start missed the smallest by more than 0.001 on 45.",
-        "ja": "- **minres の当てはめに谷が複数ある場合** (`omega`、1.52.0): psych は 1 つの開始点から探すので、`factanal` (D1716) と同じく、残差平方和が\n  最小ではない谷で止まることがあります。rStats.js は独自性を 1 つずつ下限に置いた点からも始め、残差平方和が最も小さいものを\n  返します。乱数のデータ 6,173 件のうち 45 件で、開始点 1 つでは最小より 0.001 を超えて大きい所に止まりました。"
+        "en": "- **Several minima of the minres fit** (`omega`, 1.52.0): psych searches from one start and can stop at a minimum of the\n  residual sum of squares that is not the smallest, as `factanal` (D1716). rStats.js also starts with each uniqueness at its\n  lower bound in turn and returns the smallest sum. On 6,173 random data sets one start missed the smallest by more than 0.001 on 45. Since 1.52.1 this\n  also holds for the general factor of three factors, and the tolerance is relative to the size of the correlations: psych's is\n  absolute, and ends the search early where the factors are nearly uncorrelated.",
+        "ja": "- **minres の当てはめに谷が複数ある場合** (`omega`、1.52.0): psych は 1 つの開始点から探すので、`factanal` (D1716) と同じく、残差平方和が\n  最小ではない谷で止まることがあります。rStats.js は独自性を 1 つずつ下限に置いた点からも始め、残差平方和が最も小さいものを\n  返します。乱数のデータ 6,173 件のうち 45 件で、開始点 1 つでは最小より 0.001 を超えて大きい所に止まりました。\n  1.52.1 からは、3 因子の上の一般因子の当てはめも同じで、許容差は相関の大きさに対する比です。psych の許容差は絶対値なので、\n  因子間の相関がほとんどないと、探索が早く止まります。"
       },
       "functions": [
         "factanal",
@@ -2242,8 +2541,8 @@
       },
       "version": "1.52.0",
       "text": {
-        "en": "- **The search for the variances stopping short** (`structTS`, `naKalman`, 1.52.0): R searches from one start with steps of 0.001\n  var(x) / 100, about the size of the variance of a slope, and can stop below the maximum or at a lower one. Without `init`,\n  `fixed` and `optimControl` rStats.js also starts from a grid of the ratios of the variances, and returns a point whose\n  log-likelihood is higher by more than 0.01. On 214 random series R's fit was lower by more than that on 15 and higher on\n  none; R's own filter gives the log-likelihoods of rStats.js on all 214.",
-        "ja": "- **分散の探索が途中で止まる場合** (`structTS`、`naKalman`、1.52.0): R は 1 つの開始点から、var(x) / 100 の 0.001 倍の刻みで探します。\n  この刻みは傾きの分散と同じくらいの大きさなので、最大値の手前や低い山で止まることがあります。`init`・`fixed`・`optimControl` の\n  指定がなければ、rStats.js は分散の比の格子からも始め、対数尤度が 0.01 を超えて高い点があればそれを返します。乱数の系列 214 件で、\n  R の当てはめは 15 件でこれより低く、高い例はありませんでした。rStats.js の対数尤度は、214 件とも R 自身のフィルタの値と一致します。"
+        "en": "- **The search for the variances stopping short** (`structTS`, `naKalman`, 1.52.0): R searches from one start with steps of 0.001\n  var(x) / 100, about the size of the variance of a slope, and can stop below the maximum or at a lower one. Without `init`,\n  `fixed` and `optimControl` rStats.js also starts from a grid of the ratios of the variances, and returns a point whose\n  log-likelihood is higher by more than 1e-5 (0.01 in 1.52.0). On 214 random series R's fit was lower by more than 0.01 on 15 and higher on\n  none; R's own filter gives the log-likelihoods of rStats.js on all 214.",
+        "ja": "- **分散の探索が途中で止まる場合** (`structTS`、`naKalman`、1.52.0): R は 1 つの開始点から、var(x) / 100 の 0.001 倍の刻みで探します。\n  この刻みは傾きの分散と同じくらいの大きさなので、最大値の手前や低い山で止まることがあります。`init`・`fixed`・`optimControl` の\n  指定がなければ、rStats.js は分散の比の格子からも始め、対数尤度が 1e-5 (1.52.0 では 0.01) を超えて高い点があればそれを返します。乱数の系列 214 件で、\n  R の当てはめは 15 件で 0.01 を超えて低く、高い例はありませんでした。rStats.js の対数尤度は、214 件とも R 自身のフィルタの値と一致します。"
       },
       "functions": [
         "naKalman",

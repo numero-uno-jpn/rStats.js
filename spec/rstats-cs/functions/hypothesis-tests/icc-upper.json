@@ -744,7 +744,7 @@
         "See {@link ICCResult}."
       ],
       "throws": [
-        "TypeError if x is not a matrix of numbers; RangeError for infinite ratings, missing ratings with `lmer:\nfalse`, fewer than 2 subjects or raters (with ratings), ratings that are all equal or identical for every subject,\nor a level out of range."
+        "TypeError if x is not a matrix of numbers; RangeError for infinite ratings, missing ratings with `lmer:\nfalse`, fewer than 2 subjects or raters (with ratings), ratings that are all equal or identical for every subject,\nno subject with two ratings, or a level out of range."
       ]
     },
     "provenance": {

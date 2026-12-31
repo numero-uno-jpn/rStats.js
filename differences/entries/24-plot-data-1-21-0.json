@@ -707,6 +707,61 @@
         "pkg:metafor",
         "topic:convergence"
       ]
+    },
+    {
+      "id": "D1751",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Plot data (1.21.0)",
+          "meta's REML tau2 (a change from 1.20.0)"
+        ],
+        "ja": [
+          "描画用のデータ (1.21.0)",
+          "meta の REML tau2 (1.20.0 からの変更)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`metagen` and `trimfill` where metafor's Fisher scoring does not converge**: on six studies with effects from 0.35 to 1.1, meta's `metagen` stops (\"Fisher scoring algorithm did not converge\"). With `control = list(stepadj = 0.5)` it gives tau2 0.048006, the maximum of the REML likelihood written out and rStats.js's value. `trimfill` can stop with the same message after a fit that converged, also one by DerSimonian-Laird; the control given to `metagen` does not help there.",
+        "ja": "- **metafor の Fisher scoring が収束しない場合の `metagen` と `trimfill`**: 効果が 0.35 から 1.1 の 6 研究の例で、meta の `metagen` は \"Fisher scoring algorithm did not converge\" で止まります。`control = list(stepadj = 0.5)` を付けると tau2 は 0.048006 で、式どおりに書いた REML 尤度の最大、rStats.js の値と一致します。`trimfill` は、収束した当てはめ (DerSimonian-Laird 法のものも含む) の後でも同じメッセージで止まることがあり、`metagen` に渡した control では避けられません。"
+      },
+      "functions": [
+        "metagen",
+        "trimfill"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): mostly corrected in the development version of meta, 9.1-0"
+      },
+      "reports": [
+        "R140"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/given-meta.R",
+        "experiments/r-faults-1521/given-meta.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:convergence",
+        "topic:output"
+      ]
     }
   ]
 }

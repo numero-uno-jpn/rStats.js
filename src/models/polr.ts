@@ -3,6 +3,7 @@
 // oracle/polr-behaviour.md, and the public model-matrix and optimisation APIs.
 
 // generated: na-normalize.mjs (import)
+import { clmEvaluate, highestFit, newtonFit, type ClmProblem } from "./clmCore.js";
 import { basisRow, timesVector, triangularBasis, type TriangularBasis } from "./ordinalBasis.js";
 import { isName, nameSource } from "./formulaExpr.js";
 import { ldexp } from "../internal/summary.js";
@@ -813,6 +814,19 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
     return logLikelihood;
   };
   const evaluate = (theta: number[]) => polrDerivatives(fitX, y, weights, offsetFit, k, method, theta);
+  // (the likelihood of the cauchit link has several maxima: the search begins at the highest that clm's search finds)
+  if (method === "cauchit" && options.start === undefined && options.maxit === undefined && p > 0) {
+    const cutsAt = Array.from({ length: k - 1 }, (_, i) => Array.from({ length: k - 1 }, (__, j) => (i === j ? 1 : 0)));
+    const problem: ClmProblem = { link: "cauchit", y, J: k, tJac: cutsAt, N: y.map(() => [1]), X: fitX, S: y.map(() => []), offset: offsetFit, scaleOffset: y.map(() => 0), weights };
+    const from = [...cutpointsFrom(theta0, p, k), ...theta0.slice(0, p)];
+    try {
+      const { psi } = highestFit(problem, from, newtonFit((v) => clmEvaluate(problem, v), from), 1), cuts = psi.slice(0, k - 1);
+      const theta = [...psi.slice(k - 1), ...cuts.map((c, j) => (j === 0 ? c : Math.log(c - cuts[j - 1]!)))];
+      if (theta.every(Number.isFinite) && objective(theta) < objective(theta0)) theta.forEach((v, i) => { theta0[i] = v; });
+    } catch {
+      // (no likelihood at the start: the search below says so)
+    }
+  }
   const fit = unreported(() => optim(theta0, objective, {
     method: "BFGS",
     gr: (theta) => evaluate(theta).gradient,

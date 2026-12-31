@@ -254,6 +254,7 @@
       "test/fuzz1351-tests-Bpwr.test.ts",
       "test/guide15.test.ts",
       "test/pwr.test.ts",
+      "test/rCode.test.ts",
       "test/review33.test.ts"
     ],
     "fixtures": [

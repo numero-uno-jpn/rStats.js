@@ -1,0 +1,32 @@
+
+### coxph (x1 at 3680 among 36 to 38) 
+ERROR infinite argument in coxph.wtest 
+
+### the partial likelihood written out: loglik, estimates 
+[1] -92.1285461050   0.5514108601   2.1694979816   0.6904002049  -0.7088669940
+
+### columns 
+[1] "g>=30"  "g10-19" "g20-29"
+
+### coxph (x1 near 1e12, one at 4.5e14 or so) 
+  x1 glow 
+  NA   NA 
+
+### largest x1 
+[1] 1.00008e+16 1.33000e+12 1.27000e+12
+
+### the row of the group control 
+            x1 time status
+22 1.00008e+16   17      0
+
+### written out without that row: loglik, x1 
+[1] -7.84501931e+01  3.28264283e-13
+
+### coxph without that row 
+$coefficients
+ I(x1/1e+12) 
+0.3282642674 
+
+$loglik
+[1] -78.55456054 -78.45019310
+

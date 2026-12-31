@@ -1,0 +1,18 @@
+
+### geeglm, maxit 25 : error code, alpha, estimates 
+                        alpha    (Intercept)             x1 
+   1.000000000    0.236774281 1675.505477356  -42.510171186 
+
+### geeglm, maxit 100 : error code, alpha, estimates 
+                        alpha    (Intercept)             x1 
+   1.000000000    0.131817138 1682.731969154  -42.704438989 
+
+### geeglm, maxit 1000 : error code, alpha, estimates 
+                        alpha    (Intercept)             x1 
+   1.000000000    0.156077461 1678.966480988  -42.602712650 
+
+### the estimating equation solved at geepack's alpha 
+[1] 1698.3421613  -43.1284563
+
+### the same at rStats.js's alpha, 0.235618357 
+[1] 1691.4361329  -42.9406422

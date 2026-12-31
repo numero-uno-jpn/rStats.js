@@ -5,8 +5,8 @@
 // - Model: X1 ~ Bin(n1, pi1), X2 ~ Bin(n2, pi2) independent; H0 pi1 = pi2 = pi with pi unknown. The statistic of a
 //   table (i, j) is Fisher's conditional p-value T(i, j): one-sided P(X1 <= i | X1 + X2 = i + j) ("less", pi1 < pi2),
 //   P(X1 >= i | ...) ("greater"), or two-sided Fisher's p-value ("square", the sum of the conditional probabilities at
-//   most (1 + 1e-7) times that of the table, as fisher.test). The rejection region is every table with
-//   T <= (1 + 1e-7) T(observed) (the slack keeps tables whose statistic equals the observed one mathematically), and
+//   most (1 + 1e-11) times that of the table; fisher.test: 1 + 1e-7). The rejection region is every table with
+//   T <= (1 + 1e-11) T(observed) (the slack keeps tables whose statistic equals the observed one mathematically), and
 //   the p-value is the supremum over pi in [0, 1] of the probability of the region,
 //   P(pi) = sum over the region of b(i; n1, pi) b(j; n2, pi).
 // - "central" (two-sided): the one-sided test in the direction of the data (greater where x1/n1 > x2/n2, else less),
@@ -28,12 +28,12 @@
 //   underflow.
 
 // generated: na-normalize.mjs (import)
+import { TIE_SLACK } from "./core/exactTies.js";
 import { naNumbers } from "../internal/missing.js";
 import { dbinom1 } from "../distributions/binomial.js";
 import { phyper1 } from "../distributions/hypergeometric.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { localMin } from "../optim/localmin.js";
-import { lfactorial } from "../special/choose.js";
 import { ddDiv, twoSum } from "../special/dd.js";
 import { checkCount } from "./binomCI.js";
 import { fisherTest } from "./fisherTest.js";
@@ -86,8 +86,8 @@ const MIN_GRID = 1000;
 const GRID_PER_SQRT_N = 32;
 /** Grid local maxima within this fraction of the largest grid value are refined */
 const CANDIDATE_RATIO = 0.9;
-/** Relative slack of "T <= T(observed)" (fisher.test's for its two-sided p-value) */
-const SLACK = 1 + 1e-7;
+/** Relative slack of "T <= T(observed)" (as fisherTest for its two-sided p-value) */
+const SLACK = 1 + TIE_SLACK;
 /** Largest number of tables (n1 + 1)(n2 + 1) (one array of the region; design rule 4) */
 const MAX_TABLES = 2 ** 24;
 /**
@@ -191,14 +191,13 @@ interface Region {
 }
 
 /**
- * The tables (i, j) whose statistic T(i, j) is at most (1 + 1e-7) T(x1, x2). For each total s the conditional
- * distribution of X1 (hypergeometric) is formed from log factorials (relative error about 1e-12 for the sizes allowed,
- * far within the slack) and normalised by its sum
+ * The tables (i, j) whose statistic T(i, j) is at most (1 + 1e-11) T(x1, x2). For each total s the conditional
+ * distribution of X1 (hypergeometric) is formed from its mode outwards by the ratios of neighbours, whose products are
+ * exact, and normalised by its sum: equal statistics then agree to about 1e-13 (from log factorials they were up to 2e-10
+ * apart in large groups; 1.52.1)
  */
 function rejectionRegion(n1: number, n2: number, x1: number, x2: number, kind: "less" | "greater" | "square"): Region {
   const N = n1 + n2;
-  const lf = new Float64Array(N + 1);
-  for (let k = 2; k <= N; k++) lf[k] = lfactorial(k);
   const w1 = n2 + 1;
   // statistics of every table, column by column of totals; T[i * w1 + j]
   const T = new Float64Array((n1 + 1) * w1);
@@ -210,18 +209,12 @@ function rejectionRegion(n1: number, n2: number, x1: number, x2: number, kind: "
     const lo = Math.max(0, s - n2);
     const hi = Math.min(s, n1);
     const m = hi - lo + 1;
-    let top = -Infinity;
-    for (let k = 0; k < m; k++) {
-      const i = lo + k;
-      const v = -lf[i]! - lf[n1 - i]! - lf[s - i]! - lf[n2 - s + i]!;
-      d[k] = v;
-      if (v > top) top = v;
-    }
+    const peak = Math.min(hi, Math.max(lo, Math.floor(((s + 1) * (n1 + 1)) / (N + 2)))) - lo;
+    d[peak] = 1;
+    for (let k = peak + 1, i = lo + peak; k < m; k++, i++) d[k] = (d[k - 1]! * ((n1 - i) * (s - i))) / ((i + 1) * (n2 - s + i + 1));
+    for (let k = peak - 1, i = lo + peak; k >= 0; k--, i--) d[k] = (d[k + 1]! * (i * (n2 - s + i))) / ((n1 - i + 1) * (s - i + 1));
     let total = 0;
-    for (let k = 0; k < m; k++) {
-      d[k] = Math.exp(d[k]! - top);
-      total += d[k]!;
-    }
+    for (let k = 0; k < m; k++) total += d[k]!;
     for (let k = 0; k < m; k++) d[k] = d[k]! / total;
     // cumulative sums from each end (each tail summed from its own end keeps small tails accurate)
     let acc = 0;

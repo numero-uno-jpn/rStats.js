@@ -64,8 +64,8 @@
       },
       "version": "1.29.0",
       "text": {
-        "en": "- **A row with leverage 1** (a factor level with one observation): its sigma(i) is s in rStats.js. R gives\n  sqrt(d / (d - 1)) s, the deletion formula with a residual of 0; but leaving the row out removes its coefficient too and\n  leaves the residual sum of squares and degrees of freedom unchanged, so the residual standard deviation without it is s\n  (the help page's definition). The other measures are R's (dfbeta and dfbetas 0, or dfbetas NaN without residual degrees of freedom (1.34.0); dffits, covratio, rstudent and Cook's\n  distance NaN, their flags `null` for R's NA).",
-        "ja": "- **てこ比が 1 の行** (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた\n  sqrt(d / (d - 1)) s を返しますが、その行を除くと係数も 1 つ消え、残差平方和も自由度も変わらないので、除いた残差標準偏差は\n  s です (ヘルプの定義)。ほかの測度は R と同じです (dfbeta・dfbetas は 0 (残差自由度がなければ dfbetas は NaN。1.34.0)、dffits・covratio・rstudent・Cook の距離は NaN、\n  印は R の NA の代わりに `null`)。"
+        "en": "- **A row with leverage 1** (a factor level with one observation): its sigma(i) is s in rStats.js. R gives\n  sqrt(d / (d - 1)) s, the deletion formula with a residual of 0; but leaving the row out removes its coefficient too and\n  leaves the residual sum of squares and degrees of freedom unchanged, so the residual standard deviation without it is s\n  (the definition of sigma; R's help page says NaN for such a row, which R does not return either). The other measures are R's (dfbeta and dfbetas 0, or dfbetas NaN without residual degrees of freedom (1.34.0); dffits, covratio, rstudent and Cook's\n  distance NaN, their flags `null` for R's NA).",
+        "ja": "- **てこ比が 1 の行** (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた\n  sqrt(d / (d - 1)) s を返しますが、その行を除くと係数も 1 つ消え、残差平方和も自由度も変わらないので、除いた残差標準偏差は\n  s です (sigma の定義。R のヘルプはこのような行を NaN としますが、R の出力はそれとも違います)。ほかの測度は R と同じです (dfbeta・dfbetas は 0 (残差自由度がなければ dfbetas は NaN。1.34.0)、dffits・covratio・rstudent・Cook の距離は NaN、\n  印は R の NA の代わりに `null`)。"
       },
       "functions": [
         "lmInfluence",
@@ -83,8 +83,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "log 8 / log 10 of experiments/core129-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R045"
@@ -337,8 +337,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "log 8 / log 10 of experiments/core129-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R046"
@@ -374,8 +374,8 @@
       },
       "version": "1.34.1",
       "text": {
-        "en": "- **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m + n)) q = 2.4 on (Kolmogorov's limit is 2.0e-5 there, 3.0e-8 at z = 3), while `ks.test`'s asymptotic p-values follow the limit at the same z; below z = 2.2 R's upper tail is right. rStats.js gives the limit.",
-        "ja": "- **psmirnov(exact = FALSE, lower.tail = FALSE)**: R は z = √(m n / (m + n)) q が 2.4 以上で 0 を返します (Kolmogorov の極限は z = 2.4 で 2.0e-5、z = 3 で 3.0e-8)。同じ z で `ks.test` の漸近 p 値は極限どおりで、z = 2.2 以下では R の上側確率も正しい値です。rStats.js は極限を返します。"
+        "en": "- **psmirnov(exact = FALSE) for q above 1**: the statistic is at most 1, so the lower tail is 1 and the upper tail 0 there, in R and in rStats.js alike (sizes 10 and 10: 9.08e-5 at q = 1, 0 above it), though Kolmogorov's limit goes on (2.0e-5 at z = √(m n / (m + n)) q = 2.4). No difference; this entry said before 1.52.1 that R was wrong.",
+        "ja": "- **q が 1 を超える psmirnov(exact = FALSE)**: 統計量は 1 を超えないので、下側確率は 1、上側確率は 0 です。R も rStats.js も同じです (大きさ 10 と 10 で、q = 1 では 9.08e-5、それより上は 0)。Kolmogorov の極限はその先も続きます (z = √(m n / (m + n)) q = 2.4 で 2.0e-5)。違いはありません。1.52.1 より前のこの項目は、R の誤りとしていました。"
       },
       "functions": [
         "psmirnov"
@@ -387,11 +387,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from R's output only: the upper tail of the limit is 0 where the limit is 2e-5 and less, though ks.test's asymptotic p-value is right at the same z (experiments/check135-ks-probe2.R)"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): R is right: D is at most 1, and q was above 1"
       },
       "reports": [],
       "evidence": [
@@ -409,7 +409,6 @@
       "tags": [
         "area:distributions",
         "pkg:base-r",
-        "topic:p-values",
         "topic:tail"
       ]
     },

@@ -742,9 +742,11 @@
     "tests": [
       "test/check1351Fixes-emmixed.test.ts",
       "test/debug144-emmeans.test.ts",
+      "test/emmCrossAdjust.test.ts",
       "test/emmeans123.test.ts",
       "test/emmeans124.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeans151.test.ts",
       "test/emmeansSimpleEach.test.ts",
       "test/fix1492-review-emm.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",

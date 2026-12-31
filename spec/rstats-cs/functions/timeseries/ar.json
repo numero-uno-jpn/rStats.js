@@ -998,6 +998,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134-ts.test.ts",
+      "test/farFromZero.test.ts",
       "test/fix1492-counts.test.ts",
       "test/fix1492-review3-ts.test.ts",
       "test/forecastSimple.test.ts",
