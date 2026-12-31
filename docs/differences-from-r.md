@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (165)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (298)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (299)
 - [Deliberate differences](#design-choice) (739)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1243,6 +1243,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1765 | 1.52.1 | The length of the path of `glmnet` with collinear columns | glmnet stops its coordinate descent by the change of the deviance (`thresh`), so with correlated columns (0.92 in an example with a Poisson response) the solution can be short of the optimum: at `thresh = 1e-12` it is 9e-4 of lambda from the optimality conditions, and the path, which ends by the growth of the deviance ratio, has 53 values of lambda. With `thresh = 1e-16` R gives the 67 values that rStats.js gives, whose solutions meet the conditions to 2e-13. | R: glmnet |
 | D1766 | 1.52.1 | Rank intervals where the start of the path is not unique | (`rqSummary` with `se: "rank"`): where the restricted regression at the estimate has two optimal bases (tau times the number of rows is a whole number, in one group or in all; no ties are needed), quantreg takes the one that its simplex reaches from 0. The interval then depends on the origin of y and on the coding: with y ~ x at tau = 0.5, the intervals of the slope for y + 100 and y − 100 differ in 202 of 400 data sets without ties, and the limit of one contrast of a factor is 2.657808, or 3.446851 with the other level as the reference. rStats.js takes the same one whatever the origin of y (3.446851 here). | R: quantreg; error of R: not a bug; reports: R147 |
 | D1774 | 1.52.2 | `geeglm` with an exchangeable correlation estimated at its lower limit | with clusters of 5 the moment estimate can reach -1/4, where the working correlation is singular. geepack returns the fit with standard errors near 1e-15 and p-values of 0, without a warning (and error code 0); rStats.js stops with "singular working information matrix". | R: geepack; error of R: suspected; reports: R155 |
+| D1779 | 1.52.2 | The highest maximum of a `clm` with scale covariates | (`clm` with `scale`, 1.52.2): the likelihood can have several maxima, above all with an observation far from the others or with nominal effects of the same covariate. R's `clm` searches from the fit without the scale part and can end on a lower one with code 0 (120 rows, `y ~ g` with `scale = ~ x + I(x^2)` and `nominal = ~ x`: a log-likelihood of -151.0219 for -144.7692). rStats.js also searches in centred and orthogonal coordinates and from halves of the rows, and gives the highest maximum it finds. | R: base R |
 
 <a id="r-inaccurate-mixed-models"></a>
 

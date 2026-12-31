@@ -374,6 +374,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.nls.step-factor-minimum": "步长因子已降至 minFactor 以下",
   "multivariate.princomp.x-and-covmat": "同时提供了 '{first}' 和 '{second}': 将忽略 '{ignored}'",
   "models.polr.rank-deficient-design": "设计矩阵似乎秩亏，因此删除部分系数",
+  "models.polr.separated": "数据存在分离，部分系数没有有限的最大似然估计",
   "meta.rma.mv.v-not-positive-definite": "'{matrix}' 似乎不是正定矩阵。",
   "models.survreg.exponential-fixed-scale": "指数分布的尺度固定，用户指定的值将被忽略",
   "distributions.multivariate.corr-and-sigma": "同时指定了 '{first}' 和 '{second}': 忽略 '{ignored}'",

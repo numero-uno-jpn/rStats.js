@@ -374,6 +374,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "models.nls.step-factor-minimum": "el factor de paso se redujo por debajo de minFactor",
   "multivariate.princomp.x-and-covmat": "se proporcionaron '{first}' y '{second}': se ignorará '{ignored}'",
   "models.polr.rank-deficient-design": "el diseño parece tener rango deficiente; se eliminan algunos coeficientes",
+  "models.polr.separated": "los datos están separados; algunos coeficientes no tienen una estimación finita de máxima verosimilitud",
   "meta.rma.mv.v-not-positive-definite": "'{matrix}' parece no ser definida positiva.",
   "models.survreg.exponential-fixed-scale": "La distribución exponencial tiene una escala fija; se ignora el valor especificado por el usuario",
   "distributions.multivariate.corr-and-sigma": "se especificaron '{first}' y '{second}': se ignora '{ignored}'",

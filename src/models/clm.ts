@@ -6,6 +6,7 @@
 // experiments in experiments/ordinal125-log.md (oracle/ordinal-behaviour.md).
 
 // generated: na-normalize.mjs (import)
+import { median } from "../internal/denseHelpers.js";
 import { distinctNames } from "./coefficientNames.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
@@ -364,8 +365,9 @@ function scaleCentring(cols: readonly (readonly number[])[], sExp: readonly numb
       const z = psi.slice(at), f = Math.exp(kappa(z)), own = T === undefined ? z : timesVector(T, z);
       return psi.map((v, i) => (i < at ? f * v : up(own[i - at]!, i - at)));
     },
-    to: (psi: readonly number[]): number[] => {
-      const own = psi.slice(at).map(down), z = U === undefined ? own : timesVector(U, own), f = Math.exp(-kappa(z));
+    /** (`log` the logarithm of a factor of the parameters before zeta) */
+    to: (psi: readonly number[], log = 0): number[] => {
+      const own = psi.slice(at).map(down), z = U === undefined ? own : timesVector(U, own), f = Math.exp(log - kappa(z));
       return psi.map((v, i) => (i < at ? f * v : z[i - at]!));
     },
     /** The gradient in the coordinates as they are, from that at the centred psi */
@@ -761,6 +763,37 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
   }
   let fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
   if (link === "cauchit" && options.start === undefined && options.maxIter === undefined) fit = highestFit(used, start, fit, ldexp(1, -wExp));
+  // With scale covariates the likelihood can have several maxima, above all beside an observation far from the others, and
+  // which of them the search comes to depended on the origin of the covariate (1.52.2). It is made as well with the
+  // covariates less their means and less their medians, coordinates that have neither origin nor unit, and there from the
+  // fits to half of the rows
+  if (sizes.pS > 0 && options.start === undefined && options.maxIter === undefined && offsetFit.every((v) => v === 0)) {
+    const ridge = ldexp(1, -wExp), limits = { ridge, maxIter: 40 };
+    // (by an orthogonal basis: with a column and its square the origin matters otherwise)
+    const basis = triangularBasis(S);
+    const medians = sKeep.map((_, t) => median(S.map((r) => r[t]!))), exps = medians.map((v, t) => scaleExponent(S.map((r) => r[t]! - v)));
+    for (const search of [
+      { S: basis.Q, c: basis.mean, zeta: (z: number[]): number[] => timesVector(basis.T, z), halves: true },
+      { S: S.map((r) => r.map((v, t) => ldexp(v - medians[t]!, -exps[t]!))), c: medians, zeta: (z: number[]): number[] => z.map((v, t) => ldexp(v, -exps[t]!)), halves: false },
+    ]) {
+      const moved: ClmProblem = { ...problem, S: search.S };
+      try {
+        let there = newtonFit((v) => clmEvaluate(moved, v), start, limits);
+        if (search.halves) there = highestFit(moved, start, there, ridge, false, limits.maxIter);
+        if (!(there.evaluation.value < fit.evaluation.value - 1e-6)) continue;
+        const { min, max } = eigenRange(there.evaluation.hessian);
+        if (!(min > Math.sqrt(Number.EPSILON) * max)) continue;
+        const zeta = search.zeta(there.psi.slice(at)), log = search.c.reduce((acc, v, t) => acc + v * zeta[t]!, 0);
+        const own = centring === undefined ? [...there.psi.slice(0, at).map((v) => Math.exp(log) * v), ...zeta] : centring.to([...there.psi.slice(0, at), ...zeta], log);
+        if (!own.every(Number.isFinite)) continue;
+        const again = newtonFit(evaluate, own, limits);
+        if (again.status !== 0 || !(again.evaluation.value < fit.evaluation.value - 1e-6)) continue;
+        fit = again;
+      } catch {
+        // (no likelihood on the way)
+      }
+    }
+  }
   // With a centred scale covariate the offset enters times exp(-kappa). R's start has kappa = 0, and where the offset is
   // spread far beyond the latent scale the search from there can stop anywhere. If it did, it is started again where the
   // offset has the spread of the latent scale

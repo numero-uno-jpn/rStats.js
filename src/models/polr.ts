@@ -3,6 +3,7 @@
 // oracle/polr-behaviour.md, and the public model-matrix and optimisation APIs.
 
 // generated: na-normalize.mjs (import)
+import { ordinalSeparated } from "../internal/separation.js";
 import { clmEvaluate, highestFit, newtonFit, type ClmProblem } from "./clmCore.js";
 import { basisRow, timesVector, triangularBasis, type TriangularBasis } from "./ordinalBasis.js";
 import { isName, nameSource } from "./formulaExpr.js";
@@ -524,7 +525,8 @@ function newtonPolish(
 ): PolrDerivatives & { theta: number[] } {
   let theta = Array.from(start);
   let current = evaluate(theta);
-  for (let iteration = 0; iteration < 30 && maxAbs(current.gradient) > scoreTolerance; iteration++) {
+  // (along a direction in which the likelihood is nearly level each step gains about one unit of the predictor: 30 were too few)
+  for (let iteration = 0; iteration < 200 && maxAbs(current.gradient) > scoreTolerance; iteration++) {
     let inverse: number[][];
     try {
       inverse = chol2inv(chol(current.hessian));
@@ -561,6 +563,52 @@ function newtonPolish(
     if (!accepted) break;
   }
   return { ...current, theta };
+}
+
+/** The warning of a fit to separated data */
+const SEPARATED = "the data are separated: some coefficients have no finite maximum likelihood estimate";
+
+function isPositiveDefinite(h: readonly (readonly number[])[]): boolean {
+  try { chol(h.map((row) => Array.from(row))); return true; } catch { return false; }
+}
+
+/** The length of the Newton step from a point, in units of the standard errors (the square root of the Newton decrement) */
+function stepInErrors({ hessian, gradient }: PolrDerivatives): number {
+  try {
+    return Math.sqrt(chol2inv(chol(hessian)).reduce((sum, row, i) => sum + gradient[i]! * row.reduce((t, v, j) => t + v * gradient[j]!, 0), 0));
+  } catch {
+    return Infinity;
+  }
+}
+
+/** The matrix with the least of 1e-15, 1e-14, ... times its largest diagonal value added that makes it positive definite */
+function ridged(h: readonly (readonly number[])[]): number[][] {
+  const largest = h.reduce((m, row, i) => Math.max(m, Math.abs(row[i]!)), 0);
+  for (let share = 1e-15; share < 1; share *= 10) {
+    const out = h.map((row, i) => row.map((v, j) => (i === j ? v + share * largest : v)));
+    if (isPositiveDefinite(out)) return out;
+  }
+  return h.map((row) => Array.from(row));
+}
+
+/** Newton steps with a ridge where the Hessian is singular, while the likelihood rises by more than 1e-10: separated data */
+function towardsLimit(from: PolrDerivatives & { theta: number[] }, evaluate: (theta: number[]) => PolrDerivatives): PolrDerivatives & { theta: number[] } {
+  let at = from;
+  for (let round = 0; round < 50; round++) {
+    let inverse: number[][];
+    try { inverse = chol2inv(chol(isPositiveDefinite(at.hessian) ? at.hessian : ridged(at.hessian))); } catch { break; }
+    const step = inverse.map((row) => -row.reduce((sum, v, j) => sum + v * at.gradient[j]!, 0));
+    let next: typeof at | undefined;
+    for (let share = 1; share > 1e-6 && next === undefined; share /= 4) {
+      const theta = at.theta.map((v, j) => v + share * step[j]!), trial = evaluate(theta);
+      if (trial.value < at.value && trial.gradient.every(Number.isFinite) && trial.hessian.every((row) => row.every(Number.isFinite))) next = { ...trial, theta };
+    }
+    if (next === undefined) break;
+    const gained = at.value - next.value;
+    at = next;
+    if (gained < 1e-10) break;
+  }
+  return at;
 }
 
 /**
@@ -846,9 +894,17 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   // P3, p3r: seed 1351016 #625, a deviance 5.3e-5 above that of R's estimates, experiments/check1351-p3r-polrdev2.txt)
   const positive = weights.filter((weight) => weight > 0);
   const target = Math.min(scoreTolerance, Math.max(1e-9 * positive.length * minOf(positive), 64 * Number.EPSILON * totalWeight));
-  const polished = newtonPolish(fit.par, evaluate, target, y.length);
+  let polished = newtonPolish(fit.par, evaluate, target, y.length);
+  // Separated data: the likelihood rises towards a limit as some coefficients grow without bound, and whether the steps
+  // end below the tolerance is a matter of rounding (of the order of the rows, 1.52.2). The point reached is the fit then,
+  // with a warning, as glmer's
+  let isSeparated: boolean | undefined;
+  const noMaximum = (): boolean => (isSeparated ??= p > 0 && ordinalSeparated(fitX, y, weights, k));
   if (maxAbs(polished.gradient) > scoreTolerance) {
-    throw new Error(`ordinal regression score did not converge (max |score| = ${maxAbs(polished.gradient)})`);
+    if (noMaximum()) polished = towardsLimit(polished, evaluate);
+    // (beside a row far from the others the rounding of the score is above the tolerance: the estimates are then at the
+    // maximum if the next step is below 1e-5 of the standard errors)
+    else if (!(stepInErrors(polished) < 1e-5)) throw new Error(`ordinal regression score did not converge (max |score| = ${maxAbs(polished.gradient)})`);
   }
   /** Parameters (or a gradient row) on the basis to those of the scaled columns: the slopes T b, the entry p plus m . T b */
   const fromBasis = (v: readonly number[], cutsFrom: number): number[] => {
@@ -871,7 +927,11 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   // given start where no starting glm warns; 1.35.1 BUG-reg-21, seed 1351010 #377), as D0104 an error of the fit
   let scaledCovariance: number[][];
   try {
-    scaledCovariance = covarianceFromHessian(polished.hessian, p, k, polished.theta);
+    let fitHessian = polished.hessian;
+    if (!isPositiveDefinite(fitHessian) && noMaximum()) fitHessian = ridged(fitHessian);
+    scaledCovariance = covarianceFromHessian(fitHessian, p, k, polished.theta);
+    // (the columns are within 1 here: a standard error above 1000 is that of a flat direction)
+    if (scaledCovariance.some((row, i) => row[i]! > 1e6)) noMaximum();
     if (basis !== undefined) {
       const right = scaledCovariance.map((row) => fromBasis(row, p + k - 1));
       const columns = right[0]!.map((_, j) => fromBasis(right.map((row) => row[j]!), p + k - 1));
@@ -896,7 +956,8 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   const nobs = weights.reduce((a, b) => a + b, 0);
   // (R gives the starting glm's warning before the rank deficiency's: 90 cases of fuzz1351-regression-ordinal, e.g.
   // #407 of seed 1351011)
-  const warnings = [...d.warnings, ...nameWarnings, ...startWarnings(x, y, weights, offsetFit, k, options.start !== undefined), ...rankWarnings, ...fit.warnings];
+  const warnings = [...d.warnings, ...nameWarnings, ...startWarnings(x, y, weights, offsetFit, k, options.start !== undefined), ...rankWarnings, ...fit.warnings,
+    ...(isSeparated === true ? [SEPARATED] : [])];
   const factorLevels: Record<string, readonly string[]> = {};
   for (let i = 1; i < d.terms.variables.length; i++) {
     const variable = d.frame.variables[i];

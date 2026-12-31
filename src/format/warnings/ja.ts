@@ -374,6 +374,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.nls.step-factor-minimum": "ステップ係数が minFactor を下回りました",
   "multivariate.princomp.x-and-covmat": "'{first}' と '{second}' の両方が指定されました。'{ignored}' は無視されます",
   "models.polr.rank-deficient-design": "計画行列はランク落ちしているようです。一部の係数を除外します",
+  "models.polr.separated": "データが分離しています。一部の係数には有限の最尤推定値がありません",
   "meta.rma.mv.v-not-positive-definite": "'{matrix}' は正定値ではないようです",
   "models.survreg.exponential-fixed-scale": "Exponential 分布の尺度は固定されています。指定された値は無視されます",
   "distributions.multivariate.corr-and-sigma": "'{first}' と '{second}' が両方指定されました。'{ignored}' は無視されます",

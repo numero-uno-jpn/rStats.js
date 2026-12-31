@@ -374,6 +374,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.nls.step-factor-minimum": "스텝 계수가 minFactor보다 작아졌습니다",
   "multivariate.princomp.x-and-covmat": "'{first}'와 '{second}'가 모두 제공되어 '{ignored}'를 무시합니다",
   "models.polr.rank-deficient-design": "설계 행렬의 계수가 부족한 것으로 보여 일부 계수를 제거합니다",
+  "models.polr.separated": "자료가 분리되어 있어 일부 계수에는 유한한 최대가능도 추정값이 없습니다",
   "meta.rma.mv.v-not-positive-definite": "'{matrix}'가 양의 정부호가 아닌 것으로 보입니다",
   "models.survreg.exponential-fixed-scale": "지수분포의 척도는 고정되어 있으며 사용자가 지정한 값은 무시됩니다",
   "distributions.multivariate.corr-and-sigma": "'{first}'와 '{second}'가 모두 지정되어 '{ignored}'를 무시합니다",

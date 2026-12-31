@@ -532,8 +532,9 @@ export function newtonFit(
  * for the cauchit link, whose likelihood has several: with a far observation in a covariate the search from the probit fit
  * (R's) ends at a lower one in about 1 of 10 random data sets. In a small table the starts are also the fits to samples of
  * the rows ({@link rowsDrawn}), unless `draw` is false (clmm: a higher maximum without its random effects led it lower).
+ * `maxIter` bounds the iterations from each start.
  */
-export function highestFit(problem: ClmProblem, start: readonly number[], first: NewtonResult, ridge: number, draw = true): NewtonResult {
+export function highestFit(problem: ClmProblem, start: readonly number[], first: NewtonResult, ridge: number, draw = true, maxIter = 200): NewtonResult {
   const { N, X, S } = problem, evaluate = (psi: readonly number[]) => clmEvaluate(problem, psi);
   let best = first;
   const columns = problem.y.map((_, i) => [...N[i]!, ...X[i]!, ...S[i]!]), once = columns.map(() => 1);
@@ -546,7 +547,7 @@ export function highestFit(problem: ClmProblem, start: readonly number[], first:
     if (new Set(y.filter((_, i) => weights[i]! > 0)).size < problem.J) continue;
     const half: ClmProblem = { ...problem, y, weights, N: of(N), X: of(X), S: of(S), offset: of(problem.offset), scaleOffset: of(problem.scaleOffset) };
     try {
-      const { psi } = newtonFit((v) => clmEvaluate(half, v), start, { ridge, maxIter: 30 }), fit = newtonFit(evaluate, psi, { ridge });
+      const { psi } = newtonFit((v) => clmEvaluate(half, v), start, { ridge, maxIter: 30 }), fit = newtonFit(evaluate, psi, { ridge, maxIter });
       if (fit.status === 0 && fit.evaluation.value < best.evaluation.value - 1e-9 * Math.max(1, Math.abs(best.evaluation.value))) best = fit;
     } catch {
       // (a start without a likelihood)

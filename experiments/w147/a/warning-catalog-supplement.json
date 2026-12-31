@@ -1,5 +1,5 @@
 {
-  "recordCount": 181,
+  "recordCount": 182,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -2180,6 +2180,18 @@
         "htest.smooth-roc.density-on-one-point-cases"
       ],
       "rationale": "1.52.1: a new warning."
+    },
+    {
+      "file": "src/models/polr.ts",
+      "line": 569,
+      "function": "polr",
+      "kind": "literal",
+      "text": "the data are separated: some coefficients have no finite maximum likelihood estimate",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.polr.separated"
+      ],
+      "rationale": "1.52.2: a new warning."
     }
   ]
 }

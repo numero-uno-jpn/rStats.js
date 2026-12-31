@@ -374,6 +374,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.nls.step-factor-minimum": "Der Schrittweitenfaktor wurde unter minFactor reduziert",
   "multivariate.princomp.x-and-covmat": "Sowohl '{first}' als auch '{second}' wurden angegeben: '{ignored}' wird ignoriert",
   "models.polr.rank-deficient-design": "Das Design scheint rangdefizient zu sein; einige Koeffizienten werden entfernt",
+  "models.polr.separated": "Die Daten sind separiert; einige Koeffizienten haben keinen endlichen Maximum-Likelihood-Schätzwert",
   "meta.rma.mv.v-not-positive-definite": "'{matrix}' scheint nicht positiv definit zu sein.",
   "models.survreg.exponential-fixed-scale": "Die Exponentialverteilung hat eine feste Skala; der benutzerdefinierte Wert wird ignoriert",
   "distributions.multivariate.corr-and-sigma": "Sowohl '{first}' als auch '{second}' wurden angegeben: '{ignored}' wird ignoriert",

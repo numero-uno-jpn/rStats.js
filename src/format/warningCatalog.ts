@@ -384,6 +384,7 @@ export const warningTemplates = {
   "models.nls.step-factor-minimum": "step factor reduced below minFactor",
   "multivariate.princomp.x-and-covmat": "both '{first}' and '{second}' were supplied: '{ignored}' will be ignored",
   "models.polr.rank-deficient-design": "design appears to be rank-deficient, so dropping some coefs",
+  "models.polr.separated": "the data are separated: some coefficients have no finite maximum likelihood estimate",
   "meta.rma.mv.v-not-positive-definite": "'{matrix}' appears to be not positive definite.",
   "models.survreg.exponential-fixed-scale": "Exponential has a fixed scale, user specified value ignored",
   "distributions.multivariate.corr-and-sigma": "both '{first}' and '{second}' specified: ignoring '{ignored}'",
