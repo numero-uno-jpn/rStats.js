@@ -1415,8 +1415,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/joint-tests-interaction-units.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/joint-tests-interaction-units.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor). To be reported after the answer to the earlier emmeans report."
       },
       "reports": [
         "R162"
@@ -1510,8 +1510,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/emm-joint-units.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/emm-joint-units.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug; to be reported after the answer to the earlier emmeans report. Met at smaller values than recorded: a covariate of 1 to 9 times 1e7 gives 1 df for 4 (times 1e6 is right)."
       },
       "reports": [
         "R163"

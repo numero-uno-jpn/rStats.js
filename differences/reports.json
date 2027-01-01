@@ -6929,7 +6929,7 @@
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -6938,7 +6938,7 @@
       "D1788"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug. To be reported in one report with R173, after the maintainer's answer to the earlier one.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6956,7 +6956,7 @@
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -6965,7 +6965,7 @@
       "D1791"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor). To be reported after the answer to the earlier emmeans report.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6983,7 +6983,7 @@
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -6992,7 +6992,7 @@
       "D1792"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug; to be reported after the answer to the earlier emmeans report. Met at smaller values than recorded: a covariate of 1 to 9 times 1e7 gives 1 df for 4 (times 1e6 is right).",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7002,15 +7002,15 @@
     "title": "Q.b.random 0 and p 1 between subgroups when one subgroup has standard error 0",
     "package": "meta",
     "component": "",
-    "channel": "unknown",
+    "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2027-01-01",
       "drafted": null,
-      "sent": null,
-      "lastChecked": null,
+      "sent": "2027-01-02",
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -7019,7 +7019,7 @@
       "D1793"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug. Reported by R-bug-report on 2027-01-02 as meta's GitHub issue #138; open. With a standard error of 0 in one of three groups the statistic is that of the other two, on 2 df; with two such groups Q and p are NA; equal estimates can also give a standard error of 4e-17, and p 2e-14.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7037,7 +7037,7 @@
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -7046,7 +7046,7 @@
       "D1794"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug, the same one as R145, and part of that report (on hold). None in 1,500 simulated data sets of a similar size.",
     "fixedIn": null,
     "followUp": [],
     "notes": "R145 (strata) と同じ原因かもしれない"
@@ -7058,14 +7058,14 @@
     "component": "",
     "channel": "unknown",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2027-01-02",
+      "resolved": "2027-01-02"
     },
     "drafts": [],
     "reproductions": [],
@@ -7073,7 +7073,7 @@
       "D1795"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug, corrected in the development version (pROC 1.20, planned for January 2027); not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7091,7 +7091,7 @@
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -7100,7 +7100,7 @@
       "D1796"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor); to be reported. With the default numbers of samples it did not stop in 18 runs on 10 to 20 points.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7118,7 +7118,7 @@
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -7127,7 +7127,7 @@
       "D1797"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor); to be reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7139,14 +7139,14 @@
     "component": "",
     "channel": "unknown",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2027-01-02",
+      "resolved": "2027-01-02"
     },
     "drafts": [],
     "reproductions": [],
@@ -7154,7 +7154,7 @@
       "D1798"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a limit of the optimizer; not reported. In 250 simulated data sets of the same shape the REML criteria of the default and bobyqa never differed by more than 0.01.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7166,14 +7166,14 @@
     "component": "",
     "channel": "unknown",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2027-01-02",
+      "resolved": "2027-01-02"
     },
     "drafts": [],
     "reproductions": [],
@@ -7181,7 +7181,7 @@
       "D1799"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): by design (a warning says so); not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7193,14 +7193,14 @@
     "component": "",
     "channel": "unknown",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2027-01-02",
+      "resolved": "2027-01-02"
     },
     "drafts": [],
     "reproductions": [],
@@ -7208,7 +7208,7 @@
       "D1800"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a limit of the optimizer; not reported. The first example reaches the minimum 9.2917 with iterlim = 10000, and both with stepmax = 1.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7218,15 +7218,15 @@
     "title": "drop1 and step test a factor beside its coarsening with the df of the order of the terms",
     "package": "lmerTest",
     "component": "",
-    "channel": "unknown",
+    "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2027-01-01",
       "drafted": null,
-      "sent": null,
-      "lastChecked": null,
+      "sent": "2027-01-02",
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -7235,7 +7235,7 @@
       "D1803"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug (serious). Reported by R-bug-report on 2027-01-02 as lmerTest's GitHub issue #75; open. With site + region the F of site changes when a constant is added to the response (2.25, 121 and 11,328 for 0, 10 and 100), and 120 of 120 data sets without a difference gave p < 0.05 at a mean of 5; with region + site it is 3.24 throughout. step() has the same values.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7253,7 +7253,7 @@
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -7262,7 +7262,7 @@
       "D1804"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug. To be reported in one report with R161. Also with factor(g) in the formula, and with a logical column.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""

@@ -184,3 +184,5 @@ rStats.js の誤りはなかった。
 - `predictRmaMv`: R と 60 例すべて一致 (予測値、区間、水準の名前)。
 - `watch1523m` の新しい種類 (07:39 まで、約 50 万件): `glmConfint` の `exl` は定義どおり。`lsMeansDummy` の `NaN` と自由度は 1.52.2 と同じ結果 (片方の値しかない群は推定できない、R が単位で変わる)。`jointTestsDummy` は R が止まる。`refGrid` は 1e-9 の共変量で 4 行。R を使わない 2 つは、桁落ち (ほぼ同じ 2 列、0 から遠い共変量)。
 - 全体の試験: Node 24 で 22,405 件、Node 22 で 22,390 件合格 (失敗 0)。
+- `after(lsMeansDummy) | means | value | est` (`after#12600037813p`) は元の `lmer` の違い: REML の基準は rStats.js 128.3528、R の既定 128.5459。R も `start = 3.5` なら rStats.js と同じ (D0543)。`after(glmerPredict)` のエラー (`12600036496p`) は 1.52.2 と同じ。
+- Linux x86_64 (Node 22) の照合 15 ファイル、ブラウザの試験 1,796 項目も合格。

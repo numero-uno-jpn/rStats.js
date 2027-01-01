@@ -7787,8 +7787,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/drop1-order.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/drop1-order.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug (serious). Reported by R-bug-report on 2027-01-02 as lmerTest's GitHub issue #75; open. With site + region the F of site changes when a constant is added to the response (2.25, 121 and 11,328 for 0, 10 and 100), and 120 of 120 data sets without a difference gave p < 0.05 at a mean of 5; with region + site it is 3.24 throughout. step() has the same values."
       },
       "reports": [
         "R172"
@@ -7843,8 +7843,8 @@
       "classification": "r-fails",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/ls-means-transformed.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/ls-means-transformed.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug. To be reported in one report with R161. Also with factor(g) in the formula, and with a logical column."
       },
       "reports": [
         "R173"
@@ -8936,11 +8936,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/new-kinds-7.R"
+        "verdict": "not-a-bug",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-7.R; R-bug-report 2027-01-02 (claude-code-work #282): a limit of the optimizer; not reported. In 250 simulated data sets of the same shape the REML criteria of the default and bobyqa never differed by more than 0.01."
       },
       "reports": [
         "R169"
@@ -8993,8 +8993,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/new-kinds-8.R"
+        "verdict": "not-a-bug",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-8.R; R-bug-report 2027-01-02 (claude-code-work #282): a limit of the optimizer; not reported. The first example reaches the minimum 9.2917 with iterlim = 10000, and both with stepmax = 1."
       },
       "reports": [
         "R171"
@@ -9860,8 +9860,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/bootstrap-stops.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/bootstrap-stops.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor); to be reported. With the default numbers of samples it did not stop in 18 runs on 10 to 20 points."
       },
       "reports": [
         "R167"
@@ -16941,8 +16941,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/ls-means-character.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/ls-means-character.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug. To be reported in one report with R173, after the maintainer's answer to the earlier one."
       },
       "reports": [
         "R161"

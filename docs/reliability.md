@@ -250,8 +250,8 @@ where R is at fault, the report sent to R's maintainers.
 |---|---:|
 | design choice | 742 |
 | R fails | 433 |
-| R inaccurate | 309 |
-| R bug | 179 |
+| R inaccurate | 310 |
+| R bug | 178 |
 | matched to R | 68 |
 | note | 39 |
 | unsupported | 35 |

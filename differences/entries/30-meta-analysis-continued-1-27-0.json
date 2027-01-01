@@ -2476,8 +2476,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/new-kinds-5.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-5.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor); to be reported."
       },
       "reports": [
         "R168"
@@ -2522,8 +2522,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/new-kinds-2.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-2.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug. Reported by R-bug-report on 2027-01-02 as meta's GitHub issue #138; open. With a standard error of 0 in one of three groups the statistic is that of the other two, on 2 df; with two such groups Q and p are NA; equal estimates can also give a standard error of 4e-17, and p 2e-14."
       },
       "reports": [
         "R164"

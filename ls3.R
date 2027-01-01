@@ -1,0 +1,11 @@
+suppressMessages(library(lmerTest))
+d <- data.frame(y = c(42.6, 51.6, 47.1, 33.1, 48.7, 46.3, 45.9, 30.4, 49.8, 59.5, 55.7, 56.2, 63.2, 52, 47.1, 54, 51.8, 64.2, 55, 53.3, 62.7, 65.1, 44.9, 57.7), z = c(0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0), g = factor(c("drug2", "drug", "drug2", "drug2", "placebo", "placebo", "placebo", "placebo", "drug2", "drug2", "drug2", "drug2", "drug", "placebo", "placebo", "placebo", "drug", "drug2", "drug", "drug", "drug", "placebo", "drug", "placebo")), h = factor(c("low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control")), id = factor(c("s10", "s10", "s10", "s10", "s11", "s11", "s11", "s11", "s12", "s12", "s12", "s12", "s13", "s13", "s13", "s13", "s14", "s14", "s14", "s14", "s15", "s15", "s15", "s15")))
+m <- lmer(y ~ z * g + h + (1 | id), data = d)
+print(fixef(m), digits = 9)
+print(mean(d$z), digits = 9)
+print(ls_means(m), digits = 9)
+d2 <- d
+d2$h <- factor(d$h, levels = rev(levels(d$h)))
+d2$g <- factor(d$g, levels = rev(levels(d$g)))
+print(ls_means(lmer(y ~ z * g + h + (1 | id), data = d2)), digits = 9)
+print(ls_means(lmer(y ~ h + z * g + (1 | id), data = d)), digits = 9)

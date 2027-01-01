@@ -797,8 +797,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/new-kinds-8.R"
+        "verdict": "not-a-bug",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-8.R; R-bug-report 2027-01-02 (claude-code-work #282): by design (a warning says so); not reported."
       },
       "reports": [
         "R170"

@@ -354,8 +354,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/new-kinds-3.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-3.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug, the same one as R145, and part of that report (on hold). None in 1,500 simulated data sets of a similar size."
       },
       "reports": [
         "R165"

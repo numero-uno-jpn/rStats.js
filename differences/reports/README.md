@@ -48,7 +48,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387, D1657 |
 
-## candidate (57)
+## candidate (51)
 
 worth reporting; nothing drafted or decided yet
 
@@ -100,19 +100,13 @@ worth reporting; nothing drafted or decided yet
 | [R161](R161.md) | lmerTest |  |  |  | D1788 |
 | [R162](R162.md) | emmeans |  |  |  | D1791 |
 | [R163](R163.md) | emmeans |  |  |  | D1792 |
-| [R164](R164.md) | meta |  |  |  | D1793 |
 | [R165](R165.md) | survival |  |  |  | D1794 |
-| [R166](R166.md) | pROC |  |  |  | D1795 |
 | [R167](R167.md) | mcr |  |  |  | D1796 |
 | [R168](R168.md) | metafor |  |  |  | D1797 |
-| [R169](R169.md) | lme4 |  |  |  | D1798 |
-| [R170](R170.md) | metafor |  |  |  | D1799 |
-| [R171](R171.md) | stats |  |  |  | D1800 |
-| [R172](R172.md) | lmerTest |  |  |  | D1803 |
 | [R173](R173.md) | lmerTest |  |  |  | D1804 |
 | [R174](R174.md) | metafor |  |  |  | D1806 |
 
-## sent (14)
+## sent (16)
 
 sent; no answer yet
 
@@ -132,6 +126,8 @@ sent; no answer yet
 | [R142](R142.md) | pbkrtest |  |  | 2026-12-30 | D1570 |
 | [R143](R143.md) | lmerTest |  |  | 2026-12-30 | D1576, D1749 |
 | [R144](R144.md) | survival |  |  | 2026-12-30 | D1609 |
+| [R164](R164.md) | meta |  |  | 2027-01-02 | D1793 |
+| [R172](R172.md) | lmerTest |  |  | 2027-01-02 | D1803 |
 
 ## acknowledged (1)
 
@@ -165,7 +161,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (53)
+## withdrawn (57)
 
 not to be reported (decided against)
 
@@ -224,3 +220,7 @@ not to be reported (decided against)
 | [R155](R155.md) | geepack |  |  |  | D1774 |
 | [R156](R156.md) | stats |  |  |  | D1778 |
 | [R159](R159.md) | stats |  |  |  | D1786 |
+| [R166](R166.md) | pROC |  |  |  | D1795 |
+| [R169](R169.md) | lme4 |  |  |  | D1798 |
+| [R170](R170.md) | metafor |  |  |  | D1799 |
+| [R171](R171.md) | stats |  |  |  | D1800 |

@@ -1035,8 +1035,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/bootstrap-stops.R"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/bootstrap-stops.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug, corrected in the development version (pROC 1.20, planned for January 2027); not reported."
       },
       "reports": [
         "R166"

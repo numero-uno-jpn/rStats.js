@@ -8,9 +8,9 @@
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 309 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-inaccurate` | 310 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 433 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 179 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 178 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 742 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -21,9 +21,9 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1554 | 該当しない |
-| `suspected` | 26 | 疑い |
-| `confirmed` | 171 | 確定 |
-| `not-a-bug` | 54 | 誤りではない |
+| `suspected` | 13 | 疑い |
+| `confirmed` | 181 | 確定 |
+| `not-a-bug` | 57 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 267 | 11 | 232 | 13 | 11 |  |  |  |
-| 意図的な違い | 370 | 33 | 36 | 30 | 252 | 6 | 2 | 11 |
+| 意図的な違い | 370 | 34 | 36 | 29 | 252 | 6 | 2 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 33 | 1 |  | 3 | 16 | 1 | 12 |  |
 | 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -87,12 +87,12 @@
 | 検定 (`hypothesis-tests`) | 216 | 48 | 48 | 28 | 78 | 10 | 2 | 2 |
 | 多重比較 (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 65 | 11 | 21 | 11 | 22 |  |  |  |
-| 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 42 | 9 | 7 | 6 | 18 |  | 1 | 1 |
+| 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 42 | 10 | 7 | 5 | 18 |  | 1 | 1 |
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 89 | 13 | 26 | 7 | 39 | 1 | 2 | 1 |
 | 一般化線形モデル (`generalized-linear-models`) | 99 | 16 | 30 | 7 | 35 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 11 | 1 |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 173 | 32 | 36 | 4 | 85 | 7 | 1 | 8 |
-| 混合モデル (`mixed-models`) | 117 | 21 | 27 | 14 | 49 |  | 3 | 3 |
+| 混合モデル (`mixed-models`) | 117 | 22 | 27 | 13 | 49 |  | 3 | 3 |
 | 生存時間解析 (`survival-analysis`) | 143 | 10 | 34 | 16 | 76 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 101 | 20 | 16 | 8 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 61 | 8 | 11 | 7 | 29 |  | 5 | 1 |
@@ -113,7 +113,7 @@
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 510 | 81 | 118 | 41 | 241 | 13 | 8 | 8 |
-| `lme4` | 75 | 12 | 15 | 9 | 34 |  | 3 | 2 |
+| `lme4` | 75 | 13 | 15 | 8 | 34 |  | 3 | 2 |
 | `metafor` | 58 | 15 | 12 | 4 | 21 | 6 |  |  |
 | `emmeans` | 55 | 9 | 12 | 6 | 22 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
@@ -129,7 +129,7 @@
 | `epiR` | 19 | 6 | 1 | 6 | 6 |  |  |  |
 | `geepack` | 19 | 5 | 3 | 2 | 6 | 3 |  |  |
 | `mvtnorm` | 17 | 6 | 5 |  | 6 |  |  |  |
-| `psych` | 16 | 4 | 1 | 3 | 7 |  |  | 1 |
+| `psych` | 16 | 5 | 1 | 2 | 7 |  |  | 1 |
 | `pwr` | 16 | 3 | 9 | 1 | 3 |  |  |  |
 | `TOSTER` | 16 | 2 | 4 | 4 | 6 |  |  |  |
 | `car` | 14 | 1 | 7 | 1 | 4 | 1 |  |  |
@@ -206,11 +206,11 @@
 | `overflow` | 329 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 197 | 4 | 70 | 2 |  | 4 |
 | `scale` | 200 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 38 | 106 | 5 | 49 |  |  | 2 |
 | `ties` | 83 | 同順位 | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
-| `degenerate` | 287 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 30 | 69 | 25 | 133 | 13 | 1 | 16 |
+| `degenerate` | 287 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 31 | 69 | 24 | 133 | 13 | 1 | 16 |
 | `missing` | 184 | 欠測値 (データの NA・NaN) | 3 | 62 | 21 | 85 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 242 | 入力の検査: 一方でエラー、他方で通るもの | 7 | 29 | 15 | 175 | 10 | 4 | 2 |
-| `convergence` | 288 | 反復と最適化: 止まる所、最大点、初期値 | 75 | 56 | 16 | 110 | 11 | 4 | 16 |
+| `convergence` | 288 | 反復と最適化: 止まる所、最大点、初期値 | 76 | 56 | 15 | 110 | 11 | 4 | 16 |
 | `random` | 163 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 23 | 20 | 20 | 86 | 3 | 8 | 3 |
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 14 | 10 | 43 | 1 |  | 1 |
@@ -280,7 +280,7 @@
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
 | 1.52.2 | 16 | 7 | 1 | 5 | 3 |  |  |  |
-| 1.52.3 | 19 | 7 | 1 | 9 | 2 |  |  |  |
+| 1.52.3 | 19 | 8 | 1 | 8 | 2 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -446,19 +446,19 @@
 | R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | 候補 |  | 2027-01-01 | D1781 |
 | R159 | stats | anova.loess() drops the sign of F: a larger model that fits worse can look better | 取り下げ |  |  | D1786 |
 | R160 | outliers | grubbs.test() gives a p-value of 0 for constant data | 候補 |  |  | D1787 |
-| R161 | lmerTest | ls_means() stops with 'subscript out of bounds' for a model with character columns | 候補 |  |  | D1788 |
-| R162 | emmeans | joint_tests(): degrees of freedom change, or NaN, when a covariate is multiplied by 1000 (empty cells) | 候補 |  |  | D1791 |
-| R163 | emmeans | test(joint = TRUE): df1 1 instead of 4 for the means with a covariate near 1e12 | 候補 |  |  | D1792 |
-| R164 | meta | Q.b.random 0 and p 1 between subgroups when one subgroup has standard error 0 | 候補 |  |  | D1793 |
-| R165 | survival | survreg() stops after 2 iterations at scale 6e-93 without a warning on ordinary data, no strata | 候補 |  |  | D1794 |
-| R166 | pROC | ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case | 候補 |  |  | D1795 |
-| R167 | mcr | mcreg(): the nested bootstrap-t interval stops when a resample has one x value | 候補 |  |  | D1796 |
-| R168 | metafor | regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000 | 候補 |  |  | D1797 |
-| R169 | lme4 | lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it) | 候補 |  |  | D1798 |
-| R170 | metafor | rma with REML sets tau2 to 0 where its own restricted log-likelihood is higher at a positive tau2 | 候補 |  |  | D1799 |
-| R171 | stats | nlm stops short of the minimum, or with an error, on a sum of exponentials | 候補 |  |  | D1800 |
-| R172 | lmerTest | drop1 and step test a factor beside its coarsening with the df of the order of the terms | 候補 |  |  | D1803 |
-| R173 | lmerTest | ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula | 候補 |  |  | D1804 |
+| R161 | lmerTest | ls_means() stops with 'subscript out of bounds' for a model with character columns | 候補 |  | 2027-01-02 | D1788 |
+| R162 | emmeans | joint_tests(): degrees of freedom change, or NaN, when a covariate is multiplied by 1000 (empty cells) | 候補 |  | 2027-01-02 | D1791 |
+| R163 | emmeans | test(joint = TRUE): df1 1 instead of 4 for the means with a covariate near 1e12 | 候補 |  | 2027-01-02 | D1792 |
+| R164 | meta | Q.b.random 0 and p 1 between subgroups when one subgroup has standard error 0 | 送付済み | 2027-01-02 | 2027-01-02 | D1793 |
+| R165 | survival | survreg() stops after 2 iterations at scale 6e-93 without a warning on ordinary data, no strata | 候補 |  | 2027-01-02 | D1794 |
+| R166 | pROC | ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case | 取り下げ |  | 2027-01-02 | D1795 |
+| R167 | mcr | mcreg(): the nested bootstrap-t interval stops when a resample has one x value | 候補 |  | 2027-01-02 | D1796 |
+| R168 | metafor | regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000 | 候補 |  | 2027-01-02 | D1797 |
+| R169 | lme4 | lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it) | 取り下げ |  | 2027-01-02 | D1798 |
+| R170 | metafor | rma with REML sets tau2 to 0 where its own restricted log-likelihood is higher at a positive tau2 | 取り下げ |  | 2027-01-02 | D1799 |
+| R171 | stats | nlm stops short of the minimum, or with an error, on a sum of exponentials | 取り下げ |  | 2027-01-02 | D1800 |
+| R172 | lmerTest | drop1 and step test a factor beside its coarsening with the df of the order of the terms | 送付済み | 2027-01-02 | 2027-01-02 | D1803 |
+| R173 | lmerTest | ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula | 候補 |  | 2027-01-02 | D1804 |
 | R174 | metafor | rma with method = "ML" ends on the lower of two maxima of the likelihood without a warning | 候補 |  |  | D1806 |
 
 ## R の誤りが疑われる・確かめられた項目
@@ -503,16 +503,14 @@
 | D0989 | 確定 | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
 | D1429 | 確定 | base-r |  | 欠測値のある ksmooth (ksmooth、1.43.0。1.47.0 で見直し): R の ksmooth は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js … |
 | D1769 | 確定 | car | R150 | 応答の単位で変わる aov_ez の球面性の補正 (aovEz): 5 人・4 条件で応答が 1e8〜3e8 のとき、F = 4.919 なのに p = 0 になります。同じデータを 2.35e8 で割ると、自由度 3 … |
-| D1803 | 疑い | base-r, lmerTest | R172 | 粗い分け方を一緒に入れた要因の検定が、lmerTest の drop1 と step では項の順で変わる (lmerStep; 1.52.3): 10 人の 60 個の観測で、要因 site (4 水準) と、site … |
-| D1804 | 疑い | emmeans, lmerTest | R173 | 式の中で変換した共変量があるときの lmerTest の ls_means (lsMeans; 1.52.3): y ~ log(x) + g + (1 — id) や、poly(x, 2)、scale(x) … |
+| D1803 | 確定 | base-r, lmerTest | R172 | 粗い分け方を一緒に入れた要因の検定が、lmerTest の drop1 と step では項の順で変わる (lmerStep; 1.52.3): 10 人の 60 個の観測で、要因 site (4 水準) と、site … |
+| D1804 | 確定 | emmeans, lmerTest | R173 | 式の中で変換した共変量があるときの lmerTest の ls_means (lsMeans; 1.52.3): y ~ log(x) + g + (1 — id) や、poly(x, 2)、scale(x) … |
 | D1656 | 確定 | base-r | R088 | p を与えた 2 群の propTest の連続修正 (1.49.2): 1 群のときの R と同じく、修正は隔たりを超えません (p を与えた 2 群について、R … |
 | D1657 | 確定 | base-r | R085 | 2 つの率の比較の期待度数 (2 つの度数と 1 以外の r の poissonTest、1.49.2): 比が r のとき 1 つ目の度数の期待値は n r T1 / (r T1 + T2) で、R の p … |
-| D1798 | 疑い | lme4, psych | R169 | lme4 が分散 0 で止まるときの psych の ICC (1.52.3): 2〜8 点の 6 x 4 の評価の表で、既定 (lmer = TRUE) は ICC(3,1) 0.5879、F 6.7059 … |
-| D1800 | 疑い | base-r | R171 | 最小値の手前で止まる nlm (nlm, 1.52.3): f(p) = sum exp(s (p - c)) - s p、s = (1.8, 3.94, 1.81)、c = (1.74, -1.79, -1.31) … |
 | D1697 | 確定 |  | R087 | Mauchly の検定の p 値 (mauchlyTest・aovEz、1.49.2): 展開の第 3 項は 3p (p は検定する次元) です。R は測定の数の 3 倍を使うので、同じ仮説を対比で検定すると別の p … |
 | D1722 | 確定 | afex | R129 | 誤差の平方和が 2 つ等しいときの一般化イータ二乗 (aovEz、対象者内の 1 因子): 分母には、対象者の平方和と誤差の平方和が両方入ります。5 人で平方和が 0.4 (因子)・5.6 (対象者)・5.6 (誤差) … |
 | D1082 | 確定 | TOSTER | R067 | bootTTOST (TOSTER の boot_t_TOST、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム … |
-| D1796 | 疑い | mcr | R167 | x の値が 1 つだけの標本で、mcr の入れ子のブートストラップ t 法が止まる (methodCi: "nestedbootstrap"、methodBootstrapCi: "tBoot" の … |
+| D1796 | 確定 | mcr | R167 | x の値が 1 つだけの標本で、mcr の入れ子のブートストラップ t 法が止まる (methodCi: "nestedbootstrap"、methodBootstrapCi: "tBoot" の … |
 | D1069 | 疑い | mcr |  | 点の少ない "PaBaLarge" の mcreg (1.35.0): Passing-Bablok の順位区間が定義されない所で、mcr の階級版は数え上げの外を読み、意味のない限界を返します (4 点で、傾き … |
 | D1514 | 確定 | TOSTER |  | glass を指定した boot_t_TOST の SMD の境界 (bootTTOST; 1.47.0): TOSTER の boot_t_TOST は、SMD の尺度で与えた境界を、glass の指定によらず併合 … |
 | D1655 | 確定 | TOSTER | R106 | Glass のデルタの区間 (smdCi が "nct"・"goulet" の tTOST・tsumTOST、1.49.2): TOSTER は標準偏差が等しい (対応ありでは相関 0.5) … |
@@ -525,7 +523,7 @@
 | D1569 | 確定 | lme4 |  | 重みつき lmer のプロファイル (confintLmer、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA … |
 | D1570 | 確定 | emmeans, lmerTest | R142 | 重みつき lmer の Kenward-Roger (ddf: "Kenward-Roger" の lmerSummary・lmerAnova・lmerContest、kenwardRoger、lmer の当てはめの … |
 | D1576 | 確定 | lmerTest | R143 | 交互作用のある共変量の lmerTest の Type II 検定 (y ~ x * A + (1 — S) の type: "II" の lmerAnova; 1.48.0): lmerTest 3.2.1 の x … |
-| D1788 | 疑い | lmerTest | R161 | 文字列の列を使うモデルでの lmerTest の ls_means (lsMeans、1.52.3): y ~ x + g + h + (1 — id) の群が文字列の列だと、lmerTest 3.2.1 は … |
+| D1788 | 確定 | lmerTest | R161 | 文字列の列を使うモデルでの lmerTest の ls_means (lsMeans、1.52.3): y ~ x + g + h + (1 — id) の群が文字列の列だと、lmerTest 3.2.1 は … |
 | D1580 | 疑い | lme4 |  | newdata なしで se.fit つきの変量部分の予測 (行の欠けた当てはめの randomOnly: true と seFit: true の lmerPredict; 1.48.0): lme4 2.0.6 の … |
 | D1093 | 確定 | lmerTest |  | ランク落ちの L と 0 でない右辺での lmerTest の contest (lmerContest, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
@@ -574,7 +572,7 @@
 | D1708 | 確定 | WeightIt |  | coxphWeightit の標準誤差 (coxphWeightit): vcov: "asympt" は WeightIt::coxph_weightit() の 2.2.0 と (2e-10 まで) … |
 | D1594 | 確定 | mediation |  | 処置や媒介変数から計算した項の mediate (mediate, 1.49.2): rStats.js は I(M^2)、I(X*M)、log(M)、poly() … |
 | D1758 | 確定 | survival | R145 | strata() で尺度を分けた survreg が、警告なしに最大から遠い所で終わることがある: 35 行のふつうのデータ (時間は 1〜56、共変量 1 つ、層 2 つ、Weibull) で、survival … |
-| D1794 | 疑い | base-r, survival | R165 | strata() のない survreg も、警告なしで最大から遠く離れた所で終わることがある (1.52.3。層のある場合は D1758): ふつうの 40 行 (時間 0.23〜23.64、共変量 2 … |
+| D1794 | 確定 | base-r, survival | R165 | strata() のない survreg も、警告なしで最大から遠く離れた所で終わることがある (1.52.3。層のある場合は D1758): ふつうの 40 行 (時間 0.23〜23.64、共変量 2 … |
 | D1406 | 確定 | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
 | D1408 | 確定 | MASS | R073 | 逸脱度が dfr に届かないとき 0 を返す theta.md (thetaMd、1.42.0): 過分散がない (Poisson 極限での逸脱度が dfr より小さい) と 方程式「逸脱度 = … |
 | D1723 | 確定 | base-r | R130 | 丸めだけが違う値のある Kendall の検定 (corTest): rStats.js は渡された値のまま順位を付け、同じ値だけを同順位と数えます (計算で作った 37 個の値で z は 1.2945 … |
@@ -603,12 +601,11 @@
 | D1744 | 確定 | forecast | R135 | auto.arima が大きな単位の系列の平均を落とす (autoArima): 9.9e13 から 1.4e14 までの 24 個の値に対し、forecast 9.1.0 は平均 0 の ARIMA(0,0,0) … |
 | D0962 | 確定 | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
 | D1751 | 確定 | meta, metafor | R140 | metafor の Fisher scoring が収束しない場合の metagen と trimfill: 効果が 0.35 から 1.1 の 6 研究の例で、meta の metagen は "Fisher … |
-| D1799 | 疑い | meta, metafor | R170 | tau2 = 0 で終わる metafor の REML の推定 (metarate、REML の rma と metagen; 1.52.3): 10 研究の発生率 (発生数 60, 6, 0, 2, 0, 5 … |
 | D1806 | 疑い | metafor | R174 | 低い山で止まる、metafor の tau2 の ML 推定 (rma、method.tau = "ML" の metarate・metainc・metaprop・metacum・metainf、1.52.3) … |
 | D1696 | 確定 | survival | R100 | 頑健な分散の曲線の se(rmean) (survfit、1.49.2): 制限つき平均の標準誤差は、曲線のものと同じく (無限小) ジャックナイフのものです。survival のものは頑健ではありません。 |
 | D1548 | 確定 | emmeans, ordinal | R080, R081 | clm の emtrends (emtrends; 1.47.0): emmeans の mean.class の傾きは、尺度のモデルがなくても、項の順番によって誤ります。 y ~ x * B では 1 行だけで … |
-| D1791 | 疑い | emmeans | R162 | 因子と、数千の大きさの共変量の交互作用がある joint_tests (jointTests、1.52.3): 空のセルがあると、emmeans の自由度は共変量を 1000 倍しただけで変わります (因子が 2 … |
-| D1792 | 疑い | emmeans | R163 | 1e10 以上の共変量があるときの、平均の同時検定 (joint: true の emmTest、1.52.3): emmeans の test(joint = TRUE) は 4 群の平均を一次従属とみなします … |
+| D1791 | 確定 | emmeans | R162 | 因子と、数千の大きさの共変量の交互作用がある joint_tests (jointTests、1.52.3): 空のセルがあると、emmeans の自由度は共変量を 1000 倍しただけで変わります (因子が 2 … |
+| D1792 | 確定 | emmeans | R163 | 1e10 以上の共変量があるときの、平均の同時検定 (joint: true の emmTest、1.52.3): emmeans の test(joint = TRUE) は 4 群の平均を一次従属とみなします … |
 | D1772 | 確定 | emmeans | R153 | emmeans の Scheffé の調整は、階数を大きく数えすぎることがあります (emmeans 2.0.4 と 2.0.5): 対比に残る 1e-16 ほどの丸めが 0 とみなされず、区間も p … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D1515 | 確定 | emmeans |  | nesting 引数つきの emmip (emmipData; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B … |
@@ -627,13 +624,13 @@
 | D1609 | 確定 | sandwich | R144 | tt() のある coxph の頑健分散 (coxph, 1.49.2): robust: true か整数でない重みで cluster() がないとき、rStats.js はサンドイッチを対象者ごとに和をとります。R … |
 | D1064 | 確定 | metafor |  | GEN の 1 列の rma.mv の AIC (rmaMv、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (~ 0 + x — outer) で 1 … |
 | D1496 | 確定 | meta |  | 度数が欠測のときの meta の Mantel-Haenszel 推定値 (metabin・metainc、1.47.0): meta の Mantel-Haenszel … |
-| D1797 | 疑い | metafor | R168 | regtest(model = "rma", predictor = "ninv") が、ふつうの大きさの研究で止まる (1.52.3): 標本の大きさが 1500・1200・1700 のとき、予測変数 1/n が … |
-| D1793 | 疑い | meta | R164 | 標準誤差が 0 の群がある、群間の検定 (metaSubgroup、1.52.3): ある群の効果量がすべて同じで method.random.ci = "HK" のとき、その群の変量効果の標準誤差は 0 … |
+| D1797 | 確定 | metafor | R168 | regtest(model = "rma", predictor = "ninv") が、ふつうの大きさの研究で止まる (1.52.3): 標本の大きさが 1500・1200・1700 のとき、予測変数 1/n が … |
+| D1793 | 確定 | meta | R164 | 標準誤差が 0 の群がある、群間の検定 (metaSubgroup、1.52.3): ある群の効果量がすべて同じで method.random.ci = "HK" のとき、その群の変量効果の標準誤差は 0 … |
 | D1601 | 確定 | pROC |  | 標準偏差が異なる場合と部分面積の Obuchowski の分散 (method: "obuchowski" の varRoc、covRoc、rocTest、powerRocTest, 1.49.2): pROC … |
 | D1595 | 確定 | base-r |  | Error() のある aov の offset() (aov, 1.49.2): rStats.js は Error() がないときと同じく、応答から offset を引きます。R の aov は警告なしに無視します。 |
 | D1067 | 確定 | pROC |  | roc.test の対応のない Venkatraman の検定 (method: "venkatraman" の rocTest、1.35.0): pROC は症例の割合を (m₁ + m₂)/(N₁ + N₂) … |
 | D1068 | 確定 | pROC |  | 最良の閾値での ci.coords (ciCoords、1.35.0): best.policy = "omit" で pROC は反復の列をずらします (警告 "'drop' argument will be … |
-| D1795 | 疑い | pROC | R166 | boot.stratified = FALSE で、片方の群がない標本を引いたときの pROC の ci.thresholds と ci.se (ciThresholds・ciSe、1.52.3。ci.coords は … |
+| D1795 | 確定 | pROC | R166 | boot.stratified = FALSE で、片方の群がない標本を引いたときの pROC の ci.thresholds と ci.se (ciThresholds・ciSe、1.52.3。ci.coords は … |
 | D0990 | 確定 | PMCMRplus | R063 | 2 群 (比較 1 つ) の dunnettTest と williamsTest: PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 … |
 | D1628 | 確定 | PMCMRplus, multcomp | R103 | dunnettTest の両側の p 値 (1.49.2): PMCMRplus は min(1, 2 P(max T ≥ \|t\|)) を返します。rStats.js は multcomp の Dunnett … |
 | D1353 | 確定 | pROC | R141 | ブートストラップを使った 2 つの ROC 曲線の検出力 (powerRocTest, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var … |
@@ -774,15 +771,11 @@
 - R161 candidate: decide whether to send (lmerTest: ls_means() stops with 'subscript out of bounds' for a model with character columns)
 - R162 candidate: decide whether to send (emmeans: joint_tests(): degrees of freedom change, or NaN, when a covariate is multiplied by 1000 (empty cells))
 - R163 candidate: decide whether to send (emmeans: test(joint = TRUE): df1 1 instead of 4 for the means with a covariate near 1e12)
-- R164 candidate: decide whether to send (meta: Q.b.random 0 and p 1 between subgroups when one subgroup has standard error 0)
+- R164 sent 2027-01-02: check for an answer (meta: Q.b.random 0 and p 1 between subgroups when one subgroup has standard error 0)
 - R165 candidate: decide whether to send (survival: survreg() stops after 2 iterations at scale 6e-93 without a warning on ordinary data, no strata)
-- R166 candidate: decide whether to send (pROC: ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case)
 - R167 candidate: decide whether to send (mcr: mcreg(): the nested bootstrap-t interval stops when a resample has one x value)
 - R168 candidate: decide whether to send (metafor: regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000)
-- R169 candidate: decide whether to send (lme4: lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it))
-- R170 candidate: decide whether to send (metafor: rma with REML sets tau2 to 0 where its own restricted log-likelihood is higher at a positive tau2)
-- R171 candidate: decide whether to send (stats: nlm stops short of the minimum, or with an error, on a sum of exponentials)
-- R172 candidate: decide whether to send (lmerTest: drop1 and step test a factor beside its coarsening with the df of the order of the terms)
+- R172 sent 2027-01-02: check for an answer (lmerTest: drop1 and step test a factor beside its coarsening with the df of the order of the terms)
 - R173 candidate: decide whether to send (lmerTest: ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula)
 - R174 candidate: decide whether to send (metafor: rma with method = "ML" ends on the lower of two maxima of the likelihood without a warning)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
