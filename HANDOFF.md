@@ -8,6 +8,9 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 
 - **範囲**: `dev/w-1.52` の先端。コードは `eb56b78be` で固定した。以後に見つかる誤りは 1.52.3。
 - **済んだ準備**: 版の番号、CHANGELOG (2027-01-01)、ROADMAP、弱点、誤りの一覧 (RV519〜RV541)、R との比較の総数、デモの例 `games-howell-intervals`、大きさの表、訳、新しい警告の 8 言語の登録。
+- **CI の 1 回目 (run 53064209131、`7eef1199f`) は不合格**: 22,364 件中 4 件。どれも試験や一覧の側で、`src` は変えていない。(1) `ciCoords-best` は、重み 0.4 の同点を pROC が丸めで割る例だったので、重みを 0.37 にして R で作り直した (同点の扱いは整数の計算と 2,000 件すべて一致)。(2) `arima#3600200849` は尤度がほぼ平らで、Linux では -221.828 (1.52.1 は -221.840)。基準を -221.835 に。(3) 未照合の一覧に `arima` の組を登録し、44 通りを R と比べた (`experiments/combos-1522/`)。
+- **1.52.3 へ**: `clm#9900006772` (尺度の共変量。データの単位で低い山に止まり、対数尤度が 1.7 低い)。
+- **rstats-ui は 0.7.0 で出す** (ユーザーの決定、2027-01-01。main・タグまで任されている。npm の承認はユーザー)。下準備は一時フォルダの写しにあり、1.52.2 の公開後に本物のタグから作り直す。
 - **残り**: push → CI の全体の試験 → 試験の件数を `briefs/debug/coverage.json` と文書に反映 → main → タグ → npm の承認 (ユーザー) → 公開後の確認 → rstats-ui の訳を作り直して新しい版 → #267・#272・#283 へ番号を知らせる。push・main・タグ・Issue・rstats-ui の公開は、その都度確認する。
 - **残した課題**: `spec/rstats-cs/functions/mixed/clmm.json` の警告の一覧に `models.clmm.no-ordinary-maximum` と `models.clmm.quadrature-no-ordinary-maximum` がない (手書きの説明のある古い項目のずれで、`scaffold.mjs` が書き換えを止めている。同じ理由のものが 21 件)。警告文と訳そのものは登録済み。
 

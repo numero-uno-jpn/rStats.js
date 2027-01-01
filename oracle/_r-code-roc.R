@@ -154,7 +154,7 @@ cases[["ciCoords-best"]] <- function() {
   data <- data.frame(y = c(1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0), a = c(2.55, 0.34, 0.22, 0.46, -1.06, 2.67, -0.4, 1.44, -1.02, 0.41, 1.48, 0.29, 1.38, -1.59, 1.51, 0.04, 1.79, 0.09, -0.75, 1.27, -0.36, 2.77, -1.28, 0.76, -0.11, 0.63, 2.34, -1.51, 1.59, -1.39, 2.13, 0.9, -0.39, 1, -1.43, 2.8, -0.27, 1.08, -0.48, -0.2), b = c(0.12, -0.29, 1.28, 0.09, -1.34, 1.55, 1.44, -1.37, 0.22, 1.21, -0.38, 0.24, 1.4, -0.53, -1.03, 1.95, 0.85, -1.36, 0.8, 0.79, -0.66, 0.87, 1.24, -1.04, -0.51, 2.1, 0.23, -1.07, 1.22, 0.21, -0.67, 1.45, 0.84, -1.34, 0.11, 1.97, -0.3, -0.57, 1.4, -0.42), s = c("sick", "sick", "well", "well", "well", "sick", "sick", "well", "well", "well", "sick", "sick", "well", "well", "well", "sick", "sick", "well", "well", "well", "sick", "sick", "well", "well", "well", "sick", "sick", "well", "well", "well", "sick", "sick", "well", "well", "well", "sick", "sick", "well", "well", "well"), m = c(2.55, 0.34, 0.22, 0.46, -1.06, 2.67, -0.4, NA, -1.02, 0.41, 1.48, 0.29, 1.38, -1.59, 1.51, 0.04, 1.79, 0.09, -0.75, 1.27, -0.36, 2.77, -1.28, 0.76, -0.11, 0.63, 2.34, -1.51, 1.59, -1.39, 2.13, 0.9, -0.39, 1, -1.43, 2.8, -0.27, 1.08, -0.48, -0.2), check.names = FALSE)
   r1 <- pROC::roc(data$y, data$a)
   set.seed(11)
-  .value <- pROC::ci.coords(r1, x = "best", best.method = "topleft", best.weights = c(1, 0.4), best.policy = "random", boot.n = 100, boot.stratified = TRUE)
+  .value <- pROC::ci.coords(r1, x = "best", best.method = "topleft", best.weights = c(1, 0.37), best.policy = "random", boot.n = 100, boot.stratified = TRUE)
   (function(x) unlist(lapply(x, function(m) t(m))))(.value)
 }
 cases[["coords-all"]] <- function() {
@@ -314,4 +314,4 @@ cases[["powerRocTest-parameters"]] <- function() {
   .value <- pROC::power.roc.test(list(A1 = 2.6, B1 = 1, A2 = 1.9, B2 = 1, rn = 0.6, ra = 0.6, delta = 0.037), sig.level = 0.05, power = 0.8)
   (function(x) c(x$ncases, x$ncontrols, x$sig.level, x$power))(.value)
 }
-cases_md5 <- "02ec513464e7f73dd02e00ce37b333a7"
+cases_md5 <- "31f87dc038e2eeebeafdf9df6fbb64f6"
