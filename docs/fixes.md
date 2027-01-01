@@ -14,6 +14,29 @@ Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list 202 items in 33 of 70 re
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV541 | The risk ratio and the hazard ratio had the same name in five languages of the forms and in the notes of seven references | medium | ? | 1.52.2 | user |
+| RV540 | `coords` and `ciThresholds` at "best" with `bestWeights` left out thresholds that are tied | low | ? | 1.52.2 | comparison with R |
+| RV539 | `clmm` with the cauchit link and adaptive quadrature ended on a peak that only the quadrature has | high | ? | 1.52.2 | comparison with R |
+| RV538 | `clmm`: standard errors off by several percent, or NaN, where the variance is nearly 0 | low | ? | 1.52.2 | comparison with R |
+| RV537 | `glmNb` of separated data stopped with an error in some orders of the rows | low | ? | 1.52.2 | comparison with R |
+| RV536 | `rmaMv` of equal estimates far from 0: a QE of rounding errors | low | ? | 1.52.2 | comparison with R |
+| RV535 | `epiSsequb`, `epiSsninfb`, `epiSssupb`: a power up to 0.007 too high where `n` does not divide into the groups | medium | ? | 1.52.2 | comparison with R |
+| RV534 | `arima` without a mean on a series far from 0 stopped with an error or below the maximum | medium | ? | 1.52.2 | comparison with R |
+| RV533 | `glmer` with a covariate far from 0 stopped with an error, or above the minimum, in some orders of the rows | low | ? | 1.52.2 | comparison with R |
+| RV532 | `clm` with scale covariates ended on a lower maximum | medium | ? | 1.52.2 | comparison with R |
+| RV531 | `polr` on separated data, or beside a far row, stopped with an error in some orders of the rows | low | ? | 1.52.2 | comparison with R |
+| RV530 | `coxph` on separated data: a coefficient of 0 for NaN, or NaN without a warning | low | ? | 1.52.2 | comparison with R |
+| RV529 | `coxZph` stopped with an error where a coefficient goes to infinity | low | ? | 1.52.2 | comparison with R |
+| RV528 | `lmer` with a random slope: "did not converge" from one origin of the covariate and not from another | low | ? | 1.52.2 | comparison with R |
+| RV527 | `geeglm`: an error where the equations have a solution or in some orders of the rows, and a fit that ran off returned as converged | medium | ? | 1.52.2 | comparison with R |
+| RV526 | `nls` stopped with an error near the solution | low | ? | 1.52.2 | comparison with R |
+| RV525 | `glmer` on separated data stopped below the maximum, with standard errors off by about 1 % | medium | ? | 1.52.2 | comparison with R |
+| RV524 | `glmer` on separated data could run for nearly a minute and then stop with an error | low | ? | 1.52.2 | comparison with R |
+| RV523 | `rlm` took a column that is a sum or difference of others for a column of its own | medium | ? | 1.52.2 | comparison with R |
+| RV522 | `glm` took a difference of two columns, computed with rounding, for a column of its own | medium | ? | 1.52.2 | comparison with R |
+| RV521 | `glmAnova` of one fit: a degree of freedom and a p-value for a column that the fit leaves out | low | ? | 1.52.2 | comparison with R |
+| RV520 | `glm` on separated data: a column lost during the iterations, or a stop far from the maximum | medium | ? | 1.52.2 | comparison with R |
+| RV519 | `multinom` on separated data: coefficients near 1e15 and a deviance below the least possible, or a stop short of the limit | medium | ? | 1.52.2 | comparison with R |
 | RV518 | Cook's distances, `lmRstandard` and `lmRstudent` of a row alone in its factor level: a number like 5e-36 for NaN | low | ? | 1.52.1 | comparison with R |
 | RV517 | `geeglm`: "singular working information matrix" where geepack has a result | medium | ? | 1.52.1 | comparison with R |
 | RV516 | `glmNb` with the square-root link stopped where a fitted mean is 0 | low | ? | 1.52.1 | comparison with R |

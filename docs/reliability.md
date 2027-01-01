@@ -50,11 +50,11 @@ all of the data, and faults that were repaired on the way are counted too.
 <!-- reliability:random -->
 | | |
 |---|---|
-| Data sets (all runs together) | 145,264,650 (31 runs up to 2026-12-31, of the versions from 1.49.2 to 1.52.1) |
-| With results of both to compare | 131,473,603 |
-| Functions or sets of functions | 52 |
+| Data sets (all runs together) | 171,318,705 (48 runs up to 2027-01-01, of the versions from 1.49.2 to 1.52.2) |
+| With results of both to compare | 154,787,862 |
+| Functions or sets of functions | 55 |
 | No unexplained difference | `chisqTest`, `fisherTest`, `prcomp`, `roc` |
-| Kinds of differences | 475 (on R's side 253, neither better 100, faults of rStats.js 46, of the comparison itself 11, not judged yet 65) |
+| Kinds of differences | 758 (on R's side 445, neither better 223, faults of rStats.js 70, of the comparison itself 20, not judged yet 0) |
 <!-- /reliability:random -->
 
 A kind of difference is one quantity of one function that differs in the same way; it can hold one case or thousands. The kinds
@@ -247,14 +247,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 737 |
-| R fails | 431 |
-| R inaccurate | 295 |
-| R bug | 164 |
+| design choice | 740 |
+| R fails | 432 |
+| R inaccurate | 301 |
+| R bug | 168 |
 | matched to R | 68 |
 | note | 39 |
 | unsupported | 35 |
-| **total** | 1769 |
+| **total** | 1783 |
 <!-- /reliability:differences -->
 
 ## Wrong results found in released versions
@@ -266,13 +266,13 @@ project's own reviews and checks for the most part, and all repaired in the vers
 <!-- reliability:wrong-summary -->
 | Kind | Ordinary data and usage | Special conditions only | All |
 |---|---:|---:|---:|
-| formula or procedure | 39 | 51 | 90 |
+| formula or procedure | 40 | 51 | 91 |
 | argument or setting lost or mixed up | 44 | 44 | 88 |
 | missing values, weight 0 | 27 | 20 | 47 |
-| lost digits, rounding | 33 | 48 | 81 |
-| stopped at a worse solution | 18 | 23 | 41 |
-| extreme or degenerate data | 2 | 68 | 70 |
-| **all** | 163 | 254 | 417 |
+| lost digits, rounding | 33 | 55 | 88 |
+| stopped at a worse solution | 18 | 29 | 47 |
+| extreme or degenerate data | 2 | 70 | 72 |
+| **all** | 164 | 269 | 433 |
 <!-- /reliability:wrong-summary -->
 
 The number shows how closely the versions were examined, not how often a user meets a fault: most were found by reviews
@@ -320,6 +320,7 @@ weights, offsets, or a documented option.
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `epiSsequb`, `epiSsninfb`, `epiSssupb` | an odd `n`, or `r` other than 1 | formula or procedure | a power of 0.5877 for 0.5856 | 1.52.2 | RV535 |
 | `wilcoxTest` | the exact interval with ties or zeros | formula or procedure | could hold values that the test rejects | 1.49.2 | RV443 |
 | `ciSe`, `ciSp` | the default points (0.3, 0.6, 0.7) | lost digits, rounding | rounding gave the value of the next point (R too) | 1.49.2 | RV370 |
 | `rocTest` | `"venkatraman"`, data with ties | formula or procedure | rejected too often (up to 35 % at the 5 % level) (R too) | 1.49.2 | RV369 |
@@ -558,6 +559,7 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `coords`, `ciThresholds` | weights such as 0.4, and tied thresholds | lost digits, rounding | one threshold for several | 1.52.2 | RV540 |
 | `smoothRoc` | one observation far from the others (10000 among values near 2) | extreme or degenerate data | an area of 0.0009 for 0.24; now with a warning | 1.52.1 | RV500 |
 | `corTest` | `continuity: true` with rho just below 0 | formula or procedure | p = 0.986 for 1 (7 pairs, rho = -0.009) | 1.51.0 | RV489 |
 | `onewayTest`, `tTest`, `zTest`, `pairwiseTTest`, `TukeyHSD`, `cohensD`, `manova`, `prcomp` | values a billion times their spread (timestamps) | lost digits, rounding | statistics off by about 1e-6, as R's | 1.50.0 | RV486 |
@@ -616,6 +618,13 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `clm` | `scale` (22 of 2,848 random data sets) | stopped at a worse solution | a lower log-likelihood, which changed with the origin of the covariate (R too) | 1.52.2 | RV532 |
+| `geeglm` | one covariate value far from the others | extreme or degenerate data | means near e^200 without a warning | 1.52.2 | RV527 |
+| `rlm` | `x3 = x2 - x1` with values near 1e5 or more | lost digits, rounding | meaningless coefficients, with a warning, for an error | 1.52.2 | RV523 |
+| `glm` | `x3 = x2 - x1` with values near 1e5 (18 of 400 such data sets) | lost digits, rounding | coefficients of 1e9 for NaN, one degree of freedom too few | 1.52.2 | RV522 |
+| `glmAnova` | a column computed from others with rounding (`x3 = x2 - x1`) | lost digits, rounding | 1 degree of freedom for 0 | 1.52.2 | RV521 |
+| `glm` | fitted means of a group that go to 0 or 1, mostly with the cauchit link | stopped at a worse solution | a deviance of 73.47 for 1.8e-8 | 1.52.2 | RV520 |
+| `multinom` | separated data with group-specific slopes or nearly collinear columns | lost digits, rounding | a deviance of 26.06 where the least is 26.29 (with the warning of separated data) | 1.52.2 | RV519 |
 | `lmCooksDistance`, `lmRstandard`, `lmRstudent`, `lmInfluenceMeasures` | a leverage of 1 that rounding left at 1 - 4e-15 (1 in 2,000 random data sets) | lost digits, rounding | 5e-36 for NaN | 1.52.1 | RV518 |
 | `geeglm` | a group that is a single cluster fitted exactly, or separated data | lost digits, rounding | NaN, or 1e8 for 1 to 10 | 1.52.1 | RV510 |
 | `geeglm`, `geeQIC` | a product or a square of covariates far from 0 | lost digits, rounding | a CIC of 124, or negative, for 3.2 | 1.52.1 | RV507 |
@@ -674,6 +683,10 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `clmm` | `link: "cauchit"` with `nAGQ` above 1 (5 of 92 random data sets with 3 points, 2 of 117 with 5) | stopped at a worse solution | a slope of 0.327 for 0.535, and standard errors far too small | 1.52.2 | RV539 |
+| `clmm` | one random effect with a standard deviation near 0.003 | lost digits, rounding | 0.334 to 0.345, or NaN, for 0.341 (with a warning) (R too) | 1.52.2 | RV538 |
+| `glmer` | a covariate with a mean of 1e5 and an outlying value | stopped at a worse solution | a deviance above the minimum | 1.52.2 | RV533 |
+| `glmer` | a level with one outcome only | stopped at a worse solution | a log-likelihood lower by up to 3 (R too) | 1.52.2 | RV525 |
 | `confintGlmer` | profile limits, separated data (binomial, poisson) | extreme or degenerate data | NaN, or a limit with 3 correct digits | 1.49.2 | RV453 |
 | `simulateLmer` | weights of new data | argument or setting lost or mixed up | ignored | 1.49.2 | RV335 |
 | `lmerContest`, `lmerAnova` | coefficients in very different units | lost digits, rounding | one degree of freedom too few (R too) | 1.49.2 | RV332 |
@@ -704,6 +717,7 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `coxph` | a column that is a multiple of one left out | extreme or degenerate data | 0 with a small standard error for NaN | 1.52.2 | RV530 |
 | `coxph`, `survfit`, `crr` | a covariate with one value within every risk set (0.2 and 0.3 by stratum) | extreme or degenerate data | 0 with a standard error near 1e9; curves with standard errors as large | 1.50.0 | RV481 |
 | `coxphResiduals`, `coxZph` | a coefficient that goes to infinity (a group of one subject who dies first) | extreme or degenerate data | residuals and tests as if it were 0 | 1.49.3 | RV458 |
 | `clogit` | `"exact"`, separated data with products of a year | lost digits, rounding | Wald tests of NaN or wrong | 1.49.2 | RV449 |
@@ -739,6 +753,7 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `rmaMv` | estimates that are all 1000020000000000 | lost digits, rounding | a QE of 5.7 or 22.7 for 0 | 1.52.2 | RV536 |
 | `rmaMv` | `AR`, `CS` and other structures with a correlation at its bound | stopped at a worse solution | log-likelihood -21.322 at 1 for -21.113 at 0.966 | 1.52.1 | RV514 |
 | `rmaMv` | at most 40 estimates and an outlier | stopped at a worse solution | log-likelihood lower by up to 0.7; a standard error of 0.53 for 1.62 | 1.52.0 | RV493 |
 | `rma` | variances that differ by about 1e6 or more | lost digits, rounding | the standard error of tau2 too small or NaN; with `"DL"` a wrong tau2 | 1.50.0 | RV482 |
@@ -783,6 +798,7 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `arima` | `includeMean: false` and values far from 0 (20 of 365 such random series) | stopped at a worse solution | a log-likelihood lower by 1 or more (R too) | 1.52.2 | RV534 |
 | `arima` | the first value of a regressor far from the others | stopped at a worse solution | log-likelihood -599.68 for -357.32, with a warning | 1.52.1 | RV513 |
 | `ets` | multiplicative errors and an outlier far above its neighbours | stopped at a worse solution | log-likelihood lower by 0.25 or more in 45 of 252 random series | 1.51.0 | RV488 |
 | `predictArima` | `method: "CSS"` with a fitted AR part that is not stationary | extreme or degenerate data | forecasts and standard errors NaN | 1.49.3 | RV466 |

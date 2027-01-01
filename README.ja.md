@@ -336,21 +336,21 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
 | `wilcoxTest` / `fisherTest` / `tTest` | 39.6 / 34.3 / 54.8 KB |
 | `qbeta` / `pt` と `qt` | 48.5 / 45.2 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 62.1 / 82.0 KB |
-| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 47.2 / 104.2 KB |
-| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 72.1 / 99.9 KB |
-| `polr` / `rlm` / `nls` (`/regression` から) | 79.3 / 33.2 / 20.8 KB |
-| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 44.3 / 88.4、93.0 KB |
-| `coxme` とすべての関数 (`/mixed` から) | 72.9 KB |
-| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 38.6 / 110.2 / 135.9 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 62.6 / 82.7 KB |
+| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 47.6 / 104.6 KB |
+| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 72.5 / 100.5 KB |
+| `polr` / `rlm` / `nls` (`/regression` から) | 81.5 / 33.3 / 20.8 KB |
+| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 45.9 / 90.1、93.8 KB |
+| `coxme` とすべての関数 (`/mixed` から) | 73.1 KB |
+| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 38.6 / 110.3 / 136.9 KB |
 | Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 61.7 / 30.1 KB |
 | lm と glm の影響診断 (`/tests` から) | 55.2 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 60.4 / 15.3 KB |
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 24.0 / 33.1 KB |
-| `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 8.1 / 24.5 KB |
+| `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 8.1 / 24.8 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 8.0 / 81.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 655.3 KB |
-| `/emmeans` のすべて | 181.2 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 657.6 KB |
+| `/emmeans` のすべて | 182.5 KB |
 
 (`npm run size` で測れます。)
 
