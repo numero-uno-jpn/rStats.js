@@ -15,7 +15,7 @@ is in [differences from R](differences-from-r.md).
 | Compared with | R 4.6.2 (x86_64), CRAN packages from a dated snapshot (oracle/Dockerfile*) |
 | Functions compared with R | 848 (0 not on the covering arrays) |
 | Cases of the covering arrays (compared with R) | 153,332 (126 experiments) |
-| Tests | 22,313 |
+| Tests | 22,390 |
 | Line coverage of src/ | 98.6 % (136,637 lines) |
 <!-- /reliability:summary -->
 
