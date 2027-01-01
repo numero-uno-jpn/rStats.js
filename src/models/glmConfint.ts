@@ -355,43 +355,72 @@ export function glmConfint(
     }
     if (Number.isNaN(far) || unconverged) return NaN;
     const f = (b: number) => (b === B[j] ? -c : zStat(j, b) - c);
-    const [lo, hi] = side === 0 ? [far, near] : [near, far];
-    const [fLo, fHi] = side === 0 ? [zFar - c, zNear - c] : [zNear - c, zFar - c];
-    let root: number;
-    try {
-      root = uniroot(f, lo, hi, { tol: 1e-14 * se[j]!, maxIter: 500, fLower: fLo, fUpper: fHi });
-    } catch (err) {
-      if (!unconverged) throw err;
-      root = NaN;
-    }
-    // Every root is checked (1.47.0): the profile is recomputed there and must reach the cutoff (to 1e-4, the precision of
-    // the score statistic of fits converged by the deviance rule). Where it does not, the bracket held a jump of the
-    // computed profile rather than a root (experiments/w147/w1num2/log.md, item 7: 30 such limits in the tests'
-    // comparisons with R had been returned as roots):
-    // - an exact fit (an estimated dispersion of rounding residue, the residuals 1e-12 of the response or less, and an
-    //   interval below 1e-8 of the estimate): the deviance cannot resolve the profile, whose limits tend to the Wald
-    //   ones as the interval shrinks: b_j + c se_j;
-    // - a flat profile (z at the "root" below 1% of the cutoff: the likelihood does not change there, as on separated
-    //   or saturated binomial data, where the estimate is where the iterations stopped): the profile does not reach the
-    //   cutoff before its fits leave the double range, so the limit is infinite (were up to 2e13);
-    // - otherwise (restricted fits that reach other maxima from other starts, or fail, so that z jumps over the cutoff:
-    //   cauchit and inverse Gaussian fits, separated poisson fits far out) NaN, a limit the profile does not give, as
-    //   for the fits that fail (D0470).
-    // With prior weights far below 1 under a fixed dispersion (zScale > 0; 1.47.0's first batch, D1495) the cutoff is
-    // 2^zScale times farther out (weights of 1e-10: z = 2.6e5, a deviance change of 6.6e10), where the restricted fits
-    // leave the double range and stop at points that are no maximum (-116.7 for the intercept of
-    // experiments/w147/w1num/c1-confint, whose limit is near -8.7e8): checked to 1e-6, and a miss is NaN there (the limit
-    // lies beyond where the profile can be computed)
-    if (!unconverged && Number.isFinite(root)) {
-      const zr = zStat(j, root);
-      const tol = zScale > 0 ? 1e-6 : 1e-4;
-      if (!(Math.abs(zr - c) <= tol * Math.abs(c))) {
-        if (exactFit && Math.abs(c) * se[j]! <= 1e-8 * Math.max(1, Math.abs(B[j]!))) return B[j]! + c * se[j]!;
-        if (zScale === 0 && Math.abs(zr) <= 0.01 * Math.abs(c)) return dir * Infinity;
-        return NaN;
+    const search = (): number => {
+      const [lo, hi] = side === 0 ? [far, near] : [near, far];
+      const [fLo, fHi] = side === 0 ? [zFar - c, zNear - c] : [zNear - c, zFar - c];
+      let root: number;
+      try {
+        root = uniroot(f, lo, hi, { tol: 1e-14 * se[j]!, maxIter: 500, fLower: fLo, fUpper: fHi });
+      } catch (err) {
+        if (!unconverged) throw err;
+        root = NaN;
+      }
+      // Every root is checked (1.47.0): the profile is recomputed there and must reach the cutoff (to 1e-4, the precision of
+      // the score statistic of fits converged by the deviance rule). Where it does not, the bracket held a jump of the
+      // computed profile rather than a root (experiments/w147/w1num2/log.md, item 7: 30 such limits in the tests'
+      // comparisons with R had been returned as roots):
+      // - an exact fit (an estimated dispersion of rounding residue, the residuals 1e-12 of the response or less, and an
+      //   interval below 1e-8 of the estimate): the deviance cannot resolve the profile, whose limits tend to the Wald
+      //   ones as the interval shrinks: b_j + c se_j;
+      // - a flat profile (z at the "root" below 1% of the cutoff: the likelihood does not change there, as on separated
+      //   or saturated binomial data, where the estimate is where the iterations stopped): the profile does not reach the
+      //   cutoff before its fits leave the double range, so the limit is infinite (were up to 2e13);
+      // - otherwise (restricted fits that reach other maxima from other starts, or fail, so that z jumps over the cutoff:
+      //   cauchit and inverse Gaussian fits, separated poisson fits far out) NaN, a limit the profile does not give, as
+      //   for the fits that fail (D0470).
+      // With prior weights far below 1 under a fixed dispersion (zScale > 0; 1.47.0's first batch, D1495) the cutoff is
+      // 2^zScale times farther out (weights of 1e-10: z = 2.6e5, a deviance change of 6.6e10), where the restricted fits
+      // leave the double range and stop at points that are no maximum (-116.7 for the intercept of
+      // experiments/w147/w1num/c1-confint, whose limit is near -8.7e8): checked to 1e-6, and a miss is NaN there (the limit
+      // lies beyond where the profile can be computed)
+      if (!unconverged && Number.isFinite(root)) {
+        const zr = zStat(j, root);
+        const tol = zScale > 0 ? 1e-6 : 1e-4;
+        if (!(Math.abs(zr - c) <= tol * Math.abs(c))) {
+          if (exactFit && Math.abs(c) * se[j]! <= 1e-8 * Math.max(1, Math.abs(B[j]!))) return B[j]! + c * se[j]!;
+          if (zScale === 0 && Math.abs(zr) <= 0.01 * Math.abs(c)) return dir * Infinity;
+          return NaN;
+        }
+      }
+      return unconverged ? NaN : root;
+    };
+    const limit = search();
+    if (!Number.isNaN(limit)) return limit;
+    // 1.52.3: a first step that went far beyond the cutoff (a separated group: the estimate is where the iterations
+    // stopped and its standard error in the thousands). Out there the restricted fits fail or stop at no maximum, and the
+    // root search ended at such a jump (NaN for 50 of 400 groups with every response 1; the same groups with every
+    // response 0 had their limit). The bracket is halved toward the estimate, a fit that fails counting as outside, and
+    // searched again
+    if (!(Math.abs(zFar) > 4 * Math.abs(c))) return NaN;
+    let out = far;
+    for (let h = 0; h < 60 && Math.abs(zFar) > 4 * Math.abs(c); h++) {
+      const b = near + (out - near) / 2;
+      if (b === near || b === out) break;
+      const z = zStat(j, b);
+      unconverged = false;
+      if (Math.abs(z) < Math.abs(c)) {
+        near = b;
+        zNear = z;
+      } else {
+        out = b;
+        if (!Number.isNaN(z)) {
+          far = b;
+          zFar = z;
+        }
       }
     }
-    return unconverged ? NaN : root;
+    unconverged = false;
+    return search();
   };
   parm.forEach((j, k) => {
     if (Number.isNaN(B[j]!)) return;

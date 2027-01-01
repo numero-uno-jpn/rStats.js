@@ -20,7 +20,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (178)
+- [R の誤り](#r-bug) (179)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (432)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (303)
 - [意図的な違い](#design-choice) (740)
@@ -152,6 +152,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1069 | 1.35.0 | 点の少ない "PaBaLarge" の mcreg | : Passing-Bablok の順位区間が定義されない所で、mcr の階級版は数え上げの外を読み、意味のない限界を返します (4 点で、傾き 0.991 に対して傾きの区間 [-0.566, -0.340])。rStats.js は "PaBa" と同じく -Inf と Inf を警告とともに返します。 | R: mcr; R の誤り: 疑い |
 | D1677 | 1.49.2 | promax 回転の回帰の得点 | (`factanal`、1.49.2): 回転した因子の相関を入れた Thomson の得点です。R は相関を入れないので、因子から Bartlett の得点より離れます (平均二乗誤差 0.437 と 0.256。相関を入れると 0.198)。 | R の誤り: 確定; 報告: R089 |
 | D1796 | 1.52.3 | x の値が 1 つだけの標本で、mcr の入れ子のブートストラップ t 法が止まる | (`methodCi: "nestedbootstrap"`、`methodBootstrapCi: "tBoot"` の `mcreg`、1.52.3): 小さいデータでは、内側の標本の x がすべて同じになることがあります。mcr は警告のあと止まります ("missing values and NaN's not allowed if 'na.rm' is FALSE"。例では `rng.seed = 5`。6 なら区間が出ます)。rStats.js は決まらない当てはめを警告つきで除き、区間を返します。 | R: mcr; R の誤り: 疑い; 報告: R167 |
+| D1798 | 1.52.3 | lme4 が分散 0 で止まるときの psych の `ICC` | : 2〜8 点の 6 x 4 の評価の表で、既定 (`lmer = TRUE`) は ICC(3,1) 0.5879、F 6.7059 を、`lmer = FALSE` と rStats.js は 0.5946、6.8675 を返します。lme4 の既定の最適化は、評価者の分散 2.4e-9 (REML の基準 92.5919) で終わります。`optimizer = "bobyqa"` か別の開始値なら 0.0444 (92.5684 で、こちらが小さい) に着き、釣り合った表の閉じた式 (2.1111 - 1.8444) / 6 と一致します。同じ当てはめの小さなずれは D0130。 | 混合モデル; R: lme4, psych; R の誤り: 疑い; 報告: R169 |
 
 <a id="r-bug-linear-models-and-anova"></a>
 
@@ -352,7 +353,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0917 | 1.31.0 | constrOptim | 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。長さの違う ci は誤り (R は繰り返して使う)。勾配のない BFGS と CG は明確なメッセージの誤り (R: could not find function "grad")。 | R の誤り: 確定; 報告: R052 |
 | D1505 | 1.47.0 | QUADPACK が早く止まる所の integrate のメッセージ | (`integrate`; 1.47.0): 部分区間・値・誤差の推定・数が R と同じでも、部分区間が特異点や跳びで倍精度の分解能に達した所 (c = 1e8 や 1e4 での 1/sqrt\|x - c\|、1/\|x - c\|、log\|x - c\|、階段) では rStats.js は QUADPACK の符号 3 "extremely bad integrand behaviour" を、外挿が改善しなくなった所 (200 分割での (-1.76, 1.79) 上の 1/\|x\|) では符号 4 "roundoff error is detected in the extrapolation table" を返します。R の integrate はこれらを一つ大きい符号で返します ("roundoff error is detected in the extrapolation table" と "the integral is probably divergent")。QUADPACK の文書 (Piessens ほか 1983) は最初の条件に符号 3 を与えており (外挿はその前の段で改善していたので、そこで止まったはずがない)、R の表示は符号の対応の誤りと見ています (出力からの疑い)。1e300 の被積分関数を実数全体で積分すると、13 回目の分割から和がオーバーフローし (面積が Inf、誤差の和が NaN)、そこから両者は別の分割をたどります (R は 100 まで、rStats.js は丸めの数が 10 に達して発散の判定が当てはまる所で止まる)。値と誤差の推定はオーバーフロー前の外挿のもので同じで、R は "maximum number of subdivisions reached"、rStats.js は "the integral is probably divergent" です。experiments/w147/w3/02-integrate-codes.R。 | R: R 本体; R の誤り: 確定 |
 | D1506 | 1.47.0 | constrOptim の counts | (`constrOptim`; 1.47.0): R の help は counts を "the sum of all optim()$counts" としていますが、外側の収束の判定でループが終わる所では最後の内側の実行を除きます (外側の反復が 1 回ならスカラーの 0)。help の Rosenbrock の例では外側 4 回の後で 254 と 48 で、最初の 3 回の数です。rStats.js は文書どおりすべての内側の実行を合計します。experiments/w147/w3/03-constroptim.R (外側の反復 1, 2, ... 回での counts)。 | R: R 本体; R の誤り: 確定 |
-| D1624 | 1.49.2 | 急な区間の後に平らな区間がある単調な Hermite スプライン | (`method: "monoH.FC"` の `splinefun`, 1.49.2): R はデータ (0, 13, 15, 15) に対し 1.5 と 1.9 の間で 15.032 と 15.0115 を返し、データより上に出て下がります。rStats.js は曲線を単調に保ちます (0 にした傾きの隣で割線の 3 倍を超える傾きは 3 倍にする)。 | R: splines; R の誤り: 疑い; 報告: R091 |
+| D1624 | 1.49.2 | 急な区間の後に平らな区間がある単調な Hermite スプライン | (`method: "monoH.FC"` の `splinefun`, 1.49.2): R はデータ (0, 13, 15, 15) に対し 1.5 と 1.9 の間で 15.032 と 15.0115 を返し、データより上に出て下がります。rStats.js は曲線を単調に保ちます (0 にした傾きの隣で割線の 3 倍を超える傾きは 3 倍にする)。平らな区間がなくても起きます (1.52.3): 増え続けるデータ x (0.12, 1.65, 3.04, 4.13, 6.27)、y (0.02, 1.93, 2.21, 2.26, 5.09) で、R の傾きは 1.65 と 3.04 の間で -0.0032 まで下がります。 | R: splines; R の誤り: 疑い; 報告: R091 |
 
 <a id="r-fails"></a>
 
@@ -1163,7 +1164,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0125 |  | 非心分布を使う検出力の計算 (`power.t.test`、`power.anova.test`、`pwr.*`) | **R:** R の非心 t は 1e-12 程度、非心 F は 1e-9 程度の精度 (自由度 4e5 を超える t は近似式) なので、検出力とそこから解いた標本サイズが最大 3e-8 ずれる<br>**rStats.js:** 正確な非心分布。解く量は R と同じ `uniroot` の呼び出し (同じ区間と許容) なので、R の許容の精度のまま。R の根での検出力が指定した値から外れるときだけは正確に求める (D1631) | R: pwr |
-| D0126 |  | effectsize の信頼区間 (`cohens_d`、`hedges_g`、`eta_squared` など) | **R:** 非心度を Nelder-Mead (`optim`) で探すので、限界が 1e-9 程度、ふつう最大で相対 3e-3 ずれる (偏 η² の上限が 0.25111 でなく 0.25181)。まれに 3 % ずれる (Hedges の g の上限が 0.9078 でなく 0.8836)<br>**rStats.js:** 厳密な限界 | R: effectsize |
+| D0126 |  | effectsize の信頼区間 (`cohens_d`、`hedges_g`、`eta_squared` など) | **R:** 非心度を Nelder-Mead (`optim`) で探すので、限界が 1e-9 程度、ふつう最大で相対 3e-3 ずれる (偏 η² の上限が 0.25111 でなく 0.25181)。まれに 3 % ずれる (Hedges の g の上限が 0.9078 でなく 0.8836)。それ以上ずれることもある (偏 ω² の下限が、定義からは 0.0199 のところ 0.0172)<br>**rStats.js:** 厳密な限界 | R: effectsize |
 | D0132 |  | TOSTER の標準化平均差の非心 t による限界 (`smd_ci = "nct"`) | **R:** 最適化 (`optimize`、`nlm`) で求めるので相対 1e-9 程度ずれる (テストでは最大 7e-9)<br>**rStats.js:** `cohensD` と同じく非心 t 分布の根。非心度が 37.62 を超えると R の `pt` 自体が正規近似 (Abramowitz and Stegun 26.7.10) を使うので、R の `pt` の根はそこでずれる (非心度 50 で 1%: 8 個の値の 1 標本で g が 11.2 のとき上限 15.96 に対して 15.80) | R: TOSTER |
 | D1073 | 1.35.0 | `ph2single` | (clinfun の ph2single、1.35.0): 第 1 種の過誤は二項分布の上側確率です (clinfun の 1 − pbinom は 1e-4 より下で桁を落とします)。clinfun が返らない、デザインのない入力 (pu ≥ pa、ep1 = 0) はエラーです。 | R: clinfun |
 | D1074 | 1.35.0 | clinfun の gsdesign.normal・.binomial・.survival | (`gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival`、1.35.0): 根は uniroot の既定の許容 (約 1e-4) で、3 回以上の解析では交差確率を mvtnorm のランダム化された pmvnorm (許容 1e-5) で求めます。2 回の解析の境界は約 1e-6 ずれ (clinfun の定数での第 1 種の過誤は 0.0499997)、標本サイズは 2e-5 〜 4e-4 ずれ、3 回以上では実行ごとに 4 桁目が変わります。rStats.js は交差確率を再帰的な数値積分 (約 1e-10) で、根を 1e-13 まで求めます。 | R: clinfun, mvtnorm |

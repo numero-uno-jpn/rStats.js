@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1795 件 (箇条書き 1348、表の行 447)、報告 168 件。
+項目 1796 件 (箇条書き 1349、表の行 447)、報告 169 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 303 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 432 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 178 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 179 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 740 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1551 | 該当しない |
-| `suspected` | 20 | 疑い |
+| `suspected` | 21 | 疑い |
 | `confirmed` | 171 | 確定 |
 | `not-a-bug` | 53 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1795 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1796 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 267 | 11 | 232 | 13 | 11 |  |  |  |
-| 意図的な違い | 365 | 30 | 35 | 29 | 252 | 6 | 2 | 11 |
+| 意図的な違い | 366 | 30 | 35 | 30 | 252 | 6 | 2 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 33 | 1 |  | 3 | 16 | 1 | 12 |  |
 | 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -87,12 +87,12 @@
 | 検定 (`hypothesis-tests`) | 216 | 48 | 48 | 28 | 78 | 10 | 2 | 2 |
 | 多重比較 (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 65 | 11 | 21 | 11 | 22 |  |  |  |
-| 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 41 | 9 | 7 | 5 | 18 |  | 1 | 1 |
+| 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 42 | 9 | 7 | 6 | 18 |  | 1 | 1 |
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 87 | 11 | 26 | 7 | 39 | 1 | 2 | 1 |
 | 一般化線形モデル (`generalized-linear-models`) | 99 | 16 | 30 | 7 | 35 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 172 | 31 | 36 | 4 | 85 | 7 | 1 | 8 |
-| 混合モデル (`mixed-models`) | 114 | 20 | 26 | 13 | 49 |  | 3 | 3 |
+| 混合モデル (`mixed-models`) | 115 | 20 | 26 | 14 | 49 |  | 3 | 3 |
 | 生存時間解析 (`survival-analysis`) | 142 | 10 | 34 | 16 | 75 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 99 | 18 | 16 | 8 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 60 | 8 | 11 | 7 | 28 |  | 5 | 1 |
@@ -113,7 +113,7 @@
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 507 | 78 | 118 | 41 | 241 | 13 | 8 | 8 |
-| `lme4` | 74 | 12 | 15 | 8 | 34 |  | 3 | 2 |
+| `lme4` | 75 | 12 | 15 | 9 | 34 |  | 3 | 2 |
 | `metafor` | 56 | 13 | 12 | 4 | 21 | 6 |  |  |
 | `emmeans` | 53 | 9 | 11 | 6 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
@@ -129,9 +129,9 @@
 | `geepack` | 19 | 5 | 3 | 2 | 6 | 3 |  |  |
 | `lmerTest` | 19 | 3 | 5 | 4 | 6 |  | 1 |  |
 | `mvtnorm` | 17 | 6 | 5 |  | 6 |  |  |  |
+| `psych` | 16 | 4 | 1 | 3 | 7 |  |  | 1 |
 | `pwr` | 16 | 3 | 9 | 1 | 3 |  |  |  |
 | `TOSTER` | 16 | 2 | 4 | 4 | 6 |  |  |  |
-| `psych` | 15 | 4 | 1 | 2 | 7 |  |  | 1 |
 | `car` | 14 | 1 | 7 | 1 | 4 | 1 |  |  |
 | `haven` | 14 |  | 1 | 1 | 12 |  |  |  |
 | `ca` | 13 |  | 3 | 6 | 2 |  | 1 | 1 |
@@ -206,11 +206,11 @@
 | `overflow` | 329 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 197 | 4 | 70 | 2 |  | 4 |
 | `scale` | 200 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 38 | 106 | 5 | 49 |  |  | 2 |
 | `ties` | 83 | 同順位 | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
-| `degenerate` | 285 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 29 | 69 | 24 | 133 | 13 | 1 | 16 |
+| `degenerate` | 286 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 29 | 69 | 25 | 133 | 13 | 1 | 16 |
 | `missing` | 184 | 欠測値 (データの NA・NaN) | 3 | 62 | 21 | 85 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 242 | 入力の検査: 一方でエラー、他方で通るもの | 7 | 29 | 15 | 175 | 10 | 4 | 2 |
-| `convergence` | 286 | 反復と最適化: 止まる所、最大点、初期値 | 74 | 56 | 15 | 110 | 11 | 4 | 16 |
+| `convergence` | 287 | 反復と最適化: 止まる所、最大点、初期値 | 74 | 56 | 16 | 110 | 11 | 4 | 16 |
 | `random` | 161 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 21 | 20 | 20 | 86 | 3 | 8 | 3 |
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 14 | 10 | 43 | 1 |  | 1 |
@@ -280,7 +280,7 @@
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
 | 1.52.2 | 16 | 7 | 1 | 5 | 3 |  |  |  |
-| 1.52.3 | 10 | 2 |  | 8 |  |  |  |  |
+| 1.52.3 | 11 | 2 |  | 9 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -454,6 +454,7 @@
 | R166 | pROC | ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case | 候補 |  |  | D1795 |
 | R167 | mcr | mcreg(): the nested bootstrap-t interval stops when a resample has one x value | 候補 |  |  | D1796 |
 | R168 | metafor | regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000 | 候補 |  |  | D1797 |
+| R169 | lme4 | lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it) | 候補 |  |  | D1798 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -499,6 +500,7 @@
 | D1769 | 確定 | car | R150 | 応答の単位で変わる aov_ez の球面性の補正 (aovEz): 5 人・4 条件で応答が 1e8〜3e8 のとき、F = 4.919 なのに p = 0 になります。同じデータを 2.35e8 で割ると、自由度 3 … |
 | D1656 | 確定 | base-r | R088 | p を与えた 2 群の propTest の連続修正 (1.49.2): 1 群のときの R と同じく、修正は隔たりを超えません (p を与えた 2 群について、R … |
 | D1657 | 確定 | base-r | R085 | 2 つの率の比較の期待度数 (2 つの度数と 1 以外の r の poissonTest、1.49.2): 比が r のとき 1 つ目の度数の期待値は n r T1 / (r T1 + T2) で、R の p … |
+| D1798 | 疑い | lme4, psych | R169 | lme4 が分散 0 で止まるときの psych の ICC (1.52.3): 2〜8 点の 6 x 4 の評価の表で、既定 (lmer = TRUE) は ICC(3,1) 0.5879、F 6.7059 … |
 | D1697 | 確定 |  | R087 | Mauchly の検定の p 値 (mauchlyTest・aovEz、1.49.2): 展開の第 3 項は 3p (p は検定する次元) です。R は測定の数の 3 倍を使うので、同じ仮説を対比で検定すると別の p … |
 | D1722 | 確定 | afex | R129 | 誤差の平方和が 2 つ等しいときの一般化イータ二乗 (aovEz、対象者内の 1 因子): 分母には、対象者の平方和と誤差の平方和が両方入ります。5 人で平方和が 0.4 (因子)・5.6 (対象者)・5.6 (誤差) … |
 | D1082 | 確定 | TOSTER | R067 | bootTTOST (TOSTER の boot_t_TOST、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム … |
@@ -767,6 +769,7 @@
 - R166 candidate: decide whether to send (pROC: ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case)
 - R167 candidate: decide whether to send (mcr: mcreg(): the nested bootstrap-t interval stops when a resample has one x value)
 - R168 candidate: decide whether to send (metafor: regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000)
+- R169 candidate: decide whether to send (lme4: lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it))
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

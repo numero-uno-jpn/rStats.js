@@ -35,3 +35,10 @@
 ## 道具 (`tools/`)
 環境変数 `F` (rstats-fuzz)、`T` (作業用のフォルダ。`next.mjs` に版の束)、`FUZZ_R_IMAGE` が要る。`compare-groups.mjs <秒> <種>` は `pooled` と `after` を R と比べる。`see.mjs <番号...>` は例の違いを表示する。手元の Docker のメモリーは 4 GB なので、R は 3〜4 つまで。
 `see-again.mjs <並列> <番号...>` は複数の例を並列で R と比べ、違えば条件を変えてきき直す。`calls.mjs <番号...>` は呼び出しを表示する。`speed.sh` は今の運転の 1 分あたりの件数 (`rstats-fuzz/ops/nucbox.sh` に渡す)。
+
+## `watch1523f` の新しい種類と、対象に足した 30 関数 (2027-01-01)
+
+- **`glmConfint` の誤り (直した)**: 応答がすべて 1 の群の下限が NaN (`tables#1104`、400 組中 50 組)。標準誤差が数千で、探索の 1 歩目が当てはめの崩れる所まで飛ぶ。NaN のときだけ、範囲を推定値の側へ狭めて探し直す。`test/glmConfintSeparated1523.test.ts`。
+- `ICC`: lme4 の既定の最適化が分散 0 で止まる (D1798、R169。`new-kinds-7.R`)。`splinefun` の `monoH.FC`: R の曲線が単調でない (D1624 に例を追加)。`confintRmaMv`: R の上限が NaN になることがある。rStats.js の上限は尤度の低下がちょうど 3.8415 (`new-kinds-6.R`)。`lsMeans`: 残差の自由度 1 で決まらない。
+- 効果量の区間: R の探索の粗さで最大 13 % (D0126 に例を追加。`effect-limits.R`)。`oddsRatio` の上限も R の探索 (D1764)。`binomRatioCI` の片側: D0487 (`binom-ratio-sides.R`)。
+- **対象**: `rstats-fuzz` の `tools/reached.mjs` で数えると、949 関数のうち 843 が対象 (`tables` 14、`numeric` 16 を足した)。残る 106 の多くは描画・読み込み・言語。R と比べられるのは `mle`、`ppr`、`clmmPredict`、`lmerStep`、`predictRmaMv`、`netcomb`、`timeROCAucCurve`・`Diff`、`blandAltmanRepeated`・`Regression`、`constrOptim`、`hermiteInterp`、`refGrid` など。
