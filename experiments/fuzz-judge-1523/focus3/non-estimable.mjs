@@ -1,0 +1,6 @@
+const Q=await Promise.all(["rstats","models","emmeans"].map(f=>import("../inst1523/node_modules/@numero-uno-jpn/rstats/dist/"+f+".js").catch(()=>({}))));const R=Object.assign({},...Q);R.setWarningHandler?.(()=>{});
+let s=5;const u=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};let bad=0,other=0,n=0,worst=0;
+for(let t=0;t<400;t++){const c=[1,9999,10001,52700,1e6,1e8,1e10][t%7],a=[],b=[],x=[],y=[];for(let i=0;i<30;i++){const p="pq"[i%2],q="uvw"[Math.floor(i/2)%3];if(p==="q"&&q==="w")continue;a.push(p);b.push(q);x.push(c*(1+.2*(u()-.5)));y.push(10+(q==="v"?2:0)+(p==="q"?1:0)+u()*3)}
+ const go=(x,b)=>{const m=R.lm(t%2?"y ~ a * b + x":"y ~ a * b + a:x + x",{a,b,x,y});const e=R.emmSummary(R.emmeans(m,["a","b"]));if(!globalThis.q){globalThis.q=1;console.log(JSON.stringify(e).slice(0,500))}const k=e.data;return Object.fromEntries(k.a.map((v,i)=>[v+k.b[i],(k.emmean??k.prediction)[i]]))};
+ const r=go(x,b),w=go(x.map(v=>v/c),b),f=go(x,b.map(v=>({u:"3u",v:"2v",w:"1w"})[v]));n++;if(Number.isFinite(r.qw)||Number.isFinite(f.q1w))bad++;for(const[k,v]of Object.entries(r))if(k!=="qw"){const e=Math.max(Math.abs(v-w[k]),Math.abs(v-f[k[0]+({u:"3u",v:"2v",w:"1w"})[k[1]]]));worst=Math.max(worst,e);if(!(e<1e-6))other++}}
+console.log({n,"推定できないのに値":bad,"ほかの平均のずれ":other,worst});
