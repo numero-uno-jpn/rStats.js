@@ -88,6 +88,7 @@ export {
   type LblTestResult,
 } from "../htest/tableTests.js";
 export { mcnemarTest, type McnemarTestOptions, type McnemarTestResult } from "../htest/mcnemarTest.js";
+export { pairedPropDiffCI, type PairedPropDiffCIOptions, type PairedPropDiffCIResult } from "../htest/pairedPropDiffCI.js";
 export { varTest, bartlettTest, type VarTestOptions, type VarTestResult, type BartlettTestResult } from "../htest/varTest.js";
 export {
   kruskalTest, friedmanTest, cochranQTest, quadeTest, flignerTest, moodTest, pageTest,

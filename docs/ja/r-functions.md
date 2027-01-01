@@ -799,6 +799,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `rstudent()` | `lmRstudent` | 線形モデルのスチューデント化残差 |
 | `DescTools::ScheffeTest()` | `scheffePostHoc` | 一元配置の群平均の全対の差または与えた対比についての、Scheffé の同時信頼区間と p 値 |
 | `PMCMRplus::scheffeTest()` | `scheffeTest` | 正規誤差・等分散の一元配置での Scheffé の全対検定 |
+| `PropCIs::scoreci.mp()` | `pairedPropDiffCI` | 対応のある 2 つの割合の差と、Tango のスコア法による信頼区間 |
 | `timeROC::SeSpPPVNPV()` | `seSpPPVNPV` | 閾値「マーカー > c」の時間依存の感度・特異度・陽性的中率・陰性的中率 (timeROC の重み、iid 表現と標準誤差) |
 | `nortest::sf.test()` | `sfTest` | Shapiro-Francia の正規性検定 |
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk の正規性検定 |

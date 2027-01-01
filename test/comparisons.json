@@ -642,6 +642,7 @@
     "punif": [{ "test": "test/simple.test.ts", "fixture": "test/fixtures/punif.json" }],
     "pweibull": [{ "test": "test/simple.test.ts", "fixture": "test/fixtures/pweibull.json" }],
     "pWeightedChisq": [{ "test": "test/meta.test.ts", "fixture": "test/fixtures/meta.json" }],
+    "pairedPropDiffCI": [{ "test": "test/pairedPropDiffCI.test.ts", "fixture": "test/fixtures/pairedPropDiffCI.json" }],
     "pwilcox": [{ "test": "test/rank.test.ts", "fixture": "test/fixtures/pwilcox.json" }],
     "pwr2p2nTest": [{ "test": "test/pwr.test.ts", "fixture": "test/fixtures/pwr.json" }],
     "pwr2pTest": [{ "test": "test/pwr.test.ts", "fixture": "test/fixtures/pwr.json" }],

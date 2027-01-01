@@ -806,6 +806,7 @@
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",
       "test/guide02.test.ts",
+      "test/jointUnits1523.test.ts",
       "test/resultWarnings134b.test.ts"
     ],
     "fixtures": [

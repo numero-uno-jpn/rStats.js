@@ -16842,6 +16842,18 @@
    "evidence": [
     "src/htest/aov.ts"
    ]
+  },
+  "pairedPropDiffCI": {
+   "refs": [
+    {
+     "id": "tango1998",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "Score confidence interval"
+    }
+   ],
+   "evidence": [
+    "src/htest/pairedPropDiffCI.ts"
+   ]
   }
  }
 }

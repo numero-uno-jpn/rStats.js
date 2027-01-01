@@ -799,6 +799,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `rstudent()` | `lmRstudent` | The externally studentized residuals of a linear model, one per row of non-zero weight. |
 | `DescTools::ScheffeTest()` | `scheffePostHoc` | Scheffé's simultaneous intervals and p-values for all pairwise differences or for given contrasts of the group means of a one-way layout. |
 | `PMCMRplus::scheffeTest()` | `scheffeTest` | Scheffé's all-pairs test for a one-way layout with normal errors and equal variances. |
+| `PropCIs::scoreci.mp()` | `pairedPropDiffCI` | The difference of two paired proportions with Tango's score confidence interval: how much the share of a category changes between two measurements of the same units. |
 | `timeROC::SeSpPPVNPV()` | `seSpPPVNPV` | Time-dependent sensitivity, specificity and predictive values of the rule "marker > cutpoint", with the weights of `timeROC`. |
 | `nortest::sf.test()` | `sfTest` | Shapiro-Francia test for normality. |
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk test of normality. |

@@ -6,4 +6,5 @@
 - 統計量は差 δ について単調に減り (1,500 例)、δ = 0 での 2 乗は補正なしの McNemar 検定と 1e-14 で一致する。区間が 0 を含むかどうかも、検定と食い違わない。
 - 依頼にある `PropCIs::scoreci.mp` の 5 例と、向きを変えて 1e-7 ほどで一致する (R は 1e-7 で計算を止める)。手元の R のコンテナに PropCIs はない。
 - 端: b = n, c = 0 では上限 1。b = c = 0 でも区間は決まる (n = 10 で ±0.2775)。q は桁落ちを避け、B > 0 のとき -2C / (√(B² - 8nC) + B) で求める。
-- **残り**: `src/htest/` の関数、R のコードの生成、試験、仕様と訳、references.json (Tango 1998)、CHANGELOG。手本は `gamesHowellIntervals` の `c0bc2cd59`。
+- **関数にした** (`pairedPropDiffCI`、`src/htest/pairedPropDiffCI.ts`): 試験、訳 (8 言語)、文献 (Tango 1998)、CHANGELOG まで済み。0/1 の列では既定が「0 の割合」なので、1 の割合には `levels: { x: [1, 0] }` を渡す (`event` でどちらか分かる)。`mcnemarTest` と違い、片方の列に 1 つのカテゴリしかなくても、両方合わせて 2 つなら計算する。
+- **公開のときに残る作業**: デモの例 (`test/demo.test.ts` の `NOT_IN_DEMO_YET`)、#284 への連絡 (名前と形、公開の番号)。

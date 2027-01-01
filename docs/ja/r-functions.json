@@ -319,6 +319,7 @@
   "manyOneUTest": "Steel の多対一順位検定の正規近似: 各群と対照群の Mann-Whitney 統計量を、対ごとに順位を付け、同順位を補正した分散で標準化したもの",
   "mauchlyTest": "`M` が張り `X` に直交する対比上での、各被験者の測定値の球面性についての Mauchly 検定",
   "mcnemarTest": "正方の計数表の行と列の対称性についての McNemar のカイ二乗検定",
+  "pairedPropDiffCI": "対応のある 2 つの割合の差と、Tango のスコア法による信頼区間",
   "modelMatrix": "データフレームに対する式のモデル行列 (R の `terms()` の属性つき)",
   "moodTest": "尺度についての Mood の 2 標本検定",
   "omegaSquared": "分散分析表の各項のオメガ二乗 (反復測定計画にも対応)",

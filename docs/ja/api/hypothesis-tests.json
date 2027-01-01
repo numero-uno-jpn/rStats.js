@@ -2524,6 +2524,66 @@
     "en": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
     "ja": "長い形 (x, groups, blocks): 仮説の処理の順序で、`{ groups: [...] }` です。R の\n`factor(groups, levels = ...)` と同じです (値は文字で照合し、空文字は欠測です)。すべてのラベルを\n並べる必要があります。与えないときは、処理は並べ替えた順序です。"
   },
+  "PairedPropDiffCIOptions#summary": {
+    "hash": "5d8e8e50db9f",
+    "en": "Options for {@link pairedPropDiffCI}.",
+    "ja": "{@link pairedPropDiffCI} のオプションです。"
+  },
+  "PairedPropDiffCIOptions.confLevel#summary": {
+    "hash": "76045c457fcf",
+    "en": "Confidence level, in (0, 1). Default `0.95`.",
+    "ja": "信頼水準です。(0, 1) の範囲で指定します。既定は `0.95` です。"
+  },
+  "PairedPropDiffCIOptions.levels#summary": {
+    "hash": "9fb59551a7db",
+    "en": "The form of two samples: the two categories, `{ x: [...], y: [...] }`, the one whose proportion is wanted first\n(values matched by their text; the empty string is missing). Both samples need the same two in the same order; one\nof `x` and `y` is enough. Every value must be listed (any other is an error). Default: the sorted categories, so of\n0 and 1 the proportion of 0: give `{ x: [1, 0] }` for that of 1.",
+    "ja": "2 つの標本の形で使います。2 つのカテゴリ `{ x: [...], y: [...] }` で、割合を求めるほうを先に書きます (値は文字で照合します。空文字は欠測です)。両方の標本で、同じ 2 つを同じ順に並べる必要があります。`x` と `y` の一方だけでもかまいません。すべての値を並べる必要があります (ほかの値はエラー)。既定は並べ替えたカテゴリなので、0 と 1 なら 0 の割合になります。1 の割合には `{ x: [1, 0] }` を指定します。"
+  },
+  "PairedPropDiffCIResult#summary": {
+    "hash": "6e3ecfc0cb49",
+    "en": "Result of {@link pairedPropDiffCI}.",
+    "ja": "{@link pairedPropDiffCI} の結果です。"
+  },
+  "PairedPropDiffCIResult.confInt#summary": {
+    "hash": "62f429297d0d",
+    "en": "`[lower, upper]`, within [-1, 1].",
+    "ja": "`[下限, 上限]` です。[-1, 1] の範囲に入ります。"
+  },
+  "PairedPropDiffCIResult.confLevel#summary": {
+    "hash": "b01d237f1ff5",
+    "en": "The confidence level.",
+    "ja": "信頼水準です。"
+  },
+  "PairedPropDiffCIResult.estimate#summary": {
+    "hash": "d1d30bed78d9",
+    "en": "The difference of the proportions, first minus second: (b - c) / n.",
+    "ja": "割合の差 (1 つ目 - 2 つ目) です: (b - c) / n。"
+  },
+  "PairedPropDiffCIResult.event#summary": {
+    "hash": "f52b7d9ea8ef",
+    "en": "The category whose proportions these are (the first), or null for a table of counts.",
+    "ja": "割合を求めたカテゴリ (1 つ目) です。件数の表では null です。"
+  },
+  "PairedPropDiffCIResult.method#summary": {
+    "hash": "bd45d78ab074",
+    "en": "The name of the method.",
+    "ja": "手法の名前です。"
+  },
+  "PairedPropDiffCIResult.n#summary": {
+    "hash": "f800a96d64c2",
+    "en": "The number of pairs.",
+    "ja": "ペアの数です。"
+  },
+  "PairedPropDiffCIResult.proportions#summary": {
+    "hash": "3fab7c06b58e",
+    "en": "The two proportions: (a + b) / n of the rows (the first sample) and (a + c) / n of the columns (the second).",
+    "ja": "2 つの割合です: 行 (1 つ目の標本) の (a + b) / n と、列 (2 つ目の標本) の (a + c) / n。"
+  },
+  "PairedPropDiffCIResult.warnings#summary": {
+    "hash": "6f7f4cd849f1",
+    "en": "Warnings (none so far: input without a defined result is an error).",
+    "ja": "警告です (今のところありません。結果が定まらない入力はエラーになります)。"
+  },
   "PearsonTestOptions#summary": {
     "hash": "b77dddc8f92b",
     "en": "Options for {@link pearsonTest}.",
@@ -5433,6 +5493,41 @@
     "hash": "e40fd50c0f46",
     "en": "Page's test from a formula and data frame: `\"y ~ treatment | block\"` (PMCMRplus's `pageTest` has no formula form).\nThe rows where the treatment or the block is missing are dropped first; then every combination of treatment and\nblock must occur exactly once, and a missing `y` is ranked last in its block, as the long form (1.47.0; before, its\nrow was dropped). `naAction: \"fail\"` makes any missing value an error.",
     "ja": "式とデータフレームによる Page 検定です。例: `\"y ~ treatment | block\"` (PMCMRplus の `pageTest` に式の形はありません)。\nまず、処置かブロックが欠測している行を除きます。その後、処置とブロックの各組み合わせがちょうど 1 回ずつ現れる必要があり、欠測の `y` は長い形と同じくそのブロックの最後に順位づけします (1.47.0。以前はその行を除いていました)。`naAction: \"fail\"` では欠測値はどれもエラーになります。"
+  },
+  "pairedPropDiffCI#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pairedPropDiffCI#@param options": {
+    "hash": "23c64ccdf431",
+    "en": "See {@link PairedPropDiffCIOptions}.",
+    "ja": "{@link PairedPropDiffCIOptions} を参照してください。"
+  },
+  "pairedPropDiffCI#@param x": {
+    "hash": "723ff7d4d410",
+    "en": "The 2 x 2 table of counts of pairs `[[a, b], [c, d]]`, the rows the first measurement and the columns the\n  second, or the first of two paired samples of category codes.",
+    "ja": "ペアの件数の 2 x 2 の表 `[[a, b], [c, d]]` (行が 1 回目、列が 2 回目の測定)、または対応のある 2 つの標本の 1 つ目 (カテゴリの値) です。"
+  },
+  "pairedPropDiffCI#@param y": {
+    "hash": "432b8697908f",
+    "en": "Second paired sample of category codes, when `x` is a sample. May be omitted (and the options passed in\n  its place) when `x` is a table.",
+    "ja": "`x` が標本のとき、対応のある 2 つ目の標本 (カテゴリの値) です。`x` が表のときは省略できます (その位置にオプションを渡せます)。"
+  },
+  "pairedPropDiffCI#@returns": {
+    "hash": "225453a4be80",
+    "en": "The difference (b - c) / n, the interval and the two proportions; see {@link PairedPropDiffCIResult}.",
+    "ja": "差 (b - c) / n、区間、2 つの割合です。{@link PairedPropDiffCIResult} を参照してください。"
+  },
+  "pairedPropDiffCI#@throws": {
+    "hash": "cf02e46d1ada",
+    "en": "RangeError for a table that is not 2 x 2 or has no pairs, samples of different lengths or without exactly two\n  categories between them, or a level outside (0, 1).",
+    "ja": "2 x 2 でない表やペアのない表、長さの違う標本、両方の標本を合わせてカテゴリがちょうど 2 つでない標本、(0, 1) の範囲外の水準では RangeError の例外を投げます。"
+  },
+  "pairedPropDiffCI#summary": {
+    "hash": "587de40d0190",
+    "en": "The difference of two paired proportions with Tango's score confidence interval: how much the share of a category\nchanges between two measurements of the same units. Equivalent to `PropCIs::scoreci.mp()` in R. That function gives the\nsecond proportion minus the first (the signs turned) and stops its search at about 1e-7; the limits here are to the\nprecision of the doubles.\n\nThe input is that of {@link mcnemarTest}: a 2 x 2 table of the pairs, or two samples of paired category codes. The\ninterval leaves out 0 exactly when McNemar's test without continuity correction (`correct: false`) rejects at the\nsame level. It exists also without discordant pairs, where the test does not.",
+    "ja": "対応のある 2 つの割合の差と、Tango のスコア法による信頼区間です。同じ対象を 2 回測ったとき、あるカテゴリの割合がどれだけ変わったかを表します。R の `PropCIs::scoreci.mp()` に相当します。R は 2 つ目から 1 つ目を引いた差を返し (符号が逆)、探索を 1e-7 ほどで止めます。ここでの限界は倍精度の精度で求めます。\n\n入力は {@link mcnemarTest} と同じで、ペアの 2 x 2 の表か、対応のあるカテゴリの値の標本 2 つです。区間が 0 を含まないのは、連続性の補正なしの McNemar 検定 (`correct: false`) が同じ水準で棄却するときと、ちょうど一致します。不一致のペアがなくても区間は求まります (検定はできません)。"
   },
   "pearsonTest#@example": {
     "hash": "f2167be5edf2",

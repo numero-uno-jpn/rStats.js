@@ -747,6 +747,9 @@ const labels: Record<string, string> = {
   scaleCoefficients: "scale coefficients",
   fixedEffectsSteps: "fixed effects",
   qccPhase: "phase",
+  // (pairedPropDiffCI (1.52.3))
+  proportions: "proportions",
+  event: "category counted",
 };
 
 const messages: Record<string, string> = {

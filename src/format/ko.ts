@@ -773,6 +773,9 @@ const labels: Record<string, string> = {
   nControl: "대조군 n",
   concordant: "일치쌍 수",
   discordant: "불일치쌍 수",
+  // (pairedPropDiffCI (1.52.3))
+  proportions: "비율",
+  event: "비율을 구한 범주",
 };
 
 const messages: Record<string, string> = {
@@ -1140,6 +1143,8 @@ const terms: Record<string, string> = {
   "prop {n}": "비율 {n}",
   parameter: "매개변수",
   left: "왼쪽",
+  // (pairedPropDiffCI (1.52.3))
+  "Tango's score interval for the difference of paired proportions": "대응 비율 차이에 대한 Tango의 스코어 구간",
 };
 
 /** The explanations of a test's properties (explain: true) */

@@ -723,6 +723,7 @@
   },
   "verification": {
     "tests": [
+      "test/equalEffects1523.test.ts",
       "test/fix135-meta.test.ts",
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-review-format.test.ts",

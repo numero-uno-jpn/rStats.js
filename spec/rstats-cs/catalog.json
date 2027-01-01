@@ -6636,6 +6636,13 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/games-howell-intervals.json",
       "status": "scaffold"
+    },
+    {
+      "id": "rstats.hypothesis.paired-prop-diff-ci",
+      "name": "pairedPropDiffCI",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/paired-prop-diff-ci.json",
+      "status": "scaffold"
     }
   ]
 }

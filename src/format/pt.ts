@@ -773,6 +773,9 @@ const labels: Record<string, string> = {
   nControl: "n (grupo controle)",
   concordant: "pares concordantes",
   discordant: "pares discordantes",
+  // (pairedPropDiffCI (1.52.3))
+  proportions: "Proporções",
+  event: "Categoria contada",
 };
 
 const messages: Record<string, string> = {
@@ -1140,6 +1143,8 @@ const terms: Record<string, string> = {
   "prop {n}": "proporção {n}",
   parameter: "parâmetro",
   left: "esquerda",
+  // (pairedPropDiffCI (1.52.3))
+  "Tango's score interval for the difference of paired proportions": "Intervalo de escore de Tango para a diferença de proporções pareadas",
 };
 
 /** The explanations of a test's properties (explain: true) */
