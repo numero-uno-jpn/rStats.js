@@ -2508,8 +2508,8 @@
       },
       "version": "1.52.3",
       "text": {
-        "en": "- **The test between subgroups where one has the standard error 0** (`metaSubgroup`, 1.52.3): with equal effects in a subgroup and `method.random.ci = \"HK\"` its random-effects standard error is 0. meta then gives Q 0 and p 1 (\"no difference\") whatever the estimates, 4.00 (standard error 0.41) against 0 in the example, with the warning \"Zero values in seTE replaced by NAs\". rStats.js gives `NaN`.",
-        "ja": "- **標準誤差が 0 の群がある、群間の検定** (`metaSubgroup`、1.52.3): ある群の効果量がすべて同じで `method.random.ci = \"HK\"` のとき、その群の変量効果の標準誤差は 0 になります。meta は推定値によらず Q 0、p 1 (「差なし」) を返します (例では 4.00、標準誤差 0.41 と 0)。警告は \"Zero values in seTE replaced by NAs\" です。rStats.js は `NaN` を返します。"
+        "en": "- **The test between subgroups where one has the standard error 0** (`metaSubgroup`, 1.52.3): with equal effects in a subgroup and `method.random.ci = \"HK\"` its random-effects standard error is 0. meta then gives Q 0 and p 1 (\"no difference\") whatever the estimates, 4.00 (standard error 0.41) against 0 in the example, with the warning \"Zero values in seTE replaced by NAs\". rStats.js gives the limit as that standard error goes to 0, the other estimates against that one (`NaN` where two subgroups have the standard error 0).",
+        "ja": "- **標準誤差が 0 の群がある、群間の検定** (`metaSubgroup`、1.52.3): ある群の効果量がすべて同じで `method.random.ci = \"HK\"` のとき、その群の変量効果の標準誤差は 0 になります。meta は推定値によらず Q 0、p 1 (「差なし」) を返します (例では 4.00、標準誤差 0.41 と 0)。警告は \"Zero values in seTE replaced by NAs\" です。rStats.js は、その標準誤差を 0 に近づけた極限の値 (ほかの群とその群の推定値の差の検定) を返します (標準誤差 0 の群が 2 つあれば `NaN`)。"
       },
       "functions": [
         "metaSubgroup"

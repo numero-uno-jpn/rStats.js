@@ -54,8 +54,16 @@ const droppedNote = (m: MetaResult): string[] => {
   const n = m.TE.length - finiteIdx(m).length;
   return n > 0 ? [`${n} observation(s) dropped due to missing values`] : [];
 };
-/** Q of estimates about their inverse-variance mean. */
+/**
+ * Q of estimates about their inverse-variance mean. A standard error of 0, or the rounding left of it (Hartung and Knapp's of
+ * equal effects), gave NaN or a value as the rounding fell (1.52.3): its weight has no bound, so Q is that about its estimate,
+ * the limit as the error goes to 0; with two such estimates it has none (NaN)
+ */
 const qOf = (te: readonly number[], se: readonly number[]): number => {
+  const size = te.reduce((m, t) => Math.max(m, Math.abs(t)), 0);
+  const exact = se.map((s, i) => (s <= 1e-14 * size ? i : -1)).filter((i) => i >= 0);
+  if (exact.length > 1) return NaN;
+  if (exact.length === 1) return sum(te.map((t, i) => (i === exact[0] ? 0 : ((t - te[exact[0]!]!) / se[i]!) ** 2)));
   const w = se.map((s) => 1 / (s * s)); const mu = sum(w.map((wi, i) => wi * te[i]!)) / sum(w);
   return sum(w.map((wi, i) => wi * (te[i]! - mu) ** 2));
 };
