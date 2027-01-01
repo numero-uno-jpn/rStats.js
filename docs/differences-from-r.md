@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (179)
 - [Where R fails and rStats.js returns a value](#r-fails) (433)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (307)
-- [Deliberate differences](#design-choice) (741)
+- [Deliberate differences](#design-choice) (742)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
 - [Notes](#note) (39)
@@ -2093,6 +2093,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1633 | 1.49.2 | `offset` for ordinal models | (`refGrid`, `emmeans`, `emmipData` of `clm`, `clmm` and `polr`, 1.49.2): it takes the place of the model's offset o in eta = theta − x beta − o, in every mode but the probability modes (D1549), as `at` for the offset's variable does. In mode "linear.predictor" emmeans adds it to theta − x beta (2.34 where `at` gives −1.66); its mode "latent" stops. | Mixed models, Plot data, Regression; R: emmeans, ordinal |
 | D1634 | 1.49.2 | Tukey's adjustment over joined sets of comparisons | (`emmSummary`, `emmConfint` with `by: null`, 1.49.2): changed to "sidak" with a note where the family joins several sets of pairwise comparisons, as R. Where `by` is overridden but every family still lies within one set, rStats.js keeps "tukey"; R changes it there too. |  |
 | D1703 | 1.49.3 | An unknown `crossAdjust` | (`emmSummary`, `emmConfint`, `emmTest`; 1.49.3) is a RangeError, also where it adjusts nothing (intervals only, one group, a joint test). emmeans 2.0.4 takes it as no adjustment: with a message where p values would be adjusted, elsewhere without one. As in emmeans, `crossAdjust` changes p values only, never the confidence intervals. | R: emmeans |
+| D1805 | 1.52.3 | `joint_tests` with the interaction of a covariate and a nested factor | (`jointTests`, 1.52.3): in `y ~ x * k + h` with the levels of `k` within those of `h` (and no interaction `x:h` in the formula), emmeans has no row for `x` with `k`, and counts it in "(confounded)" (3 df for four levels of `k` in two of `h`). rStats.js tests it as `x:k:h` (2 df) and leaves the rest (1 df) in "(confounded)". | R: emmeans |
 
 <a id="design-choice-causal-inference"></a>
 

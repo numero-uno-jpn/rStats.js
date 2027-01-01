@@ -2053,8 +2053,10 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   let confoundedSkipped = 0;
   if (options.showconf ?? true) {
     // (a covariate only in offset() moves no coefficient: it is averaged over, or its two values would be a contrast
-    // of offsets alone, which is no test: 1.49.2)
-    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n) && movesLinfct(g, n));
+    // of offsets alone, which is no test: 1.49.2. Only such a one: no two rows of the grid differ in g alone where each
+    // level of h is one of g, and both factors were left out, with the row: 1.52.3, joint-aliased-covariate.R)
+    const inTerms = new Set(terms.flatMap((t) => t.variables));
+    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n) && ((inTerms.has(n) && g.predicted?.includes(n) !== true) || movesLinfct(g, n)));
     if (others.length > 0) {
       // (the consecutive differences of the means built row by row, as contrast "consec" computes them, without its
       // cells × cells coefficient matrix: experiments/debug144-log.md E9)

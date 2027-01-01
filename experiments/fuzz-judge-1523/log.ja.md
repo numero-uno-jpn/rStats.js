@@ -113,3 +113,11 @@
 - `pooled(metamean)` 2 例・`pooled(regtest)` 1 例: 効果量がすべて同じとき、丸め誤差の検定をやめて `NaN` にした (D1789)。
 
 `lsMeans` の直し (2 値の共変量) はこの比較に現れなかった。ファジングの `lsMeans` に 2 値の数値の共変量がないため。
+
+## 0/1 の共変量の種類を足す (2027-01-02 0:20)
+
+`rstats-fuzz` の枝 `dummy-covariates` (作業ツリー `~/repos/EMUYN/rstats-fuzz-dummy`) に `lsMeansDummy`・`emmTestDummy`・`jointTestsDummy`・`refGridDummy` を足した。`watch1523l` は朝まで続けるので、main には入れていない (種の番号と例の対応が変わるため)。
+
+- `lsMeansDummy`: 1.52.2 は 12 例中 8 例で R と違い、今のコードは 60 例すべて一致。
+- **rStats.js の誤り**: `jointTests` が、2 つの要因の群が 1 対 1 のとき「(confounded)」の行を落としていた (1.49.2 から)。`offset()` だけの共変量を外す判定 `movesLinfct` が要因まで外していた。`test/jointTestsAliased1523.test.ts`、R は `joint-aliased-covariate.R`。
+- D1805: 入れ子の要因と共変量の交互作用を、R は「(confounded)」に含める。
