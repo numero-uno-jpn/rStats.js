@@ -7752,6 +7752,119 @@
       ]
     },
     {
+      "id": "D1803",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **The test of a factor beside its coarsening depends on the order of the terms in lmerTest's `drop1` and `step`** (`lmerStep`; 1.52.3): for 60 observations of 10 subjects with a factor site (4 levels) and region, which groups the sites in two, lmerTest tests site with 2 numerator df (F 10.83) in `y ~ region + site + (1 | id)` and with 3 df (F 8.91, denominator df 53.5) in `y ~ site + region + (1 | id)`. The two are the same model, and the model without site is the same in both, with 2 parameters fewer; `drop1` of `lm` has 2 df in both orders. rStats.js gives the 2 df and the F 10.83 in both. In both programs region has no test, as the model without it is the same one.",
+        "ja": "- **粗い分け方を一緒に入れた要因の検定が、lmerTest の `drop1` と `step` では項の順で変わる** (`lmerStep`; 1.52.3): 10 人の 60 個の観測で、要因 site (4 水準) と、site を 2 つにまとめた region があるとき、lmerTest の site の検定の分子の自由度は、`y ~ region + site + (1 | id)` では 2 (F は 10.83)、`y ~ site + region + (1 | id)` では 3 (F は 8.91、分母の自由度は 53.5) です。この 2 つは同じモデルで、site を除いたモデルもどちらも同じです (パラメータは 2 つ少ない)。`lm` の `drop1` は、どちらの順でも自由度 2 です。rStats.js は、どちらの順でも自由度 2、F 10.83 を返します。region は、除いても同じモデルになるので、どちらのソフトでも検定がありません。"
+      },
+      "functions": [
+        "drop1",
+        "lm",
+        "lmerStep",
+        "step",
+        "lmerStep"
+      ],
+      "rFunctions": [
+        "step",
+        "drop1"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/drop1-order.R"
+      },
+      "reports": [
+        "R172"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:mixed-models",
+        "area:model-selection",
+        "pkg:base-r",
+        "pkg:lmerTest"
+      ]
+    },
+    {
+      "id": "D1804",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **lmerTest's ls_means with a covariate transformed in the formula** (`lsMeans`; 1.52.3): for `y ~ log(x) + g + (1 | id)`, and with `poly(x, 2)` or `scale(x)`, lmerTest 3.2.1 stops with \"object 'x' not found\", and with `x + I(x^2)` its table has a row \"I(x^2)\", as if that were a factor, before those of g (`pairwise = TRUE` then stops). With the transformed values as a column of the data it works. rStats.js gives the means of g, equal to those of emmeans, in every case.",
+        "ja": "- **式の中で変換した共変量があるときの lmerTest の ls_means** (`lsMeans`; 1.52.3): `y ~ log(x) + g + (1 | id)` や、`poly(x, 2)`、`scale(x)` では、lmerTest 3.2.1 は \"object 'x' not found\" で止まります。`x + I(x^2)` では、要因ではない \"I(x^2)\" の行が g の行の前に入ります (`pairwise = TRUE` では止まります)。変換した値をデータの列にしておけば動きます。rStats.js は、どの場合も g の平均を返し、値は emmeans と一致します。"
+      },
+      "functions": [
+        "lsMeans",
+        "scale",
+        "lsMeans"
+      ],
+      "rFunctions": [
+        "poly",
+        "ls_means"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/ls-means-transformed.R"
+      },
+      "reports": [
+        "R173"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "area:mixed-models",
+        "pkg:emmeans",
+        "pkg:lmerTest"
+      ]
+    },
+    {
       "id": "D0482",
       "kind": "item",
       "section": {

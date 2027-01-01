@@ -7212,5 +7212,59 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R172",
+    "title": "drop1 and step test a factor beside its coarsening with the df of the order of the terms",
+    "package": "lmerTest",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1803"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R173",
+    "title": "ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula",
+    "package": "lmerTest",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1804"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

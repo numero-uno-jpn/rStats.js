@@ -21,8 +21,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (179)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (432)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (306)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (433)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (307)
 - [意図的な違い](#design-choice) (741)
 - [R に合わせた挙動](#matched) (68)
 - [対応していないもの](#unsupported) (35)
@@ -502,6 +502,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1192 | 1.35.1 | 中心、共分散、または newdata を与えた type が T2 の mqcc | (`mqcc`, 1.35.1): qcc は停止し ("'names' attribute must be the same length as the vector")、1e-300 付近のデータの共分散は R の solve で "exactly singular" になります。rStats.js は管理図を返します。 | R: qcc |
 | D1424 | 1.35.1 | 欠測のあるデータの lowess と loess.smooth | (`lowess`・`loessSmooth`、1.43.0): R の `lowess` は y の NA を扱いません(並べた y を NA のまま、平滑化せずに返す)。`loess.smooth` は 2 値しか残らないと警告 ("span too small") とともに 0 を返します。rStats.js の `lowess` は止まり ("'y' contains missing values")、`loessSmooth` は残った値に当てはめます。experiments/fuzz1351-na-vec.R (1.43.0)。 | 平滑化; R: R 本体 |
 | D1428 | 1.35.1 | 欠測のある qcc の個々の値の管理図 | (`qcc`、1.43.0): qcc の `type = "xbar.one"` は値が 1 つ欠測すると中心・標準偏差・管理限界を NA にします。rStats.js は欠測を中心と移動範囲から除きます。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: qcc |
+| D1804 | 1.52.3 | 式の中で変換した共変量があるときの lmerTest の ls_means | (`lsMeans`; 1.52.3): <code>y ~ log(x) + g + (1 &#124; id)</code> や、`poly(x, 2)`、`scale(x)` では、lmerTest 3.2.1 は "object 'x' not found" で止まります。`x + I(x^2)` では、要因ではない "I(x^2)" の行が g の行の前に入ります (`pairwise = TRUE` では止まります)。変換した値をデータの列にしておけば動きます。rStats.js は、どの場合も g の平均を返し、値は emmeans と一致します。 | 混合モデル; R: emmeans, lmerTest; R の誤り: 疑い; 報告: R173 |
 
 <a id="r-fails-data-files"></a>
 
@@ -1206,6 +1207,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1701 | 1.49.2 | 共変量が 0 から遠い `lmer` の当てはめの、lmerTest の `summary` と `anova`。例: x2 が 1000028.1〜1000505 の <code>y ~ x1 + x2 + x2:x1 + (1 &#124; id)</code> (42 行) | **R:** x2 の Satterthwaite の自由度が 7.58、x1:x2 の type III の F が 1.866。x2 から 1000000 を引いた同じデータでは 32.54 と 0.952 になる。どちらも本来 x2 の原点によらない (R 4.6.2)。単純な <code>y ~ x + (1 &#124; g)</code> ではほとんど変わらない (1e6 + x で自由度 22 が 21.99976)<br>**rStats.js:** どちらの原点でも同じ自由度・F・p (32.54 と 0.952) | 混合モデル; R: lmerTest |
 | D1749 | 1.52.1 | x が 1e-7 前後の <code>y ~ x * g + (1 &#124; id)</code> での、lmerTest の type I の検定 (`anova(type = 1)`) | **R:** x の F は 2.098。x を標準偏差で割ると 6.470 になる (F は本来、単位によらない)<br>**rStats.js:** どちらの単位でも 6.470 | R: lmerTest; 報告: R143 |
 | D1802 | 1.52.3 | 1 次従属な測定での `mauchlyTest` | (`mauchlyTest`, 1.52.3): 共分散行列が特異なので W はちょうど 0 で、p 値も 0 です。R の W は行列式の丸めです。3 番目の測定が最初の 2 つの和である 1 から 5 の整数の標本 1000 組で、R の `mauchly.test` は 345 組で p 値が NaN、407 組で W が正、248 組で W が 0 でした。行列式が 0 の 5 人 4 測定のデータでは W 9.2e-17、p 6.4e-14 を返します。experiments/fuzz-judge-1523/mauchly-singular.R。 | R: R 本体; R の誤り: 誤りではない |
+| D1803 | 1.52.3 | 粗い分け方を一緒に入れた要因の検定が、lmerTest の `drop1` と `step` では項の順で変わる | (`lmerStep`; 1.52.3): 10 人の 60 個の観測で、要因 site (4 水準) と、site を 2 つにまとめた region があるとき、lmerTest の site の検定の分子の自由度は、<code>y ~ region + site + (1 &#124; id)</code> では 2 (F は 10.83)、<code>y ~ site + region + (1 &#124; id)</code> では 3 (F は 8.91、分母の自由度は 53.5) です。この 2 つは同じモデルで、site を除いたモデルもどちらも同じです (パラメータは 2 つ少ない)。`lm` の `drop1` は、どちらの順でも自由度 2 です。rStats.js は、どちらの順でも自由度 2、F 10.83 を返します。region は、除いても同じモデルになるので、どちらのソフトでも検定がありません。 | 混合モデル, モデル選択; R: R 本体, lmerTest; R の誤り: 疑い; 報告: R172 |
 
 <a id="r-inaccurate-generalized-linear-models"></a>
 

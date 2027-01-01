@@ -2,14 +2,14 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1800 entries (1353 list items, 447 table rows) and 171 reports.
+1802 entries (1355 list items, 447 table rows) and 173 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 306 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 432 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-inaccurate` | 307 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-fails` | 433 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 179 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 741 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1552 | not a question of a bug in R |
-| `suspected` | 23 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 25 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 171 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 54 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1800 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1802 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 267 | 11 | 232 | 13 | 11 |  |  |  |
-| Deliberate differences | 368 | 32 | 35 | 30 | 252 | 6 | 2 | 11 |
+| Deliberate differences | 370 | 33 | 36 | 30 | 252 | 6 | 2 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 33 | 1 |  | 3 | 16 | 1 | 12 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -81,18 +81,18 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Distributions (`distributions`) | 210 | 87 | 63 | 7 | 44 | 7 | 1 | 1 |
 | Random numbers (`random-numbers`) | 46 |  | 15 |  | 27 |  | 3 | 1 |
 | Special functions (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
-| Descriptive statistics (`descriptive-statistics`) | 71 | 9 | 21 | 5 | 29 | 5 | 1 | 1 |
+| Descriptive statistics (`descriptive-statistics`) | 72 | 9 | 22 | 5 | 29 | 5 | 1 | 1 |
 | Data frames (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
 | Data files (`data-files`) | 22 |  | 1 | 1 | 20 |  |  |  |
 | Hypothesis tests (`hypothesis-tests`) | 216 | 48 | 48 | 28 | 78 | 10 | 2 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 65 | 11 | 21 | 11 | 22 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 42 | 9 | 7 | 6 | 18 |  | 1 | 1 |
-| Linear models and ANOVA (`linear-models-and-anova`) | 88 | 12 | 26 | 7 | 39 | 1 | 2 | 1 |
+| Linear models and ANOVA (`linear-models-and-anova`) | 89 | 13 | 26 | 7 | 39 | 1 | 2 | 1 |
 | Generalized linear models (`generalized-linear-models`) | 99 | 16 | 30 | 7 | 35 | 7 | 1 | 3 |
-| Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
+| Model selection (`model-selection`) | 11 | 1 |  |  | 8 | 1 | 1 |  |
 | Regression (`regression`) | 172 | 31 | 36 | 4 | 85 | 7 | 1 | 8 |
-| Mixed models (`mixed-models`) | 115 | 20 | 26 | 14 | 49 |  | 3 | 3 |
+| Mixed models (`mixed-models`) | 117 | 21 | 27 | 14 | 49 |  | 3 | 3 |
 | Survival analysis (`survival-analysis`) | 143 | 10 | 34 | 16 | 76 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 100 | 19 | 16 | 8 | 46 | 6 | 2 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 60 | 8 | 11 | 7 | 28 |  | 5 | 1 |
@@ -112,22 +112,22 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 509 | 80 | 118 | 41 | 241 | 13 | 8 | 8 |
+| `base-r` | 510 | 81 | 118 | 41 | 241 | 13 | 8 | 8 |
 | `lme4` | 75 | 12 | 15 | 9 | 34 |  | 3 | 2 |
 | `metafor` | 57 | 14 | 12 | 4 | 21 | 6 |  |  |
-| `emmeans` | 53 | 9 | 11 | 6 | 21 |  | 4 | 2 |
+| `emmeans` | 54 | 9 | 12 | 6 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
 | `survival` | 42 | 5 | 11 | 10 | 13 |  | 2 | 1 |
 | `meta` | 34 | 5 | 7 | 3 | 18 | 1 |  |  |
 | `forecast` | 32 | 5 | 1 | 8 | 13 | 3 |  | 2 |
 | `pROC` | 28 | 5 | 2 | 5 | 15 |  | 1 |  |
 | `qcc` | 26 |  | 7 | 4 | 12 | 2 |  | 1 |
+| `lmerTest` | 21 | 4 | 6 | 4 | 6 |  | 1 |  |
 | `ordinal` | 21 | 6 | 4 | 3 | 6 |  | 1 | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
 | `PMCMRplus` | 20 | 1 | 5 | 5 | 7 | 1 | 1 |  |
 | `epiR` | 19 | 6 | 1 | 6 | 6 |  |  |  |
 | `geepack` | 19 | 5 | 3 | 2 | 6 | 3 |  |  |
-| `lmerTest` | 19 | 3 | 5 | 4 | 6 |  | 1 |  |
 | `mvtnorm` | 17 | 6 | 5 |  | 6 |  |  |  |
 | `psych` | 16 | 4 | 1 | 3 | 7 |  |  | 1 |
 | `pwr` | 16 | 3 | 9 | 1 | 3 |  |  |  |
@@ -280,7 +280,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
 | 1.52.2 | 16 | 7 | 1 | 5 | 3 |  |  |  |
-| 1.52.3 | 15 | 5 |  | 9 | 1 |  |  |  |
+| 1.52.3 | 17 | 6 | 1 | 9 | 1 |  |  |  |
 
 ## Reports to R and package authors
 
@@ -457,6 +457,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R169 | lme4 | lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it) | candidate |  |  | D1798 |
 | R170 | metafor | rma with REML sets tau2 to 0 where its own restricted log-likelihood is higher at a positive tau2 | candidate |  |  | D1799 |
 | R171 | stats | nlm stops short of the minimum, or with an error, on a sum of exponentials | candidate |  |  | D1800 |
+| R172 | lmerTest | drop1 and step test a factor beside its coarsening with the df of the order of the terms | candidate |  |  | D1803 |
+| R173 | lmerTest | ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula | candidate |  |  | D1804 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -500,6 +502,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0989 | confirmed | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for … |
 | D1429 | confirmed | base-r |  | ksmooth with a missing value (ksmooth; 1.43.0, revised in 1.47.0): R's ksmooth gives NA at the evaluation … |
 | D1769 | confirmed | car | R150 | The sphericity correction of aov_ez depends on the unit of the response (aovEz): with 5 subjects and 4 … |
+| D1803 | suspected | base-r, lmerTest | R172 | The test of a factor beside its coarsening depends on the order of the terms in lmerTest's drop1 and step … |
+| D1804 | suspected | emmeans, lmerTest | R173 | lmerTest's ls_means with a covariate transformed in the formula (lsMeans; 1.52.3): for y ~ log(x) + g + (1 — … |
 | D1656 | confirmed | base-r | R088 | The continuity correction of propTest for two groups with given p (1.49.2): it does not exceed the distance … |
 | D1657 | confirmed | base-r | R085 | The expected count of a comparison of two rates (poissonTest with two counts and r other than 1, 1.49.2) … |
 | D1798 | suspected | lme4, psych | R169 | psych's ICC where lme4 stops with a variance of 0 (1.52.3): on a 6 x 4 table of ratings 2 to 8 the default … |
@@ -776,6 +780,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R169 candidate: decide whether to send (lme4: lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it))
 - R170 candidate: decide whether to send (metafor: rma with REML sets tau2 to 0 where its own restricted log-likelihood is higher at a positive tau2)
 - R171 candidate: decide whether to send (stats: nlm stops short of the minimum, or with an error, on a sum of exponentials)
+- R172 candidate: decide whether to send (lmerTest: drop1 and step test a factor beside its coarsening with the df of the order of the terms)
+- R173 candidate: decide whether to send (lmerTest: ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

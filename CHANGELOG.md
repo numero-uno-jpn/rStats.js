@@ -25,6 +25,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `glmConfint`: on separated data (a group whose responses are all 1, or predictors that separate the responses completely or nearly) a limit could be `NaN`, infinite where the likelihood does have a limit, or finite where it has none. Such limits are now checked with fits that cannot stop short of the maximum (logit and log links).
 - `mauchlyTest`: where the measurements are linearly dependent (one the sum of two others, or few subjects with small whole numbers) the p-value could be `NaN`; W and the p-value are 0.
 - `predictRmaMv`: for an intercept-only model whose inner levels have variances of their own (`struct` "HCS", "UN", ...) and no levels given, the result was one prediction with `NaN` prediction limits. It is one prediction per level (per pair of levels with two such terms), as metafor's.
+- `lmerStep`: in a model with aliased columns (a factor beside its coarsening, such as the region of each site) the coarser factor got an F-test although the model without it is the same one, and the finer factor's degrees of freedom depended on the order of the terms. Each term is now tested against the model without it; a term that adds nothing has no test (`NaN`) and is kept, as in lmerTest.
+- `lsMeans`: a numeric covariate with only two values (such as a 0/1 dummy) was held at the middle of the two values instead of at its mean, as documented and as in lmerTest. The means, and with an interaction their differences too, were those of a balanced dummy.
 
 ## 1.52.2 - 2027-01-01
 

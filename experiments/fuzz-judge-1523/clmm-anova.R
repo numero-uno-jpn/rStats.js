@@ -1,0 +1,10 @@
+# ordinal's anova of two clmm fits: how the fits are made decides whether it works
+set.seed(1); d <- data.frame(x = rnorm(60), id = factor(rep(1:6, 10))); d$y <- factor(cut(d$x + rnorm(6)[d$id] + rlogis(60), 3, labels = FALSE))
+try1 <- function(n, e) cat(n, ":", tryCatch({ t <- e; paste(format(c(t$no.par, t$AIC, t$LR.stat[2], t[["Pr(>Chisq)"]][2]), digits = 9), collapse = " ") }, error = function(e) paste("error:", conditionMessage(e))), "\n")
+a <- ordinal::clmm(y ~ 1 + (1 | id), data = d); b <- ordinal::clmm(y ~ x + (1 | id), data = d)
+try1("not attached", anova(a, b))
+suppressPackageStartupMessages(library(ordinal))
+try1("the same fits, attached", anova(a, b))
+a <- clmm(y ~ 1 + (1 | id), data = d); b <- clmm(y ~ x + (1 | id), data = d)
+try1("attached", anova(a, b))
+try1("in local", local({ e <- d; f0 <- clmm(y ~ 1 + (1 | id), data = e); f1 <- clmm(y ~ x + (1 | id), data = e); anova(f0, f1) }))

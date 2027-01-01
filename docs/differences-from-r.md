@@ -20,8 +20,8 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (179)
-- [Where R fails and rStats.js returns a value](#r-fails) (432)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (306)
+- [Where R fails and rStats.js returns a value](#r-fails) (433)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (307)
 - [Deliberate differences](#design-choice) (741)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -501,6 +501,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1192 | 1.35.1 | mqcc of type T2 with a center, a covariance or newdata given | (`mqcc`, 1.35.1): qcc stops ("'names' attribute must be the same length as the vector"), and the covariance of data near 1e-300 is "exactly singular" in R's solve; rStats.js gives the chart. | R: qcc |
 | D1424 | 1.35.1 | lowess and loess.smooth on data with missing values | (`lowess`, `loessSmooth`; 1.43.0): R's `lowess` does not handle an NA in y (it returns the sorted y with the NA in place, not smoothed); `loess.smooth` with two values left returns zeros with warnings ("span too small"). rStats.js's `lowess` stops ("'y' contains missing values") and `loessSmooth` fits the values left. experiments/fuzz1351-na-vec.R (1.43.0). | Smoothing; R: base R |
 | D1428 | 1.35.1 | qcc's individuals chart with a missing value | (`qcc`, 1.43.0): qcc's `type = "xbar.one"` gives NA for the center, the standard deviation and the limits when one value is missing; rStats.js leaves the missing values out of the center and of the moving ranges. experiments/fuzz1351-na-vec.R (1.43.0). | R: qcc |
+| D1804 | 1.52.3 | lmerTest's ls_means with a covariate transformed in the formula | (`lsMeans`; 1.52.3): for <code>y ~ log(x) + g + (1 &#124; id)</code>, and with `poly(x, 2)` or `scale(x)`, lmerTest 3.2.1 stops with "object 'x' not found", and with `x + I(x^2)` its table has a row "I(x^2)", as if that were a factor, before those of g (`pairwise = TRUE` then stops). With the transformed values as a column of the data it works. rStats.js gives the means of g, equal to those of emmeans, in every case. | Mixed models; R: emmeans, lmerTest; error of R: suspected; reports: R173 |
 
 <a id="r-fails-data-files"></a>
 
@@ -1205,6 +1206,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1701 | 1.49.2 | lmerTest's `summary` and `anova` of an `lmer` fit with a covariate far from 0, e.g. <code>y ~ x1 + x2 + x2:x1 + (1 &#124; id)</code> with x2 from 1000028.1 to 1000505 (42 rows) | **R:** the Satterthwaite df of x2 is 7.58 and the type III F of x1:x2 1.866; for the same data with x2 - 1000000 they are 32.54 and 0.952, though neither depends on the origin of x2 (R 4.6.2). A plain <code>y ~ x + (1 &#124; g)</code> is hardly affected (df 21.99976 for 22 at 1e6 + x)<br>**rStats.js:** the same df, F and p from either origin (32.54 and 0.952) | Mixed models; R: lmerTest |
 | D1749 | 1.52.1 | lmerTest's type I tests (`anova(type = 1)`) of <code>y ~ x * g + (1 &#124; id)</code> with x near 1e-7 | **R:** F 2.098 for x; 6.470 with x divided by its standard deviation, though F does not depend on the unit<br>**rStats.js:** 6.470 in both units | R: lmerTest; reports: R143 |
 | D1802 | 1.52.3 | `mauchlyTest` on linearly dependent measurements | (`mauchlyTest`, 1.52.3): the covariance matrix is singular, W is exactly 0 and so is the p-value. R's W is the rounding of the determinant: of 1000 samples of whole numbers 1 to 5 whose third measurement is the sum of the first two, R's `mauchly.test` has the p-value NaN in 345, W above 0 in 407 and W 0 in 248. For five subjects and four measurements with determinant 0 it gives W 9.2e-17 and p 6.4e-14. experiments/fuzz-judge-1523/mauchly-singular.R. | R: base R; error of R: not a bug |
+| D1803 | 1.52.3 | The test of a factor beside its coarsening depends on the order of the terms in lmerTest's `drop1` and `step` | (`lmerStep`; 1.52.3): for 60 observations of 10 subjects with a factor site (4 levels) and region, which groups the sites in two, lmerTest tests site with 2 numerator df (F 10.83) in <code>y ~ region + site + (1 &#124; id)</code> and with 3 df (F 8.91, denominator df 53.5) in <code>y ~ site + region + (1 &#124; id)</code>. The two are the same model, and the model without site is the same in both, with 2 parameters fewer; `drop1` of `lm` has 2 df in both orders. rStats.js gives the 2 df and the F 10.83 in both. In both programs region has no test, as the model without it is the same one. | Mixed models, Model selection; R: base R, lmerTest; error of R: suspected; reports: R172 |
 
 <a id="r-inaccurate-generalized-linear-models"></a>
 

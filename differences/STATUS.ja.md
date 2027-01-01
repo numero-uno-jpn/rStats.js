@@ -2,14 +2,14 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1800 件 (箇条書き 1353、表の行 447)、報告 171 件。
+項目 1802 件 (箇条書き 1355、表の行 447)、報告 173 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 306 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 432 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-inaccurate` | 307 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-fails` | 433 | R が止まる・NA などを返す (rStats.js は値を返す) |
 | `r-bug` | 179 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 741 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1552 | 該当しない |
-| `suspected` | 23 | 疑い |
+| `suspected` | 25 | 疑い |
 | `confirmed` | 171 | 確定 |
 | `not-a-bug` | 54 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1800 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1802 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 267 | 11 | 232 | 13 | 11 |  |  |  |
-| 意図的な違い | 368 | 32 | 35 | 30 | 252 | 6 | 2 | 11 |
+| 意図的な違い | 370 | 33 | 36 | 30 | 252 | 6 | 2 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 33 | 1 |  | 3 | 16 | 1 | 12 |  |
 | 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -81,18 +81,18 @@
 | 確率分布 (`distributions`) | 210 | 87 | 63 | 7 | 44 | 7 | 1 | 1 |
 | 乱数 (`random-numbers`) | 46 |  | 15 |  | 27 |  | 3 | 1 |
 | 特殊関数 (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 71 | 9 | 21 | 5 | 29 | 5 | 1 | 1 |
+| 記述統計 (`descriptive-statistics`) | 72 | 9 | 22 | 5 | 29 | 5 | 1 | 1 |
 | データフレーム (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
 | データファイル (`data-files`) | 22 |  | 1 | 1 | 20 |  |  |  |
 | 検定 (`hypothesis-tests`) | 216 | 48 | 48 | 28 | 78 | 10 | 2 | 2 |
 | 多重比較 (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 65 | 11 | 21 | 11 | 22 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 42 | 9 | 7 | 6 | 18 |  | 1 | 1 |
-| 線形モデルと分散分析 (`linear-models-and-anova`) | 88 | 12 | 26 | 7 | 39 | 1 | 2 | 1 |
+| 線形モデルと分散分析 (`linear-models-and-anova`) | 89 | 13 | 26 | 7 | 39 | 1 | 2 | 1 |
 | 一般化線形モデル (`generalized-linear-models`) | 99 | 16 | 30 | 7 | 35 | 7 | 1 | 3 |
-| モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
+| モデル選択 (`model-selection`) | 11 | 1 |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 172 | 31 | 36 | 4 | 85 | 7 | 1 | 8 |
-| 混合モデル (`mixed-models`) | 115 | 20 | 26 | 14 | 49 |  | 3 | 3 |
+| 混合モデル (`mixed-models`) | 117 | 21 | 27 | 14 | 49 |  | 3 | 3 |
 | 生存時間解析 (`survival-analysis`) | 143 | 10 | 34 | 16 | 76 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 100 | 19 | 16 | 8 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 60 | 8 | 11 | 7 | 28 |  | 5 | 1 |
@@ -112,22 +112,22 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 509 | 80 | 118 | 41 | 241 | 13 | 8 | 8 |
+| `base-r` | 510 | 81 | 118 | 41 | 241 | 13 | 8 | 8 |
 | `lme4` | 75 | 12 | 15 | 9 | 34 |  | 3 | 2 |
 | `metafor` | 57 | 14 | 12 | 4 | 21 | 6 |  |  |
-| `emmeans` | 53 | 9 | 11 | 6 | 21 |  | 4 | 2 |
+| `emmeans` | 54 | 9 | 12 | 6 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
 | `survival` | 42 | 5 | 11 | 10 | 13 |  | 2 | 1 |
 | `meta` | 34 | 5 | 7 | 3 | 18 | 1 |  |  |
 | `forecast` | 32 | 5 | 1 | 8 | 13 | 3 |  | 2 |
 | `pROC` | 28 | 5 | 2 | 5 | 15 |  | 1 |  |
 | `qcc` | 26 |  | 7 | 4 | 12 | 2 |  | 1 |
+| `lmerTest` | 21 | 4 | 6 | 4 | 6 |  | 1 |  |
 | `ordinal` | 21 | 6 | 4 | 3 | 6 |  | 1 | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
 | `PMCMRplus` | 20 | 1 | 5 | 5 | 7 | 1 | 1 |  |
 | `epiR` | 19 | 6 | 1 | 6 | 6 |  |  |  |
 | `geepack` | 19 | 5 | 3 | 2 | 6 | 3 |  |  |
-| `lmerTest` | 19 | 3 | 5 | 4 | 6 |  | 1 |  |
 | `mvtnorm` | 17 | 6 | 5 |  | 6 |  |  |  |
 | `psych` | 16 | 4 | 1 | 3 | 7 |  |  | 1 |
 | `pwr` | 16 | 3 | 9 | 1 | 3 |  |  |  |
@@ -280,7 +280,7 @@
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
 | 1.52.2 | 16 | 7 | 1 | 5 | 3 |  |  |  |
-| 1.52.3 | 15 | 5 |  | 9 | 1 |  |  |  |
+| 1.52.3 | 17 | 6 | 1 | 9 | 1 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -457,6 +457,8 @@
 | R169 | lme4 | lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it) | 候補 |  |  | D1798 |
 | R170 | metafor | rma with REML sets tau2 to 0 where its own restricted log-likelihood is higher at a positive tau2 | 候補 |  |  | D1799 |
 | R171 | stats | nlm stops short of the minimum, or with an error, on a sum of exponentials | 候補 |  |  | D1800 |
+| R172 | lmerTest | drop1 and step test a factor beside its coarsening with the df of the order of the terms | 候補 |  |  | D1803 |
+| R173 | lmerTest | ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula | 候補 |  |  | D1804 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -500,6 +502,8 @@
 | D0989 | 確定 | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
 | D1429 | 確定 | base-r |  | 欠測値のある ksmooth (ksmooth、1.43.0。1.47.0 で見直し): R の ksmooth は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js … |
 | D1769 | 確定 | car | R150 | 応答の単位で変わる aov_ez の球面性の補正 (aovEz): 5 人・4 条件で応答が 1e8〜3e8 のとき、F = 4.919 なのに p = 0 になります。同じデータを 2.35e8 で割ると、自由度 3 … |
+| D1803 | 疑い | base-r, lmerTest | R172 | 粗い分け方を一緒に入れた要因の検定が、lmerTest の drop1 と step では項の順で変わる (lmerStep; 1.52.3): 10 人の 60 個の観測で、要因 site (4 水準) と、site … |
+| D1804 | 疑い | emmeans, lmerTest | R173 | 式の中で変換した共変量があるときの lmerTest の ls_means (lsMeans; 1.52.3): y ~ log(x) + g + (1 — id) や、poly(x, 2)、scale(x) … |
 | D1656 | 確定 | base-r | R088 | p を与えた 2 群の propTest の連続修正 (1.49.2): 1 群のときの R と同じく、修正は隔たりを超えません (p を与えた 2 群について、R … |
 | D1657 | 確定 | base-r | R085 | 2 つの率の比較の期待度数 (2 つの度数と 1 以外の r の poissonTest、1.49.2): 比が r のとき 1 つ目の度数の期待値は n r T1 / (r T1 + T2) で、R の p … |
 | D1798 | 疑い | lme4, psych | R169 | lme4 が分散 0 で止まるときの psych の ICC (1.52.3): 2〜8 点の 6 x 4 の評価の表で、既定 (lmer = TRUE) は ICC(3,1) 0.5879、F 6.7059 … |
@@ -776,6 +780,8 @@
 - R169 candidate: decide whether to send (lme4: lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it))
 - R170 candidate: decide whether to send (metafor: rma with REML sets tau2 to 0 where its own restricted log-likelihood is higher at a positive tau2)
 - R171 candidate: decide whether to send (stats: nlm stops short of the minimum, or with an error, on a sum of exponentials)
+- R172 candidate: decide whether to send (lmerTest: drop1 and step test a factor beside its coarsening with the df of the order of the terms)
+- R173 candidate: decide whether to send (lmerTest: ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
