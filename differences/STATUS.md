@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1794 entries (1347 list items, 447 table rows) and 167 reports.
+1795 entries (1348 list items, 447 table rows) and 168 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 303 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 432 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 177 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 178 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 740 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1551 | not a question of a bug in R |
-| `suspected` | 19 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 20 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 171 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 53 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1794 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1795 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -63,7 +63,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Estimated marginal means, continued (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
 | Ordinal models (1.25.0) | 60 | 22 | 14 | 3 | 20 |  | 1 |  |
 | Survival, continued (1.26.0) | 37 | 2 | 9 | 5 | 19 |  | 1 | 1 |
-| Meta-analysis, continued (1.27.0) | 62 | 12 | 11 | 3 | 29 | 4 | 1 | 2 |
+| Meta-analysis, continued (1.27.0) | 63 | 12 | 11 | 4 | 29 | 4 | 1 | 2 |
 | Tests, the rest (1.28.0) | 34 | 5 | 5 | 8 | 15 |  | 1 |  |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 2 | 6 |  | 1 | 1 |
 | Smoothing (1.30.0) | 29 | 1 | 2 | 8 | 16 |  | 1 | 1 |
@@ -94,7 +94,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Regression (`regression`) | 172 | 31 | 36 | 4 | 85 | 7 | 1 | 8 |
 | Mixed models (`mixed-models`) | 114 | 20 | 26 | 13 | 49 |  | 3 | 3 |
 | Survival analysis (`survival-analysis`) | 142 | 10 | 34 | 16 | 75 | 1 | 4 | 2 |
-| Meta-analysis (`meta-analysis`) | 98 | 18 | 16 | 7 | 46 | 6 | 2 | 3 |
+| Meta-analysis (`meta-analysis`) | 99 | 18 | 16 | 8 | 46 | 6 | 2 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 60 | 8 | 11 | 7 | 28 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 79 | 5 | 15 | 15 | 35 | 3 | 1 | 5 |
@@ -114,7 +114,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 507 | 78 | 118 | 41 | 241 | 13 | 8 | 8 |
 | `lme4` | 74 | 12 | 15 | 8 | 34 |  | 3 | 2 |
-| `metafor` | 55 | 13 | 12 | 3 | 21 | 6 |  |  |
+| `metafor` | 56 | 13 | 12 | 4 | 21 | 6 |  |  |
 | `emmeans` | 53 | 9 | 11 | 6 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
 | `survival` | 42 | 5 | 11 | 10 | 13 |  | 2 | 1 |
@@ -280,7 +280,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
 | 1.52.2 | 16 | 7 | 1 | 5 | 3 |  |  |  |
-| 1.52.3 | 9 | 2 |  | 7 |  |  |  |  |
+| 1.52.3 | 10 | 2 |  | 8 |  |  |  |  |
 
 ## Reports to R and package authors
 
@@ -453,6 +453,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R165 | survival | survreg() stops after 2 iterations at scale 6e-93 without a warning on ordinary data, no strata | candidate |  |  | D1794 |
 | R166 | pROC | ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case | candidate |  |  | D1795 |
 | R167 | mcr | mcreg(): the nested bootstrap-t interval stops when a resample has one x value | candidate |  |  | D1796 |
+| R168 | metafor | regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000 | candidate |  |  | D1797 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -614,6 +615,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1609 | confirmed | sandwich | R144 | Robust variance of coxph with tt() (coxph, 1.49.2): with robust: true, or weights that are not integers, and … |
 | D1064 | confirmed | metafor |  | AIC of rma.mv with one GEN column (rmaMv, 1.35.0): rmaMv counts the estimated parameters; metafor counts one … |
 | D1496 | confirmed | meta |  | meta's Mantel-Haenszel estimate with a missing event count (metabin, metainc; 1.47.0): meta's Mantel-Haenszel … |
+| D1797 | suspected | metafor | R168 | regtest(model = "rma", predictor = "ninv") stops on studies of ordinary size (1.52.3): with the sample sizes … |
 | D1793 | suspected | meta | R164 | The test between subgroups where one has the standard error 0 (metaSubgroup, 1.52.3): with equal effects in a … |
 | D1601 | confirmed | pROC |  | Obuchowski's variance with unequal standard deviations and partial areas (varRoc, covRoc, rocTest … |
 | D1595 | confirmed | base-r |  | offset() in aov with Error() (aov, 1.49.2): rStats.js subtracts the offset from the response, as without … |
@@ -764,6 +766,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R165 candidate: decide whether to send (survival: survreg() stops after 2 iterations at scale 6e-93 without a warning on ordinary data, no strata)
 - R166 candidate: decide whether to send (pROC: ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case)
 - R167 candidate: decide whether to send (mcr: mcreg(): the nested bootstrap-t interval stops when a resample has one x value)
+- R168 candidate: decide whether to send (metafor: regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

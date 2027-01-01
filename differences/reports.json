@@ -7104,5 +7104,32 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R168",
+    "title": "regtest(predictor = \"ninv\") stops with \"Model matrix not of full rank\" for sample sizes near 1000",
+    "package": "metafor",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1797"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

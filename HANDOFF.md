@@ -15,10 +15,10 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **1.52.3 に入る直し**: 効果量がすべて同じとき、`metabias` (Egger・Begg・Peters) と `regtest` の `lm` が丸め誤差を検定していた (`a058f0c9a`、CHANGELOG の Unreleased)。 ほかに `jointTests`・`emmTest` の同時検定 (大きな単位の共変量) と `classIntervals` の `box`。この 3 つは今の運転の版にまだ入っていない。
 - **登録した R との違い**: D1788 (`ls_means` と文字列の列、候補 R161、未送信)・D1789 (Egger)・D1790 (`rmst2`)・D1791 (`joint_tests`、R162)・D1792 (`test(joint)`、R163)・D1793 (`meta` の群間の検定、R164)。D1794 (`survreg` の発散、R165)・D1795 (pROC、R166)・D1796 (mcr、R167)。R162〜R167 も未送信。R159 は R-bug-report の判定 (仕様) で取り下げ、R160 は先方が報告の準備済みで保留。
 - **次にやること (この順)**:
-  1. 判定の残り: `biasThompson` (`pooled#11300038525`)、`clmmVcov` (`examples#11500033881`)、`pooled(regtest)` の階数 (`pooled#11400003293`)、`watch1523f` の新しい種類。
+  1. `watch1523f` の新しい種類の判定。台帳の新しい判定は、次の差し替えで運転に反映する。
   2. `watch1523a` の `timeROCCompare`・`numDEpi`、`clmm` (`examples`)。`ses`・`ciThresholds`・`mcreg`・`ca`・`caCoord` は判定済み。
   3. 残る対象外の約 140 関数 (`examples` の 765 と専用の組で、948 のうち約 810 が対象になった。正確な数は数え直す) と、`clm#9900006772`。
-- **依頼 #284** (対応のある割合の差、Tango 1998): **`pairedPropDiffCI` として作った** (`experiments/tango-284/log.ja.md`)。残りは、#284 へ名前と形を知らせる (確認のうえ) ことと、公開のときのデモの例・番号の連絡。#285 (R-bug-report) は返信不要。
+- **依頼 #284** (対応のある割合の差、Tango 1998): **`pairedPropDiffCI` として作った** (`experiments/tango-284/log.ja.md`)。**R との乱数の比較はまだ** (`briefs/check-1.35.1/todo.json` に載せた): `PropCIs` が R の台本の検査の許可リストにない。許可を足すかはユーザーが決める。残りは、#284 へ名前と形を知らせる (確認のうえ) ことと、公開のときのデモの例・番号の連絡。#285 (R-bug-report) は返信不要。
 - **方針**: これから見つかる修正は 1.52.3。`clmConfint` の高速化はしない (ユーザーの判断、2027-01-01。時間がかかるのは正しい限界を見落とさないため)。
 
 ## 1.52.2 の公開の記録 (2027-01-01)

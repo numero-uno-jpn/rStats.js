@@ -507,18 +507,18 @@
   }
  ],
  "totals": {
-  "functions": 848,
-  "uncoveredFunctions": 0,
-  "keys": 3150,
-  "uncoveredKeys": 1,
+  "functions": 849,
+  "uncoveredFunctions": 1,
+  "keys": 3152,
+  "uncoveredKeys": 3,
   "values": 2163,
   "uncoveredValues": 0,
-  "pairs": 512928,
-  "uncoveredPairs": 90118,
+  "pairs": 513344,
+  "uncoveredPairs": 90534,
   "triples": 291144,
   "uncoveredTriples": 77593,
-  "axisGaps": 3434,
-  "functionsWithAxisGaps": 606
+  "axisGaps": 3446,
+  "functionsWithAxisGaps": 607
  },
  "areas": {
   "causal": {
@@ -704,18 +704,18 @@
    "functionsWithAxisGaps": 18
   },
   "tests": {
-   "functions": 277,
-   "uncoveredFunctions": 0,
-   "keys": 1155,
-   "uncoveredKeys": 1,
+   "functions": 278,
+   "uncoveredFunctions": 1,
+   "keys": 1157,
+   "uncoveredKeys": 3,
    "values": 1043,
    "uncoveredValues": 0,
-   "pairs": 183437,
-   "uncoveredPairs": 50037,
+   "pairs": 183853,
+   "uncoveredPairs": 50453,
    "triples": 67810,
    "uncoveredTriples": 25028,
-   "axisGaps": 1483,
-   "functionsWithAxisGaps": 234
+   "axisGaps": 1495,
+   "functionsWithAxisGaps": 235
   },
   "timeseries": {
    "functions": 94,
@@ -1029,8 +1029,18 @@
  "factorFiles": [],
  "problems": [],
  "uncovered": {
-  "functions": [],
+  "functions": [
+   "pairedPropDiffCI"
+  ],
   "options": [
+   [
+    "pairedPropDiffCI",
+    "confLevel"
+   ],
+   [
+    "pairedPropDiffCI",
+    "levels"
+   ],
    [
     "wilcoxTOST",
     "digitsRank"
@@ -2207,6 +2217,10 @@
    "pageTest": [
     77,
     "57229ade40bf"
+   ],
+   "pairedPropDiffCI": [
+    416,
+    "9eb5d03aa3ac"
    ],
    "pairwisePropTest": [
     291,
@@ -32764,6 +32778,57 @@
    "pairs": {
     "total": 379,
     "uncovered": 77
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "pairedPropDiffCI": {
+   "area": "tests",
+   "r": [
+    "PropCIs::scoreci.mp"
+   ],
+   "direct": 0,
+   "via": 0,
+   "keys": {
+    "confLevel": 0,
+    "levels": 0
+   },
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier",
+    "optionsCombined"
+   ],
+   "factors": 14,
+   "groups": 0,
+   "pairs": {
+    "total": 416,
+    "uncovered": 416
    },
    "triples": {
     "total": 0,

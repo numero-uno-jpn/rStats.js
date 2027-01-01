@@ -2448,6 +2448,54 @@
       ]
     },
     {
+      "id": "D1797",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **`regtest(model = \"rma\", predictor = \"ninv\")` stops on studies of ordinary size** (1.52.3): with the sample sizes 1500, 1200 and 1700 metafor gives the error \"Model matrix not of full rank. Cannot fit model.\", as the predictor 1/n is near 1e-3; so it does for six studies of 1200 to 1700 and for six of 900 to 1200. The inverse sample sizes differ, so the rank is full. With the same sizes divided by 2, which cannot change the test, it gives z -0.5947 and p 0.5520, rStats.js's answer for both. (Small effects and standard errors: D1028.)",
+        "ja": "- **`regtest(model = \"rma\", predictor = \"ninv\")` が、ふつうの大きさの研究で止まる** (1.52.3): 標本の大きさが 1500・1200・1700 のとき、予測変数 1/n が 1e-3 ほどになり、metafor は \"Model matrix not of full rank. Cannot fit model.\" のエラーになります。1200〜1700 の 6 研究でも、900〜1200 の 6 研究でも同じです。1/n は互いに違うので、階数は落ちていません。標本の大きさをすべて 2 で割ると (検定は変わらないはずです)、z -0.5947、p 0.5520 を返し、rStats.js の答え (どちらの場合も同じ) と一致します。(効果量と標準誤差が小さい場合は D1028)"
+      },
+      "functions": [
+        "regtest"
+      ],
+      "rFunctions": [
+        "regtest"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-5.R"
+      },
+      "reports": [
+        "R168"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor"
+      ]
+    },
+    {
       "id": "D1793",
       "kind": "item",
       "section": {

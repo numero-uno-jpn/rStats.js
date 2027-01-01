@@ -20,7 +20,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (177)
+- [R の誤り](#r-bug) (178)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (432)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (303)
 - [意図的な違い](#design-choice) (740)
@@ -245,6 +245,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1518 | 1.47.0 | 切片のない rma: yi を中心化したかのような Q_E と τ² | (`rma` の `intercept: false`; 1.47.0): metafor の rma は切片のないモデルの係数を推定しますが、残差の異質性の検定 QE と τ² (DL・REML・ML・PM・SJ。weights = 1/vi でも) は yi − mean(yi) のものです。yi に定数を足しても変わらず (切片のないモデルなら変わるはず)、QE は lm(yi − mean(yi) ~ 0 + x) の重みつき残差平方和に等しくなります (モデルのものは 55.83 のところ 33.47)。外れた推定値を含む fuzz の例では metafor の REML の τ² は 1716.3 で、metafor 自身の制限つき対数尤度は rStats.js の推定値 1879.7 のほうが高くなります。rStats.js は与えたモデルを当てはめます。experiments/w147/w3/20-rema-outlier.R、20c-rema-qe.R、21-rema-shift.R。 | R: metafor; R の誤り: 確定; 報告: R123 |
 | D1691 | 1.49.2 | 原点を通る回帰で推定値がすべて等しい場合 | (`intercept: false` の `rma`、1.49.2): Q_E は残差平方和です (例で 1.6667)。metafor は Q_E 0、p 1、τ² 0 を返します。 | R: metafor; R の誤り: 確定; 報告: R123 |
 | D1793 | 1.52.3 | 標準誤差が 0 の群がある、群間の検定 | (`metaSubgroup`、1.52.3): ある群の効果量がすべて同じで `method.random.ci = "HK"` のとき、その群の変量効果の標準誤差は 0 になります。meta は推定値によらず Q 0、p 1 (「差なし」) を返します (例では 4.00、標準誤差 0.41 と 0)。警告は "Zero values in seTE replaced by NAs" です。rStats.js は `NaN` を返します。 | R: meta; R の誤り: 疑い; 報告: R164 |
+| D1797 | 1.52.3 | `regtest(model = "rma", predictor = "ninv")` が、ふつうの大きさの研究で止まる | : 標本の大きさが 1500・1200・1700 のとき、予測変数 1/n が 1e-3 ほどになり、metafor は "Model matrix not of full rank. Cannot fit model." のエラーになります。1200〜1700 の 6 研究でも、900〜1200 の 6 研究でも同じです。1/n は互いに違うので、階数は落ちていません。標本の大きさをすべて 2 で割ると (検定は変わらないはずです)、z -0.5947、p 0.5520 を返し、rStats.js の答え (どちらの場合も同じ) と一致します。(効果量と標準誤差が小さい場合は D1028) | R: metafor; R の誤り: 疑い; 報告: R168 |
 
 <a id="r-bug-estimated-marginal-means"></a>
 

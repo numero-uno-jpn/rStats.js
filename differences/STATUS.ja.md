@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1794 件 (箇条書き 1347、表の行 447)、報告 167 件。
+項目 1795 件 (箇条書き 1348、表の行 447)、報告 168 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 303 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 432 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 177 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 178 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 740 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1551 | 該当しない |
-| `suspected` | 19 | 疑い |
+| `suspected` | 20 | 疑い |
 | `confirmed` | 171 | 確定 |
 | `not-a-bug` | 53 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1794 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1795 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -63,7 +63,7 @@
 | 推定周辺平均の続き (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
 | 順序のあるモデル (1.25.0) | 60 | 22 | 14 | 3 | 20 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 37 | 2 | 9 | 5 | 19 |  | 1 | 1 |
-| メタ分析の続き (1.27.0) | 62 | 12 | 11 | 3 | 29 | 4 | 1 | 2 |
+| メタ分析の続き (1.27.0) | 63 | 12 | 11 | 4 | 29 | 4 | 1 | 2 |
 | 検定の残り (1.28.0) | 34 | 5 | 5 | 8 | 15 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 2 | 6 |  | 1 | 1 |
 | 平滑化 (1.30.0) | 29 | 1 | 2 | 8 | 16 |  | 1 | 1 |
@@ -94,7 +94,7 @@
 | 回帰 (`regression`) | 172 | 31 | 36 | 4 | 85 | 7 | 1 | 8 |
 | 混合モデル (`mixed-models`) | 114 | 20 | 26 | 13 | 49 |  | 3 | 3 |
 | 生存時間解析 (`survival-analysis`) | 142 | 10 | 34 | 16 | 75 | 1 | 4 | 2 |
-| メタ分析 (`meta-analysis`) | 98 | 18 | 16 | 7 | 46 | 6 | 2 | 3 |
+| メタ分析 (`meta-analysis`) | 99 | 18 | 16 | 8 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 60 | 8 | 11 | 7 | 28 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 79 | 5 | 15 | 15 | 35 | 3 | 1 | 5 |
@@ -114,7 +114,7 @@
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 507 | 78 | 118 | 41 | 241 | 13 | 8 | 8 |
 | `lme4` | 74 | 12 | 15 | 8 | 34 |  | 3 | 2 |
-| `metafor` | 55 | 13 | 12 | 3 | 21 | 6 |  |  |
+| `metafor` | 56 | 13 | 12 | 4 | 21 | 6 |  |  |
 | `emmeans` | 53 | 9 | 11 | 6 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
 | `survival` | 42 | 5 | 11 | 10 | 13 |  | 2 | 1 |
@@ -280,7 +280,7 @@
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
 | 1.52.2 | 16 | 7 | 1 | 5 | 3 |  |  |  |
-| 1.52.3 | 9 | 2 |  | 7 |  |  |  |  |
+| 1.52.3 | 10 | 2 |  | 8 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -453,6 +453,7 @@
 | R165 | survival | survreg() stops after 2 iterations at scale 6e-93 without a warning on ordinary data, no strata | 候補 |  |  | D1794 |
 | R166 | pROC | ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case | 候補 |  |  | D1795 |
 | R167 | mcr | mcreg(): the nested bootstrap-t interval stops when a resample has one x value | 候補 |  |  | D1796 |
+| R168 | metafor | regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000 | 候補 |  |  | D1797 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -614,6 +615,7 @@
 | D1609 | 確定 | sandwich | R144 | tt() のある coxph の頑健分散 (coxph, 1.49.2): robust: true か整数でない重みで cluster() がないとき、rStats.js はサンドイッチを対象者ごとに和をとります。R … |
 | D1064 | 確定 | metafor |  | GEN の 1 列の rma.mv の AIC (rmaMv、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (~ 0 + x — outer) で 1 … |
 | D1496 | 確定 | meta |  | 度数が欠測のときの meta の Mantel-Haenszel 推定値 (metabin・metainc、1.47.0): meta の Mantel-Haenszel … |
+| D1797 | 疑い | metafor | R168 | regtest(model = "rma", predictor = "ninv") が、ふつうの大きさの研究で止まる (1.52.3): 標本の大きさが 1500・1200・1700 のとき、予測変数 1/n が … |
 | D1793 | 疑い | meta | R164 | 標準誤差が 0 の群がある、群間の検定 (metaSubgroup、1.52.3): ある群の効果量がすべて同じで method.random.ci = "HK" のとき、その群の変量効果の標準誤差は 0 … |
 | D1601 | 確定 | pROC |  | 標準偏差が異なる場合と部分面積の Obuchowski の分散 (method: "obuchowski" の varRoc、covRoc、rocTest、powerRocTest, 1.49.2): pROC … |
 | D1595 | 確定 | base-r |  | Error() のある aov の offset() (aov, 1.49.2): rStats.js は Error() がないときと同じく、応答から offset を引きます。R の aov は警告なしに無視します。 |
@@ -764,6 +766,7 @@
 - R165 candidate: decide whether to send (survival: survreg() stops after 2 iterations at scale 6e-93 without a warning on ordinary data, no strata)
 - R166 candidate: decide whether to send (pROC: ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case)
 - R167 candidate: decide whether to send (mcr: mcreg(): the nested bootstrap-t interval stops when a resample has one x value)
+- R168 candidate: decide whether to send (metafor: regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

@@ -21,7 +21,10 @@
   - `ciThresholds#10500147975p`・`mcreg#10500132509` は R がブートストラップで止まる (D1795・D1796、`bootstrap-stops.R`)。
   - `free1wayConfint` は分かれた群 (D0993)、`powerEpi`・`numDEpi`・`williamsTest` は定まらない入力で rStats.js が理由を示すエラー (D0401・D0979)、`polyserial` は分離したデータ (`new-kinds-4.R`)。
   - `smoothSpline`: 0.001 だけ離れた x があると、50 桁の値 (`tools/smooth-spline-exact.py`) から rStats.js は 5.2e-6、R は 5.6e-6 ずれる。小さいので直していない (弱点の候補)。
-  - **未判定**: `biasThompson` (`pooled#11300038525`、p が 0.5 % 違う)、`clmmVcov` (R が「Hessian が正定値でない」で止まる、`examples#11500033881`)、`pooled(regtest)` の階数 (`pooled#11400003293`)。
+  - `regtest` (`ninv`): R の階数の検査が 1/n の小ささで列を落とす。登録 D1797、報告の候補 R168 (`new-kinds-5.R`)。
+  - `biasThompson`: rStats.js は metafor の既定と同じ所で止まる (D0806)。R の側だけを厳しくして比べていた。
+  - `clmmVcov`・`clmmSummary`: 厳しい設定の clmm が警告つきで崩れる (`clmm-hessian.R`。`clmmSummary` は同じ設定なので同じ原因とした)。
+  - `glmerCount` の標準誤差: `tolPwrss = 1e-12` のときだけ R が崩れる (`glmer-count-se.R`、`tools/glmer-count-se.mjs`)。予測値は件数がすべて 0 の群。
 
 ## 速さ
 - **R は 1 つの親から分ける** (`--r-fork`、`src/engines.mjs` の `ForkedREngine`)。答えは前の形と同じ (930 件で違いは 4、乱数の p 値など 3 と時間切れ 1)。分身は 100 件で作り直す: R のメモリーの整理で共有が約 40 秒で失われるため。

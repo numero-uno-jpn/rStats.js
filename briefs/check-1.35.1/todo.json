@@ -1,7 +1,11 @@
 {
   "$comment": "The uncovered items allowed for now (written by node scripts/fuzz-coverage.mjs --write-todo; test/fuzzCoverage.test.ts fails on an uncovered item not listed here and on a listed item that is covered). pairs and triples: per function the number of uncovered combinations and a hash of their list (node scripts/fuzz-coverage.mjs --list <fn> prints them); a change either way fails until the list is written again. 1.35.1 is released with every list empty.",
-  "functions": [],
+  "functions": [
+    "pairedPropDiffCI"
+  ],
   "options": [
+    ["pairedPropDiffCI","confLevel"],
+    ["pairedPropDiffCI","levels"],
     ["wilcoxTOST","digitsRank"]
   ],
   "values": [],
@@ -298,6 +302,7 @@
     "numDEpi": [47,"f548a8da8e28"],
     "onewayTest": [214,"573a8077a065"],
     "pageTest": [77,"57229ade40bf"],
+    "pairedPropDiffCI": [416,"9eb5d03aa3ac"],
     "pairwisePropTest": [291,"d2d24a2abce1"],
     "pairwiseTTest": [352,"c5fde6f005ba"],
     "pairwiseWilcoxTest": [1159,"19b6aa3a2b19"],

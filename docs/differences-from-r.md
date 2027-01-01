@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (177)
+- [Where R is in error](#r-bug) (178)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (303)
 - [Deliberate differences](#design-choice) (740)
@@ -244,6 +244,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1518 | 1.47.0 | rma without intercept: Q_E and τ² as if yi were centred | (`rma` with `intercept: false`; 1.47.0): metafor's rma fits the coefficients of the model without intercept, but its test of residual heterogeneity QE and its τ² (DL, REML, ML, PM, SJ; also with weights = 1/vi) are those of yi − mean(yi): they do not change when a constant is added to yi, as they must for a model without intercept, and QE equals the weighted residual sum of squares of lm(yi − mean(yi) ~ 0 + x) (33.47 where the model's is 55.83). In the fuzz case (an outlying estimate) metafor's REML τ² is 1716.3 where its own restricted log-likelihood is higher at 1879.7, rStats.js's estimate. rStats.js fits the model given. experiments/w147/w3/20-rema-outlier.R, 20c-rema-qe.R, 21-rema-shift.R. | R: metafor; error of R: confirmed; reports: R123 |
 | D1691 | 1.49.2 | Equal estimates in a regression through the origin | (`rma` with `intercept: false`, 1.49.2): Q_E is the residual sum of squares (1.6667 in the example); metafor gives Q_E 0, p 1 and τ² 0. | R: metafor; error of R: confirmed; reports: R123 |
 | D1793 | 1.52.3 | The test between subgroups where one has the standard error 0 | (`metaSubgroup`, 1.52.3): with equal effects in a subgroup and `method.random.ci = "HK"` its random-effects standard error is 0. meta then gives Q 0 and p 1 ("no difference") whatever the estimates, 4.00 (standard error 0.41) against 0 in the example, with the warning "Zero values in seTE replaced by NAs". rStats.js gives `NaN`. | R: meta; error of R: suspected; reports: R164 |
+| D1797 | 1.52.3 | `regtest(model = "rma", predictor = "ninv")` stops on studies of ordinary size | : with the sample sizes 1500, 1200 and 1700 metafor gives the error "Model matrix not of full rank. Cannot fit model.", as the predictor 1/n is near 1e-3; so it does for six studies of 1200 to 1700 and for six of 900 to 1200. The inverse sample sizes differ, so the rank is full. With the same sizes divided by 2, which cannot change the test, it gives z -0.5947 and p 0.5520, rStats.js's answer for both. (Small effects and standard errors: D1028.) | R: metafor; error of R: suspected; reports: R168 |
 
 <a id="r-bug-estimated-marginal-means"></a>
 
