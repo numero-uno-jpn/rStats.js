@@ -18,10 +18,10 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **`glmConfint`** の土台の当てはめ (`2e8dfe9ce`) と **`lmerStep`** (階数の落ちたモデル。region と site など。D1803、R の側の件は R172)、**`lsMeans`** (2 値の共変量を平均でなく中間で計算していた。R の側の別の件は D1804・R173) も直した。
 - **登録した R との違い**: D1797 (`regtest` の 1/n、R168)・D1798 (`ICC`・lme4、R169)・D1799 (metafor の REML が tau2 0 で止まる、R170)・D1800 (`nlm`、R171)、どれも未送信。D1788 (`ls_means` と文字列の列、候補 R161、未送信)・D1789 (Egger)・D1790 (`rmst2`)・D1791 (`joint_tests`、R162)・D1792 (`test(joint)`、R163)・D1793 (`meta` の群間の検定、R164)。D1794 (`survreg` の発散、R165)・D1795 (pROC、R166)・D1796 (mcr、R167)。R162〜R167 も未送信。R159 は R-bug-report の判定 (仕様) で取り下げ、R160 は先方が報告の準備済みで保留。
 - **次にやること (この順)**:
-  1. `watch1523l` の新しい種類の判定 (`watch1523k` までは済み)。`tables(glmConfint) | value` は台帳に入れていない (直した誤りの再発を隠さないため)。0 と 1 を入れ替えたデータと比べて判定する。
+  1. `watch1523l` の新しい種類の判定 (`watch1523l` は 2027-01-01 23:21 の報告まで済み)。`tables(glmConfint) | value` は台帳に入れていない (直した誤りの再発を隠さないため)。0 と 1 を入れ替えたデータと比べて判定する。
   - **`ppr` の `beta`**: R と同じ応答の単位を既定にし、以前の単位に戻す `betaScale: "standardized"` を付けた (ユーザーの判断、2027-01-01。CHANGELOG の Changed)。結果に `betaScale` がないもの (1.52.2 以前で保存) は、`pprPredict` が以前の単位として読む。
   2. 対象外の約 95 関数 (`rstats-fuzz` の `tools/reached.mjs` で数える)。残りの大半は作図・読み込み・言語で、R と比べられるものはほぼない。種類を選んで比べるには `tools/only.mjs`。
-  3. `watch1523a` の `clmm` (`examples`)。`clm#9900006772` は過剰適合の山なので直さない (`log.ja.md`)。
+  3. 以前の運転の未判定は照合済み (`log.ja.md` の最後)。`clm#9900006772` は過剰適合の山なので直さない。
 - **依頼 #284** (対応のある割合の差、Tango 1998): **`pairedPropDiffCI` として作った** (`experiments/tango-284/log.ja.md`)。R の `PropCIs` とは 240 通りの乱数の表で一致 (差は最大 3.2e-7、`propcis.R`。許可リストへの追加はユーザーが 2027-01-01 に承認)。名前と形は #284 に投稿済み。残りは、公開のときのデモの例と番号の連絡。#285 (R-bug-report) は返信不要。
 - **方針**: これから見つかる修正は 1.52.3。`clmConfint` の高速化はしない (ユーザーの判断、2027-01-01。時間がかかるのは正しい限界を見落とさないため)。
 

@@ -85,3 +85,14 @@
 - `lsMeans` (`after#12000001023`): **rStats.js の誤り** (1.48.0 から)。値が 2 種類の数値の共変量を、平均ではなく 2 つの値の中間で計算していた (emmeans の `cov.keep` の既定)。`covKeep: 0` で直し、`z + g`・`z * g`・`x * w + g` で R と 1e-8 で一致 (`ls-means-covariates.R`・`ls-means-se.R`)。R の `ls_means` は `log(x)` などで止まる (D1804、R173、`ls-means-transformed.R`)。
 - `binomRatioCI` の koopman: `10/10` と `12/15` で R が止まる (D0065 の続き。`new-kinds-12.R`)。`lmerStep` の `stat` の違いは、R が細かい要因を 1 つ多い自由度で検定する件 (D1803)。
 - `watch1523l`: `clmm` の尤度比 (`12200000638`) は、R が既定の設定で手前で止まる差。厳しくすると rStats.js と同じ尤度 (`clmm-stop.R`)。
+
+## `watch1523l` の 1 時間と、以前の運転の残り (2027-01-01 23:20)
+
+`watch1522r` から `watch1523k` までの報告と台帳を照合し、ふつうの関数で値が違うのに記録のなかったものを調べた。rStats.js の誤りはなかった。
+
+- `survregPredict` (`examples#12200235356p`): R が 30 回の上限で発散して警告 (D1758)。`init` か `maxiter = 1000` で rStats.js と同じ (`survreg-strata-start.R`)。
+- `classIntervals` の fisher (`12200000620`): 2 つの区切り方の平方和が完全に同じ (総当たり)。
+- `balTab` (`11300228096`): entropy balancing の処置群に釣り合う重みが存在せず、両方とも警告する (`bal-tab-weights.R`)。
+- `wilcoxTest` (`11500000393p`)・`biasBegg` (`11400006790p`): 10 進で正確な同順位を R が丸めで見落とす。`pearsonTest` (`11600150412`): 境界上の値 (D1654)。
+- `polr` (`10500374447p`): R が発散 (逸脱度 194.7 と 34.3)。`clmm` の尤度 (`12200006177`・`12100001689`): R が低い山で止まる。
+- `emmprep`: metafor は `emmprep` で、rStats.js は次の `emmeans` で、同じ理由で断る。
