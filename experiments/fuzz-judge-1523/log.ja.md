@@ -19,7 +19,9 @@
   - `metaprop` の tau^2 (0 と 0.020) は、ML の対数尤度が 0.020 のほうで 1.2 高い。`metaSubgroup` の NaN は標準誤差 0 の群で、R は p 1 を返す (D1793)。`ses` は R が低い山で止まる。`cronbachAlpha`・`determinant`・`kappa` は特異な行列、`timeROC` は同時刻の打ち切り (D0792)。
   - `survregResiduals`: **R の `survreg` がふつうのデータで発散**し、警告もない (D1794、候補 R165、`new-kinds-3.R`)。`ca`・`caCoord` は特異値 0 の軸。`ciThresholds` の複数行は同点 (D0138)。
   - `ciThresholds#10500147975p`・`mcreg#10500132509` は R がブートストラップで止まる (D1795・D1796、`bootstrap-stops.R`)。
-  - **未判定**: `free1wayConfint`、`williamsTest`、`powerEpi`・`numDEpi`、`polyserial`、`smoothSpline`、`biasThompson`。
+  - `free1wayConfint` は分かれた群 (D0993)、`powerEpi`・`numDEpi`・`williamsTest` は定まらない入力で rStats.js が理由を示すエラー (D0401・D0979)、`polyserial` は分離したデータ (`new-kinds-4.R`)。
+  - `smoothSpline`: 0.001 だけ離れた x があると、50 桁の値 (`tools/smooth-spline-exact.py`) から rStats.js は 5.2e-6、R は 5.6e-6 ずれる。小さいので直していない (弱点の候補)。
+  - **未判定**: `biasThompson` (`pooled#11300038525`、p が 0.5 % 違う)、`clmmVcov` (R が「Hessian が正定値でない」で止まる、`examples#11500033881`)、`pooled(regtest)` の階数 (`pooled#11400003293`)。
 
 ## 速さ
 - **R は 1 つの親から分ける** (`--r-fork`、`src/engines.mjs` の `ForkedREngine`)。答えは前の形と同じ (930 件で違いは 4、乱数の p 値など 3 と時間切れ 1)。分身は 100 件で作り直す: R のメモリーの整理で共有が約 40 秒で失われるため。
