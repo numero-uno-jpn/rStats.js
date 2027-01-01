@@ -10,10 +10,13 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **rstats-ui 0.7.0**: npm で公開済み。main は `430e0b8`、タグ `v0.7.0`。rStats.js ^1.52.2 が要る。リスク比とハザード比の訳は 5 言語とも直った。サンプルアプリは 1.52.2 を使う。
 - **済み**: #267・#272・#283 へ番号を知らせた (close は先方)。HANDOFF は main にも push。**残り**: 作業ブランチの `archive/` タグと 1.52.3 の worktree (確認)。
 - **main の CI** (run 53073290966) は合格。Issue と main の HANDOFF の更新も済み。
-- **今の運転は `~/fuzz/watch1523b`** (2027-01-01 12:00 から、種 10500000000 から、版は 1.52.2 と同じ `eb56b78be`、rstats-fuzz `b42ce31`、13 レーン)。速くした内容と道具は `experiments/fuzz-judge-1523/log.ja.md`。差し替えの手順は `experiments/fuzz-judge-1523/tools/swap-and-speed.sh` (出力先と種を変え、`rstats-fuzz/ops/send.sh` に渡す)。
+- **今の運転は `~/fuzz/watch1523d`** (2027-01-01 14:53 から、種 11300000000 から、版は `v1.52.2-fix-a058f0c9a`、rstats-fuzz `ace92fb`、13 レーン、`--changed examples`)。**`--changed` に `after`・`pooled` を入れない**: 1 件が重く、時間の最大 8 割を取って 1 分 3,000 件に落ちた (戻して約 14,200 件。`watch1523b` の平均は約 20,900 件)。速さは `experiments/fuzz-judge-1523/tools/speed.sh` で測る。
+- **`pooled`・`after` の判定は済んだ** (2027-01-01、`experiments/fuzz-judge-1523/log.ja.md`)。大半は R の探索の幅で、R の側の `control` を締めた。`after` は、違うとき共変量を中心化して R にもう一度きく (`src/meta.mjs`)。
+- **1.52.3 に入る直し**: 効果量がすべて同じとき、`metabias` (Egger・Begg・Peters) と `regtest` の `lm` が丸め誤差を検定していた (`a058f0c9a`、CHANGELOG の Unreleased)。関係する試験は合格、**全体の試験はまだ**。
+- **登録した R との違い**: D1788 (`ls_means` と文字列の列、候補 R161、未送信)・D1789 (Egger)・D1790 (`rmst2`)。R159 は R-bug-report の判定 (仕様) で取り下げ、R160 は先方が報告の準備済みで保留。
 - **次にやること (この順)**:
-  1. **足した 2 組 `pooled` (メタ分析 10) と `after` (混合モデル・emmeans の続き 11) の判定**: 未確認が多く、運転の中で止まっている。まだどれも判定していない。初めの見立て: `lsMeans` の "subscript out of bounds" と PIRLS・"tau2.max" などは R が止まる例。`lmerPredict`・`glmerPredict`・`glmerCount` の小さな違いは最適化の止まる所か許容幅の違いらしいが、`lmerPredict` には小さいデータで 0.6 ずれる例 (`after#10500000023`) があるので、対数尤度を比べて確かめる。`glmerSummary` の p 値 (0.134 と 0.132) は標準誤差の求め方を確かめる。Thompson 法の `metabias`、`metacum`・`metainf`・`metaSubgroup` の 1e-3 ほどの違いは tau2 の収束の幅を疑う。許容幅か R の側の `control` を直すと、大半が消える見込み。
-  2. `examples` の新しい種類 (`ses`・`rmst2`・`ciThresholds`・`caCoord`・`mcreg`・`clmm`、`watch1523a` の `free1wayConfint`・`ca`・`timeROCCompare`・`numDEpi`)。`rmst2` (rStats.js だけ NaN) と `ciThresholds` を先に。
+  1. `watch1523d` の新しい種類: `after(jointTests)` の df が R だけ NaN (`after#11300002040`)、`after(glmerCount)` の予測 -25.3 と -28.7 (`after#11300002227`、分離か) など。
+  2. `examples` の新しい種類 (`ses`・`rmst2`・`ciThresholds`・`caCoord`・`mcreg`・`clmm`、`watch1523a` の `free1wayConfint`・`ca`・`timeROCCompare`・`numDEpi`)。`rmst2` は判定済み。次は `ciThresholds` (`examples#10500116295` は `best` の同点で、R は 1 点、rStats.js は複数。`#10500147975p` は `bootStratified: false` で R が止まる)、`ses`、`mcreg`、`caCoord`。
   3. 残る対象外の約 140 関数 (`examples` の 765 と専用の組で、948 のうち約 810 が対象になった。正確な数は数え直す) と、`clm#9900006772`。
 - **新着の依頼 #284** (rStats Studio、急がない): 対応のある割合の差と Tango (1998) の信頼区間の関数。**1.52.3 に入れる** (ユーザーの承認、2027-01-01。#284 に予定を返信済み)。式は自分で確かめ、`PropCIs::scoreci.mp` の出力 (向きは逆) と依頼の 5 例で照合し、Tango (1998) を references.json に足す。`mcnemarTest` の返り値は変えない。名前と形が決まったとき、公開したときに #284 へ知らせる。#285 (R-bug-report) は返信不要で、`clm` の信頼区間を一部だけ比べる案は実施済み。
 - **方針**: これから見つかる修正は 1.52.3。`clmConfint` の高速化はしない (ユーザーの判断、2027-01-01。時間がかかるのは正しい限界を見落とさないため)。
