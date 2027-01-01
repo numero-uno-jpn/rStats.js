@@ -121,7 +121,7 @@ export const SMOOTHING: Record<string, Entry> = {
       return endrule !== "copy" || !/S/.test(String(kind)) || kind === "S" || draft.refuse("different-in-r", "R applies \"copy\" to the first stage only.", { option: "endrule", difference: "D0907" }) !== undefined;
     } }),
   isoreg: simple({ r: "isoreg", args: ["sample", { kind: "sample", optional: true }] }),
-  ppr: none(3, ["nterms", "maxTerms", "optlevel", "smMethod", "bass", "span", "df", "gcvpen", "weights"], PPR, { code: "different-in-r", difference: "D0946" }),
+  ppr: none(3, ["nterms", "maxTerms", "optlevel", "smMethod", "bass", "span", "df", "gcvpen", "weights", "betaScale"], PPR, { code: "different-in-r", difference: "D0946" }),
   pprPredict: none(2, [], PPR, { code: "different-in-r", difference: "D0946" }),
 
   bs: splines("bs", { options: { df: BASIS.df, knots: BASIS.knots, degree: num("degree"), intercept: BASIS.intercept, boundaryKnots: BASIS.boundaryKnots, warnOutside: flag("warn.outside") }, notes: [{ message: "with a knot beyond the boundary knots R's basis is another one.", difference: "D0833" }] }),

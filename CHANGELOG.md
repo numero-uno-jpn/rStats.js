@@ -13,6 +13,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `pairedPropDiffCI`: the difference of two paired proportions (a 2 x 2 table of pairs, or two paired samples, as `mcnemarTest`) with Tango's (1998) score confidence interval. The interval agrees with McNemar's test without continuity correction about 0.
 
+### Changed
+
+- `ppr`: `beta` is now in the unit of the response, as R's (it was that of the standardised response, so that R's values were `ys` times as large). Code that multiplies `beta` by `ys` should stop doing so, or ask for the earlier values with the new option `betaScale: "standardized"`. The result has the unit as `betaScale`; `pprPredict` takes both, also fits saved by earlier versions. Fits and predictions are unchanged.
+
 ### Fixed
 
 - `metabias` (Egger, Begg, Peters) and `regtest` with `model: "lm"`: where all studies have the same effect there is nothing to test, but the rounding of the numbers was tested and could look like a significant asymmetry (p 0.003 for eight effects of 5.3). The statistic and the p-value are now `NaN`, as they already were for effects of 0.

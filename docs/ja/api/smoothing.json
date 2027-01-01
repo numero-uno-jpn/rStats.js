@@ -359,6 +359,11 @@
     "en": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`.",
     "ja": "supsmu の bass です (0〜10。範囲の外は R と同じく 0)。既定は `0`。"
   },
+  "PprOptions.betaScale#summary": {
+    "hash": "a29a9bae0188",
+    "en": "The unit of `beta` in the result: \"response\" (default), that of the response, as R; \"standardized\", that of the response divided by `ys`, as up to 1.52.2. The fit is the same.",
+    "ja": "結果の `beta` の単位です。\"response\" (既定) は応答の単位で、R と同じです。\"standardized\" は応答を `ys` で割った単位で、1.52.2 までの値です。当てはめは同じです。"
+  },
   "PprOptions.df#summary": {
     "hash": "650e7c50ef39",
     "en": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`.",
@@ -410,9 +415,14 @@
     "ja": "方向です。項ごとに長さ 1 の列 (変数 x 項) です。"
   },
   "PprResult.beta#summary": {
-    "hash": "7352ce02145e",
-    "en": "The coefficients of the terms (on the scale of the standardised response).",
-    "ja": "項の係数です (標準化した応答の尺度)。"
+    "hash": "2e0b4f95566a",
+    "en": "The coefficients of the terms, in the unit of the response as R's (see `betaScale`).",
+    "ja": "項の係数です。R と同じく応答の単位です (`betaScale` を参照)。"
+  },
+  "PprResult.betaScale#summary": {
+    "hash": "1668adda8f4e",
+    "en": "The unit of `beta`. A fit without it (saved by 1.52.2 or earlier) has \"standardized\" ones.",
+    "ja": "`beta` の単位です。これのない当てはめ (1.52.2 以前で保存したもの) の単位は \"standardized\" です。"
   },
   "PprResult.edf#summary": {
     "hash": "e3af4aef7ad1",
@@ -1265,9 +1275,9 @@
     "ja": "欠測値がある場合、重みの長さが違うか負の場合、nterms < 1 または nterms > maxTerms の場合は RangeError です。"
   },
   "ppr(0)#summary": {
-    "hash": "b3b65fc41d99",
-    "en": "Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.",
-    "ja": "1 つの応答の射影追跡回帰 y = yb + ys sum_m beta_m f_m(alpha_m' x) です。R の `ppr()` と同等です。Friedman の SMART の手順を rStats.js の平滑化で組んでいます。R の当てはめは SMART の Fortran の探索から得られ、データの順序・同順位・コンパイラに左右されるので、rStats.js の方向と gof は R とおおまかにしか一致しません (同順位のない滑らかなデータで数パーセント以内)。予測変数の行列と応答、または式とデータフレームで与えます。"
+    "hash": "7bb9f8f9e724",
+    "en": "Projection pursuit regression of one response: y = yb + sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.",
+    "ja": "1 つの応答の射影追跡回帰 y = yb + sum_m beta_m f_m(alpha_m' x) です。R の `ppr()` と同等です。Friedman の SMART の手順を rStats.js の平滑化で組んでいます。R の当てはめは SMART の Fortran の探索から得られ、データの順序・同順位・コンパイラに左右されるので、rStats.js の方向と gof は R とおおまかにしか一致しません (同順位のない滑らかなデータで数パーセント以内)。予測変数の行列と応答、または式とデータフレームで与えます。"
   },
   "ppr(1)#@param data": {
     "hash": "47b37bd24342",

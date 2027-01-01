@@ -2,9 +2,13 @@
   "$comment": "The uncovered items allowed for now (written by node scripts/fuzz-coverage.mjs --write-todo; test/fuzzCoverage.test.ts fails on an uncovered item not listed here and on a listed item that is covered). pairs and triples: per function the number of uncovered combinations and a hash of their list (node scripts/fuzz-coverage.mjs --list <fn> prints them); a change either way fails until the list is written again. 1.35.1 is released with every list empty.",
   "functions": [],
   "options": [
+    ["ppr","betaScale"],
     ["wilcoxTOST","digitsRank"]
   ],
-  "values": [],
+  "values": [
+    ["ppr","betaScale","response"],
+    ["ppr","betaScale","standardized"]
+  ],
   "pairs": {
     "balTab": [2,"60a8184658a5"],
     "johnsonNeyman": [13,"a2f62dbeda9a"],
@@ -202,6 +206,7 @@
     "nknotsSmspl": [165,"26fe1e39669f"],
     "periodicSpline": [2,"8f36d3d28238"],
     "polySpline": [22,"3b92ef94b49e"],
+    "ppr": [128,"0bc5c0244d33"],
     "predictLoess": [27,"67e4d56b9b64"],
     "predictSmoothSpline": [144,"657e4de7587e"],
     "predictSpline": [29,"88c0ac9ee678"],

@@ -161,7 +161,7 @@
     ]
   },
   "semantics": {
-    "summary": "The difference of two paired proportions with Tango's score confidence interval: how much the share of a category\nchanges between two measurements of the same units. Equivalent to `PropCIs::scoreci.mp()` in R, which gives the second\nproportion minus the first (the signs turned) and stops its search at about 1e-7; the limits here are to the precision\nof the doubles.\n\nThe input is that of {@link mcnemarTest }: a 2 x 2 table of the pairs, or two samples of paired category codes. The\ninterval leaves out 0 exactly when McNemar's test without continuity correction (`correct: false`) rejects at the\nsame level. It exists also without discordant pairs, where the test does not.",
+    "summary": "The difference of two paired proportions with Tango's score confidence interval: how much the share of a category\nchanges between two measurements of the same units. Equivalent to `PropCIs::scoreci.mp()` in R. That function gives the\nsecond proportion minus the first (the signs turned) and stops its search at about 1e-7; the limits here are to the\nprecision of the doubles.\n\nThe input is that of {@link mcnemarTest }: a 2 x 2 table of the pairs, or two samples of paired category codes. The\ninterval leaves out 0 exactly when McNemar's test without continuity correction (`correct: false`) rejects at the\nsame level. It exists also without discordant pairs, where the test does not.",
     "details": [],
     "provenance": {
       "details": "scaffold",
@@ -365,6 +365,7 @@
   },
   "verification": {
     "tests": [
+      "test/levels146Same.test.ts",
       "test/pairedPropDiffCI.test.ts"
     ],
     "fixtures": [

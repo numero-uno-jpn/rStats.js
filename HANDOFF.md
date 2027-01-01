@@ -17,7 +17,7 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **登録した R との違い**: D1797 (`regtest` の 1/n、R168)・D1798 (`ICC`・lme4、R169)・D1799 (metafor の REML が tau2 0 で止まる、R170)・D1800 (`nlm`、R171)、どれも未送信。D1788 (`ls_means` と文字列の列、候補 R161、未送信)・D1789 (Egger)・D1790 (`rmst2`)・D1791 (`joint_tests`、R162)・D1792 (`test(joint)`、R163)・D1793 (`meta` の群間の検定、R164)。D1794 (`survreg` の発散、R165)・D1795 (pROC、R166)・D1796 (mcr、R167)。R162〜R167 も未送信。R159 は R-bug-report の判定 (仕様) で取り下げ、R160 は先方が報告の準備済みで保留。
 - **次にやること (この順)**:
   1. `watch1523h` の新しい種類の判定 (`watch1523g` までは済み)。`tables(glmConfint) | value | value` は台帳に入れていない (直した誤りの再発を隠さないため)。
-  - **ユーザーの判断待ち**: `ppr` の `beta` の単位。R は応答の単位、rStats.js は標準化した応答の単位 (説明には書いてある)。R に合わせると公開の値の意味が変わる (`experiments/fuzz-judge-1523/ppr-beta.R`)。
+  - **`ppr` の `beta`**: R と同じ応答の単位を既定にし、以前の単位に戻す `betaScale: "standardized"` を付けた (ユーザーの判断、2027-01-01。CHANGELOG の Changed)。結果に `betaScale` がないもの (1.52.2 以前で保存) は、`pprPredict` が以前の単位として読む。`watch1523h` の版には入っていない。
   2. 対象外の約 103 関数 (`rstats-fuzz` の `tools/reached.mjs` で数える) のうち、R と比べられる残り: `clmmPredict`・`lmerStep`・`predictRmaMv`・`timeROCAucCurve`・`blandAltmanRepeated`・`refGrid` など。
   3. `watch1523a` の `timeROCCompare`、`clmm` (`examples`)、`clm#9900006772`。
 - **依頼 #284** (対応のある割合の差、Tango 1998): **`pairedPropDiffCI` として作った** (`experiments/tango-284/log.ja.md`)。R の `PropCIs` とは 240 通りの乱数の表で一致 (差は最大 3.2e-7、`propcis.R`。許可リストへの追加はユーザーが 2027-01-01 に承認)。名前と形は #284 に投稿済み。残りは、公開のときのデモの例と番号の連絡。#285 (R-bug-report) は返信不要。

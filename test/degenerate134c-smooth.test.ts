@@ -112,7 +112,7 @@ add("ppr.linear_y", () => pp(ppr(X2, X2.map((r) => r[0]! + 2 * r[1]!), { nterms:
 add("ppr.five_obs", () => pp(ppr(X2.slice(0, 5), X2.slice(0, 5).map((r) => r[0]! + r[1]!), { nterms: 1 })), { tol: 1e-6, skip: ["gof"] });
 
 const D0902 = "loess's statistics are exact (D0902): R's default approximates one.delta and two.delta, 3% off at n = 8 (the fitted values agree)";
-const D0946 = "ppr's search is rStats.js's own (D0946): both fit (the fitted values agree), the projection's scale and the direction along a constant column differ";
+const D0946 = "ppr's search is rStats.js's own (D0946): both fit (the fitted values agree), the direction along a constant column differs";
 const known: Record<string, string> = {
   "sdesign.all_knots_equal": "knots all equal leave no interval, and the basis is not defined there: R gives the first function 1, rStats.js throws (design rule 1, the owner's decision of 2026-12-02; proposed difference)",
   "loess.degree0": D0902,
@@ -123,8 +123,6 @@ const known: Record<string, string> = {
   "loess.predict_se_line": D0902,
   "supsmu.ties_x": "tied x with the default span \"cv\": R's cross-validated residuals of the tweeter differ (D0909, unresolved)",
   "ppr.const_x": D0946,
-  "ppr.linear_y": D0946,
-  "ppr.five_obs": D0946,
 };
 
 describe("smoothing on degenerate data against R (degenerate134c-smooth)", () => {
