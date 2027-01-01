@@ -98,3 +98,6 @@
 - `emmprep`: metafor は `emmprep` で、rStats.js は次の `emmeans` で、同じ理由で断る。
 - `prcomp` (`examples#12200379159`): 2 列の相関がちょうど 0 で、主軸の向きが決まらない。台帳に入れた。
 - 「前より大幅に多い」5 種類 (`clmScaleTest`・`clmmVcov`・`powerCT`・`supsmu`・`nls(logis)`): 1.52.2 と今のコードで同じ例を計算し、結果は完全に同じだった (各 520〜556 例、`nls` は 60 例)。今日の直しのせいではない。
+- `tables(glmConfint) | value` 8 件 (2027-01-01 23:52): 独立に書いた Levenberg-Marquardt でプロファイル逸脱度を計算し、286 例 (報告の 2 例と、同じ生成器の 284 例) の限界がすべて定義どおりだった (`tools/glm-profile-check.mjs`、`LIB=<束>` で流す)。R の値のほうが違う。台帳には入れない (再発を隠さないため)。
+- `polyserial` (`examples#12200469121p`): 階級が 1 つしかない。R は止まり、rStats.js は警告つきで NaN。
+- `holtWinters` (`tsTools#12200020388`): 飛び値のある掛け算の季節モデルで、単位を 2^-20 倍すると平方和が 1.5 % 変わる (1.52.2 も同じ)。谷がいくつもあり、探索の道筋が変わるため (D1715)。R は 7 倍以上悪い解に止まり、単位でさらに 3 倍変わる (`holt-units.R`)。直さない。
