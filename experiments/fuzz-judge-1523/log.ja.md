@@ -168,3 +168,9 @@ rStats.js の誤りはなかった。
 
 - `given(coxRobust)` の推定値: 10000 という遠い観測がある。部分尤度 (定義から、縮小した例) は rStats.js -6.0010、R -14.2652。R が途中で止まる。
 - `given(lmerTypes)`・`given(rlmMM)` は R のエラー (応答 1e12、1e6 前後の共変量)。`glmer` の行の入れ替えの標準誤差は、分かれたデータで推定値が無限大。
+
+## 2027-01-02 朝の判定 (`watch1523l` の終わり、約 740 万件を試した)
+
+- 未確認は `tables(glmConfint) | value` (263 件) だけ。定義との照合は、別の種の約 1,200 例でも食い違い 0。極端に遅い 3 例のうち実際に遅いのは `glmConfint` の 1 例 (63 → 356 ms、答えは同じ)。
+- 夜の R の件を既定の設定で再現した (`ml-lower-maximum.R`): metafor の ML は警告なしに低い山で止まる (D1806、報告の候補 R174)。`betareg` の標準誤差の桁落ち (D1807、候補にはしない)。`coxph` の遠い値は登録済み (D1759)。
+- `watch1523m` に差し替えた (06:49、版 `fdb725cda`、`rstats-fuzz` は `ae1a63d`、種は 12600000000 から、`--changed tables,given`)。枝 `dummy-covariates` を main に入れた。`watch1523l` は 03:07 にメモリ不足で一度落ち、自動で再開していた。

@@ -870,6 +870,53 @@
       ]
     },
     {
+      "id": "D1807",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Standard errors of `betareg` with a covariate far from 0** (`betareg`, 1.52.3): with 17 values between 1000000.52 and 1000001.28 betareg gives the slope the standard error 0.588812, and 0.587441 after 1000000 is taken from the covariate, which changes nothing in the model (0.5953 for 0.5874 under tighter control). rStats.js gives 0.587441 for both.",
+        "ja": "- **0 から遠い共変量の `betareg` の標準誤差** (`betareg`、1.52.3): 1000000.52 から 1000001.28 までの 17 個の値で、betareg の傾きの標準誤差は 0.588812 です。共変量から 1000000 を引くと、モデルは同じなのに 0.587441 になります (設定を厳しくすると 0.5874 に対して 0.5953)。rStats.js はどちらも 0.587441 です。"
+      },
+      "functions": [
+        "betareg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-02"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:betareg",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D0771",
       "kind": "item",
       "section": {

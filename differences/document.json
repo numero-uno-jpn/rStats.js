@@ -8095,6 +8095,14 @@
       }
     },
     {
+      "kind": "entry",
+      "id": "D1807",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
       "kind": "heading",
       "level": 3,
       "text": {
@@ -10100,6 +10108,14 @@
     {
       "kind": "entry",
       "id": "D1799",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1806",
       "before": {
         "en": [],
         "ja": []
