@@ -111,7 +111,10 @@ function convergedRefit(model: GlmResult["model"], cols: number[], warnings: War
  * nearest to each of `etas`; the smallest deviance, or undefined where it has not settled
  */
 function descend(model: GlmResult["model"], cols: number[], extraOffset: number[], etas: readonly number[][]): { deviance: number; eta: number[] } | undefined {
-  const { fam, y, w, offset } = refit(model, [], new Warnings(), { extraOffset, start: [] });
+  // (the response, the weights and the offset only, without extraOffset: a log link's mean of the offsets alone overflows
+  // from 710 on, an error that ended the search of the limit, where the other columns bring the predictor back)
+  const { fam, y, w, offset: given } = refit(model, [], new Warnings(), { start: [] });
+  const offset = given.map((o, i) => o + extraOffset[i]!);
   const rows = w.map((_, i) => i).filter((i) => w[i]! > 0);
   // an orthonormal basis of the columns (modified Gram-Schmidt, twice)
   const basis: number[][] = [];
@@ -131,22 +134,31 @@ function descend(model: GlmResult["model"], cols: number[], extraOffset: number[
   // from the linear predictor: the mean of a row fitted far off rounds to 0 or 1 beyond 745, where its deviance is still finite
   const plog = (v: number): number => (v > 0 ? v * Math.log(v) : 0);
   const softplus = (v: number): number => (v > 0 ? v + Math.log1p(Math.exp(-v)) : Math.log1p(Math.exp(v)));
+  // (above `cap` the exponential goes on as its quadratic there: a start from which the means overflow, as far out in the profile
+  // of a poisson fit, has a finite deviance then, and the same minimum where its predictors are below the cap)
+  let cap = Infinity;
+  const beyond = (e: number): number => Math.exp(cap) * (1 + (e - cap) + (e - cap) ** 2 / 2);
   const contribution = fam.name === "logit"
     ? (v: number, e: number) => plog(v) + plog(1 - v) + v * softplus(-e) + (1 - v) * softplus(e)
-    : (v: number, e: number) => plog(v) - v * e - v + Math.exp(e);
+    : (v: number, e: number) => plog(v) - v * e - v + (e > cap ? beyond(e) : Math.exp(e));
   const devianceAt = (eta: readonly number[]): number => 2 * rows.reduce((t, i, k) => t + w[i]! * contribution(y[i]!, eta[k]!), 0);
+  const capOfData = fam.name === "logit" ? Infinity : 30 + Math.log1p(rows.reduce((t, i) => Math.max(t, y[i]!), 0));
   let best: { deviance: number; eta: number[] } | undefined;
   for (const from of etas) {
     let b = basis.map((q) => q.reduce((t, e, k) => t + e * (from[rows[k]!]! - off[k]!), 0));
     let eta = predictor(b);
     let deviance = devianceAt(eta);
+    if (deviance === Infinity && capOfData < Infinity) {
+      cap = capOfData;
+      deviance = devianceAt(eta);
+    }
     let ridge = 1e-3;
     let settled = false;
     // the rounding of the deviance: of its own size, and of linear predictors of 1e5 and more (far out in the profile)
     const rounding = (d: number, e: readonly number[]): number => 1e-12 * (1 + d) + 1e-15 * rows.length * e.reduce((t, v) => Math.max(t, Math.abs(v)), 0);
     for (let it = 0, still = 0; it < 2000 && !settled && Number.isFinite(deviance); it++) {
-      const mu = eta.map((e) => fam.linkinv(e));
-      const weight = rows.map((i, k) => w[i]! * fam.muEta(eta[k]!));
+      const mu = eta.map((e) => (e > cap ? Math.exp(cap) * (1 + e - cap) : fam.linkinv(e)));
+      const weight = rows.map((i, k) => w[i]! * (eta[k]! > cap ? Math.exp(cap) : fam.muEta(eta[k]!)));
       const score = basis.map((q) => q.reduce((t, e, k) => t + e * w[rows[k]!]! * (y[rows[k]!]! - mu[k]!), 0));
       // the step of (H + ridge I) by Gaussian elimination (a positive definite matrix)
       const a = basis.map((q, j) => [...basis.map((r, l) => q.reduce((t, e, k) => t + e * weight[k]! * r[k]!, j === l ? ridge : 0)), score[j]!]);
@@ -167,6 +179,11 @@ function descend(model: GlmResult["model"], cols: number[], extraOffset: number[
         ridge *= 4;
       }
       settled = still >= 5;
+    }
+    if (cap < Infinity) {
+      // (a minimum with a predictor above the cap is not that of the deviance)
+      if (eta.some((e) => e > cap)) settled = false;
+      cap = Infinity;
     }
     if (settled && deviance < (best?.deviance ?? Infinity)) {
       const full = model.x.map(() => 0);

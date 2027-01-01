@@ -139,4 +139,21 @@ describe("glmConfint on a separated group", () => {
     expect(q.lower[0]).toBe(-Infinity);
     expect(q.upper[5]).toBe(Infinity);
   });
+  // tables#12200588818: in 20 of 49 orders of these rows the upper limit of placebo was NaN, as the means of a poisson fit far
+  // out in the profile overflowed (e^1000) before the other columns brought the predictor back, which ended the search
+  it("has the same limits in any order of the rows, where the means overflow far out (poisson)", () => {
+    const d = {
+      x1: [5.39, 5.39, 5.09, 5.57, 5.95, 5.67, 5.22, 6.8, 4.9, 4.74, 5.5, 4.79, 3.86, 5.05, 5.57],
+      g: ["placebo", "drug2", "drug", "drug3", "placebo", "drug2", "placebo", "drug", "drug2", "drug3", "drug3", "drug", "drug3", "drug3", "drug2"],
+      y: [0, 2, 0, 0, 0, 1, 0, 0, 2, 1, 1, 0, 3, 0, 0],
+    };
+    for (const order of [d.y.map((_, i) => i), [0, 9, 12, 1, 7, 8, 10, 3, 5, 13, 2, 6, 14, 4, 11], [7, 11, 13, 9, 10, 0, 12, 2, 4, 14, 6, 1, 3, 8, 5]]) {
+      const q = glmConfint(glm("y ~ x1 + g", { x1: order.map((i) => d.x1[i]!), g: order.map((i) => d.g[i]!), y: order.map((i) => d.y[i]!) }, { family: "poisson" }));
+      expect([q.lower[4], q.upper[4]]).toEqual([-Infinity, Infinity]);
+      expect(q.upper[0]).toBeCloseTo(10.895258, 5);
+      expect(q.lower[2]).toBeCloseTo(0.6115383, 5);
+      expect(q.upper[2]).toBe(Infinity);
+      expect(q.lower[3]).toBeCloseTo(-0.6260819, 5);
+    }
+  });
 });

@@ -130,3 +130,17 @@ rStats.js の誤りはなかった。
 - `coords` (`12200705400`): 閾値 0.375 と 0.795 が正確に同点。`coxph` (`12200639160`): D0352。`balTab` (`12200664023`): D0731。
 - `meta | survreg | rows permuted` (`survreg#12200019607`): `drug2` の群がすべて打ち切りで、推定値が無限大。途中で止まる位置が行の順で違うだけ。
 - `tables(glmConfint) | value` は 56 件。別の種の範囲の 453 例も、限界がすべて定義どおり。
+
+## 2027-01-02 02:30 の報告 (`watch1523l`、385 万件を比較)
+
+- **`meta / tables / rows permuted / value / exl` (`tables#12200588818`、`glmConfint` の poisson): rStats.js の誤り。直した。** 応答がすべて 0 の群があると、正しくは無限大の上限が、行の順しだいで `NaN` になる (49 通り中 20 通り。1.52.2 にもある)。限界を遠くまで探すとき、(1) 応答と重みを取り出すための下準備でオフセットだけの平均 `e^1000` があふれて例外になり、(2) 出発点の逸脱度が無限大で当てはめが始まらなかった。(1) はオフセットを渡さず、(2) は指数の上を 2 次式で延ばした関数で先に下ろす。
+  - 分かれやすい乱数のデータ (`tools/glm-rows.mjs`): poisson 59 組・590 の限界で、`NaN` が 72 から 0、行の順への依存が 45 から 0。変わったのは `NaN` だった限界だけ。binomial 63 組・630 の限界は同じ。
+  - 埋まった 115 の限界 (すべて無限大) は、別に書いた計算で定義どおり。`glm-profile-check.mjs` は 332 例で食い違い 0。
+- `meta / tables / rows permuted / value /` (`tables#12200692313p`): `TIMEOUT`。行の順を変えても答えは同じで、遅いだけ (15 行で約 2 秒)。
+- `meta / pooled / rows permuted` の `metareg`・`pool` は 1e-15 の丸め。`metainfcommon` は判定済みの R の `uniroot` のエラーと同じ形。ほかは前回までに判定済み。
+
+## 2027-01-02 02:37・02:50 の報告 (407 万件を比較)
+
+- ML の尤度の山 (定義から格子で計算): `metainc` の `metacum` (rStats.js 6.4587、R 6.3785)、`metarate` の `metacum` (10.5127 と 10.1245)、`metarate` の `metainf` (20.9138 と 20.2415)。どれも rStats.js が最大にいる。
+- `metaSubgroup` の `NaN`: D1793。標準誤差が 0 の群。丸めで 1e-16 が残ると meta は検定の値 (96.98) を返し、ちょうど 0 だとその群を外す (`meta-subgroup-zero-se.R`)。
+- `metacor`・`metamean` の `metacum` の標準誤差は 0 と 1e-16 の丸め。`uniroot` のエラーの 4 例は以前のものと同じ形で、個別には確かめていない。
