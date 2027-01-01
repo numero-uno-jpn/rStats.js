@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.52.2: faults found by the same comparison, most of them on separated data, where estimates are infinite (`glm`, `glmer`, `multinom`,
+`polr`, `geeglm`, `coxph`, `coxZph`), lower maxima (`clm` with `scale`, `arima` beside a unit root, `clmm` with the cauchit link), and the
+power for proportions with unequal groups (`epiSsequb`). New: `gamesHowellIntervals`.
+
 1.52.1: faults only, found by comparing with R on random data day and night: lower maxima of the likelihood (`arima` with `xreg`,
 `rmaMv`, the cauchit link of `clm`, `polr`, `clmm` and `glm`), standard errors on badly scaled data (`rlm`, `geeglm`, `clm`, `emmeans`),
 fits that stopped with an error (`nls`, `glmNb`, `geeglm`, `structTS`), and the default direction of `step`.

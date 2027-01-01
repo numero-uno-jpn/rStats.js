@@ -815,6 +815,10 @@
   "code": "const x = [10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1];\nconst g = [...Array(6).fill(\"a\"), ...Array(6).fill(\"b\"), ...Array(6).fill(\"c\")];\ng;",
   "values": "[...dunnettTest(x, g).statistic.flat(), ...dunnettTest(x, g).pValue.flat(), ...kwManyOneDunnTest(x, g).statistic.flat(), ...manyOneUTest(x, g).statistic.flat(), ...manyOneUTest(x, g).pValue.flat(), ...glhtDunnett(x, g).t, ...glhtDunnett(x, g).p]"
  },
+ "games-howell-intervals": {
+  "code": "const x = [10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1];\nconst g = [...Array(6).fill(\"a\"), ...Array(6).fill(\"b\"), ...Array(6).fill(\"c\")];\nconst r = gamesHowellIntervals(x, g);\nr;",
+  "values": "[...r.diff, ...r.lwr, ...r.upr, ...r.df, ...r.pAdj]"
+ },
  "games-howell-tukey": {
   "code": "const x = [10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1];\nconst g = [...Array(6).fill(\"a\"), ...Array(6).fill(\"b\"), ...Array(6).fill(\"c\")];\ng;",
   "values": "[...gamesHowellTest(x, g).statistic.flat(), ...gamesHowellTest(x, g).pValue.flat(), ...tukeyTest(x, g).statistic.flat(), ...tukeyTest(x, g).pValue.flat()]"

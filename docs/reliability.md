@@ -75,12 +75,13 @@ generated data, not of real use; and the other functions are compared on designe
 
 ## Known weak points
 
-Found and not repaired as of 1.52.1; the counts are those of the version in which each was measured (1.50.0 where none is
+Found and not repaired as of 1.52.2; the counts are those of the version in which each was measured (1.50.0 where none is
 named). The limits on size and time are in [performance](performance.md#limits).
 
 - **A lower maximum of the likelihood.** `arima` with several MA terms: since 1.52.0 a search over the MA part looks for the higher
   maximum, and still ended on a lower one in 14 of 440 random series (R more often). `lmer` with two
-  random-effect terms on 9 to 15 rows: 8 of 5,001 random sets.
+  random-effect terms on 9 to 15 rows: 8 of 5,001 random sets. `arima` without a mean on values far from 0: where the
+  maximum lies within 1e-16 of a unit root, the log-likelihood can be 0.1 to 0.3 too low (1.52.2).
 - **Profile intervals on very small samples.** `clmConfint` with 15 to 20 rows: with the cauchit link a limit 10 to 17 %
   too near in 2 of 300 sets; for a few sets NaN with a warning where the limit is infinite.
 - **Fits that the data do not determine, without a warning.** `coxph` with a frailty term that diverges (1 of 2,000 small
@@ -88,10 +89,11 @@ named). The limits on size and time are in [performance](performance.md#limits).
 - **Slow in some cases.** `confintGlmer` for poisson with the square-root link (2 minutes in one case) and for data
   that a predictor separates completely (up to a minute, and some limits are NaN with a warning), `nlsConfint` of a
   curve that the data barely determine (up to 47 s), `clmConfint` with a scale model whose groups lack a category (26 to
-  54 s), `rmaMv` with a spatial structure on 300 places (about 14 s).
-- **Collinear columns in `rlm`.** Where a column is the exact sum of others and the values are above about 1e10, the columns may
-  be taken as independent; the coefficients then mean nothing (with a warning that the fit did not converge).
-- **An error where R gives a result.** `coxZph` on some fits with a coefficient that goes to infinity; `rqSummary` with `se: "rank"` where two rows are almost the same (1 random set).
+  54 s), `rmaMv` with a spatial structure on 300 places (about 14 s), a seasonal `arima` of a series with missing
+  values (5 to 6 s; 1.52.2).
+- **An error where R gives a result.** `rqSummary` with `se: "rank"` where two rows are almost the same (1 random set).
+- **An error on a fit that has a solution.** `lmer` with a random slope and a covariate value far from the others: "did not converge" in 1 of
+  43,000 random sets.
 - **Not the lowest GCV.** `smoothSpline` searches as R does and may end in another valley of the GCV than the lowest one, without
   a warning (39 of 600 random sets; R in 38).
 - **A logistic `glm` with extreme predictors.** With a covariate near 1e10 beside ordinary values (the square of an outlier of

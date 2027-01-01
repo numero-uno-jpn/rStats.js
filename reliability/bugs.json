@@ -13663,6 +13663,483 @@
      "result": "NaN のところ 5e-36"
     }
    }
+  },
+  {
+   "id": "RV519",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`multinom` on separated data: coefficients near 1e15 and a deviance below the least possible, or a stop short of the limit",
+   "ja": "分離したデータの `multinom` が、1e15 ほどの係数とあり得ない低さの逸脱度を返すか、極限の手前で止まった",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "multinom"
+    ],
+    "en": {
+     "when": "separated data with group-specific slopes or nearly collinear columns",
+     "result": "a deviance of 26.06 where the least is 26.29 (with the warning of separated data)"
+    },
+    "ja": {
+     "when": "分離したデータで、群ごとの傾きやほぼ共線の列があるとき",
+     "result": "逸脱度の下限が 26.29 のところ 26.06 (分離の警告あり)"
+    }
+   }
+  },
+  {
+   "id": "RV520",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`glm` on separated data: a column lost during the iterations, or a stop far from the maximum",
+   "ja": "分離したデータの `glm` が、反復の途中で列を失うか、最大から遠い所で止まった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "glm"
+    ],
+    "en": {
+     "when": "fitted means of a group that go to 0 or 1, mostly with the cauchit link",
+     "result": "a deviance of 73.47 for 1.8e-8"
+    },
+    "ja": {
+     "when": "群の当てはめ値が 0 か 1 に近づくとき (多くは cauchit リンク)",
+     "result": "逸脱度が 1.8e-8 のところ 73.47"
+    }
+   }
+  },
+  {
+   "id": "RV521",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`glmAnova` of one fit: a degree of freedom and a p-value for a column that the fit leaves out",
+   "ja": "`glmAnova` が、当てはめで除いた列に自由度と p 値を付けた",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "glmAnova"
+    ],
+    "en": {
+     "when": "a column computed from others with rounding (`x3 = x2 - x1`)",
+     "result": "1 degree of freedom for 0"
+    },
+    "ja": {
+     "when": "ほかの列から丸めを伴って計算した列 (`x3 = x2 - x1`)",
+     "result": "自由度が 0 のところ 1"
+    }
+   }
+  },
+  {
+   "id": "RV522",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`glm` took a difference of two columns, computed with rounding, for a column of its own",
+   "ja": "`glm` が、丸めを伴って計算した 2 つの列の差を、独立な列とみなした",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "glm"
+    ],
+    "en": {
+     "when": "`x3 = x2 - x1` with values near 1e5 (18 of 400 such data sets)",
+     "result": "coefficients of 1e9 for NaN, one degree of freedom too few"
+    },
+    "ja": {
+     "when": "値が 1e5 ほどの `x3 = x2 - x1` (そうしたデータ 400 件中 18 件)",
+     "result": "係数が NaN のところ 1e9、自由度が 1 少ない"
+    }
+   }
+  },
+  {
+   "id": "RV523",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`rlm` took a column that is a sum or difference of others for a column of its own",
+   "ja": "`rlm` が、ほかの列の和や差の列を、独立な列とみなした",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "rlm"
+    ],
+    "en": {
+     "when": "`x3 = x2 - x1` with values near 1e5 or more",
+     "result": "meaningless coefficients, with a warning, for an error"
+    },
+    "ja": {
+     "when": "値が 1e5 ほど以上の `x3 = x2 - x1`",
+     "result": "エラーのところ、意味のない係数 (警告あり)"
+    }
+   }
+  },
+  {
+   "id": "RV524",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "mixed",
+   "en": "`glmer` on separated data could run for nearly a minute and then stop with an error",
+   "ja": "分離したデータの `glmer` が、1 分近くかかってエラーで止まった"
+  },
+  {
+   "id": "RV525",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "mixed",
+   "en": "`glmer` on separated data stopped below the maximum, with standard errors off by about 1 %",
+   "ja": "分離したデータの `glmer` が最大の手前で止まり、標準誤差が 1 % ほどずれた",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "glmer"
+    ],
+    "en": {
+     "when": "a level with one outcome only",
+     "result": "a log-likelihood lower by up to 3"
+    },
+    "ja": {
+     "when": "結果が 1 種類だけの水準があるとき",
+     "result": "対数尤度が最大 3 低い"
+    },
+    "sameInR": true
+   }
+  },
+  {
+   "id": "RV526",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`nls` stopped with an error near the solution",
+   "ja": "`nls` が解のすぐそばでエラーで止まった"
+  },
+  {
+   "id": "RV527",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`geeglm`: an error where the equations have a solution or in some orders of the rows, and a fit that ran off returned as converged",
+   "ja": "`geeglm` が、解があるときや一部の行の順でエラーになり、発散した当てはめを収束として返すこともあった",
+   "wrong": {
+    "kind": "extreme",
+    "data": "special",
+    "functions": [
+     "geeglm"
+    ],
+    "en": {
+     "when": "one covariate value far from the others",
+     "result": "means near e^200 without a warning"
+    },
+    "ja": {
+     "when": "共変量に 1 つだけ遠い値があるとき",
+     "result": "警告なしで e^200 ほどの予測値"
+    }
+   }
+  },
+  {
+   "id": "RV528",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "mixed",
+   "en": "`lmer` with a random slope: \"did not converge\" from one origin of the covariate and not from another",
+   "ja": "ランダムな傾きのある `lmer` が、共変量の原点によって「収束しない」と止まった"
+  },
+  {
+   "id": "RV529",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "survival",
+   "en": "`coxZph` stopped with an error where a coefficient goes to infinity",
+   "ja": "係数が無限大へ向かうとき、`coxZph` がエラーで止まった"
+  },
+  {
+   "id": "RV530",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "survival",
+   "en": "`coxph` on separated data: a coefficient of 0 for NaN, or NaN without a warning",
+   "ja": "分離したデータの `coxph` が、NaN のところ係数 0 を返すか、警告なしで NaN を返した",
+   "wrong": {
+    "kind": "extreme",
+    "data": "special",
+    "functions": [
+     "coxph"
+    ],
+    "en": {
+     "when": "a column that is a multiple of one left out",
+     "result": "0 with a small standard error for NaN"
+    },
+    "ja": {
+     "when": "除いた列の倍数になっている列",
+     "result": "NaN のところ、小さな標準誤差の 0"
+    }
+   }
+  },
+  {
+   "id": "RV531",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`polr` on separated data, or beside a far row, stopped with an error in some orders of the rows",
+   "ja": "分離したデータや遠く離れた行があるデータの `polr` が、行の順によってエラーで止まった"
+  },
+  {
+   "id": "RV532",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`clm` with scale covariates ended on a lower maximum",
+   "ja": "尺度の共変量のある `clm` が、低いほうの山で終わった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "clm"
+    ],
+    "en": {
+     "when": "`scale` (22 of 2,848 random data sets)",
+     "result": "a lower log-likelihood, which changed with the origin of the covariate"
+    },
+    "ja": {
+     "when": "`scale` があるとき (乱数のデータ 2,848 件中 22 件)",
+     "result": "対数尤度が低く、共変量の原点で変わった"
+    },
+    "sameInR": true
+   }
+  },
+  {
+   "id": "RV533",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "mixed",
+   "en": "`glmer` with a covariate far from 0 stopped with an error, or above the minimum, in some orders of the rows",
+   "ja": "0 から遠い共変量のある `glmer` が、行の順によってエラーになるか、最小の手前で止まった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "glmer"
+    ],
+    "en": {
+     "when": "a covariate with a mean of 1e5 and an outlying value",
+     "result": "a deviance above the minimum"
+    },
+    "ja": {
+     "when": "平均が 1e5 で外れ値のある共変量",
+     "result": "逸脱度が最小より高い"
+    }
+   }
+  },
+  {
+   "id": "RV534",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "timeseries",
+   "en": "`arima` without a mean on a series far from 0 stopped with an error or below the maximum",
+   "ja": "平均なしの `arima` が、0 から遠い系列でエラーになるか、最大の手前で止まった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "arima"
+    ],
+    "en": {
+     "when": "`includeMean: false` and values far from 0 (20 of 365 such random series)",
+     "result": "a log-likelihood lower by 1 or more"
+    },
+    "ja": {
+     "when": "`includeMean: false` で、値が 0 から遠いとき (そうした乱数の系列 365 件中 20 件)",
+     "result": "対数尤度が 1 以上低い"
+    },
+    "sameInR": true
+   }
+  },
+  {
+   "id": "RV535",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "tests",
+   "en": "`epiSsequb`, `epiSsninfb`, `epiSssupb`: a power up to 0.007 too high where `n` does not divide into the groups",
+   "ja": "`n` が群に割り切れないとき、`epiSsequb`・`epiSsninfb`・`epiSssupb` の検出力が最大 0.007 高かった",
+   "wrong": {
+    "kind": "formula",
+    "data": "ordinary",
+    "functions": [
+     "epiSsequb",
+     "epiSsninfb",
+     "epiSssupb"
+    ],
+    "en": {
+     "when": "an odd `n`, or `r` other than 1",
+     "result": "a power of 0.5877 for 0.5856"
+    },
+    "ja": {
+     "when": "`n` が奇数か、`r` が 1 以外のとき",
+     "result": "検出力が 0.5856 のところ 0.5877"
+    }
+   }
+  },
+  {
+   "id": "RV536",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "meta",
+   "en": "`rmaMv` of equal estimates far from 0: a QE of rounding errors",
+   "ja": "0 から遠い同じ値だけの `rmaMv` で、QE が丸めの誤差になった",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "rmaMv"
+    ],
+    "en": {
+     "when": "estimates that are all 1000020000000000",
+     "result": "a QE of 5.7 or 22.7 for 0"
+    },
+    "ja": {
+     "when": "効果量がすべて 1000020000000000 のとき",
+     "result": "QE が 0 のところ 5.7 や 22.7"
+    }
+   }
+  },
+  {
+   "id": "RV537",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`glmNb` of separated data stopped with an error in some orders of the rows",
+   "ja": "分離したデータの `glmNb` が、行の順によってエラーで止まった"
+  },
+  {
+   "id": "RV538",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "mixed",
+   "en": "`clmm`: standard errors off by several percent, or NaN, where the variance is nearly 0",
+   "ja": "分散がほぼ 0 のとき、`clmm` の標準誤差が数 % ずれるか、NaN になった",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "clmm"
+    ],
+    "en": {
+     "when": "one random effect with a standard deviation near 0.003",
+     "result": "0.334 to 0.345, or NaN, for 0.341 (with a warning)"
+    },
+    "ja": {
+     "when": "変量効果の標準偏差が 0.003 ほどのとき",
+     "result": "0.341 のところ 0.334〜0.345 か NaN (警告あり)"
+    },
+    "sameInR": true
+   }
+  },
+  {
+   "id": "RV539",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "mixed",
+   "en": "`clmm` with the cauchit link and adaptive quadrature ended on a peak that only the quadrature has",
+   "ja": "cauchit リンクと適応求積の `clmm` が、求積だけにある山で終わった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "clmm"
+    ],
+    "en": {
+     "when": "`link: \"cauchit\"` with `nAGQ` above 1 (5 of 92 random data sets with 3 points, 2 of 117 with 5)",
+     "result": "a slope of 0.327 for 0.535, and standard errors far too small"
+    },
+    "ja": {
+     "when": "`link: \"cauchit\"` で `nAGQ` が 2 以上のとき (乱数のデータで、3 点では 92 件中 5 件、5 点では 117 件中 2 件)",
+     "result": "傾きが 0.535 のところ 0.327、標準誤差も小さすぎる"
+    }
+   }
+  },
+  {
+   "id": "RV540",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "tests",
+   "en": "`coords` and `ciThresholds` at \"best\" with `bestWeights` left out thresholds that are tied",
+   "ja": "`bestWeights` のある `coords`・`ciThresholds` の \"best\" が、同点の閾値を落とした",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "coords",
+     "ciThresholds"
+    ],
+    "en": {
+     "when": "weights such as 0.4, and tied thresholds",
+     "result": "one threshold for several"
+    },
+    "ja": {
+     "when": "0.4 のような重みで、同点の閾値があるとき",
+     "result": "複数のところ 1 つ"
+    }
+   }
+  },
+  {
+   "id": "RV541",
+   "since": null,
+   "fixed": "1.52.2",
+   "severity": "medium",
+   "foundBy": "user",
+   "area": "general",
+   "en": "The risk ratio and the hazard ratio had the same name in five languages of the forms and in the notes of seven references",
+   "ja": "フォームの 5 言語の訳と参考文献 7 件の説明で、リスク比とハザード比が同じ名前だった"
   }
  ]
 }
