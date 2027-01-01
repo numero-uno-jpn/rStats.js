@@ -12,6 +12,15 @@
   - 差し替えた後の 13 種類も R の側か丸め。`glmer` の標準誤差は、ふつうのデータでも共変量が 0 から離れていると R が 3 % ずれ、中心化すると rStats.js の値になる (`after#11100000763p`、`chained-units-4.R`)。
 - **`rmst2`**: 片方の群に `tau` までの事象がないと、R は RMTL の比に反復の止まった所 (6.9e-9、p = 0) を返す (D1790、`rmst2-no-events.R`)。
 
+- **`watch1523d` の新しい種類** (2027-01-01 夕方):
+  - 「関数がない」(`lmWeightit`・`glmWeightit`・`coxphWeightit`) は束の作り方の誤り。`bundle.sh` の名前の一覧が古く、6 関数が抜けた。入口のファイルから集める形にした。
+  - **rStats.js の誤り 3 つ** (`test/jointUnits1523.test.ts`): (1) `jointTests` の "(confounded)" は共変量の単位で F が変わり、行が消えることもあった (`joint-tests-direct.R`・`joint-tests-interaction-units.R`)。(2) `emmTest` の `joint: true` は 1e10 以上の共変量で自由度が 4 から 1 に落ちた (`emm-joint-units.R`)。(3) `classIntervals` の `box` は、境界が最小値・最大値に重なると無限大を返した (`new-kinds-2.R`)。(1)(2) は R も誤る (D1791・D1792)。乱数の 1,500 組で、ふつうの単位の値は前の版と同じ。残り: 1e9 倍で "(confounded)" が欠ける例、原点が 1e7 離れた共変量で F が 1.5 % ずれる例。
+  - `glmer` の標準誤差が 2〜3 % 違う例は R の側 (D0555)。定義から書いた対数尤度の 2 階微分 (`tools/laplace.mjs`) が 6 例とも rStats.js と 5 桁以上一致。**`devFunOnly` は使わない** (返る関数を表示するとソースが見えるので、検査が止める)。一度、検査が止めた台本を流してしまった。出力は数値だけで、台本と結果は捨てた。R の実行は検査と `&&` でつなぐ。
+  - `metaprop` の tau^2 (0 と 0.020) は、ML の対数尤度が 0.020 のほうで 1.2 高い。`metaSubgroup` の NaN は標準誤差 0 の群で、R は p 1 を返す (D1793)。`ses` は R が低い山で止まる。`cronbachAlpha`・`determinant`・`kappa` は特異な行列、`timeROC` は同時刻の打ち切り (D0792)。
+  - `survregResiduals`: **R の `survreg` がふつうのデータで発散**し、警告もない (D1794、候補 R165、`new-kinds-3.R`)。`ca`・`caCoord` は特異値 0 の軸。`ciThresholds` の複数行は同点 (D0138)。
+  - `ciThresholds#10500147975p`・`mcreg#10500132509` は R がブートストラップで止まる (D1795・D1796、`bootstrap-stops.R`)。
+  - **未判定**: `free1wayConfint`、`williamsTest`、`powerEpi`・`numDEpi`、`polyserial`、`smoothSpline`、`biasThompson`。
+
 ## 速さ
 - **R は 1 つの親から分ける** (`--r-fork`、`src/engines.mjs` の `ForkedREngine`)。答えは前の形と同じ (930 件で違いは 4、乱数の p 値など 3 と時間切れ 1)。分身は 100 件で作り直す: R のメモリーの整理で共有が約 40 秒で失われるため。
 - **乱数の状態が壊れて、R の起動し直しまで後の件がすべて比較不能になる誤り**を直した (`.Random.seed`)。`examples` の比較不能は 10.6 % から 1.7 % に。

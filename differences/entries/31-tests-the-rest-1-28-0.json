@@ -1008,6 +1008,57 @@
       ]
     },
     {
+      "id": "D1795",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **pROC's `ci.thresholds` and `ci.se` with `boot.stratified = FALSE` and a replicate lacking a class** (`ciThresholds`, `ciSe`, 1.52.3; `ci.coords`: D1516): with 3 cases among 40 about 1 replicate in 25 has none. `ci.thresholds` stops (\"missing values and NaN's not allowed if 'na.rm' is FALSE\"), and `ci.se` with a single specificity stops too (\"dim(X) must have a positive length\"). rStats.js leaves such replicates out and says so in a warning.",
+        "ja": "- **`boot.stratified = FALSE` で、片方の群がない標本を引いたときの pROC の `ci.thresholds` と `ci.se`** (`ciThresholds`・`ciSe`、1.52.3。`ci.coords` は D1516): 40 例中 3 例が陽性のデータでは、約 25 回に 1 回、陽性のない標本になります。`ci.thresholds` は止まり (\"missing values and NaN's not allowed if 'na.rm' is FALSE\")、特異度が 1 つの `ci.se` も止まります (\"dim(X) must have a positive length\")。rStats.js はその標本を除き、警告で知らせます。"
+      },
+      "functions": [
+        "ciThresholds",
+        "ciSe"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/bootstrap-stops.R"
+      },
+      "reports": [
+        "R166"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0991",
       "kind": "item",
       "section": {

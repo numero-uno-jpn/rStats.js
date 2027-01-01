@@ -20,7 +20,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (171)
+- [R の誤り](#r-bug) (177)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (432)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (303)
 - [意図的な違い](#design-choice) (740)
@@ -111,6 +111,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1657 | 1.49.2 | 2 つの率の比較の期待度数 | (2 つの度数と 1 以外の `r` の `poissonTest`、1.49.2): 比が r のとき 1 つ目の度数の期待値は n r T1 / (r T1 + T2) で、R の p 値が使う二項分布もこれです。R の "expected count1" は n r T1 / (T1 + r T2) です (度数 11 と 23、T 800 と 3011、r 2 で、11.798 のところ 7.974)。p 値・区間・推定値は一致します。 | R: R 本体; R の誤り: 確定; 報告: R085 |
 | D1723 | 1.52.1 | 丸めだけが違う値のある Kendall の検定 | (`corTest`): rStats.js は渡された値のまま順位を付け、同じ値だけを同順位と数えます (計算で作った 37 個の値で z は 1.2945 で、式どおりの計算と一致)。R の `cor.test(method = "kendall")` は 1.2874 で、統計量と、その分散に入る同順位の数え方がそろっていません。先に 12 桁に丸めて、等しいはずの値を同順位にすると、どちらも 1.4071 です。 | R: R 本体; R の誤り: 確定; 報告: R130 |
 | D1787 | 1.52.2 | すべて同じ値のデータの Grubbs の検定 | (`grubbsTest`、1.52.2): 値がすべて等しいと統計量は 0/0 です。outliers の `grubbs.test` は G を `NaN`、p 値を 0 とし、確かな外れ値があるように読めます。rStats.js はどちらも `NaN` です。 | R: outliers; R の誤り: 疑い; 報告: R160 |
+| D1795 | 1.52.3 | `boot.stratified = FALSE` で、片方の群がない標本を引いたときの pROC の `ci.thresholds` と `ci.se` | (`ciThresholds`・`ciSe`、1.52.3。`ci.coords` は D1516): 40 例中 3 例が陽性のデータでは、約 25 回に 1 回、陽性のない標本になります。`ci.thresholds` は止まり ("missing values and NaN's not allowed if 'na.rm' is FALSE")、特異度が 1 つの `ci.se` も止まります ("dim(X) must have a positive length")。rStats.js はその標本を除き、警告で知らせます。 | R: pROC; R の誤り: 疑い; 報告: R166 |
 
 <a id="r-bug-multiple-comparisons"></a>
 
@@ -150,6 +151,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0136 |  | 項目の相関行列が特異な場合の psych の `alpha` (同じ項目の重複、ほかの項目の和の項目、項目数が被験者数以上。Issue #468) | **R:** G6 を `smc` から求める。擬似逆行列と [0, 1] への切り詰めで、残りの項目で完全に予測できる項目の SMC が 1 でなく 0 になる。同じ項目 2 つで G6 0.5、a = b と c で 0.712 (R² からは 0.956)、項目数が被験者数より多いと負の値 (以前の rStats.js はエラーで、raw・std の alpha も返さなかった)<br>**rStats.js:** 各 SMC を lm(x_i ~ x_-i) の R² (R の QR、tol 1e-7) で求める。G6 は 1 と 0.956。行列が特異でなければ以前どおり逆行列から求める (psych と同じ値。ただし項目がほぼ従属なときは、psych の `Pinv` が小さい特異値を切り捨てるので違う)。項目数が被験者数以上なら、中心化した項目は高々 n - 1 次元に入るので、どの項目も残りで完全に予測でき、G6 は常に 1 になる (標本の上では正しいが、情報はない) | R: psych; R の誤り: 確定; 報告: R026 |
 | D1069 | 1.35.0 | 点の少ない "PaBaLarge" の mcreg | : Passing-Bablok の順位区間が定義されない所で、mcr の階級版は数え上げの外を読み、意味のない限界を返します (4 点で、傾き 0.991 に対して傾きの区間 [-0.566, -0.340])。rStats.js は "PaBa" と同じく -Inf と Inf を警告とともに返します。 | R: mcr; R の誤り: 疑い |
 | D1677 | 1.49.2 | promax 回転の回帰の得点 | (`factanal`、1.49.2): 回転した因子の相関を入れた Thomson の得点です。R は相関を入れないので、因子から Bartlett の得点より離れます (平均二乗誤差 0.437 と 0.256。相関を入れると 0.198)。 | R の誤り: 確定; 報告: R089 |
+| D1796 | 1.52.3 | x の値が 1 つだけの標本で、mcr の入れ子のブートストラップ t 法が止まる | (`methodCi: "nestedbootstrap"`、`methodBootstrapCi: "tBoot"` の `mcreg`、1.52.3): 小さいデータでは、内側の標本の x がすべて同じになることがあります。mcr は警告のあと止まります ("missing values and NaN's not allowed if 'na.rm' is FALSE"。例では `rng.seed = 5`。6 なら区間が出ます)。rStats.js は決まらない当てはめを警告つきで除き、区間を返します。 | R: mcr; R の誤り: 疑い; 報告: R167 |
 
 <a id="r-bug-linear-models-and-anova"></a>
 
@@ -175,6 +177,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0102 |  | 残差自由度のない `residuals(glm, "deviance")` | **R:** すべての行で 0。収束していない当てはめでも 0 (deviance 0.34 で残差 0)<br>**rStats.js:** 各行の寄与から計算する。二乗和が deviance になる (収束した飽和モデルでは丸めの残り) | R: R 本体; R の誤り: 確定; 報告: R023 |
 | D1406 | 1.42.0 | 尤度の最大点から離れる theta.ml の Newton 法 | (`thetaMl`・`glmNb`、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から始め、尤度を確かめずに Newton 法の一歩を重ねます (最大点を越えた一歩もそのまま使い、負の theta は絶対値に置き換えます)。theta の尤度が内側の極大と Poisson 極限の 2 つの極大を持つとき (平均が大きく散らばるデータ)、一歩で反対側へ飛び、極限へ登り続けることがあります。y = 1, NA, 0, 3, 14、x = 1.519, −0.933, 0.44, 1.394, 0.27 の poisson の当てはめでは、`theta.ml(fit)` は警告なしに 3.36e8 を返します (対数尤度 −13.359。最大点 0.904 では −9.647)。0 の多いデータで glm.nb は 344446 (Poisson の当てはめ) を返し、最大点は0.113 です。ほかに "iteration limit reached" つきの 1e-20 や 1e250、0 の中に 1 つだけ 1e6 がある計数で根 0.006626 に対して 2.3e20もあります。rStats.js は log(theta) の格子で極大をすべて求め、尤度の最も高いものを返します (glmNb はモーメント推定からも始め、Poisson の当てはめとも比べます)。また `theta.ml(fit, limit = 1)` は "object 'i' not found" で失敗します。 | R: MASS; R の誤り: 確定; 報告: R071, R074 |
 | D1408 | 1.42.0 | 逸脱度が dfr に届かないとき 0 を返す theta.md | (`thetaMd`、1.42.0): 過分散がない (Poisson 極限での逸脱度が dfr より小さい) と方程式「逸脱度 = dfr」に根はなく、Newton 法の一歩は上へ進みます (応答がすべて 3 の 40 行、dfr 38 で 1.49, 7.33, 30.9, …, 4.4e12)。1e12 付近で逸脱度の項が桁落ちして一歩の符号が変わり、R は反対の端の 0 を "estimate truncated at zero" とともに返します。R のtheta.md は平均 1e12 で 6e-3 ずれ、1e16 からは誤ります (0.01167 に対して 0.00208)。rStats.js はそこで Infinity を返し (theta.mm と同じ。過分散がない旨の警告つき)、ほかでは根を最後の桁まで求めます。 | R: MASS; R の誤り: 確定; 報告: R073 |
+| D1794 | 1.52.3 | `strata()` のない `survreg` も、警告なしで最大から遠く離れた所で終わることがある | (1.52.3。層のある場合は D1758): ふつうの 40 行 (時間 0.23〜23.64、共変量 2 つ、ワイブル) で、survival は 2 回の反復で止まり、尺度 6.0e-93、係数 144.8・44.0・-79.3、対数尤度 328.15 を返します。このとき `residuals(type = "dfbetas")` は 1e42 ほどか `NaN` です。`init = c(2.5, 0, 0)` から始めると rStats.js と同じ当てはめ (係数 2.6362・-0.2339・0.1493、尺度 0.5772、対数尤度 -111.033) になります。 | 生存時間解析; R: R 本体, survival; R の誤り: 疑い; 報告: R165 |
 
 <a id="r-bug-regression"></a>
 
@@ -241,6 +244,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1496 | 1.47.0 | 度数が欠測のときの meta の Mantel-Haenszel 推定値 | (`metabin`・`metainc`、1.47.0): meta の Mantel-Haenszel の和は、和ごとに欠測の項を除くので、一方の群の度数だけが欠測の研究 (他方の群の度数と標本の大きさまたは時間はある) はもう一方の和に残ります。`metabin(e1 = c(12, NA, 20, 5, 15), n1 = c(100, 80, 150, 60, 120), e2 = c(18, 10, 25, 9, 14), n2 = c(100, 85, 150, 62, 118))` の共通効果の対数リスク比は k = 4 で -0.37595 ですが、残りの 4 研究だけの metabin は -0.23881 です。e1 がすべて欠測なら推定値は -Inf です。metainc も同じです (IRR と IRD)。このときその研究の共通効果の重みはもう一方の和の項 (時間が欠測なら NA) で、Q.Cochrane の Q、metainf (e1[3] が欠測のとき、1 番目の研究を除いた値が -0.715。使った研究だけなら -0.147)、metacum にも誤りが及びます。rStats.js はその研究を両方の和から除きます。推定値は欠測のない研究だけの meta の値 (-0.23881) で、その研究の重みは 0 です。experiments/w147/w1num2/01-meta-missing.R、experiments/w147/w1num2/01b-meta-mh-subsets.R。 | R: meta; R の誤り: 確定 |
 | D1518 | 1.47.0 | 切片のない rma: yi を中心化したかのような Q_E と τ² | (`rma` の `intercept: false`; 1.47.0): metafor の rma は切片のないモデルの係数を推定しますが、残差の異質性の検定 QE と τ² (DL・REML・ML・PM・SJ。weights = 1/vi でも) は yi − mean(yi) のものです。yi に定数を足しても変わらず (切片のないモデルなら変わるはず)、QE は lm(yi − mean(yi) ~ 0 + x) の重みつき残差平方和に等しくなります (モデルのものは 55.83 のところ 33.47)。外れた推定値を含む fuzz の例では metafor の REML の τ² は 1716.3 で、metafor 自身の制限つき対数尤度は rStats.js の推定値 1879.7 のほうが高くなります。rStats.js は与えたモデルを当てはめます。experiments/w147/w3/20-rema-outlier.R、20c-rema-qe.R、21-rema-shift.R。 | R: metafor; R の誤り: 確定; 報告: R123 |
 | D1691 | 1.49.2 | 原点を通る回帰で推定値がすべて等しい場合 | (`intercept: false` の `rma`、1.49.2): Q_E は残差平方和です (例で 1.6667)。metafor は Q_E 0、p 1、τ² 0 を返します。 | R: metafor; R の誤り: 確定; 報告: R123 |
+| D1793 | 1.52.3 | 標準誤差が 0 の群がある、群間の検定 | (`metaSubgroup`、1.52.3): ある群の効果量がすべて同じで `method.random.ci = "HK"` のとき、その群の変量効果の標準誤差は 0 になります。meta は推定値によらず Q 0、p 1 (「差なし」) を返します (例では 4.00、標準誤差 0.41 と 0)。警告は "Zero values in seTE replaced by NAs" です。rStats.js は `NaN` を返します。 | R: meta; R の誤り: 疑い; 報告: R164 |
 
 <a id="r-bug-estimated-marginal-means"></a>
 
@@ -252,6 +256,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1548 | 1.47.0 | clm の emtrends | (`emtrends`; 1.47.0): emmeans の mean.class の傾きは、尺度のモデルがなくても、項の順番によって誤ります。`y ~ x * B` では 1 行だけで 45.41、同じモデルの `y ~ B * x` では差分商どおりの 0.1598 と 0.1975 です (experiments/r-bug-report/emtrends.R)。尺度のモデルがあるとき、emmeans の latent・linear.predictor・mean.class のモードの傾きは、自身の `emmeans` の x0 と x0 + h (`at`) での値の差分商になりません: あるデータで mean.class の傾き−22.7、32.4、−28.2 (標準誤差 18〜65) に対して差分商は −0.0033、0.34、0.23。latent と linear.predictor では尺度のモデルの因子のどの水準にも最初の水準での傾きを返し、平均したのは尺度のモデルの因子なのに注記は傾きの変数を挙げます("averaged over the levels of: x")。cum.prob・exc.prob・prob の傾きは差分商です。rStats.js の傾きはどのモードでも自身の `emmeans` の差分商で、emmeans のそれと一致します (尺度のモデルの因子で平均した linear.predictor は除く。そこでは平均そのものが違い、未解明)。experiments/w147/w4/13-emtrends-clm-scale.txt と 13b-emtrends-clm-scale-365.txt。 | R: emmeans, ordinal; R の誤り: 確定; 報告: R080, R081 |
 | D1560 | 1.48.0 | 同じ呼び出しの regrid での emmeans のバイアス調整 | (`regrid`・`biasAdjust`・`sigma` を与えた `emmeans`・`refGrid`・`emmipData`; 1.48.0): emmeans は regrid で逆変換を調整し、さらに regrid した格子の要約のために `bias.adjust` と `sigma` を残すので、要約でもう一度調整します: poisson の当てはめで regrid "log"、bias.adjust、sigma 1.5 のとき、応答の尺度の率は調整なしの値の(1 + 1.5^2/2) の 2 乗倍です (3.312 に対して 14.956。1 回なら 7.038 で、後から emmeans 自身の `regrid()` をかけるとこの値です)。rStats.js は 1 回 (regrid のとき) だけ調整します。regrid で戻す変換がないとき (順序の格子の latent のモード) は、どちらも与えたsigma を残し、要約での新しい尺度の逆変換を調整します (0.2945 に対して 0.4748、同じ値)。experiments/w148/a1/10-emm-regrid-sigma.txt、c14-regrid-sigma.mts。 | 描画用のデータ; R: emmeans, ordinal; R の誤り: 確定 |
 | D1772 | 1.52.2 | emmeans の Scheffé の調整は、階数を大きく数えすぎることがあります | (emmeans 2.0.4 と 2.0.5): 対比に残る 1e-16 ほどの丸めが 0 とみなされず、区間も p 値も大きいほうの階数のものになります。`breaks ~ wool * tension` (`warpbreaks`) では、3 つの張力の `"eff"` の対比の階数が、既定の設定で 2 ではなく 3 になります (p は 0.0013、0.7071、0.0132 のところ 0.0038、0.8731、0.0330)。階数は `options(digits)` でも変わります。rStats.js の階数は 2 で、`scheffe.rank = 2` を指定した R と同じです。 | R: emmeans; R の誤り: 確定; 報告: R153 |
+| D1791 | 1.52.3 | 因子と、数千の大きさの共変量の交互作用がある `joint_tests` | (`jointTests`、1.52.3): 空のセルがあると、emmeans の自由度は共変量を 1000 倍しただけで変わります (因子が 2 でなく 3、交互作用が 2 でなく 3 で `NaN`、"(confounded)" の行は消えるか `NaN`)。1e8 付近の共変量でも "(confounded)" の行が `NaN` になります。rStats.js は、約 1e6 倍までは 1 に近い単位のときと同じ検定を返します。それを超えると、rStats.js でも "(confounded)" の行が欠けることがあります。 | R: emmeans; R の誤り: 疑い; 報告: R162 |
+| D1792 | 1.52.3 | 1e10 以上の共変量があるときの、平均の同時検定 | (`joint: true` の `emmTest`、1.52.3): emmeans の `test(joint = TRUE)` は 4 群の平均を一次従属とみなします (df1 が 4 でなく 1、F が 4.792 でなく 0.977、p が 0.002 でなく 0.33、注記 "d")。共変量を 1e12 で割ると rStats.js と同じ検定になります。平均と標準誤差は一致します。 | R: emmeans; R の誤り: 疑い; 報告: R163 |
 
 <a id="r-bug-causal-inference"></a>
 

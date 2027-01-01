@@ -1389,6 +1389,104 @@
       }
     },
     {
+      "id": "D1791",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **`joint_tests` with an interaction of a factor and a covariate in thousands** (`jointTests`, 1.52.3): with an empty cell, emmeans' degrees of freedom change when the covariate is multiplied by 1000 (the factor 3 for 2, the interaction 3 with `NaN` for 2, the \"(confounded)\" row gone or `NaN`), and with one near 1e8 the \"(confounded)\" row is `NaN`. rStats.js gives the tests of the covariate in units near 1 up to about 1e6 times them; beyond that the \"(confounded)\" row can be missing here too.",
+        "ja": "- **因子と、数千の大きさの共変量の交互作用がある `joint_tests`** (`jointTests`、1.52.3): 空のセルがあると、emmeans の自由度は共変量を 1000 倍しただけで変わります (因子が 2 でなく 3、交互作用が 2 でなく 3 で `NaN`、\"(confounded)\" の行は消えるか `NaN`)。1e8 付近の共変量でも \"(confounded)\" の行が `NaN` になります。rStats.js は、約 1e6 倍までは 1 に近い単位のときと同じ検定を返します。それを超えると、rStats.js でも \"(confounded)\" の行が欠けることがあります。"
+      },
+      "functions": [
+        "jointTests"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/joint-tests-interaction-units.R"
+      },
+      "reports": [
+        "R162"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1792",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **The joint test of the means with a covariate near 1e10 or more** (`emmTest` with `joint: true`, 1.52.3): emmeans' `test(joint = TRUE)` takes the means of 4 groups as linearly dependent (df1 1 for 4, F 0.977 for 4.792, p 0.33 for 0.002, note \"d\"); with the covariate divided by 1e12 it gives rStats.js's test. The means and their standard errors agree.",
+        "ja": "- **1e10 以上の共変量があるときの、平均の同時検定** (`joint: true` の `emmTest`、1.52.3): emmeans の `test(joint = TRUE)` は 4 群の平均を一次従属とみなします (df1 が 4 でなく 1、F が 4.792 でなく 0.977、p が 0.002 でなく 0.33、注記 \"d\")。共変量を 1e12 で割ると rStats.js と同じ検定になります。平均と標準誤差は一致します。"
+      },
+      "functions": [
+        "emmTest"
+      ],
+      "rFunctions": [
+        "test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/emm-joint-units.R"
+      },
+      "reports": [
+        "R163"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D1048",
       "kind": "item",
       "section": {

@@ -12,6 +12,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 ### Fixed
 
 - `metabias` (Egger, Begg, Peters) and `regtest` with `model: "lm"`: where all studies have the same effect there is nothing to test, but the rounding of the numbers was tested and could look like a significant asymmetry (p 0.003 for eight effects of 5.3). The statistic and the p-value are now `NaN`, as they already were for effects of 0.
+- `jointTests` and `emmTest` with `joint: true`: with a covariate in large units the joint test of several rows lost the covariate's part, or the other rows, in the rounding. In `jointTests` the row "(confounded)" (models with empty cells) could be missing with a covariate in thousands, and had a wrong F with one near 1e8 (0.375 for 0.441). In `emmTest` the joint test of the means of 4 groups had 1 degree of freedom for 4 with a covariate near 1e12 (p 0.33 for 0.002). The means and the other rows were right. In units near 1 nothing changes.
+- `classIntervals` with `style: "box"`: where a fence fell on the smallest or the largest value itself, that break was infinite; it is the value, as in classInt.
 
 ## 1.52.2 - 2027-01-01
 

@@ -48,7 +48,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387, D1657 |
 
-## candidate (44)
+## candidate (50)
 
 worth reporting; nothing drafted or decided yet
 
@@ -98,6 +98,12 @@ worth reporting; nothing drafted or decided yet
 | [R158](R158.md) | epiR |  |  |  | D1781 |
 | [R160](R160.md) | outliers |  |  |  | D1787 |
 | [R161](R161.md) | lmerTest |  |  |  | D1788 |
+| [R162](R162.md) | emmeans |  |  |  | D1791 |
+| [R163](R163.md) | emmeans |  |  |  | D1792 |
+| [R164](R164.md) | meta |  |  |  | D1793 |
+| [R165](R165.md) | survival |  |  |  | D1794 |
+| [R166](R166.md) | pROC |  |  |  | D1795 |
+| [R167](R167.md) | mcr |  |  |  | D1796 |
 
 ## sent (14)
 

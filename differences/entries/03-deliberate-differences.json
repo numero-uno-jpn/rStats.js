@@ -9561,6 +9561,59 @@
       ]
     },
     {
+      "id": "D1796",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **mcr's nested bootstrap-t stops on a resample with one x value** (`mcreg` with `methodCi: \"nestedbootstrap\"` and `methodBootstrapCi: \"tBoot\"`, 1.52.3): in small data an inner resample can have all x identical; mcr warns and then stops (\"missing values and NaN's not allowed if 'na.rm' is FALSE\", `rng.seed = 5` in the example; seed 6 gives an interval). rStats.js leaves the undetermined fits out, with the warning, and gives the interval.",
+        "ja": "- **x の値が 1 つだけの標本で、mcr の入れ子のブートストラップ t 法が止まる** (`methodCi: \"nestedbootstrap\"`、`methodBootstrapCi: \"tBoot\"` の `mcreg`、1.52.3): 小さいデータでは、内側の標本の x がすべて同じになることがあります。mcr は警告のあと止まります (\"missing values and NaN's not allowed if 'na.rm' is FALSE\"。例では `rng.seed = 5`。6 なら区間が出ます)。rStats.js は決まらない当てはめを警告つきで除き、区間を返します。"
+      },
+      "functions": [
+        "mcreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/bootstrap-stops.R"
+      },
+      "reports": [
+        "R167"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:mcr",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1086",
       "kind": "item",
       "section": {
