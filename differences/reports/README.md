@@ -96,8 +96,8 @@ worth reporting; nothing drafted or decided yet
 | [R153](R153.md) | emmeans |  |  |  | D1772 |
 | [R157](R157.md) | stats |  |  |  | D1746 |
 | [R158](R158.md) | epiR |  |  |  | D1781 |
-| [R159](R159.md) | stats |  |  |  | D1786 |
 | [R160](R160.md) | outliers |  |  |  | D1787 |
+| [R161](R161.md) | lmerTest |  |  |  | D1788 |
 
 ## sent (14)
 
@@ -152,7 +152,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (52)
+## withdrawn (53)
 
 not to be reported (decided against)
 
@@ -210,3 +210,4 @@ not to be reported (decided against)
 | [R154](R154.md) | survival |  |  |  | D1773 |
 | [R155](R155.md) | geepack |  |  |  | D1774 |
 | [R156](R156.md) | stats |  |  |  | D1778 |
+| [R159](R159.md) | stats |  |  |  | D1786 |

@@ -16589,6 +16589,54 @@
       ]
     },
     {
+      "id": "D1788",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **lmerTest's ls_means of a model with character columns** (`lsMeans`, 1.52.3): lmerTest 3.2.1 stops with \"subscript out of bounds\" where a group of `y ~ x + g + h + (1 | id)` is a character column, and gives the means once it is a factor. rStats.js gives the means for both.",
+        "ja": "- **文字列の列を使うモデルでの lmerTest の ls_means** (`lsMeans`、1.52.3): `y ~ x + g + h + (1 | id)` の群が文字列の列だと、lmerTest 3.2.1 は \"subscript out of bounds\" で止まり、因子に変えると平均を返します。rStats.js はどちらでも平均を返します。"
+      },
+      "functions": [
+        "lsMeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/ls-means-character.R"
+      },
+      "reports": [
+        "R161"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lmerTest"
+      ]
+    },
+    {
       "id": "D1580",
       "kind": "item",
       "section": {

@@ -2400,6 +2400,54 @@
       }
     },
     {
+      "id": "D1789",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **Egger's test of studies with the same effect** (`metabias`, `regtest` with `model: \"lm\"`, 1.52.3): with all effects equal there are no residuals and the test is 0/0. meta's `metabias` and metafor's `regtest` test the rounding (t 0.18 for eight effects of 5, −0.66 for 5.3) and give NaN only for effects of 0; rStats.js gives `NaN` for every common effect.",
+        "ja": "- **効果量がすべて同じ研究の Egger の検定** (`metabias`、`model: \"lm\"` の `regtest`、1.52.3): 効果量がすべて等しいと残差がなく、検定は 0/0 です。meta の `metabias` と metafor の `regtest` は丸め誤差を検定し (8 つの効果量がすべて 5 なら t は 0.18、5.3 なら −0.66)、NaN になるのは効果量が 0 のときだけです。rStats.js は共通の値によらず `NaN` を返します。"
+      },
+      "functions": [
+        "metabias",
+        "regtest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": "experiments/fuzz-judge-1523/chained-units.R"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:degenerate",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D1337",
       "kind": "item",
       "section": {

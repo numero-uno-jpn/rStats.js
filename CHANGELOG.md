@@ -7,6 +7,12 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `metabias` (Egger, Begg, Peters) and `regtest` with `model: "lm"`: where all studies have the same effect there is nothing to test, but the rounding of the numbers was tested and could look like a significant asymmetry (p 0.003 for eight effects of 5.3). The statistic and the p-value are now `NaN`, as they already were for effects of 0.
+
 ## 1.52.2 - 2027-01-01
 
 ### Added

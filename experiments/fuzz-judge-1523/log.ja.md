@@ -3,6 +3,12 @@
 ## 判定
 - `watch1522r` の未判定の種類を判定した。rStats.js の誤りは 0 (`clm#9900006772` は前に分かっていた弱点)。R の側の新しい違いは D1786 (`anova.loess` が F の符号を落とす、候補 R159) と D1787 (定数データの `grubbs.test` の p が 0、候補 R160)。D0126 (effectsize の限界) はまれに 3 % ずれると書き足した (`cohens-d-limits.*`: 定義の積分で確率 0.025)。
 
+- **`pooled` と `after`** (2027-01-01 午後): 報告の例 62 件と新しい 102 件を見た。
+  - 大半は R の探索の幅。`rma` の既定は 1e-5、`PM` は `uniroot` の `tol`、`lme4` は最大の少し手前で止まる。R の側の `control` を締めると消えた。`metacum`・`metainf` は当てはめの `control` を引き継ぐが、`metabias` は引き継がず、`metareg` には渡す必要がある (`tau2-control.R`)。
+  - **rStats.js の誤り 1 つ**: 効果量がすべて同じ研究で、`metabias` (Egger・Begg・Peters) と `regtest` の `lm` が丸め誤差を検定していた (5.3 が 8 つで p = 0.003)。`NaN` に直した (`test/equalEffects1523.test.ts`、R も丸めを検定する: D1789)。
+  - R の側: `ls_means` は文字列の列で止まる (D1788、候補 R161、`ls-means-character.R`)。`contest` の階数 (D1644)、応答の単位による自由度 (D0182)、推定できない平均 (D1743)、0 から遠い共変量の `ls_means` (D1579)、`lmer` の手前の停止 (D0181)。どれも単位か原点を直すと R が rStats.js の値になる (`chained-units*.R`)。
+  - 縮小前から対数尤度が違って見えた `after#10500000023` は、中心化した R が -109.947775331 で rStats.js と同じ。予測の 0.6 の差は R の既定の探索が -110.43 で止まるため。
+
 ## 速さ
 - **R は 1 つの親から分ける** (`--r-fork`、`src/engines.mjs` の `ForkedREngine`)。答えは前の形と同じ (930 件で違いは 4、乱数の p 値など 3 と時間切れ 1)。分身は 100 件で作り直す: R のメモリーの整理で共有が約 40 秒で失われるため。
 - **乱数の状態が壊れて、R の起動し直しまで後の件がすべて比較不能になる誤り**を直した (`.Random.seed`)。`examples` の比較不能は 10.6 % から 1.7 % に。

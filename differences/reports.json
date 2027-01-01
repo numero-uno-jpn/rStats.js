@@ -6869,14 +6869,14 @@
     "component": "",
     "channel": "unknown",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2027-01-01",
       "drafted": null,
       "sent": null,
       "lastChecked": null,
-      "resolved": null
+      "resolved": "2027-01-01"
     },
     "drafts": [],
     "reproductions": [],
@@ -6884,7 +6884,7 @@
       "D1786"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-01 (claude-code-work #282): by design, not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6909,6 +6909,33 @@
     "reproductions": [],
     "entries": [
       "D1787"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "R-bug-report 2027-01-01 (claude-code-work #282): confirmed in outliers 0.15 (minor); the report is ready and waits for the same author's answer to R084."
+  },
+  {
+    "id": "R161",
+    "title": "ls_means() stops with 'subscript out of bounds' for a model with character columns",
+    "package": "lmerTest",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1788"
     ],
     "summary": "",
     "response": "",

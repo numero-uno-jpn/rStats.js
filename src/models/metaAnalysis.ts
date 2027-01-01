@@ -2243,9 +2243,12 @@ export function regtest(
     // and 1 / sei: the test is on the first column, the limit estimate the second (for "sei" the first column is 1;
     // before 1.34.0 it was 1 for every predictor, which is right for "sei" only); a fit's moderators follow (K6)
     const xx = z.map((a, i) => [a / sei[i]!, ...(fitIntercept ? [1 / sei[i]!] : []), ...fitMods[i]!.map((b) => b / sei[i]!)]),
-      yy = y.map((a, i) => a / sei[i]!);
+      // equal effects are taken as 0 beside an intercept, which takes the constant up: no residuals, no test (NaN).
+      // The rounding of y / sei was tested before (1.52.3)
+      same = fitIntercept && y.every((a) => a === y[0]) ? y[0]! : 0,
+      yy = y.map((a, i) => (a - same) / sei[i]!);
     const fit = linearRegression(xx, yy);
-    est = fit.beta[1]!;
+    est = fit.beta[1]! + same;
     const seTest = Math.sqrt(fit.cov[0]![0]! * fit.sigma2),
       seLimit = Math.sqrt(fit.cov[1]![1]! * fit.sigma2);
     stat = fit.beta[0]! / seTest;

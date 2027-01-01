@@ -287,13 +287,17 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
   // TE and seTE divided by a power of two beyond 2^+-200 (the statistics do not depend on it; log 110)
   const cs = extremeEffectScale(idx.map((i) => m.TE[i]!), idx.map((i) => m.seTE[i]!));
   const te = idx.map((i) => m.TE[i]! / cs), se = idx.map((i) => m.seTE[i]! / cs);
+  // the tests of Egger, Peters and Begg do not depend on a constant added to every effect. Where all effects are the
+  // same they are taken as 0: no residuals, no test (NaN), as with effects of 0. The rounding of t / se was tested
+  // before (p 0.003 for eight effects of 5.3; 1.52.3)
+  const deviations = te.every((t) => t === te[0]) ? te.map(() => 0) : te;
   if (method === "Egger") {
-    const r = lmT(se.map((s) => [1 / s]), te.map((t, j) => t / se[j]!), 0);
+    const r = lmT(se.map((s) => [1 / s]), deviations.map((t, j) => t / se[j]!), 0);
     return { statistic: r.t, df: r.df, pValue: 2 * pt1(-Math.abs(r.t), r.df, true, false), estimate: [r.est, r.se], method: "Linear regression test of funnel plot asymmetry" };
   }
   if (method === "Begg") {
-    const wC = se.map((s) => 1 / (s * s)); const teC = sum(wC.map((w, j) => w * te[j]!)) / sum(wC); const vC = 1 / sum(wC);
-    const z = te.map((t, j) => (t - teC) / Math.sqrt(se[j]! ** 2 - vC)); const v = se.map((s) => s * s);
+    const wC = se.map((s) => 1 / (s * s)); const teC = sum(wC.map((w, j) => w * deviations[j]!)) / sum(wC); const vC = 1 / sum(wC);
+    const z = deviations.map((t, j) => (t - teC) / Math.sqrt(se[j]! ** 2 - vC)); const v = se.map((s) => s * s);
     let S = 0; for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) S += Math.sign(z[i]! - z[j]!) * Math.sign(v[i]! - v[j]!);
     // the variance of Kendall's S corrected for ties in either ranking (Kendall 1970), as meta (1.34.1, BUG-meta-22:
     // without the correction n(n - 1)(2n + 5) / 18)
@@ -327,7 +331,7 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
   }
   const N = a.map((x, j) => x + b[j]! + cc[j]! + d[j]!);
   const w = a.map((x, j) => 1 / (1 / (x + cc[j]!) + 1 / (b[j]! + d[j]!)));
-  const r = lmT(N.map((n) => [1 / n]), te, 1, w);
+  const r = lmT(N.map((n) => [1 / n]), deviations, 1, w);
   return { statistic: r.t, df: r.df, pValue: 2 * pt1(-Math.abs(r.t), r.df, true, false), estimate: [r.est, r.se], method: "Linear regression test of funnel plot asymmetry (based on sample size)" };
 }
 

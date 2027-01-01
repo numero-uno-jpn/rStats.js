@@ -386,7 +386,7 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
+        "verdict": "not-a-bug",
         "basis": "experiments/fuzz-judge-1523/r.txt"
       },
       "reports": [

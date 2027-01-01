@@ -3916,6 +3916,14 @@
     },
     {
       "kind": "entry",
+      "id": "D1788",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
       "id": "D1580",
       "before": {
         "en": [],
@@ -11858,6 +11866,14 @@
     {
       "kind": "entry",
       "id": "D1528",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1789",
       "before": {
         "en": [],
         "ja": []
