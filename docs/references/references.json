@@ -18684,6 +18684,30 @@
     "pt-BR": "Este artigo busca mínimos melhores em critérios de ajuste com muitos mínimos locais, reiniciando a partir de ajustes a amostras bootstrap dos dados. Com a ligação cauchit e no máximo 100 linhas, `glm`, `clm` e `polr` do rStats.js partem também de ajustes a amostras das linhas.",
     "zh-Hans": "该论文针对具有许多局部极小值的拟合准则，以对数据自助样本的拟合作为新的起点，寻找更好的极小值。对于cauchit连接函数且行数不超过100的情况，rStats.js的`glm`、`clm`和`polr`也从对抽取行的拟合出发。"
    }
+  },
+  "tango1998": {
+   "type": "article",
+   "authors": [
+    "Tango T"
+   ],
+   "year": 1998,
+   "title": "Equivalence test and confidence interval for the difference in proportions for the paired-sample design",
+   "journal": "Statistics in Medicine",
+   "volume": 17,
+   "issue": 8,
+   "pages": "891-908",
+   "doi": "10.1002/(sici)1097-0258(19980430)17:8<891::aid-sim780>3.0.co;2-b",
+   "links": [],
+   "note": {
+    "ja": "対応のある二値データの割合の差について、スコア統計量に基づく同等性検定と信頼区間を示した論文。rStats.jsの`pairedPropDiffCI`の区間は、この統計量が±zになる差を両端とする。",
+    "en": "This paper derives a score-based equivalence test and confidence interval for the difference in proportions of paired binary data. The limits of rStats.js's `pairedPropDiffCI` are the differences at which this statistic equals ±z.",
+    "de": "Diese Arbeit leitet einen Score-basierten Äquivalenztest und ein Konfidenzintervall für die Differenz der Anteile bei gepaarten binären Daten her. Die Grenzen von `pairedPropDiffCI` in rStats.js sind die Differenzen, bei denen diese Statistik ±z ist.",
+    "es": "Este artículo deduce una prueba de equivalencia y un intervalo de confianza de tipo score para la diferencia de proporciones en datos binarios pareados. Los límites de `pairedPropDiffCI` de rStats.js son las diferencias en las que este estadístico vale ±z.",
+    "fr": "Cet article établit un test d’équivalence et un intervalle de confiance fondés sur le score pour la différence de proportions de données binaires appariées. Les bornes de `pairedPropDiffCI` de rStats.js sont les différences pour lesquelles cette statistique vaut ±z.",
+    "ko": "대응 이분형 자료의 비율 차이에 대한 스코어 통계량 기반 동등성 검정과 신뢰구간을 유도한 논문이다. rStats.js `pairedPropDiffCI`의 한계는 이 통계량이 ±z가 되는 차이이다.",
+    "pt-BR": "Este artigo deduz um teste de equivalência e um intervalo de confiança do tipo escore para a diferença de proporções em dados binários pareados. Os limites de `pairedPropDiffCI` do rStats.js são as diferenças em que essa estatística vale ±z.",
+    "zh-Hans": "该论文推导了配对二分类数据比例差异的基于得分统计量的等效性检验和置信区间。rStats.js `pairedPropDiffCI` 的界限是使该统计量等于 ±z 的差值。"
+   }
   }
  }
 }

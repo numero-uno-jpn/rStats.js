@@ -1,0 +1,388 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.paired-prop-diff-ci",
+    "name": "pairedPropDiffCI",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (number | string)[] | readonly (readonly number[])[]",
+            "description": "The 2 x 2 table of counts of pairs `[[a, b], [c, d]]`, the rows the first measurement and the columns the\nsecond, or the first of two paired samples of category codes.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PairedPropDiffCIOptions | readonly (number | string)[] | undefined",
+            "description": "Second paired sample of category codes, when `x` is a sample. May be omitted (and the options passed in\nits place) when `x` is a table.",
+            "options": [
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level, in (0, 1). Default `0.95`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The form of two samples: the two categories, `{ x: [...], y: [...] }`, the one whose proportion is wanted first\n(values matched by their text; the empty string is missing). Both samples need the same two in the same order; one\nof `x` and `y` is enough. Every value must be listed (any other is an error). Default: the sorted categories, so of\n0 and 1 the proportion of 0: give `{ x: [1, 0] }` for that of 1.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PairedPropDiffCIOptions",
+            "default": {},
+            "description": "See {@link PairedPropDiffCIOptions}.",
+            "options": [
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level, in (0, 1). Default `0.95`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The form of two samples: the two categories, `{ x: [...], y: [...] }`, the one whose proportion is wanted first\n(values matched by their text; the empty string is missing). Both samples need the same two in the same order; one\nof `x` and `y` is enough. Every value must be listed (any other is an error). Default: the sorted categories, so of\n0 and 1 the proportion of 0: give `{ x: [1, 0] }` for that of 1.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly (number | string)[] | readonly (readonly number[])[], y?: PairedPropDiffCIOptions | readonly (number | string)[], options?: PairedPropDiffCIOptions): PairedPropDiffCIResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The difference of two paired proportions with Tango's score confidence interval: how much the share of a category\nchanges between two measurements of the same units. Equivalent to `PropCIs::scoreci.mp()` in R. That function gives the\nsecond proportion minus the first (the signs turned) and stops its search at about 1e-7; the limits here are to the\nprecision of the doubles.\n\nThe input is that of {@link mcnemarTest }: a 2 x 2 table of the pairs, or two samples of paired category codes. The\ninterval leaves out 0 exactly when McNemar's test without continuity correction (`correct: false`) rejects at the\nsame level. It exists also without discordant pairs, where the test does not.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "estimate",
+        "type": "number",
+        "tsType": "number",
+        "description": "The difference of the proportions, first minus second: (b - c) / n.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "`[lower, upper]`, within [-1, 1].",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "The confidence level.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "proportions",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "The two proportions: (a + b) / n of the rows (the first sample) and (a + c) / n of the columns (the second).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of pairs.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "event",
+        "type": "typescript-type",
+        "tsType": "null | string",
+        "description": "The category whose proportions these are (the first), or null for a table of counts.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "string",
+        "description": "The name of the method.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings (none so far: input without a defined result is an error).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "tsType": "DataUsage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pairedPropDiffCI",
+      "source": "src/htest/pairedPropDiffCI.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = pairedPropDiffCI([[794, 86], [150, 570]]);\nr.estimate; // -0.04\nr.proportions; // [0.55, 0.59]\n```"
+      ],
+      "returns": [
+        "The difference (b - c) / n, the interval and the two proportions; see {@link PairedPropDiffCIResult}."
+      ],
+      "throws": [
+        "RangeError for a table that is not 2 x 2 or has no pairs, samples of different lengths or without exactly two\ncategories between them, or a level outside (0, 1)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/levels146Same.test.ts",
+      "test/pairedPropDiffCI.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/pairedPropDiffCI.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/pairedPropDiffCI.test.ts",
+        "fixture": "test/fixtures/pairedPropDiffCI.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

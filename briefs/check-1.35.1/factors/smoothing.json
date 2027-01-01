@@ -308,7 +308,8 @@
         "span": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
         "df": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
         "gcvpen": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
-        "weights": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
+        "weights": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "betaScale": {"levels":[{"level":"default","absent":true},{"level":"response","eq":["response"]},{"level":"standardized","eq":["standardized"]}]}
       }
     },
     "pprPredict": {

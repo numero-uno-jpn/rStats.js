@@ -1,0 +1,10 @@
+# smooth.spline with lambda given: R's fit beside the solution of (I + a K) f = y for the natural cubic spline (Reinsch)
+x <- c(0.225, 0.226, 0.304, 0.721, 0.91, 0.926, 1.039, 1.27, 1.829, 1.892, 2.17, 2.271, 2.334, 2.44, 2.596, 2.65, 2.665, 2.745, 3.63, 4.216, 4.926, 5.733, 5.914, 6.57, 6.648, 6.706, 6.84, 6.854, 7.052, 7.582, 7.925, 7.965, 9.299, 9.335, 9.416, 9.461, 9.818, 11.16, 11.344, 12.953)
+y <- c(3.403, -0.626, -0.164, 0.257, 3.238, 2.705, 4.237, 2.807, 1.159, 0.583, 2.209, 0.666, -0.744, 1.784, 1.568, -1.738, -1.52, -0.332, -2.838, -2.822, -1.569, -0.997, -1.885, -1.222, 0.65, -0.387, -0.367, 2.379, -1.033, 2.014, 2.565, 2.911, 0.423, 0.977, 3.356, -0.428, 2.383, -0.78, -1.146, 0.268)
+one <- smooth.spline(x, y, lambda = 0.001); cat("lambda", format(one$lambda, digits = 17), "spar", one$spar, "df", format(one$df, digits = 12), "knots", one$fit$nk, "\n")
+n <- length(x); u <- (x - x[1]) / (x[n] - x[1]); h <- diff(u)
+Q <- matrix(0, n, n - 2); G <- matrix(0, n - 2, n - 2)
+for (j in 1:(n - 2)) { Q[j, j] <- 1 / h[j]; Q[j + 1, j] <- -1 / h[j] - 1 / h[j + 1]; Q[j + 2, j] <- 1 / h[j + 1]; G[j, j] <- (h[j] + h[j + 1]) / 3; if (j < n - 2) G[j, j + 1] <- G[j + 1, j] <- h[j + 1] / 6 }
+solved <- function(s) y - s * Q %*% solve(G + s * crossprod(Q), crossprod(Q, y))
+cat("the largest difference, lambda as returned:", max(abs(one$y - solved(one$lambda))), " lambda 0.001:", max(abs(one$y - solved(0.001))), "\n")
+cat(format(one$y, digits = 15), sep = "\n"); cat("solved\n"); cat(format(as.vector(solved(0.001)), digits = 15), sep = "\n")

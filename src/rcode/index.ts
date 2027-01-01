@@ -149,6 +149,7 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   boschlooTest: { ...boschlooTestCode, arity: 2 },
   binomTest: { ...binomTestCode, arity: 3 },
   mcnemarTest: { ...mcnemarTestCode, arity: 3 },
+  pairedPropDiffCI: none(3, ["confLevel", "levels"], "no R function of these packages: PropCIs::scoreci.mp(b, c, n, conf.level) gives the interval of the second proportion minus the first (the signs turned), to about 1e-7; b and c are the discordant counts of the n pairs."),
   stuartMaxwellTest: { ...stuartMaxwellTestCode, arity: 1 },
   mantelhaenTest: { ...mantelhaenTestCode, arity: 2 },
   propTrendTest: { ...propTrendTestCode, arity: 3 },

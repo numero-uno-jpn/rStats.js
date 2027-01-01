@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.52.3: faults found by the same comparison: `lsMeans` beside a 0/1 covariate, the limits of `glmConfint` on separated data,
+`lmerStep` and `jointTests` with factors that go together, and `clm` with `scale`. `ppr` gives `beta` in R's unit. New:
+`pairedPropDiffCI`.
+
 1.52.2: faults found by the same comparison, most of them on separated data, where estimates are infinite (`glm`, `glmer`, `multinom`,
 `polr`, `geeglm`, `coxph`, `coxZph`), lower maxima (`clm` with `scale`, `arima` beside a unit root, `clmm` with the cauchit link), and the
 power for proportions with unequal groups (`epiSsequb`). New: `gamesHowellIntervals`.

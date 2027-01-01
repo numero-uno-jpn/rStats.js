@@ -385,6 +385,32 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "betaScale",
+                "type": "string",
+                "required": false,
+                "tsType": "\"response\" | \"standardized\"",
+                "default": "response",
+                "description": "The unit of `beta` in the result: \"response\" (default), that of the response, as R; \"standardized\", that of the response divided by `ys`, as up to 1.52.2. The fit is the same.",
+                "acceptedValues": [
+                  "response",
+                  "standardized"
+                ],
+                "conditional": "always",
+                "constraints": [],
+                "llmModel": "anthropic/claude-opus-5.6",
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -399,7 +425,7 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options: PprOptions): PprResult",
-        "description": "Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.",
+        "description": "Projection pursuit regression of one response: y = yb + sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.",
         "provenance": {
           "arguments": "typescript",
           "description": "tsdoc",
@@ -762,6 +788,32 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "betaScale",
+                "type": "string",
+                "required": false,
+                "tsType": "\"response\" | \"standardized\"",
+                "default": "response",
+                "description": "The unit of `beta` in the result: \"response\" (default), that of the response, as R; \"standardized\", that of the response divided by `ys`, as up to 1.52.2. The fit is the same.",
+                "acceptedValues": [
+                  "response",
+                  "standardized"
+                ],
+                "conditional": "always",
+                "constraints": [],
+                "llmModel": "anthropic/claude-opus-5.6",
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -814,7 +866,7 @@
     ]
   },
   "semantics": {
-    "summary": "Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.\nProjection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).",
+    "summary": "Projection pursuit regression of one response: y = yb + sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.\nProjection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).",
     "details": [
       "Each term is a ridge function of a linear combination of the predictors, and the terms are fitted by Friedman's SMART search, so the directions and gof only roughly match R's output.",
       "maxTerms defaults to nterms; when it is larger, the model is built with maxTerms terms and then pruned back to nterms.",
@@ -849,8 +901,22 @@
         "id": "beta",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "The coefficients of the terms (on the scale of the standardised response).",
+        "description": "The coefficients of the terms, in the unit of the response as R's (see `betaScale`).",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "betaScale",
+        "type": "string",
+        "tsType": "\"response\" | \"standardized\"",
+        "description": "The unit of `beta`. A fit without it (saved by 1.52.2 or earlier) has \"standardized\" ones.",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
@@ -1913,6 +1979,38 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.betaScale",
+        "widget": "select",
+        "order": 14,
+        "label": "Unit of the coefficients",
+        "help": "The unit of `beta` in the result: \"response\" (default), that of the response, as R; \"standardized\", that of the response divided by `ys`, as up to 1.52.2. The fit is the same.",
+        "choices": [
+          {
+            "value": "response",
+            "help": "The unit of the response, as in R",
+            "provenance": {
+              "help": "llm"
+            }
+          },
+          {
+            "value": "standardized",
+            "help": "Standard deviations of the response, as up to version 1.52.2",
+            "provenance": {
+              "help": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

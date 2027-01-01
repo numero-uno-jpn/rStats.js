@@ -3771,6 +3771,7 @@
       "test/guide04.test.ts",
       "test/guide05.test.ts",
       "test/guide13.test.ts",
+      "test/jointUnits1523.test.ts",
       "test/levels146Same.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/lmerWeights148.test.ts",

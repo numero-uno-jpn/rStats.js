@@ -2400,6 +2400,151 @@
       }
     },
     {
+      "id": "D1789",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **Egger's test of studies with the same effect** (`metabias`, `regtest` with `model: \"lm\"`, 1.52.3): with all effects equal there are no residuals and the test is 0/0. meta's `metabias` and metafor's `regtest` test the rounding (t 0.18 for eight effects of 5, −0.66 for 5.3) and give NaN only for effects of 0; rStats.js gives `NaN` for every common effect.",
+        "ja": "- **効果量がすべて同じ研究の Egger の検定** (`metabias`、`model: \"lm\"` の `regtest`、1.52.3): 効果量がすべて等しいと残差がなく、検定は 0/0 です。meta の `metabias` と metafor の `regtest` は丸め誤差を検定し (8 つの効果量がすべて 5 なら t は 0.18、5.3 なら −0.66)、NaN になるのは効果量が 0 のときだけです。rStats.js は共通の値によらず `NaN` を返します。"
+      },
+      "functions": [
+        "metabias",
+        "regtest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": "experiments/fuzz-judge-1523/chained-units.R"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:degenerate",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1797",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **`regtest(model = \"rma\", predictor = \"ninv\")` stops on studies of ordinary size** (1.52.3): with the sample sizes 1500, 1200 and 1700 metafor gives the error \"Model matrix not of full rank. Cannot fit model.\", as the predictor 1/n is near 1e-3; so it does for six studies of 1200 to 1700 and for six of 900 to 1200. The inverse sample sizes differ, so the rank is full. With the same sizes divided by 2, which cannot change the test, it gives z -0.5947 and p 0.5520, rStats.js's answer for both. (Small effects and standard errors: D1028.)",
+        "ja": "- **`regtest(model = \"rma\", predictor = \"ninv\")` が、ふつうの大きさの研究で止まる** (1.52.3): 標本の大きさが 1500・1200・1700 のとき、予測変数 1/n が 1e-3 ほどになり、metafor は \"Model matrix not of full rank. Cannot fit model.\" のエラーになります。1200〜1700 の 6 研究でも、900〜1200 の 6 研究でも同じです。1/n は互いに違うので、階数は落ちていません。標本の大きさをすべて 2 で割ると (検定は変わらないはずです)、z -0.5947、p 0.5520 を返し、rStats.js の答え (どちらの場合も同じ) と一致します。(効果量と標準誤差が小さい場合は D1028)"
+      },
+      "functions": [
+        "regtest"
+      ],
+      "rFunctions": [
+        "regtest"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-5.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor); to be reported."
+      },
+      "reports": [
+        "R168"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor"
+      ]
+    },
+    {
+      "id": "D1793",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **The test between subgroups where one has the standard error 0** (`metaSubgroup`, 1.52.3): with equal effects in a subgroup and `method.random.ci = \"HK\"` its random-effects standard error is 0. meta then gives Q 0 and p 1 (\"no difference\") whatever the estimates, 4.00 (standard error 0.41) against 0 in the example, with the warning \"Zero values in seTE replaced by NAs\". rStats.js gives the limit as that standard error goes to 0, the other estimates against that one (`NaN` where two subgroups have the standard error 0).",
+        "ja": "- **標準誤差が 0 の群がある、群間の検定** (`metaSubgroup`、1.52.3): ある群の効果量がすべて同じで `method.random.ci = \"HK\"` のとき、その群の変量効果の標準誤差は 0 になります。meta は推定値によらず Q 0、p 1 (「差なし」) を返します (例では 4.00、標準誤差 0.41 と 0)。警告は \"Zero values in seTE replaced by NAs\" です。rStats.js は、その標準誤差を 0 に近づけた極限の値 (ほかの群とその群の推定値の差の検定) を返します (標準誤差 0 の群が 2 つあれば `NaN`)。"
+      },
+      "functions": [
+        "metaSubgroup"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-2.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug. Reported by R-bug-report on 2027-01-02 as meta's GitHub issue #138; open. With a standard error of 0 in one of three groups the statistic is that of the other two, on 2 df; with two such groups Q and p are NA; equal estimates can also give a standard error of 4e-17, and p 2e-14."
+      },
+      "reports": [
+        "R164"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:output",
+        "topic:r-version",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1337",
       "kind": "item",
       "section": {

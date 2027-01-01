@@ -9638,8 +9638,8 @@
       },
       "version": null,
       "text": {
-        "en": "| effectsize's confidence intervals (`cohens_d`, `hedges_g`, `eta_squared`, ...) | the noncentrality parameters are found with Nelder-Mead (`optim`): limits off by about 1e-9, up to 3e-3 relative (a partial eta² upper limit of 0.25181 instead of 0.25111) | the exact limits |",
-        "ja": "| effectsize の信頼区間 (`cohens_d`、`hedges_g`、`eta_squared` など) | 非心度を Nelder-Mead (`optim`) で探すので、限界が 1e-9 程度、最大で相対 3e-3 ずれる (偏 η² の上限が 0.25111 でなく 0.25181) | 厳密な限界 |"
+        "en": "| effectsize's confidence intervals (`cohens_d`, `hedges_g`, `eta_squared`, ...) | the noncentrality parameters are found with Nelder-Mead (`optim`): limits off by about 1e-9, usually up to 3e-3 relative (a partial eta² upper limit of 0.25181 instead of 0.25111), and in rare data by 3 % (an upper limit of Hedges' g of 0.8836 instead of 0.9078) or more (the lower limit 0.0172 of a partial omega² where the definition gives 0.0199) | the exact limits |",
+        "ja": "| effectsize の信頼区間 (`cohens_d`、`hedges_g`、`eta_squared` など) | 非心度を Nelder-Mead (`optim`) で探すので、限界が 1e-9 程度、ふつう最大で相対 3e-3 ずれる (偏 η² の上限が 0.25111 でなく 0.25181)。まれに 3 % ずれる (Hedges の g の上限が 0.9078 でなく 0.8836)。それ以上ずれることもある (偏 ω² の下限が、定義からは 0.0199 のところ 0.0172) | 厳密な限界 |"
       },
       "functions": [
         "optim"

@@ -29,6 +29,9 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.52.3: 同じ比較で見つけた誤りの直し。0/1 の共変量のある `lsMeans`、分離したデータの `glmConfint` の限界、対応のある要因の `lmerStep`・
+`jointTests`、`scale` のある `clm`。`ppr` の `beta` を R と同じ単位にしました。追加: `pairedPropDiffCI`。
+
 1.52.2: 同じ比較で見つけた誤りの直し。多くは推定値が無限大になる分離したデータ (`glm`・`glmer`・`multinom`・`polr`・`geeglm`・`coxph`・
 `coxZph`)。ほかに、尤度の低い山での停止 (`scale` のある `clm`、単位根のそばの `arima`、cauchit リンクの `clmm`)、群の人数が割り切れない
 ときの比率の検出力 (`epiSsequb`)。追加: `gamesHowellIntervals`。

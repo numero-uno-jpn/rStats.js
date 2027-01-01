@@ -7700,6 +7700,171 @@
       ]
     },
     {
+      "id": "D1802",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **`mauchlyTest` on linearly dependent measurements** (`mauchlyTest`, 1.52.3): the covariance matrix is singular, W is exactly 0 and so is the p-value. R's W is the rounding of the determinant: of 1000 samples of whole numbers 1 to 5 whose third measurement is the sum of the first two, R's `mauchly.test` has the p-value NaN in 345, W above 0 in 407 and W 0 in 248. For five subjects and four measurements with determinant 0 it gives W 9.2e-17 and p 6.4e-14. experiments/fuzz-judge-1523/mauchly-singular.R.",
+        "ja": "- **1 次従属な測定での `mauchlyTest`** (`mauchlyTest`, 1.52.3): 共分散行列が特異なので W はちょうど 0 で、p 値も 0 です。R の W は行列式の丸めです。3 番目の測定が最初の 2 つの和である 1 から 5 の整数の標本 1000 組で、R の `mauchly.test` は 345 組で p 値が NaN、407 組で W が正、248 組で W が 0 でした。行列式が 0 の 5 人 4 測定のデータでは W 9.2e-17、p 6.4e-14 を返します。experiments/fuzz-judge-1523/mauchly-singular.R。"
+      },
+      "functions": [
+        "mauchlyTest"
+      ],
+      "rFunctions": [
+        "mauchly.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "rounding of degenerate data, as D1702"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz-judge-1523/mauchly-singular.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1803",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **The test of a factor beside its coarsening depends on the order of the terms in lmerTest's `drop1` and `step`** (`lmerStep`; 1.52.3): for 60 observations of 10 subjects with a factor site (4 levels) and region, which groups the sites in two, lmerTest tests site with 2 numerator df (F 10.83) in `y ~ region + site + (1 | id)` and with 3 df (F 8.91, denominator df 53.5) in `y ~ site + region + (1 | id)`. The two are the same model, and the model without site is the same in both, with 2 parameters fewer; `drop1` of `lm` has 2 df in both orders. rStats.js gives the 2 df and the F 10.83 in both. In both programs region has no test, as the model without it is the same one.",
+        "ja": "- **粗い分け方を一緒に入れた要因の検定が、lmerTest の `drop1` と `step` では項の順で変わる** (`lmerStep`; 1.52.3): 10 人の 60 個の観測で、要因 site (4 水準) と、site を 2 つにまとめた region があるとき、lmerTest の site の検定の分子の自由度は、`y ~ region + site + (1 | id)` では 2 (F は 10.83)、`y ~ site + region + (1 | id)` では 3 (F は 8.91、分母の自由度は 53.5) です。この 2 つは同じモデルで、site を除いたモデルもどちらも同じです (パラメータは 2 つ少ない)。`lm` の `drop1` は、どちらの順でも自由度 2 です。rStats.js は、どちらの順でも自由度 2、F 10.83 を返します。region は、除いても同じモデルになるので、どちらのソフトでも検定がありません。"
+      },
+      "functions": [
+        "drop1",
+        "lm",
+        "lmerStep",
+        "step",
+        "lmerStep"
+      ],
+      "rFunctions": [
+        "step",
+        "drop1"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/drop1-order.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug (serious). Reported by R-bug-report on 2027-01-02 as lmerTest's GitHub issue #75; open. With site + region the F of site changes when a constant is added to the response (2.25, 121 and 11,328 for 0, 10 and 100), and 120 of 120 data sets without a difference gave p < 0.05 at a mean of 5; with region + site it is 3.24 throughout. step() has the same values."
+      },
+      "reports": [
+        "R172"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:mixed-models",
+        "area:model-selection",
+        "pkg:base-r",
+        "pkg:lmerTest"
+      ]
+    },
+    {
+      "id": "D1804",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **lmerTest's ls_means with a covariate transformed in the formula** (`lsMeans`; 1.52.3): for `y ~ log(x) + g + (1 | id)`, and with `poly(x, 2)` or `scale(x)`, lmerTest 3.2.1 stops with \"object 'x' not found\", and with `x + I(x^2)` its table has a row \"I(x^2)\", as if that were a factor, before those of g (`pairwise = TRUE` then stops). With the transformed values as a column of the data it works. rStats.js gives the means of g, equal to those of emmeans, in every case.",
+        "ja": "- **式の中で変換した共変量があるときの lmerTest の ls_means** (`lsMeans`; 1.52.3): `y ~ log(x) + g + (1 | id)` や、`poly(x, 2)`、`scale(x)` では、lmerTest 3.2.1 は \"object 'x' not found\" で止まります。`x + I(x^2)` では、要因ではない \"I(x^2)\" の行が g の行の前に入ります (`pairwise = TRUE` では止まります)。変換した値をデータの列にしておけば動きます。rStats.js は、どの場合も g の平均を返し、値は emmeans と一致します。"
+      },
+      "functions": [
+        "lsMeans",
+        "scale",
+        "lsMeans"
+      ],
+      "rFunctions": [
+        "poly",
+        "ls_means"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/ls-means-transformed.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug. To be reported in one report with R161. Also with factor(g) in the formula, and with a logical column."
+      },
+      "reports": [
+        "R173"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "area:mixed-models",
+        "pkg:emmeans",
+        "pkg:lmerTest"
+      ]
+    },
+    {
       "id": "D0482",
       "kind": "item",
       "section": {
@@ -8743,6 +8908,112 @@
       ]
     },
     {
+      "id": "D1798",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **psych's `ICC` where lme4 stops with a variance of 0** (1.52.3): on a 6 x 4 table of ratings 2 to 8 the default (`lmer = TRUE`) gives ICC(3,1) 0.5879 and F 6.7059, `lmer = FALSE` and rStats.js 0.5946 and 6.8675. lme4's default optimizer ends with the raters' variance at 2.4e-9 (REML criterion 92.5919); with `optimizer = \"bobyqa\"`, or from another start, it reaches 0.0444 (92.5684, the lower), which is the closed form of the balanced table, (2.1111 - 1.8444) / 6. The smaller errors of the same fit: D0130.",
+        "ja": "- **lme4 が分散 0 で止まるときの psych の `ICC`** (1.52.3): 2〜8 点の 6 x 4 の評価の表で、既定 (`lmer = TRUE`) は ICC(3,1) 0.5879、F 6.7059 を、`lmer = FALSE` と rStats.js は 0.5946、6.8675 を返します。lme4 の既定の最適化は、評価者の分散 2.4e-9 (REML の基準 92.5919) で終わります。`optimizer = \"bobyqa\"` か別の開始値なら 0.0444 (92.5684 で、こちらが小さい) に着き、釣り合った表の閉じた式 (2.1111 - 1.8444) / 6 と一致します。同じ当てはめの小さなずれは D0130。"
+      },
+      "functions": [
+        "ICC"
+      ],
+      "rFunctions": [
+        "ICC",
+        "lmer"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-7.R; R-bug-report 2027-01-02 (claude-code-work #282): a limit of the optimizer; not reported. In 250 simulated data sets of the same shape the REML criteria of the default and bobyqa never differed by more than 0.01."
+      },
+      "reports": [
+        "R169"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "area:mixed-models",
+        "pkg:lme4",
+        "pkg:psych",
+        "topic:convergence",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1800",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **nlm stopping before the minimum** (`nlm`, 1.52.3): for f(p) = sum exp(s (p - c)) - s p with s = (1.8, 3.94, 1.81), c = (1.74, -1.79, -1.31) from (-0.03, 0.68, 0.69), R stops at its 100 iterations (code 4) with f = 46.31; the minimum is 9.2917 at c, which rStats.js reaches in 45 iterations. With s = (1.5, 1.98), c = (-1.94, -0.8) from (0.79, 0.14) R stops with the error \"non-finite value supplied by 'nlm'\".",
+        "ja": "- **最小値の手前で止まる nlm** (`nlm`, 1.52.3): f(p) = sum exp(s (p - c)) - s p、s = (1.8, 3.94, 1.81)、c = (1.74, -1.79, -1.31) を (-0.03, 0.68, 0.69) から始めると、R は 100 回の反復で止まり (コード 4)、f = 46.31 を返します。最小値は c での 9.2917 で、rStats.js は 45 回で届きます。s = (1.5, 1.98)、c = (-1.94, -0.8) を (0.79, 0.14) から始めると、R は \"non-finite value supplied by 'nlm'\" で止まります。"
+      },
+      "functions": [
+        "nlm"
+      ],
+      "rFunctions": [
+        "nlm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-8.R; R-bug-report 2027-01-02 (claude-code-work #282): a limit of the optimizer; not reported. The first example reaches the minimum 9.2917 with iterlim = 10000, and both with stepmax = 1."
+      },
+      "reports": [
+        "R171"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
       "id": "D1071",
       "kind": "item",
       "section": {
@@ -9558,6 +9829,59 @@
         "topic:output",
         "topic:random",
         "topic:ties"
+      ]
+    },
+    {
+      "id": "D1796",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **mcr's nested bootstrap-t stops on a resample with one x value** (`mcreg` with `methodCi: \"nestedbootstrap\"` and `methodBootstrapCi: \"tBoot\"`, 1.52.3): in small data an inner resample can have all x identical; mcr warns and then stops (\"missing values and NaN's not allowed if 'na.rm' is FALSE\", `rng.seed = 5` in the example; seed 6 gives an interval). rStats.js leaves the undetermined fits out, with the warning, and gives the interval.",
+        "ja": "- **x の値が 1 つだけの標本で、mcr の入れ子のブートストラップ t 法が止まる** (`methodCi: \"nestedbootstrap\"`、`methodBootstrapCi: \"tBoot\"` の `mcreg`、1.52.3): 小さいデータでは、内側の標本の x がすべて同じになることがあります。mcr は警告のあと止まります (\"missing values and NaN's not allowed if 'na.rm' is FALSE\"。例では `rng.seed = 5`。6 なら区間が出ます)。rStats.js は決まらない当てはめを警告つきで除き、区間を返します。"
+      },
+      "functions": [
+        "mcreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/bootstrap-stops.R; R-bug-report 2027-01-02 (claude-code-work #282, corrected): a bug; an e-mail to the maintainer is written, not sent. It is met with the default numbers of samples too: with x rounded to one decimal LinReg, nestedbootstrap and tBoot stopped in 7 of 8 runs on 8 points and in 2 or 3 of 8 on 10. Without the nested bootstrap the interval can be wrong instead (Deming's slope 0.826 to Inf for 6 points, 4 of them with the same x); TS, PBequi and PaBaLarge stop with another error there."
+      },
+      "reports": [
+        "R167"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:mcr",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output",
+        "topic:random",
+        "topic:validation"
       ]
     },
     {
@@ -16589,6 +16913,54 @@
       ]
     },
     {
+      "id": "D1788",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **lmerTest's ls_means of a model with character columns** (`lsMeans`, 1.52.3): lmerTest 3.2.1 stops with \"subscript out of bounds\" where a group of `y ~ x + g + h + (1 | id)` is a character column, and gives the means once it is a factor. rStats.js gives the means for both.",
+        "ja": "- **文字列の列を使うモデルでの lmerTest の ls_means** (`lsMeans`、1.52.3): `y ~ x + g + h + (1 | id)` の群が文字列の列だと、lmerTest 3.2.1 は \"subscript out of bounds\" で止まり、因子に変えると平均を返します。rStats.js はどちらでも平均を返します。"
+      },
+      "functions": [
+        "lsMeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/ls-means-character.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug. To be reported in one report with R173, after the maintainer's answer to the earlier one."
+      },
+      "reports": [
+        "R161"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lmerTest"
+      ]
+    },
+    {
       "id": "D1580",
       "kind": "item",
       "section": {
@@ -18668,8 +19040,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **Monotone Hermite splines with a flat interval after a steep one** (`splinefun`, `method: \"monoH.FC\"`, 1.49.2): R gives 15.032 and 15.0115 between 1.5 and 1.9 for the data (0, 13, 15, 15), above the data and falling again; rStats.js keeps the curve monotone (a slope left above three secants beside a slope set to 0 is brought to three secants).",
-        "ja": "- **急な区間の後に平らな区間がある単調な Hermite スプライン** (`method: \"monoH.FC\"` の `splinefun`, 1.49.2): R はデータ (0, 13, 15, 15) に対し 1.5 と 1.9 の間で 15.032 と 15.0115 を返し、データより上に出て下がります。rStats.js は曲線を単調に保ちます (0 にした傾きの隣で割線の 3 倍を超える傾きは 3 倍にする)。"
+        "en": "- **Monotone Hermite splines with a flat interval after a steep one** (`splinefun`, `method: \"monoH.FC\"`, 1.49.2): R gives 15.032 and 15.0115 between 1.5 and 1.9 for the data (0, 13, 15, 15), above the data and falling again; rStats.js keeps the curve monotone (a slope left above three secants beside a slope set to 0 is brought to three secants). Without a flat interval too (1.52.3): for x (0.12, 1.65, 3.04, 4.13, 6.27) and y (0.02, 1.93, 2.21, 2.26, 5.09), which increase, R's slope falls to -0.0032 between 1.65 and 3.04.",
+        "ja": "- **急な区間の後に平らな区間がある単調な Hermite スプライン** (`method: \"monoH.FC\"` の `splinefun`, 1.49.2): R はデータ (0, 13, 15, 15) に対し 1.5 と 1.9 の間で 15.032 と 15.0115 を返し、データより上に出て下がります。rStats.js は曲線を単調に保ちます (0 にした傾きの隣で割線の 3 倍を超える傾きは 3 倍にする)。平らな区間がなくても起きます (1.52.3): 増え続けるデータ x (0.12, 1.65, 3.04, 4.13, 6.27)、y (0.02, 1.93, 2.21, 2.26, 5.09) で、R の傾きは 1.65 と 3.04 の間で -0.0032 まで下がります。"
       },
       "functions": [
         "splinefun"

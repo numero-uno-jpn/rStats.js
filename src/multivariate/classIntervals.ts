@@ -328,7 +328,9 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
         const [q1, q2, q3] = quantile(v, [0.25, 0.5, 0.75]) as [number, number, number];
         const lo = q1 - mult * (q3 - q1);
         const hi = q3 + mult * (q3 - q1);
-        brks = [min < lo ? min : -Infinity, lo, q1, q2, q3, hi, max > hi ? max : Infinity];
+        // (a fence on the smallest or largest value itself: that value, as classInt; it was infinite until 1.52.2,
+        // experiments/fuzz-judge-1523/new-kinds-2.R)
+        brks = [min <= lo ? min : -Infinity, lo, q1, q2, q3, hi, max >= hi ? max : Infinity];
         break;
       }
       case "fisher":

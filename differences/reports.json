@@ -6861,5 +6861,437 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R159",
+    "title": "anova.loess() drops the sign of F: a larger model that fits worse can look better",
+    "package": "stats",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": "2027-01-01"
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1786"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-01 (claude-code-work #282): by design, not reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R160",
+    "title": "grubbs.test() gives a p-value of 0 for constant data",
+    "package": "outliers",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1787"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "R-bug-report 2027-01-01 (claude-code-work #282): confirmed in outliers 0.15 (minor); the report is ready and waits for the same author's answer to R084."
+  },
+  {
+    "id": "R161",
+    "title": "ls_means() stops with 'subscript out of bounds' for a model with character columns",
+    "package": "lmerTest",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1788"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug. To be reported in one report with R173, after the maintainer's answer to the earlier one.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R162",
+    "title": "joint_tests(): degrees of freedom change, or NaN, when a covariate is multiplied by 1000 (empty cells)",
+    "package": "emmeans",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1791"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor). To be reported after the answer to the earlier emmeans report.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R163",
+    "title": "test(joint = TRUE): df1 1 instead of 4 for the means with a covariate near 1e12",
+    "package": "emmeans",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1792"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug; to be reported after the answer to the earlier emmeans report. Met at smaller values than recorded: a covariate of 1 to 9 times 1e7 gives 1 df for 4 (times 1e6 is right).",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R164",
+    "title": "Q.b.random 0 and p 1 between subgroups when one subgroup has standard error 0",
+    "package": "meta",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": "2027-01-02",
+      "lastChecked": "2027-01-02",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1793"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug. Reported by R-bug-report on 2027-01-02 as meta's GitHub issue #138; open. With a standard error of 0 in one of three groups the statistic is that of the other two, on 2 df; with two such groups Q and p are NA; equal estimates can also give a standard error of 4e-17, and p 2e-14.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R165",
+    "title": "survreg() stops after 2 iterations at scale 6e-93 without a warning on ordinary data, no strata",
+    "package": "survival",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1794"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug, the same one as R145, and part of that report (on hold). None in 1,500 simulated data sets of a similar size.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "R145 (strata) と同じ原因かもしれない"
+  },
+  {
+    "id": "R166",
+    "title": "ci.thresholds() and ci.se() stop with boot.stratified = FALSE when a replicate has no case",
+    "package": "pROC",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": "2027-01-02"
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1795"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug, corrected in the development version (pROC 1.20, planned for January 2027); not reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R167",
+    "title": "mcreg(): the nested bootstrap-t interval stops when a resample has one x value",
+    "package": "mcr",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1796"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282, corrected): a bug; an e-mail to the maintainer is written, not sent. It is met with the default numbers of samples too: with x rounded to one decimal LinReg, nestedbootstrap and tBoot stopped in 7 of 8 runs on 8 points and in 2 or 3 of 8 on 10. Without the nested bootstrap the interval can be wrong instead (Deming's slope 0.826 to Inf for 6 points, 4 of them with the same x); TS, PBequi and PaBaLarge stop with another error there.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R168",
+    "title": "regtest(predictor = \"ninv\") stops with \"Model matrix not of full rank\" for sample sizes near 1000",
+    "package": "metafor",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1797"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor); to be reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R169",
+    "title": "lmer's default optimizer ends at a variance of 0 where the REML criterion is not least (psych::ICC takes it)",
+    "package": "lme4",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": "2027-01-02"
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1798"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a limit of the optimizer; not reported. In 250 simulated data sets of the same shape the REML criteria of the default and bobyqa never differed by more than 0.01.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R170",
+    "title": "rma with REML sets tau2 to 0 where its own restricted log-likelihood is higher at a positive tau2",
+    "package": "metafor",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": "2027-01-02"
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1799"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): by design (a warning says so); not reported.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R171",
+    "title": "nlm stops short of the minimum, or with an error, on a sum of exponentials",
+    "package": "stats",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": "2027-01-02"
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1800"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a limit of the optimizer; not reported. The first example reaches the minimum 9.2917 with iterlim = 10000, and both with stepmax = 1.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R172",
+    "title": "drop1 and step test a factor beside its coarsening with the df of the order of the terms",
+    "package": "lmerTest",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": "2027-01-02",
+      "lastChecked": "2027-01-02",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1803"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug (serious). Reported by R-bug-report on 2027-01-02 as lmerTest's GitHub issue #75; open. With site + region the F of site changes when a constant is added to the response (2.25, 121 and 11,328 for 0, 10 and 100), and 120 of 120 data sets without a difference gave p < 0.05 at a mean of 5; with region + site it is 3.24 throughout. step() has the same values.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R173",
+    "title": "ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula",
+    "package": "lmerTest",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2027-01-02",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1804"
+    ],
+    "summary": "",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug. To be reported in one report with R161. Also with factor(g) in the formula, and with a logical column.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R174",
+    "title": "rma with method = \"ML\" ends on the lower of two maxima of the likelihood without a warning",
+    "package": "metafor",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-02",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1806"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

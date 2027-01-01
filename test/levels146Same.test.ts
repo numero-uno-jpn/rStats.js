@@ -16,7 +16,7 @@ import {
   aggregate, aov, ansariTest, chisqTest, clogit, cochranQTest, coxph, cuminc, dscfAllPairsTest, dunnettTest, dunnTest,
   frdAllPairsConoverTest, frdManyOneNemenyiTest, free1way, gamesHowellIntervals, gamesHowellTest, glhtDunnett, glm, jonckheereTest, kappa2,
   ksTest, kwAllPairsConoverTest, kwAllPairsDunnTest, kwAllPairsNemenyiTest, kwManyOneConoverTest, kwManyOneDunnTest, lm,
-  manyOneUTest, mcnemarTest, modelMatrix, moodTest, multiclassRoc, numDEpi, pageTest, pairwiseTTest, pairwiseWilcoxTest,
+  manyOneUTest, mcnemarTest, modelMatrix, moodTest, multiclassRoc, numDEpi, pageTest, pairedPropDiffCI, pairwiseTTest, pairwiseWilcoxTest,
   powerCT, powerEpi, rmst2, scheffeTest, shirleyWilliamsTest, split, ssizeCT, ssizeEpi, survdiff, survfit,
   survfitCoxph, survivalROC, survreg, survSplit, svyglm, tamhaneT2Test, tapply, tTest, TukeyHSD, tukeyTest, varTest,
   wilcoxTest, williamsTest, xtabs,
@@ -276,6 +276,9 @@ add("chisqTest", "x and y", () => same(
   chisqTest(r1, r2, { levels: { x: ["c", "a", "b"], y: ["b", "c", "a"] } }),
   chisqTest(tokens(r1, ["c", "a", "b"]) as string[], tokens(r2, ["b", "c", "a"], "R") as string[]),
   { Q: ["c", "a", "b"], R: ["b", "c", "a"] }));
+add("pairedPropDiffCI", "x and y", () => same(
+  pairedPropDiffCI(["a", "b", "b", "a", "b"], ["b", "b", "a", "a", "a"], { levels: { x: ["b", "a"], y: ["b", "a"] } }),
+  { ...pairedPropDiffCI(["2", "1", "1", "2", "1"], ["1", "1", "2", "2", "2"]), event: "b" }));
 add("mcnemarTest", "x and y", () => same(
   mcnemarTest(r1, r2, { levels: { x: ["c", "a", "b"], y: ["c", "a", "b"] } }),
   mcnemarTest(tokens(r1, ["c", "a", "b"]) as string[], tokens(r2, ["c", "a", "b"]) as string[]), { Q: ["c", "a", "b"] }));

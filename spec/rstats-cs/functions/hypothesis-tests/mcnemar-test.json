@@ -776,6 +776,7 @@
       "test/levels146Order.test.ts",
       "test/levels146Same.test.ts",
       "test/numberLevels.test.ts",
+      "test/pairedPropDiffCI.test.ts",
       "test/review59.test.ts",
       "test/tableTests.test.ts"
     ],

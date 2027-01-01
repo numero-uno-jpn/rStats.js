@@ -14,6 +14,17 @@ Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list 202 items in 33 of 70 re
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV552 | `classIntervals` ("box") gave an infinite break where a fence falls on an extreme value | low | ? | 1.52.3 | comparison with R |
+| RV551 | `mauchlyTest` gave `NaN` for linearly dependent measurements | low | ? | 1.52.3 | comparison with R |
+| RV550 | `clm` with `scale` could throw the higher of two maxima away | medium | 1.52.2 | 1.52.3 | comparison with R |
+| RV549 | `predictRmaMv` without moderators gave `NaN` prediction limits where the levels have variances of their own | medium | ? | 1.52.3 | comparison with R |
+| RV548 | `metaSubgroup`: the test between subgroups was `NaN` by the rounding where one has the standard error 0 | low | ? | 1.52.3 | comparison with R |
+| RV547 | `metabias` and `regtest` (`lm`) tested the rounding where all studies have the same effect | medium | ? | 1.52.3 | comparison with R |
+| RV546 | `jointTests` left out the row "(confounded)" where two factors have the same groups | low | 1.49.2 | 1.52.3 | comparison with R |
+| RV545 | `jointTests` and `emmTest` (`joint`) with a covariate in large units lost rows or degrees of freedom | medium | ? | 1.52.3 | comparison with R |
+| RV544 | `lmerStep` tested a factor beside its coarsening against the same model | medium | ? | 1.52.3 | comparison with R |
+| RV543 | `glmConfint` on separated data: limits `NaN`, infinite or finite where they are not, also by the order of the rows | medium | ? | 1.52.3 | comparison with R |
+| RV542 | `lsMeans` held a numeric covariate with two values at their middle instead of at its mean | high | ? | 1.52.3 | comparison with R |
 | RV541 | The risk ratio and the hazard ratio had the same name in five languages of the forms and in the notes of seven references | medium | ? | 1.52.2 | user |
 | RV540 | `coords` and `ciThresholds` at "best" with `bestWeights` left out thresholds that are tied | low | ? | 1.52.2 | comparison with R |
 | RV539 | `clmm` with the cauchit link and adaptive quadrature ended on a peak that only the quadrature has | high | ? | 1.52.2 | comparison with R |

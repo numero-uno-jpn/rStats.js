@@ -1776,6 +1776,54 @@ function movesLinfct(g: EmmGrid, name: string): boolean {
   });
 }
 
+/**
+ * Another basis of the span of independent rows, each coefficient in as few rows as possible (Gauss-Jordan elimination
+ * with complete pivoting), with the rows' values e (q · bhat plus a constant) for it; the rows given when one is too
+ * close to the others.
+ */
+function separatedRows(Q: number[][], e: number[], bhat: readonly number[]): { Q: number[][]; e: number[] } {
+  const r = Q.length, p = Q[0]?.length ?? 0;
+  if (r < 2) return { Q, e };
+  const A = Q.map((q) => [...q]);
+  // (the constants apart: an offset or a null value)
+  const c = e.map((v, i) => { const own = v - dot(Q[i]!, bhat); return Math.abs(own) > 1e-14 * Math.abs(v) ? own : 0; });
+  const used = new Set<number>();
+  for (let k = 0; k < r; k++) {
+    let pr = k, pc = -1, best = 0;
+    for (let i = k; i < r; i++) for (let j = 0; j < p; j++) if (!used.has(j) && Math.abs(A[i]![j]!) > best) { best = Math.abs(A[i]![j]!); pr = i; pc = j; }
+    if (!(best > 1e-9)) return { Q, e };
+    used.add(pc);
+    [A[k], A[pr]] = [A[pr]!, A[k]!]; [c[k], c[pr]] = [c[pr]!, c[k]!];
+    const d = A[k]![pc]!;
+    A[k] = A[k]!.map((v) => v / d); c[k] = c[k]! / d;
+    for (let i = 0; i < r; i++) {
+      const f = A[i]![pc]!;
+      if (i === k || f === 0) continue;
+      // (what is left of a cancelled coefficient is rounding)
+      A[i] = A[i]!.map((v, j) => { const w = f * A[k]![j]!; const u = v - w; return j === pc || Math.abs(u) <= 1e-13 * (Math.abs(v) + Math.abs(w)) ? 0 : u; });
+      c[i] = c[i]! - f * c[k]!;
+    }
+  }
+  return { Q: A, e: A.map((a, i) => dot(a, bhat) + c[i]!) };
+}
+
+/**
+ * An orthonormal basis of the rows. With a covariate in large units (1e10 and more) its column is all there is of
+ * every row, and the means of 4 groups had the rank 1 (df1 1 for 4, as emmeans: 1.52.3,
+ * experiments/fuzz-judge-1523/emm-joint-units.R): the rank is counted again with each coefficient in units of its
+ * standard error, and that basis taken where it has more rows. (What is below 1e-12 is left out there: the rounding of a
+ * cancelled intercept or factor level is no direction. A covariate in small units keeps the first basis.)
+ */
+function spanOf(g: EmmGrid, L: readonly (readonly number[])[]): number[][] {
+  const { basis } = rowBasis(L);
+  if (basis.length === L.length) return basis;
+  const unit = g.cov.map((c, j) => ldexp(Math.sqrt(c[j]!), -g.covExp[j]!));
+  const top = Math.max(...unit.filter(Number.isFinite));
+  if (!(top > 0)) return basis;
+  const own = rowBasis(L.map((l) => l.map((v, j) => (Math.abs(v) > 1e-12 && unit[j]! > 0 ? v * (unit[j]! / top) : 0)))).basis;
+  return own.length > basis.length ? own.map((q) => q.map((v, j) => (v === 0 ? 0 : v / (unit[j]! / top)))) : basis;
+}
+
 /** The joint Wald test of some rows of a grid */
 export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?: number | readonly number[], dfFixed?: number, dropNonEst = false): { df1: number; df2: number; F: number; p: number; note: string; tested?: number[][] } {
   // (only the estimability, not the inference of every row: experiments/debug144-log.md E9)
@@ -1792,7 +1840,7 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
   if (someNonEst) ({ L, off } = estimablePart(g, rowsGiven));
   if (L.length === 0) return { df1: 0, df2: NaN, F: NaN, p: NaN, note: "e" };
   const nulls = L.map((_, i) => (nullValue === undefined ? 0 : typeof nullValue === "number" ? nullValue : nullValue[i % nullValue.length]!));
-  const { basis } = rowBasis(L);
+  const basis = spanOf(g, L);
   const r = basis.length;
   if (r === 0) return { df1: 0, df2: NaN, F: NaN, p: NaN, note: "" };
   const reduced = r < L.length;
@@ -1806,8 +1854,13 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
     Q = L;
     e = L.map((l, i) => dot(l, g.bhat) + off[i]! - nulls[i]!);
   }
+  // (F is the same for every basis of the rows' span. The orthonormal one mixes the covariate's direction with those of
+  // the factors: with a covariate near 1e8 its effect and standard error are 1e-10 of theirs, and were lost in the
+  // rounding, F 0.375 for 0.441: 1.52.3, experiments/fuzz-judge-1523/joint-tests-direct.R)
+  const F0 = separatedRows(Q, e, g.bhat);
+  e = F0.e;
   // (V = S W S with the rows' scales S: F = (S⁻¹e)' W⁻¹ (S⁻¹e) / r)
-  const { W, s: sc } = rowsCovariance(g, Q);
+  const { W, s: sc } = rowsCovariance(g, F0.Q);
   const Vi = symInverse(W);
   if (Vi === undefined) return { df1: r, df2: NaN, F: NaN, p: NaN, note: "" };
   const es = e.map((v, i) => v / sc[i]!);
@@ -1820,7 +1873,7 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
   else if (g.rowDf !== undefined) df2 = minOf(Q.map((q) => minOf(q.map((v, j) => (Math.abs(v) > 1e-12 ? g.rowDf![j]! : Infinity)))));
   else {
     // (log 5.5: the smallest df of the orthonormal basis of the rows, in their order)
-    const ortho = rowBasis(L).basis;
+    const ortho = basis;
     df2 = minOf(g.model.df(ortho, g.lmerDf));
   }
   const p = df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, df2, false, false);
@@ -2000,8 +2053,10 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   let confoundedSkipped = 0;
   if (options.showconf ?? true) {
     // (a covariate only in offset() moves no coefficient: it is averaged over, or its two values would be a contrast
-    // of offsets alone, which is no test: 1.49.2)
-    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n) && movesLinfct(g, n));
+    // of offsets alone, which is no test: 1.49.2. Only such a one: no two rows of the grid differ in g alone where each
+    // level of h is one of g, and both factors were left out, with the row: 1.52.3, joint-aliased-covariate.R)
+    const inTerms = new Set(terms.flatMap((t) => t.variables));
+    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n) && ((inTerms.has(n) && g.predicted?.includes(n) !== true) || movesLinfct(g, n)));
     if (others.length > 0) {
       // (the consecutive differences of the means built row by row, as contrast "consec" computes them, without its
       // cells × cells coefficient matrix: experiments/debug144-log.md E9)

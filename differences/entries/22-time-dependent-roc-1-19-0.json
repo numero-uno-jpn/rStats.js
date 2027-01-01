@@ -612,6 +612,55 @@
       }
     },
     {
+      "id": "D1801",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **`timeROCCompare` with `adjusted` where a time has no AUC** (`timeROCCompare`, 1.52.3): with a time before the first event the AUC is NaN, and timeROC's `compare(adjusted = TRUE)` stops (\"You cannot compute adjusted p-values if some AUC estimates are NA.\"). rStats.js gives NaN for that time and adjusts the p-values over the other times.",
+        "ja": "- **AUC のない時点があるときの `timeROCCompare` の `adjusted`** (`timeROCCompare`, 1.52.3): 最初のイベントより前の時点では AUC が NaN になり、timeROC の `compare(adjusted = TRUE)` は止まります (\"You cannot compute adjusted p-values if some AUC estimates are NA.\")。rStats.js はその時点を NaN とし、残りの時点で p 値を調整します。"
+      },
+      "functions": [
+        "timeROCCompare"
+      ],
+      "rFunctions": [
+        "compare"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:timeROC",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D0794",
       "kind": "item",
       "section": {

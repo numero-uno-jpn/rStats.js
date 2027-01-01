@@ -773,6 +773,11 @@ const labels: Record<string, string> = {
   nControl: "对照组 n",
   concordant: "一致对数",
   discordant: "不一致对数",
+  // (pairedPropDiffCI (1.52.3))
+  proportions: "比例",
+  event: "所计比例的类别",
+  // (ppr (1.52.3))
+  betaScale: "系数的单位",
 };
 
 const messages: Record<string, string> = {
@@ -1140,6 +1145,11 @@ const terms: Record<string, string> = {
   "prop {n}": "比例 {n}",
   parameter: "参数",
   left: "左",
+  // (pairedPropDiffCI (1.52.3))
+  "Tango's score interval for the difference of paired proportions": "配对比例之差的 Tango 得分区间",
+  // (ppr (1.52.3))
+  response: "响应变量",
+  standardized: "标准化",
 };
 
 /** The explanations of a test's properties (explain: true) */

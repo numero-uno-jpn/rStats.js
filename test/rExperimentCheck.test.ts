@@ -32,6 +32,8 @@ describe("r-experiment-check: the script's own variables", () => {
   it("still refuses a function named without being called", () => {
     expect(check("print(cuminc)\n")).toHaveLength(1);
     expect(check("print(MASS::isoMDS)\n")).toHaveLength(1);
+    expect(check("print(PropCIs::scoreci.mp)\n")).toHaveLength(1);
+    expect(check("PropCIs::scoreci.mp(1, 2, 10, 0.95)$conf.int\n")).toEqual([]);
     expect(check("x <- base::line; mt <- line\n").length).toBeGreaterThan(0);
   });
   it("does not take the function for the script's variable", () => {

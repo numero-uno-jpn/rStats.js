@@ -771,6 +771,11 @@ const labels: Record<string, string> = {
   nControl: "対照群の n",
   concordant: "一致する組の数",
   discordant: "不一致の組の数",
+  // (pairedPropDiffCI (1.52.3))
+  proportions: "割合",
+  event: "割合を求めたカテゴリ",
+  // (ppr (1.52.3))
+  betaScale: "係数の単位",
 };
 
 const messages: Record<string, string> = {
@@ -1138,6 +1143,11 @@ const terms: Record<string, string> = {
   "prop {n}": "比率 {n}",
   parameter: "パラメータ",
   left: "左",
+  // (pairedPropDiffCI (1.52.3))
+  "Tango's score interval for the difference of paired proportions": "対応のある割合の差に対する Tango のスコア区間",
+  // (ppr (1.52.3))
+  response: "応答",
+  standardized: "標準化",
 };
 
 /** Japanese (import it and pass `{ locale: ja }` to format or print) */

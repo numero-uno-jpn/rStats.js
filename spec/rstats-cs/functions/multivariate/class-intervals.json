@@ -1873,7 +1873,8 @@
       "test/fix1492-p7-multivariate.test.ts",
       "test/fix1492-r10-rest.test.ts",
       "test/fix1492-r11.test.ts",
-      "test/fix1492-review3-mv.test.ts"
+      "test/fix1492-review3-mv.test.ts",
+      "test/jointUnits1523.test.ts"
     ],
     "fixtures": [
       "test/fixtures/cluster138.json",

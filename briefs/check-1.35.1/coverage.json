@@ -509,12 +509,12 @@
  "totals": {
   "functions": 848,
   "uncoveredFunctions": 0,
-  "keys": 3150,
-  "uncoveredKeys": 1,
-  "values": 2163,
-  "uncoveredValues": 0,
-  "pairs": 512928,
-  "uncoveredPairs": 90118,
+  "keys": 3151,
+  "uncoveredKeys": 2,
+  "values": 2165,
+  "uncoveredValues": 2,
+  "pairs": 513120,
+  "uncoveredPairs": 90246,
   "triples": 291144,
   "uncoveredTriples": 77593,
   "axisGaps": 3434,
@@ -678,12 +678,12 @@
   "smoothing": {
    "functions": 27,
    "uncoveredFunctions": 0,
-   "keys": 105,
-   "uncoveredKeys": 0,
-   "values": 66,
-   "uncoveredValues": 0,
-   "pairs": 16950,
-   "uncoveredPairs": 803,
+   "keys": 106,
+   "uncoveredKeys": 1,
+   "values": 68,
+   "uncoveredValues": 2,
+   "pairs": 17142,
+   "uncoveredPairs": 931,
    "triples": 53476,
    "uncoveredTriples": 8791,
    "axisGaps": 36,
@@ -1032,11 +1032,26 @@
   "functions": [],
   "options": [
    [
+    "ppr",
+    "betaScale"
+   ],
+   [
     "wilcoxTOST",
     "digitsRank"
    ]
   ],
-  "values": []
+  "values": [
+   [
+    "ppr",
+    "betaScale",
+    "response"
+   ],
+   [
+    "ppr",
+    "betaScale",
+    "standardized"
+   ]
+  ]
  },
  "combos": {
   "pairs": {
@@ -1823,6 +1838,10 @@
    "polySpline": [
     22,
     "3b92ef94b49e"
+   ],
+   "ppr": [
+    128,
+    "0bc5c0244d33"
    ],
    "predictLoess": [
     27,
@@ -23236,12 +23255,15 @@
     "span": 129,
     "df": 130,
     "gcvpen": 134,
-    "weights": 122
+    "weights": 122,
+    "betaScale": 0
    },
    "values": {
     "smMethod=gcvspline": 42,
     "smMethod=spline": 40,
-    "smMethod=supsmu": 42
+    "smMethod=supsmu": 42,
+    "betaScale=response": 0,
+    "betaScale=standardized": 0
    },
    "axes": {
     "na": 75,
@@ -23261,11 +23283,11 @@
     "optionsCombined": 165
    },
    "axisGaps": [],
-   "factors": 22,
+   "factors": 23,
    "groups": 0,
    "pairs": {
-    "total": 1923,
-    "uncovered": 0
+    "total": 2115,
+    "uncovered": 128
    },
    "triples": {
     "total": 0,

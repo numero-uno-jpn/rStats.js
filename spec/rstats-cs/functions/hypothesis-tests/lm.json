@@ -1643,6 +1643,7 @@
       "test/issue462.test.ts",
       "test/issue463.test.ts",
       "test/issue509.test.ts",
+      "test/jointUnits1523.test.ts",
       "test/jstat-replacement.test.ts",
       "test/levels146Same.test.ts",
       "test/levels146Widen.test.ts",

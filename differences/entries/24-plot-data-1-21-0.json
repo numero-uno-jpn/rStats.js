@@ -762,6 +762,119 @@
         "topic:convergence",
         "topic:output"
       ]
+    },
+    {
+      "id": "D1799",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Plot data (1.21.0)",
+          "meta's REML tau2 (a change from 1.20.0)"
+        ],
+        "ja": [
+          "描画用のデータ (1.21.0)",
+          "meta の REML tau2 (1.20.0 からの変更)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **metafor's REML estimate that ends at tau2 = 0** (`metarate`, and `rma`, `metagen` with REML; 1.52.3): for the incidence rates of 10 studies (events 60, 6, 0, 2, 0, 5, 7, 0, 0, 0 in 51, 330, 85, 370, 17, 470, 350, 90, 140, 390; `sm = \"IR\"`, `method = \"Inverse\"`) metafor warns that the Fisher scoring may be stuck at a local maximum and sets tau2 to 0 (the random effects estimate 0.00438), also with `stepadj` 0.5 or 0.1. Its own log-likelihood is -2.92 there and -1.44 at the 1.857e-5 of rStats.js (estimate 0.00733), the largest maximum.",
+        "ja": "- **tau2 = 0 で終わる metafor の REML の推定** (`metarate`、REML の `rma` と `metagen`; 1.52.3): 10 研究の発生率 (発生数 60, 6, 0, 2, 0, 5, 7, 0, 0, 0、観察時間 51, 330, 85, 370, 17, 470, 350, 90, 140, 390; `sm = \"IR\"`、`method = \"Inverse\"`) で、metafor は、Fisher scoring が局所的な最大で止まった可能性があると警告して tau2 を 0 にします (変量効果の推定値 0.00438)。`stepadj` を 0.5 や 0.1 にしても同じです。metafor 自身の対数尤度は、そこで -2.92、rStats.js の 1.857e-5 (推定値 0.00733) で -1.44 です。後者が最大です。"
+      },
+      "functions": [
+        "metarate",
+        "metagen",
+        "rma"
+      ],
+      "rFunctions": [
+        "metarate",
+        "rma"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-8.R; R-bug-report 2027-01-02 (claude-code-work #282): by design (a warning says so); not reported."
+      },
+      "reports": [
+        "R170"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:r-version",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1806",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Plot data (1.21.0)",
+          "meta's REML tau2 (a change from 1.20.0)"
+        ],
+        "ja": [
+          "描画用のデータ (1.21.0)",
+          "meta の REML tau2 (1.20.0 からの変更)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **metafor's ML estimate of tau2 on a lower maximum** (`rma`, and `metarate`, `metainc`, `metaprop`, `metacum`, `metainf` with `method.tau = \"ML\"`; 1.52.3): the likelihood can have two maxima, and the Fisher scoring from metafor's start can end on the lower one without a warning. For the rates of 7 studies (events 10, 61, 82, 13, 53, 31, 36 in 1000, 4300, 6100, 1400, 2600, 240, 1500) metafor gives tau2 5.17e-4 with a log-likelihood of 13.8071; at 2.23e-5 it is 14.4813. For the differences of incidence rates of 7 studies the pooled estimate is 0.0003 where that of the highest maximum is -0.0395. With other data it warns and sets tau2 to 0 (as in D1799 for REML). rStats.js gives the highest maximum (in about 120,000 fits of random data it was always the highest on a grid).",
+        "ja": "- **低い山で止まる、metafor の tau2 の ML 推定** (`rma`、`method.tau = \"ML\"` の `metarate`・`metainc`・`metaprop`・`metacum`・`metainf`、1.52.3): 尤度の山が 2 つあることがあり、metafor の開始値からのフィッシャーのスコア法は、警告なしに低いほうの山で止まることがあります。7 研究の率 (事象 10, 61, 82, 13, 53, 31, 36、人時 1000, 4300, 6100, 1400, 2600, 240, 1500) で、metafor の tau2 は 5.17e-4、対数尤度は 13.8071 ですが、2.23e-5 では 14.4813 です。7 研究の率の差では、併合した推定値が 0.0003 になりますが、最も高い山では -0.0395 です。ほかのデータでは警告を出して tau2 を 0 にします (REML の D1799 と同じ)。rStats.js は最も高い山を返します (乱数のデータの約 120,000 の当てはめで、いつも格子で求めた最大でした)。"
+      },
+      "functions": [
+        "rma",
+        "metarate",
+        "metainc",
+        "metaprop",
+        "metacum",
+        "metainf"
+      ],
+      "rFunctions": [
+        "rma"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/ml-lower-maximum.R"
+      },
+      "reports": [
+        "R174"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-02"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:output",
+        "topic:random"
+      ]
     }
   ]
 }

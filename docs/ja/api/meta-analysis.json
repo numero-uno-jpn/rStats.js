@@ -4105,9 +4105,9 @@
     "ja": "予測ごとに、値、その標準誤差、信頼区間、予測区間です。"
   },
   "predictRmaMv#summary": {
-    "hash": "22e2670e531c",
-    "en": "Predicted values of an {@link rmaMv} fit with confidence and prediction intervals. Equivalent to `metafor::predict.rma()` in R.\nWithout `newmods` a model with moderators gives its fitted values (one per row used; the inner levels are then\nignored, with metafor's warning, and an inner term with several tau^2 gives no prediction interval), and an\nintercept-only model one prediction per given inner level.\nThe prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given inner levels (or\nof the only one: CAR and the spatial structures); a GEN term's variance depends on its columns, and its fits have no\nprediction interval (NaN; R gives none).",
-    "ja": "{@link rmaMv} の当てはめの予測値を、信頼区間と予測区間とともに返します。R の `metafor::predict.rma()` と同等です。\n`newmods` がない場合、モデレーターのあるモデルは当てはめ値 (使った行ごとに 1 つ) を返し (このとき内側の水準は metafor の警告とともに無視され、tau^2 が複数ある内側の項には予測区間がありません)、切片だけのモデルは与えた内側の水準ごとに 1 つの予測を返します。\n予測区間には、sigma^2 成分の和と、与えた内側の水準 (または唯一の水準: CAR と空間構造) の tau^2 (gamma^2) を加えます。GEN の項の分散は列の値によるので、その当てはめには予測区間がありません (NaN。R も返しません)。"
+    "hash": "0431cba54929",
+    "en": "Predicted values of an {@link rmaMv} fit with confidence and prediction intervals. Equivalent to `metafor::predict.rma()` in R.\nWithout `newmods` a model with moderators gives its fitted values (one per row used; the inner levels are then\nignored, with metafor's warning, and an inner term with several tau^2 gives no prediction interval), and an\nintercept-only model one prediction per given inner level (without levels, one for every level with a variance of its\nown, and for every pair of them with two such terms).\nThe prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given inner levels (or\nof the only one: CAR and the spatial structures); a GEN term's variance depends on its columns, and its fits have no\nprediction interval (NaN; R gives none).",
+    "ja": "{@link rmaMv} の当てはめの予測値を、信頼区間と予測区間とともに返します。R の `metafor::predict.rma()` と同等です。\n`newmods` がない場合、モデレーターのあるモデルは当てはめ値 (使った行ごとに 1 つ) を返し (このとき内側の水準は metafor の警告とともに無視され、tau^2 が複数ある内側の項には予測区間がありません)、切片だけのモデルは与えた内側の水準ごとに 1 つの予測を返します (水準を与えなければ、分散を水準ごとに持つ項のすべての水準、そのような項が 2 つなら水準のすべての組について 1 つずつ)。\n予測区間には、sigma^2 成分の和と、与えた内側の水準 (または唯一の水準: CAR と空間構造) の tau^2 (gamma^2) を加えます。GEN の項の分散は列の値によるので、その当てはめには予測区間がありません (NaN。R も返しません)。"
   },
   "predictRmaMv.ci.lb#summary": {
     "hash": "7e8bde5ca266",

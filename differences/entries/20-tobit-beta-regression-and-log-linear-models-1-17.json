@@ -322,6 +322,62 @@
       ]
     },
     {
+      "id": "D1794",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **`survreg` without `strata()` can also end far from the maximum, without a warning** (1.52.3; with strata: D1758): on 40 ordinary rows (times 0.23 to 23.64, two covariates, Weibull) survival stops after 2 iterations with a scale of 6.0e-93, the coefficients 144.8, 44.0 and -79.3 and a log-likelihood it gives as 328.15; `residuals(type = \"dfbetas\")` is then near 1e42 or `NaN`. Started with `init = c(2.5, 0, 0)` it gives rStats.js's fit: the coefficients 2.6362, -0.2339 and 0.1493, the scale 0.5772, the log-likelihood -111.033.",
+        "ja": "- **`strata()` のない `survreg` も、警告なしで最大から遠く離れた所で終わることがある** (1.52.3。層のある場合は D1758): ふつうの 40 行 (時間 0.23〜23.64、共変量 2 つ、ワイブル) で、survival は 2 回の反復で止まり、尺度 6.0e-93、係数 144.8・44.0・-79.3、対数尤度 328.15 を返します。このとき `residuals(type = \"dfbetas\")` は 1e42 ほどか `NaN` です。`init = c(2.5, 0, 0)` から始めると rStats.js と同じ当てはめ (係数 2.6362・-0.2339・0.1493、尺度 0.5772、対数尤度 -111.033) になります。"
+      },
+      "functions": [
+        "survreg",
+        "survregResiduals"
+      ],
+      "rFunctions": [
+        "residuals",
+        "strata"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-3.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug, the same one as R145, and part of that report (on hold). None in 1,500 simulated data sets of a similar size."
+      },
+      "reports": [
+        "R165"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:survival-analysis",
+        "pkg:base-r",
+        "pkg:survival",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D1301",
       "kind": "item",
       "section": {
@@ -811,6 +867,53 @@
         "topic:convergence",
         "topic:missing",
         "topic:scale"
+      ]
+    },
+    {
+      "id": "D1807",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`betareg` and its methods"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`betareg` とその関数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Standard errors of `betareg` with a covariate far from 0** (`betareg`, 1.52.3): with 17 values between 1000000.52 and 1000001.28 betareg gives the slope the standard error 0.588812, and 0.587441 after 1000000 is taken from the covariate, which changes nothing in the model (0.5953 for 0.5874 under tighter control). rStats.js gives 0.587441 for both.",
+        "ja": "- **0 から遠い共変量の `betareg` の標準誤差** (`betareg`、1.52.3): 1000000.52 から 1000001.28 までの 17 個の値で、betareg の傾きの標準誤差は 0.588812 です。共変量から 1000000 を引くと、モデルは同じなのに 0.587441 になります (設定を厳しくすると 0.5874 に対して 0.5953)。rStats.js はどちらも 0.587441 です。"
+      },
+      "functions": [
+        "betareg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-02"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:betareg",
+        "topic:r-version"
       ]
     },
     {

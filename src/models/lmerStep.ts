@@ -26,10 +26,11 @@
 import { subsetOf } from "./wholeData.js";
 import { nameSource } from "./formulaExpr.js";
 import { lmer, lmerInternals, type LmerOptions, type LmerResult } from "./lmer.js";
-import { lmerAnova, sameFrame } from "./lmerAnova.js";
+import { anovaHypotheses, lmerAnova, sameFrame } from "./lmerAnova.js";
+import { lmerContest } from "./lmerTest.js";
 import { emmeans, emmSummary, contrast } from "./emmeans.js";
 import { deparseFormula, formulaCalls, parseFormula, splitBarTerms, termsOf, offsetVariables } from "./formula.js";
-import { expandRandomTerms, fixedPartDesign } from "./mixedStructure.js";
+import { expandRandomTerms, fixedPartDesign, keptColumns } from "./mixedStructure.js";
 import type { DataFrame } from "./modelFrame.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pf1 } from "../distributions/f.js";
@@ -162,14 +163,27 @@ function finalModel(model: LmerResult, fit: LmerResult): LmerResult {
   return whole.rows.length === fit.rows.length && whole.rows.every((r, i) => r === fit.rows[i]) ? whole : model;
 }
 
-/** lm of the fixed part `fixedLabels` on the fit's rows (REML or ML log-likelihood as R's logLik.lm) */
-function lmOf(fit: LmerResult, p: FormulaPieces, fixedLabels: readonly string[], reml: boolean): LmFit {
+/** The design of the fixed part `fixedLabels` on the fit's rows, the aliased columns included */
+function designOf(fit: LmerResult, p: FormulaPieces, fixedLabels: readonly string[]): ReturnType<typeof fixedPartDesign>["fixedDesign"] {
   const internals = lmerInternals(fit);
   const rows = fit.rows;
   const mask = rowMask(fit);
   const data: DataFrame = mask !== undefined ? internals.snapshot : subsetOf(Object.fromEntries(Object.entries(internals.snapshot).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)])), internals.snapshot);
   const formula = formulaOf(p, [], fixedLabels);
-  const { fixedDesign } = fixedPartDesign(formula, data, { ...structureOptionsOf(internals.options), ...(mask === undefined ? {} : { dropMask: mask }) } as never);
+  return fixedPartDesign(formula, data, { ...structureOptionsOf(internals.options), ...(mask === undefined ? {} : { dropMask: mask }) } as never).fixedDesign;
+}
+
+/** The rows of positive weight of that design, and the names of its columns */
+function lmDesign(fit: LmerResult, p: FormulaPieces, fixedLabels: readonly string[]): { x: number[][]; colNames: string[]; assign: readonly number[] } {
+  const { x, colNames, assign } = designOf(fit, p, fixedLabels);
+  const w = lmerInternals(fit).weights;
+  return { x: w === undefined ? x : x.flatMap((row, i) => (w[i]! > 0 ? [row.map((v) => Math.sqrt(w[i]!) * v)] : [])), colNames, assign };
+}
+
+/** lm of the fixed part `fixedLabels` on the fit's rows (REML or ML log-likelihood as R's logLik.lm) */
+function lmOf(fit: LmerResult, p: FormulaPieces, fixedLabels: readonly string[], reml: boolean): LmFit {
+  const internals = lmerInternals(fit);
+  const fixedDesign = designOf(fit, p, fixedLabels);
   const n0 = fixedDesign.x.length;
   const w = internals.weights ?? new Array<number>(n0).fill(1);
   const o = internals.offset ?? new Array<number>(n0).fill(0);
@@ -370,7 +384,7 @@ export interface LsMeansTable extends DataUsageResult {
  * The least-squares means of the factor terms of the fixed part of a linear mixed model fitted by {@link lmer}, with
  * their t-tests and confidence intervals: lmerTest's `ls_means()`. A term qualifies when all its variables are factors
  * (string, boolean or given `levels`); the means average over the other factors with equal weights, the covariates at
- * their means, as {@link emmeans} does, over the full grid of the levels (no nesting is detected; a mean over an empty
+ * their means (one with two values too, where {@link emmeans} averages over the two), over the full grid of the levels (no nesting is detected; a mean over an empty
  * cell is not estimable, NaN, as lmerTest's NA): the estimates and standard errors are emmeans' estimated marginal means, the
  * degrees of freedom Satterthwaite's by default (emmeans' default for lmer fits is Kenward-Roger), and nothing is
  * adjusted for multiplicity. With `pairwise: true`, every difference of two means of a term. Equivalent to
@@ -421,7 +435,9 @@ export function lsMeans(fit: LmerResult, options?: LsMeansOptions): LsMeansTable
     const vars = labels.map((v) => (Object.hasOwn(internals.snapshot, v) ? undefined : factorOf(v)) ?? v);
     // (lmerTest's means are over the full grid of the factors' levels, a mean with an empty cell under it not estimable:
     // emmeans' detection of nesting from the data is switched off, as lmerTest has none)
-    const grid = unreported(() => emmeans(fit, vars, { lmerDf, nesting: null }));
+    // (covKeep: a covariate with two values, such as a 0/1 dummy, at its mean too; emmeans keeps both values and averages
+    // over them, and the means were those of a balanced dummy until 1.52.3)
+    const grid = unreported(() => emmeans(fit, vars, { lmerDf, nesting: null, covKeep: 0 }));
     const names = grid.grid[vars[0]!]!.map((_, i) => vars.map((v, k) => `${labels[k]!}${String(grid.grid[v]![i])}`).join(":"));
     const g = pairwise ? unreported(() => contrast(grid, "pairwise", { adjust: "none" })) : grid;
     const s = emmSummary(g, { infer: [true, true], adjust: "none", level } as never);
@@ -530,7 +546,8 @@ function droppable(labels: readonly string[], keep: readonly string[]): string[]
  * Backward elimination of the random-effects terms and then of the fixed-effects terms of a linear mixed model fitted
  * by {@link lmer}: lmerTest's `step()`. The random part first: repeatedly the reduction of {@link ranova} with the
  * largest p-value is made while that p-value is above `alphaRandom`; then the fixed part: repeatedly the term with the
- * largest p-value of its Type III F-test (Satterthwaite's df), among the terms not contained in another term (and not
+ * largest p-value of its Type III F-test (Satterthwaite's df; where columns of the model are aliased, the test of the model
+ * without the term, NaN for a term whose removal leaves the same model), among the terms not contained in another term (and not
  * in `keep`, and with a test), is dropped while it is above `alphaFixed`. The last step's tests of the terms not contained
  * in another (those of `keep` and the aliased ones, NaN, too) are the table's rows with step 0. When no random-effects
  * term is left, the fixed terms are tested by lm's drop1 F-tests. Equivalent to `lmerTest::step()` in R.
@@ -614,7 +631,7 @@ export function lmerStep(fit: LmerResult, options?: LmerStepOptions): LmerStepRe
     // term first had ended the elimination)
     const candidates = droppable(labels, []);
     if (candidates.length === 0) break;
-    const tests = model !== undefined ? fixedTestsLmer(model, candidates) : fixedTestsLm(fit, pieces, labels, candidates);
+    const tests = model !== undefined ? fixedTestsLmer(model, fit, pieces, labels, candidates) : fixedTestsLm(fit, pieces, labels, candidates);
     let worst = -1;
     tests.forEach((t, k) => {
       if (keep.includes(candidates[k]!) || Number.isNaN(t.pValue)) return;
@@ -662,12 +679,85 @@ interface FixedTest {
   pValue: number;
 }
 
-/** The Type III Satterthwaite F-tests of the candidate terms of an lmer fit */
-function fixedTestsLmer(model: LmerResult, candidates: readonly string[]): FixedTest[] {
-  const a = unreported(() => lmerAnova(model, { type: "III" }));
+/**
+ * The Satterthwaite F-tests of dropping each candidate term from an lmer fit: the Type III tests, which are these for the
+ * terms not contained in another where no column of X is aliased. With aliased columns (1.52.3: a region beside its
+ * sites), the tests of {@link droppedContrasts}: a Type III test there was one of other hypotheses (region had an F,
+ * though the model without it is the same one; site had 3 df after region and 2 before it)
+ */
+function fixedTestsLmer(model: LmerResult, fit: LmerResult, p: FormulaPieces, labels: readonly string[], candidates: readonly string[]): FixedTest[] {
+  const typeIII = (of: LmerResult, terms: readonly string[]): FixedTest[] => {
+    const a = unreported(() => lmerAnova(of, { type: "III" }));
+    return terms.map((c) => {
+      const k = a.terms.indexOf(c);
+      return { sumSq: a.sumSq[k]!, meanSq: a.meanSq[k]!, numDF: a.numDF[k]!, denDF: a.denDF[k]!, RSS: NaN, AIC: NaN, F: a.F[k]!, pValue: a.pValue[k]! };
+    });
+  };
+  const tests = typeIII(model, candidates);
+  droppedContrasts(model, fit, p, labels, candidates)?.forEach((L, m) => {
+    if (L === undefined) return;
+    if (L.length > 0) {
+      // (the same model with the term last, whose Type III hypothesis is then mostly the one wanted: its df do not
+      // depend on the order of the terms)
+      const c = candidates[m]!, last = [...labels.filter((l) => l !== c), c];
+      const { data, options } = refitInputs(fit);
+      const other = unreported(() => lmer(formulaOf(p, p.random.map((t) => t.text), last), data, options));
+      if (droppedContrasts(other, fit, p, last, [c])?.[0] === undefined) {
+        tests[m] = typeIII(other, [c])[0]!;
+        return;
+      }
+    }
+    const t = L.length === 0 ? undefined : unreported(() => lmerContest(model, L, { joint: true }));
+    const at = (v: readonly number[] | undefined): number => v?.[0] ?? NaN;
+    tests[m] = { sumSq: at(t?.sumSq), meanSq: at(t?.meanSq), numDF: at(t?.numDF), denDF: at(t?.denDF), RSS: NaN, AIC: NaN, F: at(t?.F), pValue: at(t?.pValue) };
+  });
+  return tests;
+}
+
+/** Whether the rows of B lie in the span of the rows of A (independent ones), the columns divided by `size` */
+function sameSpan(A: readonly (readonly number[])[], B: readonly (readonly number[])[], size: readonly number[]): boolean {
+  const scaled = (row: readonly number[]): number[] => {
+    const v = row.map((e, j) => e / size[j]!);
+    const norm = Math.hypot(...v);
+    return v.map((e) => e / norm);
+  };
+  const q = qr(size.map((_, j) => A.map((row) => scaled(row)[j]!)));
+  return B.every((row) => Math.hypot(...(qrResid(q, scaled(row)) as number[])) < 1e-8);
+}
+
+/**
+ * For a fit with aliased columns, the contrasts of the fixed effects that are 0 exactly where the model without each
+ * candidate term fits the same: the part of X outside the columns of the other terms (the aliased columns counted among
+ * them), of rank(X) - rank(X without the term) rows; none where the term adds nothing. undefined where X is of full rank,
+ * and for a term whose Type III hypothesis is the same one (an interaction with empty cells): Satterthwaite's df of
+ * several rows depend on the rows that span the hypothesis, and the Type III ones are lmerTest's
+ */
+function droppedContrasts(model: LmerResult, fit: LmerResult, p: FormulaPieces, labels: readonly string[], candidates: readonly string[]): (number[][] | undefined)[] | undefined {
+  const { structure } = lmerInternals(model);
+  const full = lmDesign(fit, p, labels);
+  const at = keptColumns(structure, full);
+  if (full.colNames.length === at.length) return undefined;
+  const size = at.map((j) => Math.hypot(...full.x.map((row) => row[j]!)) || 1);
+  const typeIII = unreported(() => anovaHypotheses(model, "III")).hypotheses.hypotheses;
   return candidates.map((c) => {
-    const k = a.terms.indexOf(c);
-    return { sumSq: a.sumSq[k]!, meanSq: a.meanSq[k]!, numDF: a.numDF[k]!, denDF: a.denDF[k]!, RSS: NaN, AIC: NaN, F: a.F[k]!, pValue: a.pValue[k]! };
+    const reduced = lmDesign(fit, p, labels.filter((l) => l !== c));
+    const q = reduced.colNames.length === 0 ? undefined : qr(reduced.x);
+    const rest = at.map((j, k) => {
+      const v = full.x.map((row) => row[j]! / size[k]!);
+      return q === undefined ? v : (qrResid(q, v) as number[]);
+    });
+    const L: number[][] = [];
+    for (let df = at.length - (q?.rank ?? 0); df > 0; df--) {
+      // (the largest column left, and its part taken from all)
+      const norms = rest.map((v) => Math.hypot(...v));
+      const k = norms.indexOf(Math.max(...norms));
+      const unit = rest[k]!.map((v) => v / norms[k]!);
+      const row = rest.map((v) => v.reduce((t, e, i) => t + e * unit[i]!, 0));
+      rest.forEach((v, j) => v.forEach((e, i) => (v[i] = e - row[j]! * unit[i]!)));
+      L.push(row.map((v, j) => v * size[j]!));
+    }
+    const given = typeIII.find((h) => h.term === c)?.values ?? [];
+    return given.length === L.length && L.length > 0 && sameSpan(L, given, size) ? undefined : L;
   });
 }
 

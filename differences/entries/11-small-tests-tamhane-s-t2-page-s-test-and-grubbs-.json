@@ -336,6 +336,59 @@
       }
     },
     {
+      "id": "D1787",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **Grubbs' test of constant data** (`grubbsTest`, 1.52.2): with all values equal the statistic is 0/0. outliers' `grubbs.test` gives G `NaN` with a p-value of 0, which reads as an outlier beyond doubt; rStats.js gives `NaN` for both.",
+        "ja": "- **すべて同じ値のデータの Grubbs の検定** (`grubbsTest`、1.52.2): 値がすべて等しいと統計量は 0/0 です。outliers の `grubbs.test` は G を `NaN`、p 値を 0 とし、確かな外れ値があるように読めます。rStats.js はどちらも `NaN` です。"
+      },
+      "functions": [
+        "grubbsTest"
+      ],
+      "rFunctions": [
+        "grubbs.test()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/r.txt"
+      },
+      "reports": [
+        "R160"
+      ],
+      "evidence": [
+        "experiments/fuzz-judge-1523/r.R",
+        "experiments/fuzz-judge-1523/r.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:outliers",
+        "topic:degenerate",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D1325",
       "kind": "item",
       "section": {

@@ -78,6 +78,9 @@ const ALLOWED_PACKAGES = new Set([
   // repeated-measures ANOVA and correlation; in the oracle image): the owner's decision of 2026-12-11. GPL: their public
   // functions are only called and their help pages read as text, their source is not read
   "TrialSize", "WebPower",
+  // PropCIs (the reference of 1.52.3's pairedPropDiffCI, scoreci.mp; not in the oracle image, installed from CRAN into a
+  // temporary folder): the owner's decision of 2027-01-01. Its public functions are only called, its source is not read
+  "PropCIs",
 ]);
 
 /**
@@ -97,6 +100,10 @@ const ARGUMENT_NAME_STRINGS = new Set(["fix", "quote", "row.names", "flush"]);
 
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [
+  // PropCIs (1.52.3): its exported functions
+  "acceptbin", "add4ci", "addz2ci", "blakerci", "diffci.bayes", "diffci.bayes.hpd", "diffpropci.mp", "diffpropci.Wald.mp",
+  "diffscoreci", "exactci", "limit", "midPci", "oddsratioci.mp", "orci.bayes", "orscoreci", "riskscoreci", "rrci.bayes",
+  "scoreci", "scoreci.mp", "wald2ci", "z2stat",
   // pwr (1.34.0): its exported functions
   "ES.h", "ES.w1", "ES.w2", "cohen.ES", "plot.power.htest", "pwr.2p.test", "pwr.2p2n.test", "pwr.anova.test",
   "pwr.chisq.test", "pwr.f2.test", "pwr.norm.test", "pwr.p.test", "pwr.r.test", "pwr.t.test", "pwr.t2n.test",

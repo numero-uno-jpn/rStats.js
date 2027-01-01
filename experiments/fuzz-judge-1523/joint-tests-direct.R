@@ -1,0 +1,6 @@
+# The joint test of the confounded effects beside the F test between the two models (4 degrees of freedom)
+x <- c(110000000, 109000000, 129000000, 115000000, 136000000, 99000000, 131000000, 141000000, 95000000, 132000000, 101000000, 126000000, 118000000, 126000000, 133000000, 132000000, 118000000, 105000000, 121000000, 118000000, 10116000000, 141000000, 115000000, 117000000)
+g <- rep(c("mid", "high", "control", "low"), c(8, 5, 5, 6)); h <- rep(c("drug", "placebo"), 12 * c(1, 1))
+y <- c(325, 325, 234, 282, 25900, 445, 294, 275, 333, 326, 305, 304, 347, 261, 236, 193, 308, 226, 212, 182, 315, 159, 242, 300)
+z <- as.vector(scale(x)); print(anova(lm(y ~ z), lm(y ~ g * h + z))); print(table(g, h))
+u <- x / 1e8 - 1.2; print(as.data.frame(emmeans::joint_tests(lm(y ~ g * h + u)))); w <- x / 1e8; print(as.data.frame(emmeans::joint_tests(lm(y ~ g * h + w))))

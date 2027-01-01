@@ -92,6 +92,29 @@ export function mauchlyPValue(W: number, pp: number, n: number): number {
 /** An eigenvalue of the cross-products as a part of the sum of squares of the data: below it, their rounding (1e-14 of a value) */
 const ROUNDING = 1e-28;
 
+/**
+ * The smallest pivot of the elimination of a symmetric non-negative definite matrix, the largest diagonal element first:
+ * 0 up to the double-double rounding where the matrix is singular (at least its smallest eigenvalue otherwise)
+ */
+function lastPivot(U: DDMatrix): number {
+  const a = U.map((r) => r.slice());
+  let least = Infinity;
+  while (a.length > 0) {
+    let k = 0;
+    for (let i = 1; i < a.length; i++) if (a[i]![i]![0] > a[k]![k]![0]) k = i;
+    const row = a[k]!, pivot = row[k]!;
+    least = Math.min(least, pivot[0]);
+    if (!(pivot[0] > 0)) return least;
+    a.splice(k, 1);
+    for (const r of a) {
+      const f = ddDiv(r[k]!, pivot);
+      for (let j = 0; j < row.length; j++) if (j !== k) r[j] = ddSub(r[j]!, ddMul(f, row[j]!));
+      r.splice(k, 1);
+    }
+  }
+  return least;
+}
+
 /** Columns of a matrix given as rows */
 const columnsOf = (rows: readonly (readonly number[])[], nc: number): number[][] => Array.from({ length: nc }, (_, j) => rows.map((r) => r[j]!));
 
@@ -205,7 +228,9 @@ export function mauchlyTest(y: MatrixInput, options: MauchlyTestOptions = {}): M
   const noise = ROUNDING * rows.reduce((sum, r) => r.reduce((t, v) => t + v * v, sum), 0);
   const variances = eigen(ddHi(U), { symmetric: true, onlyValues: true }).values as number[];
   if (variances.every((v) => v <= noise)) throw new RangeError("the tested contrasts are constant within the groups (up to rounding): sphericity is undefined");
-  const W = variances.some((v) => v <= noise) ? 0 : sphericityW(U);
+  // (the eigenvalues in double precision are only within 1e-16 of the largest: dependent columns of small integers had
+  // W -7e-33 and the p-value NaN, 1.52.3)
+  const W = variances.some((v) => v <= noise) || lastPivot(U) <= noise ? 0 : sphericityW(U);
   // (dataUsage, 1.46.0: the rows with a missing value in y or a missing group are left out)
   const usage = columnsUsage(all.length, { y: all, ...(group === undefined ? {} : { group: group as ArrayLike<number> }) });
   return attachUsage({ statistic: W, statisticName: "W", pValue: mauchlyPValue(W, pp, n), method: "Mauchly's test of sphericity", warnings: [] }, usage);

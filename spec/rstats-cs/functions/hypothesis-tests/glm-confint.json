@@ -915,6 +915,7 @@
       "test/fuzz135-models.test.ts",
       "test/fuzz1351-gaps-models.test.ts",
       "test/glmConfint.test.ts",
+      "test/glmConfintSeparated1523.test.ts",
       "test/glmnb142.test.ts",
       "test/glmnb142edge.test.ts",
       "test/guide13.test.ts",

@@ -1726,6 +1726,7 @@
   "verification": {
     "tests": [
       "test/dataUsage146.test.ts",
+      "test/equalEffects1523.test.ts",
       "test/fix135-meta.test.ts",
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-meta-refits.test.ts",
