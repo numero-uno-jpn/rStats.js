@@ -7,29 +7,29 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.52.3 - 2027-01-02
+
+### Changed results
+
+- `ppr`: `beta` is now in the unit of the response, as R's (it was that of the standardised response, so that R's values were `ys` times as large). Code that multiplies `beta` by `ys` should stop doing so, or ask for the earlier values with the new option `betaScale: "standardized"`. The result has the unit as `betaScale`; `pprPredict` takes both, also fits saved by earlier versions. Fits and predictions are unchanged.
+- `predictRmaMv`: for an intercept-only model whose inner levels have variances of their own (`struct` "HCS", "UN", ...) and no levels given, the result was one prediction with `NaN` prediction limits. It is one prediction per level (per pair of levels with two such terms), as metafor's.
+- `lsMeans`: a numeric covariate with only two values (such as a 0/1 dummy) was held at the middle of the two values instead of at its mean, as documented and as in lmerTest. The means, and with an interaction their differences too, were those of a balanced dummy.
 
 ### Added
 
 - `pairedPropDiffCI`: the difference of two paired proportions (a 2 x 2 table of pairs, or two paired samples, as `mcnemarTest`) with Tango's (1998) score confidence interval. The interval agrees with McNemar's test without continuity correction about 0.
 
-### Changed
-
-- `ppr`: `beta` is now in the unit of the response, as R's (it was that of the standardised response, so that R's values were `ys` times as large). Code that multiplies `beta` by `ys` should stop doing so, or ask for the earlier values with the new option `betaScale: "standardized"`. The result has the unit as `betaScale`; `pprPredict` takes both, also fits saved by earlier versions. Fits and predictions are unchanged.
-
 ### Fixed
 
-- `metabias` (Egger, Begg, Peters) and `regtest` with `model: "lm"`: where all studies have the same effect there is nothing to test, but the rounding of the numbers was tested and could look like a significant asymmetry (p 0.003 for eight effects of 5.3). The statistic and the p-value are now `NaN`, as they already were for effects of 0.
-- `jointTests` left out the row "(confounded)" where two factors have the same groups (each level of `h` is one of `g`, as in `y ~ x * g + h`), so that nothing showed that a part of the model, here the interaction, was not tested. The row is there now, as in R.
-- `jointTests` and `emmTest` with `joint: true`: with a covariate in large units the joint test of several rows lost the covariate's part, or the other rows, in the rounding. In `jointTests` the row "(confounded)" (models with empty cells) could be missing with a covariate in thousands, and had a wrong F with one near 1e8 (0.375 for 0.441). In `emmTest` the joint test of the means of 4 groups had 1 degree of freedom for 4 with a covariate near 1e12 (p 0.33 for 0.002). The means and the other rows were right. In units near 1 nothing changes.
-- `metaSubgroup`: with equal effects in one subgroup and `methodRandomCi: "HK"` its standard error is 0, and the random-effects test between the subgroups was `NaN` or a value as the rounding fell. It is always the value now (D1793); with two such subgroups it is `NaN`.
-- `clm` with `scale`: where the likelihood has two maxima, the higher one could be found and then thrown away, so that the fit was the lower one in some orders of the rows (about 1 in 1,000 small data sets).
-- `classIntervals` with `style: "box"`: where a fence fell on the smallest or the largest value itself, that break was infinite; it is the value, as in classInt.
 - `glmConfint`: on separated data (a group whose responses are all 1, or predictors that separate the responses completely or nearly) a limit could be `NaN`, infinite where the likelihood does have a limit, or finite where it has none. Such limits are now checked with fits that cannot stop short of the maximum (logit and log links).
-- `mauchlyTest`: where the measurements are linearly dependent (one the sum of two others, or few subjects with small whole numbers) the p-value could be `NaN`; W and the p-value are 0.
-- `predictRmaMv`: for an intercept-only model whose inner levels have variances of their own (`struct` "HCS", "UN", ...) and no levels given, the result was one prediction with `NaN` prediction limits. It is one prediction per level (per pair of levels with two such terms), as metafor's.
 - `lmerStep`: in a model with aliased columns (a factor beside its coarsening, such as the region of each site) the coarser factor got an F-test although the model without it is the same one, and the finer factor's degrees of freedom depended on the order of the terms. Each term is now tested against the model without it; a term that adds nothing has no test (`NaN`) and is kept, as in lmerTest.
-- `lsMeans`: a numeric covariate with only two values (such as a 0/1 dummy) was held at the middle of the two values instead of at its mean, as documented and as in lmerTest. The means, and with an interaction their differences too, were those of a balanced dummy.
+- `metabias` (Egger, Begg, Peters) and `regtest` with `model: "lm"`: where all studies have the same effect there is nothing to test, but the rounding of the numbers was tested and could look like a significant asymmetry (p 0.003 for eight effects of 5.3). The statistic and the p-value are now `NaN`, as they already were for effects of 0.
+- `jointTests` and `emmTest` with `joint: true`: with a covariate in large units the joint test of several rows lost the covariate's part, or the other rows, in the rounding. In `jointTests` the row "(confounded)" (models with empty cells) could be missing with a covariate in thousands, and had a wrong F with one near 1e8 (0.375 for 0.441). In `emmTest` the joint test of the means of 4 groups had 1 degree of freedom for 4 with a covariate near 1e12 (p 0.33 for 0.002). The means and the other rows were right. In units near 1 nothing changes.
+- `jointTests` left out the row "(confounded)" where two factors have the same groups (each level of `h` is one of `g`, as in `y ~ x * g + h`), so that nothing showed that a part of the model, here the interaction, was not tested. The row is there now, as in R.
+- `clm` with `scale`: where the likelihood has two maxima, the higher one could be found and then thrown away, so that the fit was the lower one in some orders of the rows (about 1 in 1,000 small data sets).
+- `metaSubgroup`: with equal effects in one subgroup and `methodRandomCi: "HK"` its standard error is 0, and the random-effects test between the subgroups was `NaN` or a value as the rounding fell. It is always the value now (D1793); with two such subgroups it is `NaN`.
+- `mauchlyTest`: where the measurements are linearly dependent (one the sum of two others, or few subjects with small whole numbers) the p-value could be `NaN`; W and the p-value are 0.
+- `classIntervals` with `style: "box"`: where a fence fell on the smallest or the largest value itself, that break was infinite; it is the value, as in classInt.
 
 ## 1.52.2 - 2027-01-01
 
