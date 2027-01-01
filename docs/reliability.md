@@ -15,7 +15,7 @@ is in [differences from R](differences-from-r.md).
 | Compared with | R 4.6.2 (x86_64), CRAN packages from a dated snapshot (oracle/Dockerfile*) |
 | Functions compared with R | 848 (0 not on the covering arrays) |
 | Cases of the covering arrays (compared with R) | 153,332 (126 experiments) |
-| Tests | 22,238 |
+| Tests | 22,313 |
 | Line coverage of src/ | 98.6 % (136,637 lines) |
 <!-- /reliability:summary -->
 
@@ -88,8 +88,8 @@ named). The limits on size and time are in [performance](performance.md#limits).
   random sets); `rmaMv` with a variance component that the moderators already explain.
 - **Slow in some cases.** `confintGlmer` for poisson with the square-root link (2 minutes in one case) and for data
   that a predictor separates completely (up to a minute, and some limits are NaN with a warning), `nlsConfint` of a
-  curve that the data barely determine (up to 47 s), `clmConfint` with a scale model whose groups lack a category (26 to
-  54 s), `rmaMv` with a spatial structure on 300 places (about 14 s), a seasonal `arima` of a series with missing
+  curve that the data barely determine (up to 47 s), `clmConfint` with a scale model whose groups lack a category (up to
+  87 s), `rmaMv` with a spatial structure on 300 places (about 14 s), a seasonal `arima` of a series with missing
   values (5 to 6 s; 1.52.2).
 - **An error where R gives a result.** `rqSummary` with `se: "rank"` where two rows are almost the same (1 random set).
 - **An error on a fit that has a solution.** `lmer` with a random slope and a covariate value far from the others: "did not converge" in 1 of
