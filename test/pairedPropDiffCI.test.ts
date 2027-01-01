@@ -1,4 +1,5 @@
-// pairedPropDiffCI (1.52.3, claude-code-work #284) against PropCIs::scoreci.mp (five cases given with the request, R 4.5.2),
+// pairedPropDiffCI (1.52.3, claude-code-work #284) against PropCIs::scoreci.mp (five cases given with the request, R 4.5.2, and 240 random
+// tables, R 4.6.2),
 // against a maximum of the trinomial likelihood searched here, and against McNemar's test (experiments/tango-284).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -7,6 +8,7 @@ import { mcnemarTest, pairedPropDiffCI } from "../src/entries/tests.js";
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/pairedPropDiffCI.json", import.meta.url), "utf8")) as {
   cases: { b: number; c: number; n: number; level: number; lower: number; upper: number }[];
+  random: { rows: [number, number, number, number, number, number][] };
 };
 const table = (b: number, c: number, n: number): number[][] => [[n - b - c, b], [c, 0]];
 
@@ -30,6 +32,14 @@ describe("pairedPropDiffCI", () => {
       expect(r.confLevel).toBe(level);
     });
   }
+
+  it("PropCIs on 240 random tables (n 2 to 1e6, levels 0.5 to 0.999): within the 1e-7 or so where its search stops", () => {
+    expect(fixture.random.rows).toHaveLength(240);
+    for (const [b, c, n, confLevel, lower, upper] of fixture.random.rows) {
+      const [lo, hi] = pairedPropDiffCI(table(b, c, n), { confLevel }).confInt;
+      expect(Math.max(Math.abs(lo + upper), Math.abs(hi + lower)), `b ${b}, c ${c}, n ${n}, level ${confLevel}`).toBeLessThan(5e-7);
+    }
+  });
 
   it("the limits are where the score statistic is z", () => {
     for (const [b, c, n] of [[53, 16, 300], [5, 5, 10], [2, 7, 31], [1, 0, 44], [12, 30, 45]] as const) {
