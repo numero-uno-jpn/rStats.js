@@ -10,14 +10,15 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **rstats-ui 0.7.0**: npm で公開済み。main は `430e0b8`、タグ `v0.7.0`。rStats.js ^1.52.2 が要る。リスク比とハザード比の訳は 5 言語とも直った。サンプルアプリは 1.52.2 を使う。
 - **済み**: #267・#272・#283 へ番号を知らせた (close は先方)。HANDOFF は main にも push。**残り**: 作業ブランチの `archive/` タグと 1.52.3 の worktree (確認)。
 - **main の CI** (run 53073290966) は合格。Issue と main の HANDOFF の更新も済み。
-- **今の運転は `~/fuzz/watch1523g`** (2027-01-01 19:04 から、種 11600000000 から、版は `v1.52.2-fix-a2d1d5dc1` で、下の 1.52.3 の直しがすべて入っている。13 レーン、`--changed examples,tables,numeric`)。**`--changed` に `after`・`pooled` を入れない** (1 分 3,000 件に落ちる)。速さは、新しい 2 つの組に時間を寄せている間は約 9,000 件、ふだんは約 13,000〜17,000 件 (`watch1523b` の平均は約 20,900 件)。台帳と規則はコミットを `ops/send.sh` で送る。
+- **今の運転は `~/fuzz/watch1523h`** (2027-01-01 19:49 から、種 11700000000 から、版は `v1.52.2-fix-4bbaba0bc` で、下の 1.52.3 の直しがすべて入っている。13 レーン、`--changed examples,tables,numeric`)。**`--changed` に `after`・`pooled` を入れない** (1 分 3,000 件に落ちる)。速さは、新しい 2 つの組に時間を寄せている間は約 9,000 件、ふだんは約 13,000〜17,000 件 (`watch1523b` の平均は約 20,900 件)。台帳と規則はコミットを `ops/send.sh` で送る。
 - **`pooled`・`after` の判定は済んだ** (2027-01-01、`experiments/fuzz-judge-1523/log.ja.md`)。大半は R の探索の幅で、R の側の `control` を締めた。`after` は、違うとき共変量を中心化して R にもう一度きく (`src/meta.mjs`)。
 - **1.52.3 に入る直し**: 効果量がすべて同じとき、`metabias` (Egger・Begg・Peters) と `regtest` の `lm` が丸め誤差を検定していた (`a058f0c9a`、CHANGELOG の Unreleased)。 ほかに `jointTests`・`emmTest` の同時検定 (大きな単位の共変量) と `classIntervals` の `box`。
-- **`glmConfint`**: 応答がすべて 1 の群の下限が NaN になる誤りを直した (`a2d1d5dc1`)。全体の試験は合格 (22,371 件)。
-- **登録した R との違い**: D1797 (`regtest` の 1/n、R168)・D1798 (`ICC`・lme4、R169)、どちらも未送信。D1788 (`ls_means` と文字列の列、候補 R161、未送信)・D1789 (Egger)・D1790 (`rmst2`)・D1791 (`joint_tests`、R162)・D1792 (`test(joint)`、R163)・D1793 (`meta` の群間の検定、R164)。D1794 (`survreg` の発散、R165)・D1795 (pROC、R166)・D1796 (mcr、R167)。R162〜R167 も未送信。R159 は R-bug-report の判定 (仕様) で取り下げ、R160 は先方が報告の準備済みで保留。
+- **`glmConfint`**: 応答がすべて 1 の群の下限が NaN になる誤り (`a2d1d5dc1`) と、分かれたデータで限界が NaN・無限大・誤った有限の値になる誤り (`4bbaba0bc`) を直した。全体の試験は合格 (22,375 件)。
+- **登録した R との違い**: D1797 (`regtest` の 1/n、R168)・D1798 (`ICC`・lme4、R169)・D1799 (metafor の REML が tau2 0 で止まる、R170)・D1800 (`nlm`、R171)、どれも未送信。D1788 (`ls_means` と文字列の列、候補 R161、未送信)・D1789 (Egger)・D1790 (`rmst2`)・D1791 (`joint_tests`、R162)・D1792 (`test(joint)`、R163)・D1793 (`meta` の群間の検定、R164)。D1794 (`survreg` の発散、R165)・D1795 (pROC、R166)・D1796 (mcr、R167)。R162〜R167 も未送信。R159 は R-bug-report の判定 (仕様) で取り下げ、R160 は先方が報告の準備済みで保留。
 - **次にやること (この順)**:
-  1. `watch1523g` の新しい種類の判定 (`watch1523f` の分は済み)。
-  2. 対象外の 106 関数 (`rstats-fuzz` の `tools/reached.mjs` で数える) のうち、R と比べられる残り: `mle`・`ppr`・`clmmPredict`・`lmerStep`・`predictRmaMv`・`netcomb`・`timeROCAucCurve`・`blandAltmanRepeated`・`constrOptim`・`hermiteInterp`・`refGrid` など。
+  1. `watch1523h` の新しい種類の判定 (`watch1523g` までは済み)。`tables(glmConfint) | value | value` は台帳に入れていない (直した誤りの再発を隠さないため)。
+  - **ユーザーの判断待ち**: `ppr` の `beta` の単位。R は応答の単位、rStats.js は標準化した応答の単位 (説明には書いてある)。R に合わせると公開の値の意味が変わる (`experiments/fuzz-judge-1523/ppr-beta.R`)。
+  2. 対象外の約 103 関数 (`rstats-fuzz` の `tools/reached.mjs` で数える) のうち、R と比べられる残り: `clmmPredict`・`lmerStep`・`predictRmaMv`・`timeROCAucCurve`・`blandAltmanRepeated`・`refGrid` など。
   3. `watch1523a` の `timeROCCompare`、`clmm` (`examples`)、`clm#9900006772`。
 - **依頼 #284** (対応のある割合の差、Tango 1998): **`pairedPropDiffCI` として作った** (`experiments/tango-284/log.ja.md`)。R の `PropCIs` とは 240 通りの乱数の表で一致 (差は最大 3.2e-7、`propcis.R`。許可リストへの追加はユーザーが 2027-01-01 に承認)。名前と形は #284 に投稿済み。残りは、公開のときのデモの例と番号の連絡。#285 (R-bug-report) は返信不要。
 - **方針**: これから見つかる修正は 1.52.3。`clmConfint` の高速化はしない (ユーザーの判断、2027-01-01。時間がかかるのは正しい限界を見落とさないため)。
