@@ -21,8 +21,8 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (179)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (305)
-- [Deliberate differences](#design-choice) (740)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (306)
+- [Deliberate differences](#design-choice) (741)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
 - [Notes](#note) (39)
@@ -1204,6 +1204,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1700 | 1.49.2 | The warning of a prediction that is not estimable | (`predict`, `glmPredict` of a rank-deficient fit, 1.49.2): it does not depend on the units of the covariates; R's check mixes them with the intercept, so that the same prediction has no warning where a covariate is near 1e-9. | Generalized linear models; R: base R; error of R: not a bug; reports: R098 |
 | D1701 | 1.49.2 | lmerTest's `summary` and `anova` of an `lmer` fit with a covariate far from 0, e.g. <code>y ~ x1 + x2 + x2:x1 + (1 &#124; id)</code> with x2 from 1000028.1 to 1000505 (42 rows) | **R:** the Satterthwaite df of x2 is 7.58 and the type III F of x1:x2 1.866; for the same data with x2 - 1000000 they are 32.54 and 0.952, though neither depends on the origin of x2 (R 4.6.2). A plain <code>y ~ x + (1 &#124; g)</code> is hardly affected (df 21.99976 for 22 at 1e6 + x)<br>**rStats.js:** the same df, F and p from either origin (32.54 and 0.952) | Mixed models; R: lmerTest |
 | D1749 | 1.52.1 | lmerTest's type I tests (`anova(type = 1)`) of <code>y ~ x * g + (1 &#124; id)</code> with x near 1e-7 | **R:** F 2.098 for x; 6.470 with x divided by its standard deviation, though F does not depend on the unit<br>**rStats.js:** 6.470 in both units | R: lmerTest; reports: R143 |
+| D1802 | 1.52.3 | `mauchlyTest` on linearly dependent measurements | (`mauchlyTest`, 1.52.3): the covariance matrix is singular, W is exactly 0 and so is the p-value. R's W is the rounding of the determinant: of 1000 samples of whole numbers 1 to 5 whose third measurement is the sum of the first two, R's `mauchly.test` has the p-value NaN in 345, W above 0 in 407 and W 0 in 248. For five subjects and four measurements with determinant 0 it gives W 9.2e-17 and p 6.4e-14. experiments/fuzz-judge-1523/mauchly-singular.R. | R: base R; error of R: not a bug |
 
 <a id="r-inaccurate-generalized-linear-models"></a>
 
@@ -2004,6 +2005,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1775 | 1.52.2 | `coxph` with `factor(g)` in the formula where a level is only in rows left out for a missing value | survival keeps the level, with a coefficient of NA (as it does not for a character column, nor `lm` for either). rStats.js leaves the level out, as `lm`; where one level is left, it is the error of `lm` ("contrasts can be applied only to factors with 2 or more levels") and survival gives the fit of the other terms with an NA. | Linear models and ANOVA; R: survival |
 | D1776 | 1.52.2 | A warning of an infinite coefficient in `coxph` where a column loses its information during the iterations | : a column that had information at the start and none at the end (separated data) is a coefficient of NaN with "Loglik converged before variable N ; coefficient may be infinite.". survival gives NA for it without a warning. | R: survival |
 | D1782 | 1.52.2 | `coxZph` where a coefficient of the Cox fit goes to infinity | : the information about it falls to 0 and the test of it is 0/0. survival's `cox.zph` mostly stops with "system is computationally singular". rStats.js leaves the column out of the test, with its share kept in the linear predictors, as both do for a coefficient that is NA, and tests the others. Only where the fit warns that a coefficient may be infinite. | R: survival |
+| D1801 | 1.52.3 | `timeROCCompare` with `adjusted` where a time has no AUC | (`timeROCCompare`, 1.52.3): with a time before the first event the AUC is NaN, and timeROC's `compare(adjusted = TRUE)` stops ("You cannot compute adjusted p-values if some AUC estimates are NA."). rStats.js gives NaN for that time and adjusts the p-values over the other times. | R: timeROC |
 
 <a id="design-choice-meta-analysis"></a>
 

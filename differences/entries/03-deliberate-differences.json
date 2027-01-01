@@ -7700,6 +7700,58 @@
       ]
     },
     {
+      "id": "D1802",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **`mauchlyTest` on linearly dependent measurements** (`mauchlyTest`, 1.52.3): the covariance matrix is singular, W is exactly 0 and so is the p-value. R's W is the rounding of the determinant: of 1000 samples of whole numbers 1 to 5 whose third measurement is the sum of the first two, R's `mauchly.test` has the p-value NaN in 345, W above 0 in 407 and W 0 in 248. For five subjects and four measurements with determinant 0 it gives W 9.2e-17 and p 6.4e-14. experiments/fuzz-judge-1523/mauchly-singular.R.",
+        "ja": "- **1 次従属な測定での `mauchlyTest`** (`mauchlyTest`, 1.52.3): 共分散行列が特異なので W はちょうど 0 で、p 値も 0 です。R の W は行列式の丸めです。3 番目の測定が最初の 2 つの和である 1 から 5 の整数の標本 1000 組で、R の `mauchly.test` は 345 組で p 値が NaN、407 組で W が正、248 組で W が 0 でした。行列式が 0 の 5 人 4 測定のデータでは W 9.2e-17、p 6.4e-14 を返します。experiments/fuzz-judge-1523/mauchly-singular.R。"
+      },
+      "functions": [
+        "mauchlyTest"
+      ],
+      "rFunctions": [
+        "mauchly.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "rounding of degenerate data, as D1702"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz-judge-1523/mauchly-singular.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D0482",
       "kind": "item",
       "section": {

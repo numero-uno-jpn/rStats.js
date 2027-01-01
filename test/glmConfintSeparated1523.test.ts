@@ -106,4 +106,20 @@ describe("glmConfint on a separated group", () => {
       expect(a.upper[1]).toBe(Infinity);
     }
   });
+  it("a poisson group of zeros: a finite upper limit, where the deviance without the group rises by the cutoff squared", () => {
+    // tables#11700019772: the iterations to the last digit took the coefficient to -1e146
+    const d = {
+      x1: [26.6, 23.8, 21.8, 24.7, 27.9, 23.2, 28.9, 23, 22.4, 28.2, 28.2, 28.3, 32.4, 22.4, 28, 25.1, 29.4, 27.9],
+      x2: [5.9, 9.6, 4.6, 8.9, 8.4, 6.6, 8.2, 8.4, 8.6, 4.4, 4.2, 6.9, 9, 6.1, 8.4, 9.7, 9.4, 6.6],
+      g: ["high", "mid", "high", "control", "low", "low", "high", "high", "low", "control", "low", "high", "control", "mid", "control", "mid", "control", "high"],
+      y: [3, 0, 2, 0, 0, 0, 4, 4, 2, 1, 1, 3, 1, 0, 1, 0, 0, 0],
+    };
+    const q = glmConfint(glm("y ~ x1 + x2 + g", d, { family: "poisson" }), { parm: [5] });
+    expect(q.lower[0]).toBe(-Infinity);
+    const o = { x1: d.x1, x2: d.x2, y: d.y, low: d.g.map((v) => Number(v === "low")), high: d.g.map((v) => Number(v === "high")), off: d.g.map((v) => (v === "mid" ? q.upper[0]! : 0)) };
+    const rest = d.g.map((v) => Number(v !== "mid"));
+    const at = glm("y ~ x1 + x2 + low + high + offset(off)", o, { family: "poisson", epsilon: 1e-12 }).deviance;
+    const none = glm("y ~ x1 + x2 + low + high", o, { family: "poisson", epsilon: 1e-12, weights: rest }).deviance;
+    expect(Math.sqrt(at - none)).toBeCloseTo(qnorm(0.975) as number, 6);
+  });
 });

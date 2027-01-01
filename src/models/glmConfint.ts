@@ -142,6 +142,8 @@ function descend(model: GlmResult["model"], cols: number[], extraOffset: number[
     let deviance = devianceAt(eta);
     let ridge = 1e-3;
     let settled = false;
+    // the rounding of the deviance: of its own size, and of linear predictors of 1e5 and more (far out in the profile)
+    const rounding = (d: number, e: readonly number[]): number => 1e-12 * (1 + d) + 1e-15 * rows.length * e.reduce((t, v) => Math.max(t, Math.abs(v)), 0);
     for (let it = 0, still = 0; it < 2000 && !settled && Number.isFinite(deviance); it++) {
       const mu = eta.map((e) => fam.linkinv(e));
       const weight = rows.map((i, k) => w[i]! * fam.muEta(eta[k]!));
@@ -156,12 +158,12 @@ function descend(model: GlmResult["model"], cols: number[], extraOffset: number[
       for (let j = m - 1; j >= 0; j--) step[j] = a[j]!.slice(j + 1, m).reduce((t, e, k) => t - e * step[j + 1 + k]!, a[j]![m]!) / a[j]![j]!;
       const next = b.map((v, j) => v + step[j]!), nextEta = predictor(next), d = devianceAt(nextEta);
       if (d <= deviance) {
-        still = deviance - d <= 1e-12 * (1 + d) ? still + 1 : 0;
+        still = deviance - d <= rounding(d, nextEta) ? still + 1 : 0;
         [b, eta, deviance] = [next, nextEta, d];
         ridge = Math.max(ridge / 8, 1e-14);
       } else {
         // (no step falls below the rounding of the deviance)
-        still = d - deviance <= 1e-12 * (1 + deviance) ? still + 1 : 0;
+        still = d - deviance <= rounding(deviance, eta) ? still + 1 : 0;
         ridge *= 4;
       }
       settled = still >= 5;
@@ -363,7 +365,7 @@ export function glmConfint(
     const others = cols.filter((c) => c !== j);
     const extraOffset = model.x.map((r) => r[j]! * b);
     if (descending) {
-      const d = descend(model, others, extraOffset, [eta0, ...(lastEta === undefined ? [] : [lastEta])]);
+      const d = descend(model, others, extraOffset, [...(eta0.every((v) => Math.abs(v) < 1e6) ? [eta0] : []), ...(lastEta === undefined ? [] : [lastEta])]);
       if (d === undefined) {
         unconverged = true;
         return NaN;
@@ -425,17 +427,23 @@ export function glmConfint(
   const atEdge = canonical && full.fit.mu.some((v, i) => full.fit.used[i]! && (v < 1e-6 || (logit && 1 - v < 1e-6)));
   const confirmed = (j: number, c: number, side: 0 | 1, limit: number): number => {
     if (test !== "LRT" || zScale !== 0 || !canonical || (Number.isFinite(limit) && !atEdge)) return limit;
-    const dir = side === 0 ? -1 : 1, B0 = B[j]!;
+    const dir = side === 0 ? -1 : 1;
     const unit = 1 / model.x.reduce((t, row) => Math.max(t, Math.abs(row[j]!)), 0);
     if (!Number.isFinite(unit)) return limit;
+    // (the estimate of a separated group may have gone to -1e146 in the iterations to the last digit, where no step of the
+    // profile moves it: from the coefficient of the fit as given then)
+    const astray = eta0.some((v) => !(Math.abs(v) < 1e6));
+    const B0 = astray ? fit.coefficients[j]! : B[j]!;
+    const from = astray ? eta0.map(() => 0) : eta0;
     // (a fit that itself stopped at no maximum has no profile)
-    least ??= descend(model, cols, model.offset.map(() => 0), [eta0, eta0.map(() => 0)])?.deviance ?? NaN;
+    least ??= descend(model, cols, model.offset.map(() => 0), [from, eta0.map(() => 0)])?.deviance ?? NaN;
     if (!(full.fit.deviance - least <= 1e-6 * (1 + least))) return NaN;
     descending = true;
-    lastEta = undefined;
+    lastEta = from;
     try {
-      if (Number.isFinite(limit) && Math.abs(zStat(j, limit) - c) <= 1e-4 * Math.abs(c)) return limit;
+      if (Number.isFinite(limit) && Math.abs(zStat(j, limit) - c) <= 1e-7 * Math.abs(c)) return limit;
       let near = B0, zNear = 0;
+      if (astray && !(Math.abs(zStat(j, B0)) < 1e-3 * Math.abs(c))) return NaN;
       for (let e = -10; e <= 20; e++) {
         const b = B0 + dir * 2 ** e * unit, z = zStat(j, b);
         if (Number.isNaN(z)) return limit;

@@ -22,8 +22,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (179)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (432)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (305)
-- [意図的な違い](#design-choice) (740)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (306)
+- [意図的な違い](#design-choice) (741)
 - [R に合わせた挙動](#matched) (68)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (39)
@@ -1205,6 +1205,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1700 | 1.49.2 | 推定できない予測の警告 | (ランク落ちの当てはめの `predict`・`glmPredict`、1.49.2): 共変量の単位によりません。R の検査は共変量を切片と混ぜて比べるので、共変量が 1e-9 付近だと、同じ予測でも警告が出ません。 | 一般化線形モデル; R: R 本体; R の誤り: 誤りではない; 報告: R098 |
 | D1701 | 1.49.2 | 共変量が 0 から遠い `lmer` の当てはめの、lmerTest の `summary` と `anova`。例: x2 が 1000028.1〜1000505 の <code>y ~ x1 + x2 + x2:x1 + (1 &#124; id)</code> (42 行) | **R:** x2 の Satterthwaite の自由度が 7.58、x1:x2 の type III の F が 1.866。x2 から 1000000 を引いた同じデータでは 32.54 と 0.952 になる。どちらも本来 x2 の原点によらない (R 4.6.2)。単純な <code>y ~ x + (1 &#124; g)</code> ではほとんど変わらない (1e6 + x で自由度 22 が 21.99976)<br>**rStats.js:** どちらの原点でも同じ自由度・F・p (32.54 と 0.952) | 混合モデル; R: lmerTest |
 | D1749 | 1.52.1 | x が 1e-7 前後の <code>y ~ x * g + (1 &#124; id)</code> での、lmerTest の type I の検定 (`anova(type = 1)`) | **R:** x の F は 2.098。x を標準偏差で割ると 6.470 になる (F は本来、単位によらない)<br>**rStats.js:** どちらの単位でも 6.470 | R: lmerTest; 報告: R143 |
+| D1802 | 1.52.3 | 1 次従属な測定での `mauchlyTest` | (`mauchlyTest`, 1.52.3): 共分散行列が特異なので W はちょうど 0 で、p 値も 0 です。R の W は行列式の丸めです。3 番目の測定が最初の 2 つの和である 1 から 5 の整数の標本 1000 組で、R の `mauchly.test` は 345 組で p 値が NaN、407 組で W が正、248 組で W が 0 でした。行列式が 0 の 5 人 4 測定のデータでは W 9.2e-17、p 6.4e-14 を返します。experiments/fuzz-judge-1523/mauchly-singular.R。 | R: R 本体; R の誤り: 誤りではない |
 
 <a id="r-inaccurate-generalized-linear-models"></a>
 
@@ -2005,6 +2006,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1775 | 1.52.2 | 式の中の `factor(g)` の水準が、欠測で除かれる行にしかないときの `coxph` | survival はその水準を残し、係数を NA にします (文字の列では残さず、`lm` はどちらでも残しません)。rStats.js は `lm` と同じく、その水準を除きます。水準が 1 つしか残らないと、`lm` と同じエラー ("contrasts can be applied only to factors with 2 or more levels") になります。survival はほかの項の当てはめに NA を付けて返します。 | 線形モデルと分散分析; R: survival |
 | D1776 | 1.52.2 | 反復の途中で列の情報が消えたときの、`coxph` の係数が無限大という警告 | : 最初は情報があり、最後にはなくなった列 (分離したデータ) は、係数を NaN とし、"Loglik converged before variable N ; coefficient may be infinite." と警告します。survival は警告なしで NA を返します。 | R: survival |
 | D1782 | 1.52.2 | Cox 回帰の係数が無限大へ向かうときの `coxZph` | : その係数についての情報が 0 に近づき、検定は 0/0 になります。survival の `cox.zph` は、多くの場合 "system is computationally singular" で止まります。rStats.js は、係数が NA のときに両者がするのと同じように、その列を検定から外し (線形予測子には残します)、ほかの列を検定します。当てはめが「係数が無限大かもしれない」と警告したときだけです。 | R: survival |
+| D1801 | 1.52.3 | AUC のない時点があるときの `timeROCCompare` の `adjusted` | (`timeROCCompare`, 1.52.3): 最初のイベントより前の時点では AUC が NaN になり、timeROC の `compare(adjusted = TRUE)` は止まります ("You cannot compute adjusted p-values if some AUC estimates are NA.")。rStats.js はその時点を NaN とし、残りの時点で p 値を調整します。 | R: timeROC |
 
 <a id="design-choice-meta-analysis"></a>
 

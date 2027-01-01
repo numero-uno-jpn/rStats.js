@@ -23,6 +23,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `jointTests` and `emmTest` with `joint: true`: with a covariate in large units the joint test of several rows lost the covariate's part, or the other rows, in the rounding. In `jointTests` the row "(confounded)" (models with empty cells) could be missing with a covariate in thousands, and had a wrong F with one near 1e8 (0.375 for 0.441). In `emmTest` the joint test of the means of 4 groups had 1 degree of freedom for 4 with a covariate near 1e12 (p 0.33 for 0.002). The means and the other rows were right. In units near 1 nothing changes.
 - `classIntervals` with `style: "box"`: where a fence fell on the smallest or the largest value itself, that break was infinite; it is the value, as in classInt.
 - `glmConfint`: on separated data (a group whose responses are all 1, or predictors that separate the responses completely or nearly) a limit could be `NaN`, infinite where the likelihood does have a limit, or finite where it has none. Such limits are now checked with fits that cannot stop short of the maximum (logit and log links).
+- `mauchlyTest`: where the measurements are linearly dependent (one the sum of two others, or few subjects with small whole numbers) the p-value could be `NaN`; W and the p-value are 0.
 
 ## 1.52.2 - 2027-01-01
 
