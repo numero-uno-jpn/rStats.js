@@ -42,3 +42,11 @@
 - `ICC`: lme4 の既定の最適化が分散 0 で止まる (D1798、R169。`new-kinds-7.R`)。`splinefun` の `monoH.FC`: R の曲線が単調でない (D1624 に例を追加)。`confintRmaMv`: R の上限が NaN になることがある。rStats.js の上限は尤度の低下がちょうど 3.8415 (`new-kinds-6.R`)。`lsMeans`: 残差の自由度 1 で決まらない。
 - 効果量の区間: R の探索の粗さで最大 13 % (D0126 に例を追加。`effect-limits.R`)。`oddsRatio` の上限も R の探索 (D1764)。`binomRatioCI` の片側: D0487 (`binom-ratio-sides.R`)。
 - **対象**: `rstats-fuzz` の `tools/reached.mjs` で数えると、949 関数のうち 843 が対象 (`tables` 14、`numeric` 16 を足した)。残る 106 の多くは描画・読み込み・言語。R と比べられるのは `mle`、`ppr`、`clmmPredict`、`lmerStep`、`predictRmaMv`、`netcomb`、`timeROCAucCurve`・`Diff`、`blandAltmanRepeated`・`Regression`、`constrOptim`、`hermiteInterp`、`refGrid` など。
+
+## `glmConfint` と分かれたデータ、2 回目の直し (2027-01-01)
+
+- `watch1523g` の `tables#11600006742` (17 行、係数 6): 1 回目の直しの後も下限が NaN。調べると、完全に、またはほぼ分かれたデータでは、**有限の限界が無限大になる誤り**も前の版からあった。
+- 原因は 2 つ。(1) 係数を固定した当てはめが、どの開始値からも最大でない点で止まる、または動かない (プロファイルが平らに見える)。(2) `glmConfint` が土台の当てはめをやり直すとき、逸脱度が 9e-10 から 426 に悪化することがある。
+- 直し (logit と log のリンク): NaN と無限大の限界を、逸脱度が必ず下がる当てはめ (`descend`) で確かめ直す。土台が悪化したら、渡された当てはめに戻す。当てはめた平均が 0 か 1 から 1e-6 以内のデータでは、有限の限界も確かめる (`tables#11600015621p` の切片の下限 -12274 は、本当は無限大だった)。
+- 確かめ: 0 と 1 を入れ替えたデータと、符号を変えて一致するか (`glm-confint-mirror.mjs`、種 77・99・501・503・601・602)。540 の限界で、食い違いは 87 から 0、NaN は 32 から 0。3 つの値は 40 桁の計算とも一致 (`glm-confint-decimal.py`)。
+- `uniroot` の反復回数 (1 回の違い)、`binomRatioCI` の koopman (D0065)、`binomDiffCI` の mee (D0064)、`optim` の CG (D0106)、`baujat` (D1751) は R の側か丸め。台帳に記録。

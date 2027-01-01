@@ -105,6 +105,77 @@ function convergedRefit(model: GlmResult["model"], cols: number[], warnings: War
 }
 
 /**
+ * The fit of a model with its canonical link (binomial logit, poisson log) with the given offset, by Levenberg-Marquardt
+ * steps in an orthonormal basis of the columns: the deviance is convex and falls at every step, also where the weights of
+ * rows fitted far off underflow and least-squares steps see nothing of them. From the coefficients whose linear predictor is
+ * nearest to each of `etas`; the smallest deviance, or undefined where it has not settled
+ */
+function descend(model: GlmResult["model"], cols: number[], extraOffset: number[], etas: readonly number[][]): { deviance: number; eta: number[] } | undefined {
+  const { fam, y, w, offset } = refit(model, [], new Warnings(), { extraOffset, start: [] });
+  const rows = w.map((_, i) => i).filter((i) => w[i]! > 0);
+  // an orthonormal basis of the columns (modified Gram-Schmidt, twice)
+  const basis: number[][] = [];
+  for (const c of cols) {
+    let v = rows.map((i) => model.x[i]![c]!);
+    const size = Math.hypot(...v);
+    for (let pass = 0; pass < 2; pass++) for (const q of basis) {
+      const t = q.reduce((sum, e, k) => sum + e * v[k]!, 0);
+      v = v.map((e, k) => e - t * q[k]!);
+    }
+    const left = Math.hypot(...v);
+    if (left > 1e-11 * size) basis.push(v.map((e) => e / left));
+  }
+  const m = basis.length;
+  const off = rows.map((i) => offset[i]!);
+  const predictor = (b: readonly number[]): number[] => off.map((o, k) => b.reduce((t, v, j) => t + v * basis[j]![k]!, o));
+  // from the linear predictor: the mean of a row fitted far off rounds to 0 or 1 beyond 745, where its deviance is still finite
+  const plog = (v: number): number => (v > 0 ? v * Math.log(v) : 0);
+  const softplus = (v: number): number => (v > 0 ? v + Math.log1p(Math.exp(-v)) : Math.log1p(Math.exp(v)));
+  const contribution = fam.name === "logit"
+    ? (v: number, e: number) => plog(v) + plog(1 - v) + v * softplus(-e) + (1 - v) * softplus(e)
+    : (v: number, e: number) => plog(v) - v * e - v + Math.exp(e);
+  const devianceAt = (eta: readonly number[]): number => 2 * rows.reduce((t, i, k) => t + w[i]! * contribution(y[i]!, eta[k]!), 0);
+  let best: { deviance: number; eta: number[] } | undefined;
+  for (const from of etas) {
+    let b = basis.map((q) => q.reduce((t, e, k) => t + e * (from[rows[k]!]! - off[k]!), 0));
+    let eta = predictor(b);
+    let deviance = devianceAt(eta);
+    let ridge = 1e-3;
+    let settled = false;
+    for (let it = 0, still = 0; it < 2000 && !settled && Number.isFinite(deviance); it++) {
+      const mu = eta.map((e) => fam.linkinv(e));
+      const weight = rows.map((i, k) => w[i]! * fam.muEta(eta[k]!));
+      const score = basis.map((q) => q.reduce((t, e, k) => t + e * w[rows[k]!]! * (y[rows[k]!]! - mu[k]!), 0));
+      // the step of (H + ridge I) by Gaussian elimination (a positive definite matrix)
+      const a = basis.map((q, j) => [...basis.map((r, l) => q.reduce((t, e, k) => t + e * weight[k]! * r[k]!, j === l ? ridge : 0)), score[j]!]);
+      for (let j = 0; j < m; j++) for (let l = j + 1; l < m; l++) {
+        const f = a[l]![j]! / a[j]![j]!;
+        for (let k = j; k <= m; k++) a[l]![k]! -= f * a[j]![k]!;
+      }
+      const step = new Array<number>(m).fill(0);
+      for (let j = m - 1; j >= 0; j--) step[j] = a[j]!.slice(j + 1, m).reduce((t, e, k) => t - e * step[j + 1 + k]!, a[j]![m]!) / a[j]![j]!;
+      const next = b.map((v, j) => v + step[j]!), nextEta = predictor(next), d = devianceAt(nextEta);
+      if (d <= deviance) {
+        still = deviance - d <= 1e-12 * (1 + d) ? still + 1 : 0;
+        [b, eta, deviance] = [next, nextEta, d];
+        ridge = Math.max(ridge / 8, 1e-14);
+      } else {
+        // (no step falls below the rounding of the deviance)
+        still = d - deviance <= 1e-12 * (1 + deviance) ? still + 1 : 0;
+        ridge *= 4;
+      }
+      settled = still >= 5;
+    }
+    if (settled && deviance < (best?.deviance ?? Infinity)) {
+      const full = model.x.map(() => 0);
+      rows.forEach((i, k) => (full[i] = eta[k]!));
+      best = { deviance, eta: full };
+    }
+  }
+  return best;
+}
+
+/**
  * Score statistic of residuals r with weights v regressed on the columns of x (rows of weight 0 left out): the
  * weighted sum of squares of r about its weighted mean (about 0 without intercept) minus the residual sum of squares.
  */
@@ -217,10 +288,30 @@ export function glmConfint(
   // the QR tolerance of the fit itself (R's min(1e-7, epsilon / 1000)) in every refit
   const qrTol = Math.min(1e-7, model.epsilon / 1000);
   // the fit iterated until it has converged (columns found aliased left out)
-  const fullFit = convergedRefit(model, cols, warnings, {
+  const canonical = /^binomial logit$|^poisson log$/.test(`${makeFamily(model.familySpec).family} ${makeFamily(model.familySpec).name}`);
+  let fullFit = convergedRefit(model, cols, warnings, {
     qrTol,
     start: model.start === undefined ? undefined : cols.map((j) => model.start![j]!),
   });
+  // 1.52.3: on separated data the iterations to the last digit can leave the fit for a point that is no maximum (deviance 426
+  // for the fit's 9e-10), whose limits were infinite where they are finite, or not converge: from the coefficients of the fit instead, else the
+  // fit as it was given, where its deviance is the least one (to 1e-6, by descend); the limits are NaN where it is not
+  const worse = (f: IrlsFit | undefined): boolean => f === undefined || f.deviance - fit.deviance > 1e-6 * (1 + Math.abs(fit.deviance));
+  if (canonical && zScale === 0 && worse(fullFit)) {
+    fullFit = convergedRefit(model, cols, new Warnings(), { start: cols.map((j) => fit.coefficients[j]!), qrTol });
+    if (worse(fullFit)) {
+      fullFit = undefined;
+      const zero = model.x.map(() => 0), d = descend(model, cols, zero, [zero]);
+      if (d !== undefined) {
+        try {
+          const one = refit(model, cols, new Warnings(), { qrTol, start: model.start === undefined ? undefined : cols.map((j) => model.start![j]!) }).fit;
+          if (!worse(one) && one.deviance - d.deviance <= 1e-6 * (1 + d.deviance)) fullFit = one;
+        } catch {
+          // no fit: NaN limits
+        }
+      }
+    }
+  }
   // the profile is that of the maximum likelihood fit: without a converged fit there is none (NaN limits)
   if (fullFit === undefined) return inheritUsage({ lower: parm.map(() => NaN), upper: parm.map(() => NaN) }, [given]);
   const full = { fit: fullFit };
@@ -258,14 +349,28 @@ export function glmConfint(
   // the signed roots already computed (1.49.1: the root search takes the ends of its bracket again), only of refits that
   // converged from the first start, which do not depend on the fits before them; with the coefficients for lastFit
   const known = cols.map(() => new Map<number, { z: number; coefficients: number[] }>());
+  // the restricted fits are those of descend (only where the search has failed, see limitAt), from the last one's predictor too
+  let descending = false;
+  let lastEta: number[] | undefined;
+  // the deviance of the fit itself by descend
+  let least: number | undefined;
   const zStat = (j: number, b: number): number => {
     const seen = known[cols.indexOf(j)]?.get(b);
-    if (seen !== undefined) {
+    if (seen !== undefined && !descending) {
       lastFit.set(j, seen.coefficients);
       return seen.z;
     }
     const others = cols.filter((c) => c !== j);
     const extraOffset = model.x.map((r) => r[j]! * b);
+    if (descending) {
+      const d = descend(model, others, extraOffset, [eta0, ...(lastEta === undefined ? [] : [lastEta])]);
+      if (d === undefined) {
+        unconverged = true;
+        return NaN;
+      }
+      lastEta = d.eta;
+      return Math.sign(b - B[j]!) * Math.sqrt(Math.max((d.deviance - full.fit.deviance) / dispersion, 0));
+    }
     const starts: RefitControl[] = [
       { start: undefined, etastart: eta0 },
       ...(lastFit.has(j) ? [{ start: lastFit.get(j)! }] : []),
@@ -310,6 +415,48 @@ export function glmConfint(
   const tiny = zScale === 0 ? cSmall < C0 : cut[1] < C0;
   const lower = parm.map(() => NaN);
   const upper = parm.map(() => NaN);
+  // A limit that is NaN or infinite (or finite, see atEdge), once more with fits whose deviance falls at every step (1.52.3; canonical links). On
+  // nearly or completely separated data the iterations can stop, from every start, at a point that is no maximum (deviance
+  // 1600 for 6.7: tables#11600006742), or not move at all, so that the profile looks flat: the limits were NaN, or infinite
+  // where the profile does reach the cutoff (test/glmConfintSeparated1523.test.ts). Scanned outwards in units of the linear
+  // predictor; a profile still inside the cutoff 2^20 of them away is taken as never reaching it
+  // (a finite limit too where a fitted mean is at the edge, as on separated data: a limit of -12274 whose signed root is 0)
+  const logit = makeFamily(model.familySpec).name === "logit";
+  const atEdge = canonical && full.fit.mu.some((v, i) => full.fit.used[i]! && (v < 1e-6 || (logit && 1 - v < 1e-6)));
+  const confirmed = (j: number, c: number, side: 0 | 1, limit: number): number => {
+    if (test !== "LRT" || zScale !== 0 || !canonical || (Number.isFinite(limit) && !atEdge)) return limit;
+    const dir = side === 0 ? -1 : 1, B0 = B[j]!;
+    const unit = 1 / model.x.reduce((t, row) => Math.max(t, Math.abs(row[j]!)), 0);
+    if (!Number.isFinite(unit)) return limit;
+    // (a fit that itself stopped at no maximum has no profile)
+    least ??= descend(model, cols, model.offset.map(() => 0), [eta0, eta0.map(() => 0)])?.deviance ?? NaN;
+    if (!(full.fit.deviance - least <= 1e-6 * (1 + least))) return NaN;
+    descending = true;
+    lastEta = undefined;
+    try {
+      if (Number.isFinite(limit) && Math.abs(zStat(j, limit) - c) <= 1e-4 * Math.abs(c)) return limit;
+      let near = B0, zNear = 0;
+      for (let e = -10; e <= 20; e++) {
+        const b = B0 + dir * 2 ** e * unit, z = zStat(j, b);
+        if (Number.isNaN(z)) return limit;
+        if (Math.abs(z) < Math.abs(c)) {
+          near = b;
+          zNear = z;
+          continue;
+        }
+        const f = (t: number) => zStat(j, t) - c;
+        const ends = side === 0 ? { lo: b, hi: near, fLower: z - c, fUpper: zNear - c } : { lo: near, hi: b, fLower: zNear - c, fUpper: z - c };
+        const root = uniroot(f, ends.lo, ends.hi, { tol: 1e-12 * Math.max(unit, Math.abs(near)), maxIter: 500, fLower: ends.fLower, fUpper: ends.fUpper });
+        return Math.abs(f(root)) <= 1e-4 * Math.abs(c) ? root : limit;
+      }
+      return dir * Infinity;
+    } catch {
+      return limit;
+    } finally {
+      descending = false;
+      unconverged = false;
+    }
+  };
   // the limit of coefficient j where the profile reaches the cutoff c (side 0: below the estimate, c < 0)
   const limitAt = (j: number, c: number, side: 0 | 1): number => {
     const dir = side === 0 ? -1 : 1;
@@ -401,32 +548,34 @@ export function glmConfint(
     // root search ended at such a jump (NaN for 50 of 400 groups with every response 1; the same groups with every
     // response 0 had their limit). The bracket is halved toward the estimate, a fit that fails counting as outside, and
     // searched again
-    if (!(Math.abs(zFar) > 4 * Math.abs(c))) return NaN;
-    let out = far;
-    for (let h = 0; h < 60 && Math.abs(zFar) > 4 * Math.abs(c); h++) {
-      const b = near + (out - near) / 2;
-      if (b === near || b === out) break;
-      const z = zStat(j, b);
-      unconverged = false;
-      if (Math.abs(z) < Math.abs(c)) {
-        near = b;
-        zNear = z;
-      } else {
-        out = b;
-        if (!Number.isNaN(z)) {
-          far = b;
-          zFar = z;
+    const closer = (): number => {
+      let out = far;
+      for (let h = 0; h < 60 && Math.abs(zFar) > 4 * Math.abs(c); h++) {
+        const b = near + (out - near) / 2;
+        if (b === near || b === out) break;
+        const z = zStat(j, b);
+        unconverged = false;
+        if (Math.abs(z) < Math.abs(c)) {
+          near = b;
+          zNear = z;
+        } else {
+          out = b;
+          if (!Number.isNaN(z)) {
+            far = b;
+            zFar = z;
+          }
         }
       }
-    }
-    unconverged = false;
-    return search();
+      unconverged = false;
+      return search();
+    };
+    return Math.abs(zFar) > 4 * Math.abs(c) ? closer() : NaN;
   };
   parm.forEach((j, k) => {
     if (Number.isNaN(B[j]!)) return;
     if (!tiny) {
-      lower[k] = limitAt(j, cut[0], 0);
-      upper[k] = limitAt(j, cut[1], 1);
+      lower[k] = confirmed(j, cut[0], 0, limitAt(j, cut[0], 0));
+      upper[k] = confirmed(j, cut[1], 1, limitAt(j, cut[1], 1));
       return;
     }
     // the polynomial of degree 4 through (z, b(z) - b_j) at z = -2 C0, -C0, 0, C0, 2 C0 (Lagrange form)

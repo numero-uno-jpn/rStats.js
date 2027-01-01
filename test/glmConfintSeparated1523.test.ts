@@ -49,4 +49,61 @@ describe("glmConfint on a separated group", () => {
       expect(lo, JSON.stringify(groups)).toBeCloseTo(exact(a, 8, m), 5);
     }
   });
+  // nearly and completely separated data: the values of the profile by a fit of its own in 40 digits (decimal arithmetic)
+  const rows = {
+    x1: [46.7, 39.8, 36.4, 32.2, 46.6, 50.6, 45.2, 36.4, 13.7, 16.9, 59.4, 61.9, 54.3, 4.1, 63, 37.7, 19.8],
+    x2: [243, 192, 210, 143, 245, 227, 200, 205, 80, 81, 272, 335, 253, 39, 288, 169, 117],
+    g: ["b", "a", "d", "b", "b", "c", "d", "a", "b", "d", "b", "a", "a", "b", "b", "d", "c"],
+    y: [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0],
+  };
+  const turned = (d: typeof rows): typeof rows => ({ ...d, y: d.y.map((v) => 1 - v) });
+  const fitLimits = (d: typeof rows, j: number): [number, number] => {
+    const r = glmConfint(glm("y ~ x1 + x2 + g", d, { family: "binomial" }), { parm: [j] });
+    return [r.lower[0]!, r.upper[0]!];
+  };
+  it("completely separated data: a finite limit that was NaN, and the same with 0 and 1 exchanged", () => {
+    const [lo, hi] = fitLimits(rows, 2), [lo0, hi0] = fitLimits(turned(rows), 2);
+    expect([hi, lo0]).toEqual([Infinity, -Infinity]);
+    expect(lo).toBeCloseTo(0.3975967, 6);
+    expect(hi0).toBeCloseTo(-0.3975967, 6);
+  });
+  it("completely separated data: a finite limit that was infinite", () => {
+    const d = {
+      x1: [30.8, 53.7, 24.5, 38, 44.9, 29.8, 61.6, 48.8, 40.4, 32.4, 26.9, 44.9, 24, 13.7, 53.3, 37.9, 55.8, 66.1, 72, 63.5],
+      x2: [140, 270, 98, 217, 241, 131, 335, 255, 202, 179, 115, 221, 140, 70, 277, 196, 309, 311, 370, 337],
+      g: ["b", "a", "b", "b", "b", "d", "d", "b", "a", "a", "d", "a", "a", "d", "c", "c", "d", "b", "c", "d"],
+      y: [0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1],
+    };
+    const [lo, hi] = fitLimits(d, 0), [lo0, hi0] = fitLimits(turned(d), 0);
+    expect([lo, hi0]).toEqual([-Infinity, Infinity]);
+    expect(hi).toBeCloseTo(-7.9693199, 5);
+    expect(lo0).toBeCloseTo(7.9693199, 5);
+  });
+  it("nearly separated data whose restricted fits stop at no maximum", () => {
+    const d = {
+      x1: [42.4, 66.5, 59.6, 54.1, 52.1, 42.1, 43.6, 44.3, 68.5, 11.1, 64.9, 45.9, 48.1, 66.8, 40.8, 43.6, 47.1],
+      x2: [159, 327, 335, 291, 276, 103, 191, 227, 346, 56, 281, 268, 216, 273, 228, 165, 239],
+      g: ["low", "low", "low", "low", "low", "control", "control", "control", "high", "high", "high", "high", "mid", "mid", "mid", "mid", "mid"],
+      y: [0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1],
+    };
+    const q = glmConfint(glm("y ~ x1 + x2 + g", d, { family: "binomial" }), { level: 0.99, parm: [0] });
+    expect(q.upper[0]).toBe(Infinity);
+    expect(q.lower[0]).toBeCloseTo(-200.672528, 4);
+  });
+  it("completely separated data: limits that were finite where the profile never reaches the cutoff", () => {
+    for (let seed = 1; seed <= 6; seed++) {
+      let s = seed * 7919;
+      const u = (): number => (s = (s * 48271) % 2147483647) / 2147483647;
+      const x = Array.from({ length: 18 }, () => Math.round(1000 * (u() + u() + u())) / 10), g = x.map(() => "abc"[Math.floor(u() * 3)]!);
+      const y = x.map((v) => (v > 150 ? 1 : 0)), d = { x, g, y };
+      if (new Set(g).size < 3) continue;
+      const a = glmConfint(glm("y ~ x + g", d, { family: "binomial" })), b = glmConfint(glm("y ~ x + g", { ...d, y: y.map((v) => 1 - v) }, { family: "binomial" }));
+      const near = (p: number, q: number): boolean => p === q || Math.abs(p - q) <= 1e-5 * Math.abs(p);
+      a.lower.forEach((v, j) => expect(near(v, -b.upper[j]!), `${seed} lower ${j}: ${v} ${-b.upper[j]!}`).toBe(true));
+      a.upper.forEach((v, j) => expect(near(v, -b.lower[j]!), `${seed} upper ${j}: ${v} ${-b.lower[j]!}`).toBe(true));
+      // the slope of a completely separating predictor: a finite lower limit above 0 and no upper one
+      expect(a.lower[1]!).toBeGreaterThan(0);
+      expect(a.upper[1]).toBe(Infinity);
+    }
+  });
 });
