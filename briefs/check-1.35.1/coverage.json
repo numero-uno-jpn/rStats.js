@@ -515,8 +515,8 @@
   "uncoveredValues": 0,
   "pairs": 512928,
   "uncoveredPairs": 90118,
-  "triples": 288078,
-  "uncoveredTriples": 77476,
+  "triples": 291144,
+  "uncoveredTriples": 77593,
   "axisGaps": 3434,
   "functionsWithAxisGaps": 606
  },
@@ -726,8 +726,8 @@
    "uncoveredValues": 0,
    "pairs": 59075,
    "uncoveredPairs": 296,
-   "triples": 20050,
-   "uncoveredTriples": 778,
+   "triples": 23116,
+   "uncoveredTriples": 895,
    "axisGaps": 204,
    "functionsWithAxisGaps": 27
   }
@@ -2859,8 +2859,8 @@
     "952ae17fae28"
    ],
    "arima": [
-    113,
-    "197566a5142c"
+    230,
+    "74adec1550f4"
    ],
    "autoArima": [
     9,
@@ -38870,14 +38870,14 @@
    },
    "axisGaps": [],
    "factors": 24,
-   "groups": 2,
+   "groups": 4,
    "pairs": {
     "total": 1939,
     "uncovered": 0
    },
    "triples": {
-    "total": 2453,
-    "uncovered": 113
+    "total": 5519,
+    "uncovered": 230
    }
   },
   "arima0": {

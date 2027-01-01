@@ -6629,6 +6629,13 @@
       "area": "r-code",
       "spec": "functions/r-code/ref.json",
       "status": "scaffold"
+    },
+    {
+      "id": "rstats.hypothesis.games-howell-intervals",
+      "name": "gamesHowellIntervals",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/games-howell-intervals.json",
+      "status": "scaffold"
     }
   ]
 }

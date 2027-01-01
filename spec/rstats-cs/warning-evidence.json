@@ -276,6 +276,7 @@
     "models.clmm.design-rank-deficient": "design is column rank deficient so dropping {count} coefs",
     "models.clmm.design-rank-deficient-one": "design is column rank deficient so dropping 1 coef",
     "models.clmm.no-ordinary-maximum": "the Laplace approximation has no ordinary maximum here (with the cauchit link the information at a conditional mode can come near 0, and the mode can jump): fitted with the expected information in its place; the log-likelihood is not comparable with that of other fits. nAGQ (10, say) avoids the approximation for one random intercept or slope",
+    "models.clmm.quadrature-no-ordinary-maximum": "the adaptive quadrature has no ordinary maximum here (with the cauchit link the information at a conditional mode can come near 0, and the mode can jump): the nodes are spread by the expected information in its place; the log-likelihood is not comparable with that of other fits. A larger nAGQ (25, say) depends less on it",
     "models.clmm.standard-errors-unreliable": "{message}: the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)",
     "models.clmm.variance-bound-zero": "a variance parameter is at its bound 0; it is left out of the covariance",
     "models.competing-risks.omitted-cases": "{count} cases omitted due to missing values",
@@ -368,6 +369,7 @@
     "models.nls.profile-limits-unavailable": "profile confidence limits are unavailable for parameter '{parameter}'",
     "models.nls.step-factor-minimum": "step factor reduced below minFactor",
     "models.polr.rank-deficient-design": "design appears to be rank-deficient, so dropping some coefs",
+    "models.polr.separated": "the data are separated: some coefficients have no finite maximum likelihood estimate",
     "models.rlm.deterministic-search-incomplete": "deterministic S search examined {fields} of {total} elemental subsets; a high-breakdown start is not certified",
     "models.rlm.majority-exact-fit": "more than half of the observations lie exactly on the fitted line; scale and inference are undefined",
     "models.rlm.minimum-c": "'{argument}' must be at least {value} and has been ignored",
@@ -3227,6 +3229,7 @@
         "models.clmm.design-rank-deficient",
         "models.clmm.design-rank-deficient-one",
         "models.clmm.no-ordinary-maximum",
+        "models.clmm.quadrature-no-ordinary-maximum",
         "models.clmm.standard-errors-unreliable",
         "models.clmm.variance-bound-zero",
         "models.contrasts.variable-absent",
@@ -5116,6 +5119,11 @@
       "noWarnings": true
     },
     "funnelPlotData": {
+      "static": [],
+      "runtime": [],
+      "noWarnings": true
+    },
+    "gamesHowellIntervals": {
       "static": [],
       "runtime": [],
       "noWarnings": true
@@ -8396,6 +8404,7 @@
         "models.levels.unknown-key",
         "models.lm.complete-loss-accuracy-modulus",
         "models.polr.rank-deficient-design",
+        "models.polr.separated",
         "models.splines.outside-boundary-knots",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",

@@ -879,6 +879,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-htest2.test.ts",
+      "test/found1522b.test.ts",
       "test/fuzz1351-tests-Croc.test.ts",
       "test/fuzz1351-tests-cicoords.test.ts",
       "test/roc.test.ts",

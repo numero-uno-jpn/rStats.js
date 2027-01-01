@@ -89,3 +89,26 @@ export function separated(x: readonly (readonly number[])[], y: readonly number[
   });
   return !overlap([...seen.values()]);
 }
+
+/**
+ * Whether the likelihood of a cumulative-link (ordinal) model has no maximum (separated data), with any link whose
+ * distribution function rises everywhere. `x` holds the covariates, in columns independent of each other and of the
+ * constant, `y` the categories from 0 to K - 1. The probability of row i rises along a direction (b, d_1, ..., d_{K-1}) of
+ * the slopes and cut-points with d_{y+1} - x'b >= 0 and x'b - d_y >= 0 (the cut-points above and below its category), which
+ * are the inequalities of the lemma above
+ */
+export function ordinalSeparated(x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[], K: number): boolean {
+  const rows = x.map((_, i) => i).filter((i) => weights[i]! > 0), { q } = designBasis(rows.map((i) => [1, ...x[i]!])), p = q[0]!.length;
+  const seen = new Map<string, Float64Array>();
+  rows.forEach((i, at) => {
+    for (const [cut, sign] of [[y[i]!, 1], [y[i]! - 1, -1]] as const) {
+      if (cut < 0 || cut > K - 2) continue;
+      const a = new Float64Array(p - 1 + K - 1);
+      for (let l = 1; l < p; l++) a[l - 1] = -sign * q[at]![l]!;
+      a[p - 1 + cut] = sign;
+      const length = Math.hypot(...a);
+      seen.set(`${x[i]!.join()}|${cut}|${sign}`, a.map((v) => v / length));
+    }
+  });
+  return !overlap([...seen.values()]);
+}

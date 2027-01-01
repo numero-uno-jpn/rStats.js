@@ -7,6 +7,7 @@
 
 import { booleanOption, callOf, chosen, numberOption, optionsOf } from "./options.js";
 import { isRef, isVector, rArg, rCall, rScalar, rString, rVector } from "./text.js";
+import { fisherAdds, tieNote } from "./ties.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 /** A number that passes `ok`, or an R expression */
@@ -140,6 +141,7 @@ export const oddsRatioCode: RCodeFunction = {
     const x = tableCode(table, draft, { rows: 2, columns: 2 });
     draft.packages.add("epitools");
     smallP("the mid-p p-value", draft);
+    if (x !== undefined) tieNote(draft, x.rows === undefined ? undefined : fisherAdds(x.rows as [number[], number[]]));
     return callOf("epitools::oddsratio", [x?.code, rArg("method", rString(method)), levelOption(options, draft)]);
   },
 };

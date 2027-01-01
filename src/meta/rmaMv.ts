@@ -2091,7 +2091,9 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   // a large common value of the estimates is subtracted first when the model has an intercept (exact: Sterbenz), and
   // added back to the intercept (yi + 1e8 lost the fit's digits in the residuals: experiment 6)
   const hasIntercept = keepIdx.length > 0 && keepIdx.every((i) => built.x[i]![0] === 1) && built.names[0] === "intrcpt";
-  const yRef = hasIntercept ? shiftReference(keepIdx.map((i) => yAll[i]!)) : 0;
+  // (equal estimates: that value itself, so that the residuals are 0; QE was 5.7 for 13 estimates of 1000020000000000, 1.52.2)
+  const y0 = yAll[keepIdx[0]!]!;
+  const yRef = !hasIntercept ? 0 : keepIdx.every((i) => yAll[i] === y0) ? y0 : shiftReference(keepIdx.map((i) => yAll[i]!));
   const c = powerOfTwoScale([...keepIdx.map((i) => yAll[i]! - yRef), ...keepIdx.map((i) => Math.sqrt(Vfull[i * kAll + i]!))]);
   const y = keepIdx.map((i) => (yAll[i]! - yRef) / c);
   const Vk = new Float64Array(k * k);

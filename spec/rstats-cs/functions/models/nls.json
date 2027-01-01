@@ -1491,7 +1491,8 @@
       "test/nls.test.ts",
       "test/nlsConfintOffset.test.ts",
       "test/nlsMinima.test.ts",
-      "test/regression1443.test.ts"
+      "test/regression1443.test.ts",
+      "test/stoppedFits1522.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

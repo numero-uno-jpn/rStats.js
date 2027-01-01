@@ -718,9 +718,9 @@ function fitCore(
     // Gauss-Newton steps that keep falling short of what the linearised model promises: the residuals are large (an
     // active bound keeps the curve away from the data), and their share of the second derivatives, which that model
     // leaves out, makes the steps pass to and fro. From here on they are Newton's, within the bounds. Where the steps come
-    // nearer by the same small share each time, every second one is ("port")
+    // nearer by the same small share each time, every second one is
     if (newtonSteps && iterations >= 20 && short) newton = true;
-    const within = newton || (algorithm === "port" && iterations >= 40 && iterations % 2 === 1)
+    const within = newton || (newtonSteps && iterations >= 40 && iterations % 2 === 1)
       ? newtonStep(matrix, rhs, colScale, values, lower, upper, v => {
         const at = algorithm === "plinear" ? evaluateProfiled(expr, rows, y, weights, names, v) : evaluate(expr, rows, y, weights, names, v, algorithm);
         return normalEquations(at.jacobian.map(row => row.map((e, k) => e / colScale[k]!)), at.residuals, weights).rhs;
@@ -836,14 +836,16 @@ function fitCore(
       // that an outlier makes almost a line, b = 4580 with a step of 0.3 and a standard error far above it). A longer
       // step only where the rounding of the residuals leaves the parameters determined, as above. The step is taken where
       // the objective stays the same to its rounding
-      if (predictedDecrease <= noise && (stepNorm <= Math.sqrt(control.tol)
+      // (the rounding of the sum over the rows too: with 270 rows and an outlier of 24 it was the larger part, 1.52.2)
+      const summed = noise + 2 * Number.EPSILON * Math.sqrt(y.length) * current.objective;
+      if (predictedDecrease <= summed && (stepNorm <= Math.sqrt(control.tol)
         || (stepNorm <= 1e-3 && roundingStepFloor(current.jacobian, colScale, current.residuals, y, weights, scaledMatrix, scales)
           ?.every((f, i) => f <= Math.sqrt(control.tol) * (1 + Math.abs(values[i]!)))))) {
         try {
           const last = algorithm === "plinear"
             ? evaluateProfiled(expr, rows, y, weights, names, fullCandidate)
             : evaluate(expr, rows, y, weights, names, fullCandidate, algorithm);
-          if (last.objective <= current.objective + 64 * noise) { values = fullCandidate; current = last; }
+          if (last.objective <= current.objective + 64 * summed) { values = fullCandidate; current = last; }
         } catch { /* Keep the current point when the full step leaves the expression domain. */ }
         converged = true; break;
       }

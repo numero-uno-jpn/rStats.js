@@ -855,6 +855,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `binomDiffEquivalenceTest` | 独立な 2 つの比率 x1/n1 と x2/n2 の差が許容幅の内にあること (同等性) の検定 |
 | (R にない) | `blandAltmanRegression` | 回帰に基づく一致の限界 (偏りと標準偏差を測定の大きさの一次関数として) |
 | (R にない) | `blandAltmanRepeated` | 被験者ごとの反復測定からの一致の限界 |
+| (R にない) | `gamesHowellIntervals` | 分散が等しくない群の平均の差と、Games-Howell の同時信頼区間 |
 | (R にない) | `genqInterval` | tau2 の一般化 Q 区間 |
 | (R にない) | `heterogeneityIntervals` | 異質性指標 H・I2 の区間 |
 | (R にない) | `metaSubgroup` | サブグループ解析 |

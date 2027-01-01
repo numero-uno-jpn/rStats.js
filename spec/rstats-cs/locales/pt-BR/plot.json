@@ -35,7 +35,7 @@
 "coefPlotData:options.level:label":{"text":"Nível de confiança","en":"679326f4a3dc","source":"machine"},
 "coefPlotData:options:help":{"text":"O nível de confiança e se o intercepto deve ser incluído.","en":"d6f73b8ea230","source":"machine"},
 "coefPlotData:options:label":{"text":"Opções","en":"d0db8b5e364b","source":"machine"},
-"coxphForestData:fit:help":{"text":"O ajuste de riscos proporcionais de Cox baseado em fórmula cujas razões de risco e limites de confiança são representados no gráfico.","en":"2514650d0320","source":"machine"},
+"coxphForestData:fit:help":{"text":"O ajuste de riscos proporcionais de Cox baseado em fórmula cujas razões de riscos instantâneos e limites de confiança são representados no gráfico.","en":"2514650d0320","source":"machine"},
 "coxphForestData:fit:label":{"text":"Ajuste do modelo de Cox","en":"cefb13a30ff5","source":"machine"},
 "cumincPlotData:fit:help":{"text":"O resultado da incidência acumulada em riscos competitivos cujas curvas específicas por grupo e por causa são representadas no gráfico.","en":"4b3c379642b9","source":"machine"},
 "cumincPlotData:fit:label":{"text":"Ajuste da incidência acumulada","en":"109755866416","source":"machine"},

@@ -1,0 +1,25 @@
+iter.max 1 : coxph -10.55099108 , the formula at its coefficients -10.55099108 , largest |x beta| 710.7674348 
+iter.max 5 : coxph -10.21992484 , the formula at its coefficients -10.29906746 , largest |x beta| 887.951126 
+iter.max 8 : coxph -10.11253848 , the formula at its coefficients -10.31725584 , largest |x beta| 889.1299654 
+iter.max 10 : coxph -10.09451132 , the formula at its coefficients -10.32614541 , largest |x beta| 889.4252325 
+iter.max 12 : coxph -10.09451132 , the formula at its coefficients -10.32614541 , largest |x beta| 889.4252325 
+iter.max 15 : coxph -9.9906517 , the formula at its coefficients -10.32601383 , largest |x beta| 889.4102282 
+iter.max 20 : coxph -9.891703008 , the formula at its coefficients -10.32592436 , largest |x beta| 889.3947452 
+iter.max 40 : coxph -9.884108166 , the formula at its coefficients -10.32592367 , largest |x beta| 889.3937233 
+Warning message:
+In coxph.fit(X, Y, istrat, offset, init, control, weights = weights,  :
+  Ran out of iterations and did not converge
+Call:
+coxph(formula = Surv(time, status) ~ x1 + g + g:x1, data = d)
+
+                  coef     exp(coef)      se(coef)         z          p
+x1       -3.810863e+01  2.815997e-17  8.555728e-02 -445.4166 < 2.22e-16
+ghigh    -8.877565e+02  0.000000e+00  9.460664e-01 -938.3659 < 2.22e-16
+glow     -8.900839e+02  0.000000e+00  1.004342e+00 -886.2361 < 2.22e-16
+gmid     -8.897862e+02  0.000000e+00  1.118310e+00 -795.6528 < 2.22e-16
+x1:ghigh  3.807606e+01  3.437337e+16  3.691944e-02 1031.3281 < 2.22e-16
+x1:glow   3.830162e+01  4.307082e+16  5.176642e-02  739.8931 < 2.22e-16
+x1:gmid   3.812474e+01  3.608806e+16  4.001663e-02  952.7223 < 2.22e-16
+
+Likelihood ratio test=13.02  on 7 df, p=0.07152615
+n= 12, number of events= 9 

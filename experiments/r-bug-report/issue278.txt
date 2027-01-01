@@ -1,0 +1,59 @@
+      phi     arima     exact 
+   0.9999 -657.6418 -657.6418 
+       phi      arima      exact 
+   0.99994 -657.89790 -657.89790 
+       phi      arima      exact 
+   0.99996 -653.88493 -658.10098 
+       phi      arima      exact 
+   0.99999 -653.88681 -658.79464 
+Warning messages:
+1: In log(s2) : NaNs produced
+2: In log(s2) : NaNs produced
+
+Call:
+arima(x = uspop, order = c(2, 0, 1))
+
+Coefficients:
+         ar1      ar2      ma1  intercept
+      1.9966  -0.9998  -0.9173   458.4795
+s.e.  0.0012   0.0001   0.0009   148.9544
+
+sigma^2 estimated as 9.598:  log likelihood = -51.75,  aic = 113.5
+[1] -56.71381
+[1] 10009.98
+    arima     exact 
+-289.7830 -294.6912 
+                            ar1             ar2             ar3       intercept 
+-522.4729602572    2.0642776323   -1.5666327189    0.5022409037  337.4091912204 
+[1] "R version 4.6.2 (2026-10-29)"
+[1] "x86_64-pc-linux-gnu"
+======= R-devel
+      phi     arima     exact 
+   0.9999 -657.6418 -657.6418 
+       phi      arima      exact 
+   0.99994 -657.89790 -657.89790 
+       phi      arima      exact 
+   0.99996 -653.88493 -658.10098 
+       phi      arima      exact 
+   0.99999 -653.88681 -658.79464 
+Warning messages:
+1: In log(s2) : NaNs produced
+2: In log(s2) : NaNs produced
+
+Call:
+arima(x = uspop, order = c(2, 0, 1))
+
+Coefficients:
+         ar1      ar2      ma1  intercept
+      1.9966  -0.9998  -0.9173   458.4795
+s.e.  0.0012   0.0001   0.0009   148.9544
+
+sigma^2 estimated as 9.598:  log likelihood = -51.75,  aic = 113.5
+[1] -56.71381
+[1] 10009.98
+    arima     exact 
+-289.7830 -294.6912 
+                            ar1             ar2             ar3       intercept 
+-522.4729602451    2.0642776320   -1.5666327178    0.5022409029  337.4091915099 
+[1] "R Under development (unstable) (2026-12-13 r91079)"
+[1] "x86_64-pc-linux-gnu"

@@ -1,0 +1,8 @@
+separated log {"n":91,"df_1521":0,"df_new":0,"anova_1521":0,"anova_new":0,"devWorse":0,"devLower":0,"changed":1}
+x3=x2-x1 log {"n":100,"df_1521":3,"df_new":0,"anova_1521":6,"anova_new":0,"devWorse":0,"devLower":0,"changed":56}
+separated logit {"n":96,"df_1521":0,"df_new":0,"anova_1521":0,"anova_new":0,"devWorse":0,"devLower":0,"changed":0}
+x3=x2-x1 logit {"n":100,"df_1521":4,"df_new":0,"anova_1521":4,"anova_new":0,"devWorse":0,"devLower":0,"changed":57}
+separated probit {"n":96,"df_1521":1,"df_new":0,"anova_1521":1,"anova_new":0,"devWorse":0,"devLower":2,"changed":2}
+x3=x2-x1 probit {"n":100,"df_1521":3,"df_new":0,"anova_1521":6,"anova_new":0,"devWorse":0,"devLower":0,"changed":57}
+separated cloglog {"n":95,"df_1521":0,"df_new":0,"anova_1521":0,"anova_new":0,"devWorse":0,"devLower":0,"changed":0}
+x3=x2-x1 cloglog {"n":100,"df_1521":8,"df_new":0,"anova_1521":9,"anova_new":0,"devWorse":0,"devLower":4,"changed":79}

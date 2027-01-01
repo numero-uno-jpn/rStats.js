@@ -1,5 +1,5 @@
 {
-  "recordCount": 181,
+  "recordCount": 183,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -2002,7 +2002,7 @@
     },
     {
       "file": "src/timeseries/arima.ts",
-      "line": 1320,
+      "line": 1528,
       "function": "arima",
       "kind": "template",
       "text": "the likelihood is not curved downwards at the estimates",
@@ -2086,7 +2086,7 @@
     },
     {
       "file": "src/timeseries/arima.ts",
-      "line": 1324,
+      "line": 1532,
       "function": "arima",
       "kind": "literal",
       "text": "the likelihood is highest beside a unit root of the AR part",
@@ -2157,6 +2157,18 @@
       "rationale": "1.52.1: a new warning."
     },
     {
+      "file": "src/models/clmm.ts",
+      "line": 228,
+      "function": "EXPECTED_NODES_WARNING",
+      "kind": "literal",
+      "text": "the adaptive quadrature has no ordinary maximum here (with the cauchit link the information at a conditional mode can come near 0, and the mode can jump): the nodes are spread by the expected information in its place; the log-likelihood is not comparable with that of other fits. A larger nAGQ (25, say) depends less on it",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.clmm.quadrature-no-ordinary-maximum"
+      ],
+      "rationale": "1.52.2: a new warning."
+    },
+    {
       "file": "src/models/gee.ts",
       "line": 1238,
       "function": "geeQIC",
@@ -2180,6 +2192,18 @@
         "htest.smooth-roc.density-on-one-point-cases"
       ],
       "rationale": "1.52.1: a new warning."
+    },
+    {
+      "file": "src/models/polr.ts",
+      "line": 569,
+      "function": "polr",
+      "kind": "literal",
+      "text": "the data are separated: some coefficients have no finite maximum likelihood estimate",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.polr.separated"
+      ],
+      "rationale": "1.52.2: a new warning."
     }
   ]
 }

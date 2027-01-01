@@ -275,6 +275,12 @@ function leastSquares(A: readonly (readonly number[])[], r: readonly number[]): 
   return { solution, F: order.map((_, i) => columns.map((c) => c[i]!)) };
 }
 
+/** A column this many times as long as its part orthogonal to the earlier ones is nearly collinear with them */
+const NEARLY_COLLINEAR = 1e4;
+
+/** Linear predictors with a rounding error above this say nothing reliable about the likelihood */
+const COARSE = 1e-3;
+
 /** The most times that the columns are made orthogonal again */
 const MOST_ROUNDS = 8;
 
@@ -464,6 +470,7 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
       if (!moved) { converged = maxOf(cur.g.map(Math.abs)) <= 1e-7 * totalWeight; iter++; break; }
     }
   };
+  const start = b;
   newton(xs, pen);
   // Columns that are nearly collinear in the rows that carry information (x and x^2 with one far outlier): the Hessian
   // loses the digits of the step and of the variance, and the steps could stop before the maximum. The steps then go on
@@ -548,6 +555,31 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
     // no maximum either way: the point of the highest likelihood is kept. On separated data beside a value of 1e8 the first
     // steps stopped halfway (deviance 2.77), these go on towards the limit (0)
     if (refined === undefined) ({ b, cur, converged, iter } = best);
+  }
+  // Columns that are nearly collinear in all the rows (x and x + a small z) on data without a maximum: the Hessian loses
+  // the digits of their difference at once, and the steps above can stop short of the limit. Steps from the start with
+  // orthonormal columns, x C, are then tried too, and the point of the higher likelihood is kept
+  // (coefficients of 1e15 that cancel: the rounding of the linear predictors can make the likelihood look higher than it
+  // can be, so such a point is not kept beside one that is free of it)
+  const rounding = (at: readonly number[]): number => Number.EPSILON * maxOf(xs.map((row) => maxOf(Array.from({ length: K - 1 }, (_, k) => row.reduce((sum, v, j) => sum + Math.abs(v * at[k * q + j]!), 0)))));
+  const C0 = converged ? null : orthogonalising(xs, weights), coarse = C0 !== null && rounding(b) > COARSE;
+  if (C0 !== null && (coarse || C0.some((row, j) => Math.abs(row[j]!) * norm2(xs.map((r, i) => r[j]! * Math.sqrt(weights[i]!))) > NEARLY_COLLINEAR))) {
+    const before = { b, cur, iter };
+    const by = (rows: readonly (readonly number[])[]): number[][] => rows.map((row) => C0.map((_, c) => row.reduce((sum, v, j) => sum + v * C0[j]![c]!, 0)));
+    const z = by(xs), MC = by(M);
+    const penZ = C0.map((_, a) => C0.map((__, c) => (decay === 0 ? 0 : decay * MC.reduce((sum, row) => sum + row[a]! * row[c]!, 0))));
+    b = start.slice(); iter = 0;
+    for (let k = 0; k < K - 1; k++) for (let i = q - 1; i >= 0; i--) {
+      let t = b[k * q + i]!;
+      for (let j = i + 1; j < q; j++) t -= C0[i]![j]! * b[k * q + j]!;
+      b[k * q + i] = t / C0[i]![i]!;
+    }
+    cur = evaluate(z, y, weights, K, b, penZ);
+    newton(z, penZ);
+    const at = b;
+    b = at.map((_, r) => C0[r % q]!.reduce((sum, v, j) => sum + v * at[Math.floor(r / q) * q + j]!, 0));
+    cur = evaluate(xs, y, weights, K, b, pen); iter += before.iter;
+    if (coarse ? !(rounding(b) < COARSE) : !(cur.f < before.cur.f - 1e-6)) ({ b, cur, iter } = before), converged = false;
   }
   const fittedScaled = probabilities(xs, Array.from({ length: K - 1 }, (_, k) => b.slice(k * q, (k + 1) * q)));
   // separated data: the likelihood rises towards a limit as some coefficients grow without bound (a penalty bounds them)

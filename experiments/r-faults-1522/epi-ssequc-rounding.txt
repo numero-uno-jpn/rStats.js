@@ -1,0 +1,17 @@
+epiR 3.0.0 
+epi.ssequc r 1 alpha 0.05 : total 176 treat 88 control 88 | fractional 173.1548 86.57739 86.57739 
+epi.ssequc r 1 alpha 0.1 : total 140 treat 70 control 70 | fractional 137.0216 68.51078 68.51078 
+epi.ssequc r 2 alpha 0.05 : total 198 treat 132 control 66 | fractional 194.7991 129.8661 64.93304 
+epi.ssequc r 2 alpha 0.1 : total 157.5 treat 105 control 52.5 | fractional 154.1493 102.7662 51.38308 
+epi.ssequc r 3 alpha 0.05 : total 234.6667 treat 176 control 58.66667 | fractional 230.873 173.1548 57.71826 
+epi.ssequc r 3 alpha 0.1 : total 186.6667 treat 140 control 46.66667 | fractional 182.6954 137.0216 45.67385 
+epi.ssequc r 0.5 alpha 0.05 : total 198 treat 66 control 132 | fractional 194.7991 64.93304 129.8661 
+epi.ssequc r 0.5 alpha 0.1 : total 157.5 treat 52.5 control 105 | fractional 154.1493 51.38308 102.7662 
+epi.ssninfc r 1 : 382 191 191 
+epi.ssninfc r 2 : 429 286 143 
+epi.ssninfc r 3 : 508 381 127 
+epi.ssninfc r 0.5 : 429 143 286 
+epi.ssequb r 1 : 2206 1103 1103 
+epi.ssequb r 2 : 2480 1653 827 
+epi.ssequb r 3 : 2938 2203 735 
+epi.ssequb r 0.5 : 2483 828 1655 

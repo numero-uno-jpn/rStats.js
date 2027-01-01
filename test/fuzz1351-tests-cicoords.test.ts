@@ -95,6 +95,11 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "ci.coords",
+    when: (c) => c.input.x === "best" && c.opts["best.policy"] === "omit" && c.opts["best.weights"] !== undefined && c.r.error === undefined && c.r.warnings.length === 0,
+    reason: "D0138, D1068: with best.weights c(2, 0.8), r = 1/8, a replicate has two best thresholds, left out with the warning; pROC's rounded criterion misses the tie (1.52.2: the weights are read as decimals)",
+  },
+  {
+    fn: "ci.coords",
     when: (c) => c.input.x !== "best" && c.opts["best.method"] === "nearest",
     reason: "D0401 (NEW-cicoords-2, design, D0401's rule): an unknown bestMethod is an error also at given thresholds, where pROC ignores it",
   },

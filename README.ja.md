@@ -20,7 +20,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 5.6 KB)。
 
-状態: **1.52.1。** R の stats パッケージの数値計算の中心
+状態: **1.52.2。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -228,7 +228,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 検定 | `tTest`, `chisqTest`, `fisherTest`, `wilcoxTest`, `corTest`, `binomTest`, `poissonTest`, `propTest`, `mcnemarTest`, `varTest`, `bartlettTest`, `kruskalTest`, `friedmanTest`, `quadeTest`, `flignerTest`, `moodTest`, `onewayTest`, `shapiroTest`, `mantelhaenTest`, `ansariTest`, `ksTest`, `pairwiseTTest`, `pairwiseWilcoxTest`, `pairwisePropTest`, `aov` (一元配置。表は当てはめの `aovSummary`), `TukeyHSD`, `zTest`, `brunnerMunzelTest`, `tamhaneT2Test` (Tamhane の T2 と T2')、`pageTest`、`grubbsTest`・`pgrubbs`・`qgrubbs`、`pAdjust` (`p.adjust`)。R 4.6 の `free1way` (`free1way.test`) と `free1waySummary`・`free1wayConfint`・`rfree1way`・`powerFree1wayTest` (`power.free1way.test`) |
 | ほかの検定 | `leveneTest`、`propTrendTest` (`prop.trend.test`)、`jonckheereTest`、`cochranQTest`、`adTest`、`lillieTest`、`cvmTest`、`sfTest`、`pearsonTest` (car、DescTools、clinfun、nortest)。`tTOST`、`tsumTOST`、`logTOST`、`wilcoxTOST`、`bootTTOST` (TOSTER: t・対数・Wilcoxon・ブートストラップの t の同等性検定と最小効果検定) |
 | 分割表と比率 | `binomCI`、`binomDiffCI`、`binomRatioCI` (DescTools の `BinomCI`、`BinomDiffCI`、`BinomRatioCI`)、`oddsRatio` (epitools と epiR のスコア区間)、`fisherTest(x, { midp: true })` (exact2x2)、`boschlooTest` (Exact)、`gTest`、`stuartMaxwellTest`、`goodmanKruskalGamma` (DescTools)、`lblTest` (coin)、`chisqTest(x, { nMinus1: true })` (Campbell の N − 1 検定) と Freeman-Tukey 残差、`tost` (equivalence)、`binomDiffEquivalenceTest` (2 つの比率のスコア法の TOST) |
-| 多重比較 | `dscfAllPairsTest` (Steel-Dwass)、`kwAllPairsDunnTest`、`kwManyOneDunnTest`、`manyOneUTest` (Steel の多対一の順位検定)、`dunnettTest`、`gamesHowellTest`、`tukeyTest`、`kwAllPairsConoverTest`、`kwManyOneConoverTest`、`kwAllPairsNemenyiTest`、`frdAllPairsConoverTest`、`frdAllPairsNemenyiTest`、`frdManyOneNemenyiTest`、`scheffeTest`、`williamsTest`、`shirleyWilliamsTest` (PMCMRplus)、`scheffePostHoc` (DescTools の `ScheffeTest`)、`dunnTest` (dunn.test)、`glhtDunnett` (multcomp) |
+| 多重比較 | `dscfAllPairsTest` (Steel-Dwass)、`kwAllPairsDunnTest`、`kwManyOneDunnTest`、`manyOneUTest` (Steel の多対一の順位検定)、`dunnettTest`、`gamesHowellTest`、`gamesHowellIntervals`、`tukeyTest`、`kwAllPairsConoverTest`、`kwManyOneConoverTest`、`kwAllPairsNemenyiTest`、`frdAllPairsConoverTest`、`frdAllPairsNemenyiTest`、`frdManyOneNemenyiTest`、`scheffeTest`、`williamsTest`、`shirleyWilliamsTest` (PMCMRplus)、`scheffePostHoc` (DescTools の `ScheffeTest`)、`dunnTest` (dunn.test)、`glhtDunnett` (multcomp) |
 | 分散分析 | formula で呼ぶ `aov` と `aovSummary` (多元、交互作用、共変量、`Error()` の層), `anova` (`anova.lm`。逐次の表とモデルの比較), `Anova` (car の Type II と III), `aovEz` (afex。反復測定と混合計画、Greenhouse-Geisser と Huynh-Feldt の補正、一般化 η² と偏 η²), `mauchlyTest` (`mauchly.test`) |
 | 効果量と検出力 | `cohensD`, `hedgesG` (effectsize。信頼区間は厳密な限界), `etaSquared`, `omegaSquared`, `epsilonSquared` (偏・一般化。`anova` と `Anova` の表から), `powerTTest`, `powerPropTest`, `powerAnovaTest` (`power.*.test`), `pwrTTest`, `pwrT2nTest`, `pwr2pTest`, `pwr2p2nTest`, `pwrPTest`, `pwrNormTest`, `pwrRTest`, `pwrChisqTest`, `pwrAnovaTest`, `pwrF2Test`, `esH`, `esW1`, `esW2`, `cohenES` (pwr) |
 | 試験デザインの標本サイズと検出力 | `epiSsequb`・`epiSsequc`・`epiSsninfb`・`epiSsninfc`・`epiSssupb`・`epiSssupc` (epiR: 比率と平均の同等性・非劣性・優越性)、`epiSssimpleestb`・`epiSssimpleestc` (epiR: 割合や平均を推定するための標本サイズ)、`powerPaired2x2` (対応のある 2 × 2 表の正確な McNemar 検定の検出力)、`ssizePaired2x2` (その標本サイズ)、`ssizeCT`・`powerCT`・`ssizeEpi`・`powerEpi`・`numDEpi` (生存時間の標本サイズと検出力。パイロットデータからも)、`powerEpiInt`・`ssizeEpiInt` (Cox モデルの交互作用)、`powerStratify`・`ssizeStratify` (層別 log-rank 検定) (powerSurvEpi)、`ph2simon`・`ph2single` (Simon の 2 段階デザインと 1 段階デザイン)、`gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival` (群逐次デザイン) (clinfun)、`twoSampleProportionEquality`・`twoSampleProportionEquivalence`・`twoSampleProportionNis`・`twoSampleMeanEquality`・`twoSampleMeanEquivalence`・`twoSampleMeanNis`・`twoSampleSurvivalEquality`・`twoSampleSurvivalEquivalence`・`twoSampleSurvivalNis`・`coxEquality`・`coxEquivalence`・`coxNis`・`mcnemarSampleSize` (`McNemar.Test`) (TrialSize: 比率・平均・登録期間のある指数分布のハザード・Cox モデルの差・同等性・非劣性・優越性の検定と McNemar 検定。1.44.0)、`wpRmanova` (`wp.rmanova`)・`wpCorrelation` (`wp.correlation`) (WebPower: 反復測定分散分析と相関)、`selectionDesign` (ランダム化第 II 相の選択デザイン、Simon, Wittes and Ellenberg 1985) |
@@ -336,21 +336,21 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
 | `wilcoxTest` / `fisherTest` / `tTest` | 39.6 / 34.3 / 54.8 KB |
 | `qbeta` / `pt` と `qt` | 48.5 / 45.2 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 62.1 / 82.0 KB |
-| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 47.2 / 104.2 KB |
-| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 72.1 / 99.9 KB |
-| `polr` / `rlm` / `nls` (`/regression` から) | 79.3 / 33.2 / 20.8 KB |
-| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 44.3 / 88.4、93.0 KB |
-| `coxme` とすべての関数 (`/mixed` から) | 72.9 KB |
-| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 38.6 / 110.2 / 135.9 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 62.6 / 82.7 KB |
+| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 47.6 / 104.6 KB |
+| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 72.5 / 100.5 KB |
+| `polr` / `rlm` / `nls` (`/regression` から) | 81.5 / 33.3 / 20.8 KB |
+| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 45.9 / 90.1、93.8 KB |
+| `coxme` とすべての関数 (`/mixed` から) | 73.1 KB |
+| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 38.6 / 110.3 / 136.9 KB |
 | Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 61.7 / 30.1 KB |
 | lm と glm の影響診断 (`/tests` から) | 55.2 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 60.4 / 15.3 KB |
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 24.0 / 33.1 KB |
-| `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 8.1 / 24.5 KB |
+| `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 8.1 / 24.8 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 8.0 / 81.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 655.3 KB |
-| `/emmeans` のすべて | 181.2 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 657.6 KB |
+| `/emmeans` のすべて | 182.5 KB |
 
 (`npm run size` で測れます。)
 
@@ -368,7 +368,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.52.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.52.2/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

@@ -220,7 +220,8 @@
   "verification": {
     "tests": [
       "test/fuzz1521.test.ts",
-      "test/rCode.test.ts"
+      "test/rCode.test.ts",
+      "test/rCodeTies1522.test.ts"
     ],
     "fixtures": [
       "test/fixtures/r-code.json"

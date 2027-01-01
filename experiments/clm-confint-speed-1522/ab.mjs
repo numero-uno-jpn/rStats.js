@@ -1,0 +1,8 @@
+// clm and clmConfint before and after: the results to the bit, and the time
+const F="/Users/umetaninaoyuki/repos/EMUYN/rstats-fuzz/src/";const {caseOf}=await import(F+"cases.mjs"),{functions}=await import(F+"functions.mjs");const A=await import(process.env.T+"/ci/before.mjs"),B=await import(process.env.T+"/next.mjs");
+const ids=process.argv[2]==="ids"?process.argv.slice(3):null,k=+process.argv[2],t0=Date.now(),st={n:0,fitDiff:0,ciDiff:0,ciN:0,msFitA:0,msFitB:0,msA:0,msB:0};const ex=[];
+const run=f=>{const t=performance.now();let r;try{r=f()}catch(e){r={e:e.message}}return[r,performance.now()-t]},same=(a,b)=>JSON.stringify(a,(k,v)=>typeof v==="number"?(Object.is(v,-0)?"-0":String(v)):v)===JSON.stringify(b,(k,v)=>typeof v==="number"?(Object.is(v,-0)?"-0":String(v)):v);
+for(let s=k,z=0;ids?z<ids.length:Date.now()-t0<46000;s+=5,z++){const id=ids?ids[z]:"clm#"+(4800000000+s)+(s%3?"":"p");let c,js;try{c=caseOf(id);js=functions.clm.steps(c)[0].js}catch{continue}
+ const f=N=>new Function("R","d","return "+js)(N,c.frames.d);const order=z%2?[A,B]:[B,A],R=new Map();for(const N of order)R.set(N,run(()=>f(N)));const [a,ta]=R.get(A),[b,tb]=R.get(B);st.n++;st.msFitA+=ta;st.msFitB+=tb;if(!same(a,b)){st.fitDiff++;ex.push(id+" fit")}
+ if(a.e||b.e)continue;const C=new Map();for(const N of order)C.set(N,run(()=>N.clmConfint(N===A?a:b)));const [p,tp]=C.get(A),[q,tq]=C.get(B);st.ciN++;st.msA+=tp;st.msB+=tq;if(ids)console.log(id,tp.toFixed(0),"->",tq.toFixed(0));if(!same(p,q)){st.ciDiff++;ex.push(id+" ci "+JSON.stringify(p.values??p.e)+" / "+JSON.stringify(q.values??q.e))}}
+for(const m in st)if(m.startsWith("ms"))st[m]=Math.round(st[m]);console.log(JSON.stringify(st),ex.slice(0,4).join("\n").slice(0,1200));

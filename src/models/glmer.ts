@@ -260,8 +260,13 @@ export interface GlmerResult extends NaActionResult {
 
 const GLMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
 
-/** A column of X whose part outside the columns before it is below this times its norm is fitted on a basis */
-const FIXED_FAR_ORIGIN = 1e-4;
+/**
+ * A column of X whose part outside the columns before it is below this times its norm is fitted on a basis: a covariate
+ * whose mean is some 5 standard deviations from 0 or more. (1e-4 until 1.52.1: with a covariate near 1e5 the minimisation
+ * failed or stopped above the minimum in some orders of the rows, given#4000005446; at 0.2 in none of 1,097 random fits,
+ * at 2e-2 still in some, and it takes a third of the time.)
+ */
+const FIXED_FAR_ORIGIN = 0.2;
 
 /**
  * That limit for the columns of a random-effects term, higher than lmer's: the Hessian of vcov from differences of the
@@ -398,6 +403,14 @@ function scaledStructure(s: GlmerStructure, ez: readonly number[], ex: readonly 
     z: s.z.map((col, j) => ({ rows: col.rows, values: col.values.map((v) => ldexp(v, -ez[j]!)) })),
     terms: s.terms.map((t) => ({ ...t, matrix: t.matrix.map((row) => row.map((v, i) => ldexp(v, -ez[t.zOffset + i]!))) })),
   };
+}
+
+/** The share of X'WX (W the prior weights) added to the information of the fixed effects on separated data */
+const SEPARATED_INFORMATION = 1e-3;
+
+/** m + c X'WX, W the prior weights */
+function withFloor(m: readonly (readonly number[])[], x: readonly (readonly number[])[], weights: ArrayLike<number>, c: number): number[][] {
+  return m.map((row, i) => row.map((v, j) => v + c * x.reduce((sum, xk, k) => sum + weights[k]! * xk[i]! * xk[j]!, 0)));
 }
 
 /**
@@ -844,6 +857,19 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       separatedStart: boolean;
     }
     const held = minimum?.held;
+    const familyName = s.family.family;
+    const isAtBoundary = (mu: ArrayLike<number>, separated: boolean | undefined): boolean =>
+      (familyName === "binomial" || familyName === "poisson") &&
+      (separated === true || Array.from(mu).some((m, i) => s.weights[i]! > 0 && (m < 1e-10 || (familyName === "binomial" && m > 1 - 1e-10))));
+    /** Whether a mean at (θ', β') lies at the boundary of the family's range */
+    const atBoundary = (theta: readonly number[], beta: readonly number[] | undefined, uStart: number[] | undefined): boolean => {
+      if (familyName !== "binomial" && familyName !== "poisson") return false;
+      const o = uStart === undefined ? {} : { uStart };
+      const r = beta === undefined ? glmerDeviance(sc, theta, undefined, 0) : glmerDeviance(sc, theta, beta, 1, o);
+      return isAtBoundary(r.mu, r.separated);
+    };
+    /** Whether a minimisation ended on separated data without a minimum */
+    let endless = false;
     /** θ' at the first elements of x: themselves, or the function of them of a held parameter */
     const thetaOf = (x: readonly number[]): number[] => {
       const theta = held?.at(x);
@@ -886,7 +912,12 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       /** The start of the conditional mode where u = 0 is outside the family's range (glmerDeviance's uStart) */
       const uStart = r0.u;
       const phi = s.family.family === "binomial" || s.family.family === "poisson" ? 1 : r0.devResid / s.weights.reduce((a, b) => a + b, 0);
-      const rFactor = metricFactor(r0.rxtrx!, phi);
+      // (separated data: the information along a direction in which the coefficients have no finite maximum is about 0 at
+      // the joint mode, and a small step of z along it changed the linear predictor by thousands, to where the deviance
+      // cannot be evaluated: the trust region shrank to 1e-10 for every coefficient, and the search ended far from the
+      // maximum, at its limit of iterations. There SEPARATED_INFORMATION of X'X is added; 1.52.2)
+      const information = isAtBoundary(r0.mu, r0.separated) ? withFloor(r0.rxtrx!, sc.x, s.weights, SEPARATED_INFORMATION * phi) : r0.rxtrx!;
+      const rFactor = metricFactor(information, phi);
       const betaOf = (x: readonly number[]): number[] => {
         const z = Float64Array.from(x.slice(nFirst));
         backSolve(rFactor, p, z);
@@ -913,10 +944,16 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       });
       const start = [...from, ...new Array<number>(p).fill(0)];
       const reached = held === undefined
-        ? minimiseWithRestarts({ ...problemOf(d1, nTheta + p), known: knownOne.map((v) => ({ theta: [...v.theta, ...inMetric(v.beta)], f: v.f })) }, start, blocks)
+        ? minimiseWithRestarts({ ...problemOf(d1, nTheta + p), known: knownOne.map((v) => ({ theta: [...v.theta, ...inMetric(v.beta)], f: v.f })), endless: (x) => atBoundary(x.slice(0, nTheta), betaOf(x), uStart) }, start, blocks, { bestOnFailure: true })
         : minimiseWithRestarts({ ...problemOf(d1, nFirst + p), diagonal: start.map(() => false), columns: [] }, start, [], { bestOnFailure: true });
       const best = reached.theta;
-      if (minimum === undefined && !knownOne.some((v) => v.f === reached.f)) knownOne.push({ theta: best.slice(0, nTheta), beta: betaOf(best), f: reached.f });
+      // (no minimum: on separated data, whose estimates are infinite, the lowest point reached is the fit, with the warning
+      // of the separation; else the failure. 50 s and an error for 40 rows before 1.52.2)
+      if (held === undefined && !reached.converged) {
+        if (!atBoundary(best.slice(0, nTheta), betaOf(best), uStart)) throw new Error(OPTIMISATION_FAILED);
+        endless = true;
+      }
+      if (minimum === undefined && reached.converged && !knownOne.some((v) => v.f === reached.f)) knownOne.push({ theta: best.slice(0, nTheta), beta: betaOf(best), f: reached.f });
       // the Hessian of vcov in (θ', z) from 5-point differences of the analytic gradient, then 2 [H⁻¹]_ββ' =
       // 2 R⁻¹ [H⁻¹]_zz R⁻ᵀ (the scaling of θ does not enter); in the units of β'
       const vcovHessian = (): number[][] | undefined => {
@@ -973,21 +1010,19 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     const resolved = information >= MIN_INFORMATION && (estimate === undefined || !(information < FLAT_INFORMATION * Math.abs(estimate.f)));
     const further = minimum?.search !== false && minimum?.held === undefined && resolved && startTheta === undefined && startFixef === undefined && !refit && nonIntegerCount === undefined;
     /** Whether an estimate lies where the means reach the boundary (separated data: its deviance falls without end) */
-    const familyName = s.family.family;
     const separated = (e: Estimate): boolean => {
       if (e.separatedStart) return true;
-      if (familyName !== "binomial" && familyName !== "poisson") return false;
-      const o = e.uStart === undefined ? {} : { uStart: e.uStart };
-      const r = e.betaScaled === undefined ? glmerDeviance(sc, e.thetaScaled, undefined, 0) : glmerDeviance(sc, e.thetaScaled, e.betaScaled, 1, o);
-      return r.separated || r.mu.some((m, i) => s.weights[i]! > 0 && (m < 1e-10 || (familyName === "binomial" && m > 1 - 1e-10)));
+      return atBoundary(e.thetaScaled, e.betaScaled, e.uStart);
     };
     // (of a point of a profile: the coefficient that is held may separate the data)
     let fallback: Estimate | undefined;
+    // (the first start ended on separated data, with or without a minimum: the lowest of all the points reached is the fit)
+    const withoutMinimum = estimate !== undefined && (endless || (further && separated(estimate)));
     const tryFrom = (run: () => Estimate | undefined): void => {
       try {
         const other = run();
         if (other === undefined) return;
-        if (separated(other)) {
+        if (separated(other) && !withoutMinimum) {
           if (!(other.f >= (fallback?.f ?? Infinity))) fallback = other;
           return;
         }

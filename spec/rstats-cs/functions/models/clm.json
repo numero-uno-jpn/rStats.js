@@ -1956,6 +1956,7 @@
       "test/options134.test.ts",
       "test/ordinal125.test.ts",
       "test/ordinal125edge.test.ts",
+      "test/ordinalSearch1522.test.ts",
       "test/rCode.test.ts",
       "test/regression1443b.test.ts"
     ],

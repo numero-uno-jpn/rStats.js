@@ -5574,6 +5574,65 @@
       ]
     },
     {
+      "id": "D1780",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "| `pwilcox`, `dwilcox`, `qwilcox` with sizes that change within one call, `pwilcox(29, 6, c(9, 7))` (R 4.6.2; right in R 4.5.2 and in R-devel, compare PR#19375) | 0.6122, 0.8718: the second is wrong; alone, `pwilcox(29, 6, 7)` is 0.8829. For sizes from 2 to 8 about one in six values is wrong, probabilities above 1 among them (1.479 for 0.539) | 0.6122, 0.8829, the count of all the subsets |",
+        "ja": "| 1 回の呼び出しの中で大きさが変わる `pwilcox`・`dwilcox`・`qwilcox`。例は `pwilcox(29, 6, c(9, 7))` (R 4.6.2。R 4.5.2 と R-devel は正しい。PR#19375 を参照) | 0.6122、0.8718。2 つ目が誤り。単独の `pwilcox(29, 6, 7)` は 0.8829。大きさ 2〜8 では 6 つに 1 つほどが誤りで、1 を超える確率もある (0.539 のところ 1.479) | 0.6122、0.8829。すべての部分集合の数え上げと一致 |"
+      },
+      "functions": [
+        "pwilcox",
+        "dwilcox",
+        "qwilcox"
+      ],
+      "rFunctions": [
+        "pwilcox",
+        "dwilcox",
+        "qwilcox"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "Counting all the subsets gives the value of the single calls; R 4.5.2 and R-devel (r91079, r91121) are right, R 4.6.2 is not (as PR#19375, corrected in R-devel)."
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1522/pwilcox-vector-sizes.R",
+        "experiments/r-faults-1522/pwilcox-vector-sizes.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:r-version"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:large"
+        ]
+      }
+    },
+    {
       "id": "D0264",
       "kind": "row",
       "section": {

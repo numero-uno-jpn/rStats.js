@@ -2440,6 +2440,7 @@
       "test/formatAnova1451.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
+      "test/found1522b.test.ts",
       "test/fuzz1351-emmeans-krprep.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",

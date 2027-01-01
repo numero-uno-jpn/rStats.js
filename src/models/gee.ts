@@ -530,7 +530,7 @@ function geeStep(
   zcor: readonly (readonly number[])[] | undefined,
 ) {
   const ev = evaluate(x, y, beta, offset, family, weights);
-  const p = beta.length, bread = zeros(p, p), score = new Array<number>(p).fill(0);
+  const p = beta.length, bread = zeros(p, p), score = new Array<number>(p).fill(0), sizes = score.slice();
   let pairOffset = 0;
   const locals: { bread: number[][]; score: number[] }[] = [];
   const positions = positionsOf(waves);
@@ -547,12 +547,24 @@ function geeStep(
     const residual = rows.map((i, j) => (tiny ? ev.residuals[i]! / a[j]! : ev.residuals[i]!));
     const ViR = multiply(Vi, residual.map((v) => [v])).map((r) => r[0]!);
     const localScore = multiply(transpose(D), ViR.map((v) => [v])).map((r) => r[0]!);
-    for (let j = 0; j < p; j++) score[j]! += localScore[j]!;
+    for (let j = 0; j < p; j++) {
+      score[j]! += localScore[j]!;
+      D.forEach((row, i) => (sizes[j]! += Math.abs(row[j]! * ViR[i]!)));
+    }
     const localBread = multiply(multiply(transpose(D), Vi), D);
     locals.push({ bread: localBread, score: localScore });
     for (let j = 0; j < p; j++) for (let k = 0; k < p; k++) bread[j]![k] = bread[j]![k]! + localBread[j]![k]!;
   }
-  return { delta: solve(bread, score), bread, eval: ev, locals };
+  return { delta: solve(bread, score), bread, score, sizes, eval: ev, locals };
+}
+
+/**
+ * Whether the estimating equations are far from 0 at a step: the sum of an equation over the rows is most of the sum of
+ * their sizes, and its square over the information not small. With a fitted mean of e^200 at one row the information of
+ * the others is lost beside its own, and the step was 0 there: a fit that had converged, without a warning (1.52.2)
+ */
+function isUnsolved({ score, sizes, bread }: { score: readonly number[]; sizes: readonly number[]; bread: readonly (readonly number[])[] }): boolean {
+  return score.some((u, j) => Math.abs(u) > 0.5 * sizes[j]! && u * u > 1e-3 * bread[j]![j]!);
 }
 
 /** The scale's moment estimate: the weighted mean of the squared Pearson residuals (sum(w r^2 / V) / sum(w)), as geepack's */
@@ -603,51 +615,77 @@ function roundingNoise(y: readonly number[], mu: readonly number[], naive: reado
 
 /** The iterations of a second try, with short steps: more than the default number */
 const SHORT_STEPS = 200;
+/** The most steps of Newton's method, which converges in about 10 where it does, or not at all (separated data) */
+const NEWTON_STEPS = 50;
 
-/** A step of the coefficients, with `short` cut so that no linear predictor changes by more than 1 */
-function stepped(x: readonly (readonly number[])[], beta: readonly number[], delta: readonly number[], short: boolean): number[] {
-  const far = short ? maxOf(x.map((row) => Math.abs(dot(row, delta)))) : 0, share = far > 1 ? 1 / far : 1;
+/**
+ * How the iterations go: the full steps of Fisher scoring; short steps, of which only a converged fit counts; short steps
+ * of Newton's method, likewise; the short steps of "short" with the last point as the fit where they do not converge
+ */
+type Steps = "full" | "short" | "newton" | "last";
+
+/** A step of the coefficients, except with "full" cut so that no linear predictor changes by more than 1 */
+function stepped(x: readonly (readonly number[])[], beta: readonly number[], delta: readonly number[], steps: Steps): number[] {
+  const far = steps === "full" ? 0 : maxOf(x.map((row) => Math.abs(dot(row, delta)))), share = far > 1 ? 1 / far : 1;
   return beta.map((v, j) => v + share * delta[j]!);
+}
+
+/** Newton's step for the estimating equations: with their slope at `beta` (differences) in place of the information matrix */
+function newtonDelta(x: readonly (readonly number[])[], beta: readonly number[], score: readonly number[], scoreAt: (beta: number[]) => number[]): number[] {
+  const slopes = beta.map((_, j) => {
+    const h = 1e-5 / maxOf(x.map((row) => Math.abs(row[j]!)));
+    const [plus, minus] = [h, -h].map((d) => scoreAt(beta.map((v, k) => (k === j ? v + d : v))));
+    return plus!.map((v, k) => (minus![k]! - v) / (2 * h));
+  });
+  return solve(transpose(slopes), score);
 }
 
 /**
  * Fisher scoring has no control of its steps: from a start at fitted means near 0 or 1 (an outlying covariate value, a
  * group whose responses are all 0) one can pass far beyond the solution, to where the weights are 0 ("singular working
  * information matrix"). Then again in short steps: the solution of the estimating equations is the same (1.52.1,
- * geeglm#2400039855). `fit` gives undefined where the short steps do not converge, as on separated data, whose solution
- * is at infinity: the error stands. Not with a maxit below the default, which asks for the iterations themselves
+ * geeglm#2400039855). Those can go back and forth between two points on both sides of the solution, where the slope of
+ * the equations is far from the information matrix: then by Newton's method (1.52.2, geeglm#2600001728).
+ * On separated data, whose solution is at infinity, none converge: the fit is then the last point reached, with the
+ * warning that it did not converge (1.52.2; until then an error, in one order of the rows and not in another;
+ * geeglm#4000000921). `fit` gives undefined where there is no such fit: the error stands. Not with a maxit below the
+ * default, which asks for the iterations themselves
  */
-function withShortSteps<T>(maxit: number, fit: (short: boolean, most: number) => T | undefined): T {
+function withShortSteps<T>(maxit: number, fit: (steps: Steps, most: number) => T | undefined): T {
   try {
-    return fit(false, maxit)!;
+    return fit("full", maxit)!;
   } catch (error) {
-    let again: T | undefined;
-    if (maxit >= 25) try { again = fit(true, Math.max(maxit, SHORT_STEPS)); } catch { /* the first error stands */ }
-    if (again === undefined) throw error;
-    return again;
+    if (maxit >= 25) for (const steps of ["short", "newton", "last"] as const) {
+      try {
+        const again = fit(steps, steps === "newton" ? NEWTON_STEPS : Math.max(maxit, SHORT_STEPS));
+        if (again !== undefined) return again;
+      } catch { /* the first error stands */ }
+    }
+    throw error;
   }
 }
 
-/** Fit the independence working-correlation model used to construct Omega_I in QIC. */
 function fitIndependenceForQIC(
   x: number[][], y: number[], startBeta: readonly number[],
   offset: number[], weights: number[], family: Family,
   clusterGroups: number[][], waves: number[],
-  scaleFix: boolean, scaleValue: number, epsilon: number, maxit: number, toGiven: (b: readonly number[]) => number[], short: boolean,
+  scaleFix: boolean, scaleValue: number, epsilon: number, maxit: number, toGiven: (b: readonly number[]) => number[], steps: Steps,
 ): { beta: number[]; scale: number } | undefined {
   let beta = Array.from(startBeta), scale = scaleFix ? scaleValue : 1;
   const startScale = scaleFix ? scale : scaleMoment(evaluate(x, y, beta, offset, family, weights).pearson, weights);
   for (let iteration = 1; iteration <= maxit; iteration++) {
     const step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves,
       "independence", [], scale, undefined);
-    const next = stepped(x, beta, step.delta, short);
+    const delta = steps !== "newton" ? step.delta : newtonDelta(x, beta, step.score, (b) =>
+      geeStep(x, y, b, offset, weights, family, clusterGroups, waves, "independence", [], scale, undefined).score);
+    const next = stepped(x, beta, delta, steps);
     if (next.some((v) => !Number.isFinite(v))) throw new Error("non-finite coefficient in independence GEE iteration");
     const oldBeta = beta, oldScale = iteration === 1 ? startScale : scale;
     beta = next;
     const ev = evaluate(x, y, beta, offset, family, weights);
     if (!scaleFix) scale = scaleMoment(ev.pearson, weights);
     if (changesWithin([...toGiven(oldBeta), oldScale], [...toGiven(beta), scale], epsilon)) break;
-    if (short && iteration === maxit) return undefined;
+    if (steps !== "full" && iteration === maxit) return undefined;
   }
   return { beta, scale: scaleFix ? scaleValue : scale };
 }
@@ -880,23 +918,41 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     let alpha = alphaStart, bread = identity(p), converged = false, iteration = 0;
     const betaStart = beta, scaleStart = scale;
     // (an exact fit, as of a constant response, has no solution either: its scale is 0 but for rounding)
-    const settled = (): boolean => converged && (scaleFix || scale > 1e-10);
-    const iterate = (short: boolean, most: number) => {
-      beta = betaStart; scale = scaleStart; alpha = alphaStart; converged = false;
+    const isExact = (): boolean => !(scaleFix || scale > 1e-10);
+    // (only then is a point on the way a result; a constant response, which has none, stays an error)
+    const isSeparated = startFit.warnings.some((w) => /may be separated|numerically 0/.test(w));
+    const iterate = (steps: Steps, most: number) => {
+      if (steps === "newton" && isSeparated) return undefined;
+          beta = betaStart; scale = scaleStart; alpha = alphaStart; converged = false;
+      let last: { step: ReturnType<typeof geeStep>; beta: number[]; alpha: number[]; scale: number } | undefined;
       for (iteration = 1; iteration <= most; iteration++) {
-        const step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
-        const next = stepped(x, beta, step.delta, short);
+        let step: ReturnType<typeof geeStep>;
+        try { step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor); } catch (error) {
+          // (on the way to a solution at infinity: the last point with a working information matrix)
+          if (steps !== "last" || !last || !isSeparated || !(scaleFix || last.scale > 1e-10)) throw error;
+          ({ beta, alpha, scale } = last); bread = last.step.bread; iteration--;
+          return last.step;
+        }
+        last = { step, beta, alpha, scale };
+        const delta = steps !== "newton" ? step.delta : newtonDelta(x, beta, step.score, (b) =>
+          geeStep(x, y, b, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor).score);
+        const next = stepped(x, beta, delta, steps);
         if (next.some((v) => !Number.isFinite(v))) throw new Error("non-finite coefficient in GEE iteration");
         const before = [...back(beta), ...alpha, iteration === 1 ? startScale : scale];
         beta = next;
         bread = step.bread;
         const ev = evaluate(x, y, beta, offset, family, weights);
         if (!scaleFix) scale = scaleMoment(ev.pearson, weights);
+        if (steps === "newton" && isExact()) return undefined;
         if (corstr === "exchangeable" || corstr === "ar1" || corstr === "unstructured" || corstr === "userdefined") {
           alpha = pairMoments(ev.pearson, clusterGroups, waves, corstr, scale, zcor, weights).map((v) => Math.max(-0.99, Math.min(0.99, v)));
         }
         const after = [...back(beta), ...alpha, scale];
-        if (changesWithin(before, after, epsilon)) { converged = true; break; }
+        if (changesWithin(before, after, epsilon)) {
+          converged = !isUnsolved(step);
+          if (converged || steps === "last") break;
+          throw new Error("singular working information matrix");
+        }
         // (changes at the rounding noise of the residuals count as none: BUG-reg-12)
         let noise: number[] = [];
         try {
@@ -906,7 +962,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
         }
         if (noise.length > 0 && changesWithin(before, after, epsilon, noise)) { converged = true; break; }
       }
-      if (short && !settled()) return undefined;
+      if (steps !== "full" && (isExact() || !(converged || (steps === "last" && isSeparated)))) return undefined;
       if (!converged) iteration = most;
       return geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
     };
@@ -915,16 +971,17 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     // solution: the fit then has its result, if it converges, and only QIC has none (1.52.1; geeglm#2400013037)
     let independentStep: ReturnType<typeof geeStep> | undefined;
     try {
-      independentStep = corstr === "independence" ? finalStep : withShortSteps(maxit, (short, most) => {
+      independentStep = corstr === "independence" ? finalStep : withShortSteps(maxit, (steps, most) => {
+        if (steps === "newton" && isSeparated) return undefined;
         const fit = fitIndependenceForQIC(x, y, startFit.coefficients, offset, weights, family, clusterGroups, waves,
-          scaleFix, options["scale.value"] ?? 1, epsilon, most, back, short);
+          scaleFix, options["scale.value"] ?? 1, epsilon, most, back, steps);
         return fit && geeStep(x, y, fit.beta, offset, weights, family, clusterGroups, waves, "independence", [], fit.scale, undefined);
       });
       inverse(independentStep.bread);
     } catch (error) {
       independentStep = undefined;
-      if (!converged && maxit >= 25) finalStep = iterate(false, Math.max(maxit, SHORT_STEPS)) ?? finalStep;
-      if (!settled()) throw error;
+      if (!converged && maxit >= 25) finalStep = withShortSteps(Math.max(maxit, SHORT_STEPS), iterate);
+      if (isExact() || !(converged || isSeparated)) throw error;
     }
     if (!converged) warnings.add("geeglm did not converge in " + iteration + " iterations");
     bread = finalStep.bread;

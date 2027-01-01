@@ -1,0 +1,11 @@
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+boundary (singular) fit: see help('isSingular')
+glmer#9403000470 R ll -13.22353 th 9.217347e-08 b 8.246 -0.1456 0.3668 -38.52 0.2965 1.663 se 3.932 0.05613 0.2001 19680000 1.227 1.4 W 0 
+glmer#9403000022 R ERR Error : Downdated VtV is not positive definite
+glmer#9404000653 R ERR Error : Downdated VtV is not positive definite
+glmer#9403000414 R ERR Error : (maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+glmer#9405000007 R ll -15.31072 th 1.258044 b 2.393 0.1044 -0.9317 34.47 -1.898 se 1.3 0.5044 1.407 18410000 1.397 W 2 
+glmer#9405000016 R ll -79.51991 th 0.2498609 b 1.336 -0.1031 -28.35 31.24 se 1.165 0.04678 2339000 2334000 W 2 
+glmer#9405000032 R ll -58.47714 th 0.5077581 b -2.251 1.223 -33.94 se 0.9513 0.4656 1903000 W 2 
+glmer#9405000045 R ERR Error : Downdated VtV is not positive definite

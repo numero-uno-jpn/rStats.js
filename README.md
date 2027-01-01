@@ -18,7 +18,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 5.6 KB gzipped).
 
-Status: **1.52.1.** The goal is to cover the numerical core of R's
+Status: **1.52.2.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -229,7 +229,7 @@ In the main entry point, `@numero-uno-jpn/rstats` (`dist/rstats.js` on a CDN):
 | Hypothesis tests | `tTest`, `chisqTest`, `fisherTest`, `wilcoxTest`, `corTest`, `binomTest`, `poissonTest`, `propTest`, `mcnemarTest`, `varTest`, `bartlettTest`, `kruskalTest`, `friedmanTest`, `quadeTest`, `flignerTest`, `moodTest`, `onewayTest`, `shapiroTest`, `mantelhaenTest`, `ansariTest`, `ksTest`, `pairwiseTTest`, `pairwiseWilcoxTest`, `pairwisePropTest`, `aov` (one way, a fit whose table is `aovSummary`), `TukeyHSD`, `zTest`, `brunnerMunzelTest`, `tamhaneT2Test` (Tamhane's T2/T2'), `pageTest`, `grubbsTest`, `pgrubbs`, `qgrubbs`, `pAdjust` (`p.adjust`); R 4.6's `free1way` (`free1way.test`) with `free1waySummary`, `free1wayConfint`, `rfree1way` and `powerFree1wayTest` (`power.free1way.test`) |
 | More tests | `leveneTest`, `propTrendTest` (`prop.trend.test`), `jonckheereTest`, `cochranQTest`, `adTest`, `lillieTest`, `cvmTest`, `sfTest`, `pearsonTest` (car, DescTools, clinfun, nortest); `tTOST`, `tsumTOST`, `logTOST`, `wilcoxTOST`, `bootTTOST` (TOSTER: equivalence and minimal-effect tests, t, log, Wilcoxon and the bootstrap t) |
 | Contingency tables and proportions | `binomCI`, `binomDiffCI`, `binomRatioCI` (DescTools' `BinomCI`, `BinomDiffCI`, `BinomRatioCI`), `oddsRatio` (epitools, and epiR's score interval), `fisherTest(x, { midp: true })` (exact2x2), `boschlooTest` (Exact), `gTest`, `stuartMaxwellTest`, `goodmanKruskalGamma` (DescTools), `lblTest` (coin), `chisqTest(x, { nMinus1: true })` (Campbell's 'N − 1' test) and Freeman-Tukey residuals, `tost` (equivalence), `binomDiffEquivalenceTest` (score TOST of two proportions) |
-| Multiple comparisons | `dscfAllPairsTest` (Steel-Dwass), `kwAllPairsDunnTest`, `kwManyOneDunnTest`, `manyOneUTest` (Steel's many-one rank test), `dunnettTest`, `gamesHowellTest`, `tukeyTest`, `kwAllPairsConoverTest`, `kwManyOneConoverTest`, `kwAllPairsNemenyiTest`, `frdAllPairsConoverTest`, `frdAllPairsNemenyiTest`, `frdManyOneNemenyiTest`, `scheffeTest`, `williamsTest`, `shirleyWilliamsTest` (PMCMRplus), `scheffePostHoc` (DescTools's `ScheffeTest`), `dunnTest` (dunn.test), `glhtDunnett` (multcomp) |
+| Multiple comparisons | `dscfAllPairsTest` (Steel-Dwass), `kwAllPairsDunnTest`, `kwManyOneDunnTest`, `manyOneUTest` (Steel's many-one rank test), `dunnettTest`, `gamesHowellTest`, `gamesHowellIntervals`, `tukeyTest`, `kwAllPairsConoverTest`, `kwManyOneConoverTest`, `kwAllPairsNemenyiTest`, `frdAllPairsConoverTest`, `frdAllPairsNemenyiTest`, `frdManyOneNemenyiTest`, `scheffeTest`, `williamsTest`, `shirleyWilliamsTest` (PMCMRplus), `scheffePostHoc` (DescTools's `ScheffeTest`), `dunnTest` (dunn.test), `glhtDunnett` (multcomp) |
 | Analysis of variance | `aov` and `aovSummary` with a formula (several factors, interactions, covariates, `Error()` strata), `anova` (`anova.lm`, sequential and model comparison), `Anova` (car: types II and III), `aovEz` (afex: repeated-measures and mixed designs, Greenhouse-Geisser and Huynh-Feldt corrections, generalized and partial eta squared), `mauchlyTest` (`mauchly.test`) |
 | Effect sizes and power | `cohensD`, `hedgesG` (effectsize, with exact confidence limits), `etaSquared`, `omegaSquared`, `epsilonSquared` (partial, generalized, from `anova` and `Anova` tables); `powerTTest`, `powerPropTest`, `powerAnovaTest` (`power.*.test`); `pwrTTest`, `pwrT2nTest`, `pwr2pTest`, `pwr2p2nTest`, `pwrPTest`, `pwrNormTest`, `pwrRTest`, `pwrChisqTest`, `pwrAnovaTest`, `pwrF2Test`, `esH`, `esW1`, `esW2`, `cohenES` (pwr) |
 | Sample size and power for trial designs | `epiSsequb`, `epiSsequc`, `epiSsninfb`, `epiSsninfc`, `epiSssupb`, `epiSssupc` (epiR: equivalence, non-inferiority and superiority for proportions and means), `epiSssimpleestb`, `epiSssimpleestc` (epiR: estimating a proportion or a mean), `powerPaired2x2` (exact paired McNemar power), `ssizePaired2x2` (its sample size), `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi`, `numDEpi` (survival sample size and power, also from pilot data), `powerEpiInt`, `ssizeEpiInt` (an interaction in a Cox model), `powerStratify`, `ssizeStratify` (the stratified log-rank test) (powerSurvEpi), `ph2simon`, `ph2single` (Simon two-stage and single-stage designs), `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival` (group sequential designs) (clinfun), `twoSampleProportionEquality`, `twoSampleProportionEquivalence`, `twoSampleProportionNis`, `twoSampleMeanEquality`, `twoSampleMeanEquivalence`, `twoSampleMeanNis`, `twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, `coxEquality`, `coxEquivalence`, `coxNis`, `mcnemarSampleSize` (`McNemar.Test`) (TrialSize: equality, equivalence, non-inferiority and superiority of proportions, means, exponential hazards with an accrual period and Cox models, and McNemar's test; 1.44.0), `wpRmanova` (`wp.rmanova`), `wpCorrelation` (`wp.correlation`) (WebPower: repeated-measures ANOVA and correlation), `selectionDesign` (the randomized phase II selection design, Simon, Wittes and Ellenberg 1985) |
@@ -341,21 +341,21 @@ removed. Approximate sizes after minification and gzip:
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
 | `wilcoxTest` / `fisherTest` / `tTest` | 39.6 / 34.3 / 54.8 KB |
 | `qbeta` / `pt` and `qt` | 48.5 / 45.2 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 62.1 / 82.0 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 47.2 / 104.2 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 72.1 / 99.9 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 79.3 / 33.2 / 20.8 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 44.3 / 88.4; 93.0 KB |
-| `coxme` with all its methods (from `/mixed`) | 72.9 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 110.2 / 135.9 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 62.6 / 82.7 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 47.6 / 104.6 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 72.5 / 100.5 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 81.5 / 33.3 / 20.8 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 45.9 / 90.1; 93.8 KB |
+| `coxme` with all its methods (from `/mixed`) | 73.1 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 110.3 / 136.9 KB |
 | the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 61.7 / 30.1 KB |
 | the influence diagnostics of lm and glm (from `/tests`) | 55.2 KB |
 | `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 60.4 / 15.3 KB |
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 33.1 KB |
-| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 24.5 KB |
+| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 24.8 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
-| everything in the main entry point (`dist/rstats.js`) | 655.3 KB |
-| everything in `/emmeans` | 181.2 KB |
+| everything in the main entry point (`dist/rstats.js`) | 657.6 KB |
+| everything in `/emmeans` | 182.5 KB |
 
 (`npm run size` measures these.)
 
@@ -373,7 +373,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.52.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.52.2/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

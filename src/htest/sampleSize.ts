@@ -226,9 +226,13 @@ function epi(
     nControl = nfractional ? nControlUnrounded : ceilWhole(nControlUnrounded);
     nTreat = nfractional ? nTreatUnrounded : n - nControl;
     if (!(nTreat > 0)) throw new RangeError("'n' is too small for the allocation ratio 'r': a group would be empty");
-    // epiR's power takes the treatment group as r times the rounded control group (n = 20, r = 2: 14, though the
-    // size reported is 13; experiments/fuzz1351-tests-Bss.json, power 0.365291 of epi.sssupc)
-    const se = Math.sqrt(vt / (nfractional ? nTreat : r * nControl) + vc / nControl);
+    // epiR's power of two means takes the treatment group as r times the rounded control group (n = 20, r = 2: 14, though
+    // the size reported is 13; experiments/fuzz1351-tests-Bss.json, power 0.365291 of epi.sssupc). That of two
+    // proportions takes the sizes reported, and for equality those before rounding (1.52.2; before, all as for means:
+    // 0.5877 for 0.5855 with n = 201; experiments/fuzz-data-again/epi-power-sizes.R)
+    const exact = nfractional || (equality && measure === "binary");
+    const nt = exact ? nTreatUnrounded : measure === "binary" ? nTreat : r * nControl, nc = exact ? nControlUnrounded : nControl;
+    const se = Math.sqrt(vt / nt + vc / nc);
     if (kind === "equivalence" && !equality) {
       // User-selected TOST probability: the intersection of the two one-sided rejection events.
       actualPower = Math.max(0, phi((delta! - D) / se - z(1 - alpha)) + phi((delta! + D) / se - z(1 - alpha)) - 1);

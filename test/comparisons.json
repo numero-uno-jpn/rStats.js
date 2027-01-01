@@ -281,6 +281,7 @@
     "friedmanTest": [{ "test": "test/htest-basic.test.ts", "fixture": "test/fixtures/friedmanTest.json" }],
     "ftable": [{ "test": "test/guide07.test.ts", "fixture": "test/fixtures/guide07.json" }],
     "funnelPlotData": [{ "test": "test/plot.test.ts", "fixture": "test/fixtures/plotdata.json" }],
+    "gamesHowellIntervals": [{ "test": "test/gamesHowellIntervals.test.ts", "fixture": "test/fixtures/gamesHowellIntervals.json" }],
     "gamesHowellTest": [{ "test": "test/mcompPMCMR.test.ts", "fixture": "test/fixtures/mcompPMCMR.json" }],
     "gamma": [{ "test": "test/special.test.ts", "fixture": "test/fixtures/gamma.json" }],
     "gammainc": [{ "test": "test/specialextra.test.ts", "fixture": "test/fixtures/gammainc.json" }],

@@ -1,0 +1,18 @@
+1 ll -88.195681 sd 0.0064756161 b -1.2506478 -0.29934301 0.52357022 1.5539192 0.00028758732 se 0.32975422 0.27791708 0.28535265 0.35980527 0.00041674248 
+2 ll -88.195681 sd 0.0064759452 b -1.2506478 -0.29934301 0.52357022 1.5539192 0.00028758732 se NaN NaN NaN NaN NaN 
+3 ll -88.195681 sd 0.0064763194 b -1.2506478 -0.29934301 0.52357022 1.5539192 0.00028758732 se 0.32975331 0.27791759 0.28535269 0.35980619 0.00041674261 
+4 ll -88.195681 sd 0.0064763124 b -1.2506478 -0.29934301 0.52357022 1.5539192 0.00028758732 se NaN NaN NaN NaN NaN 
+Warning messages:
+1: In update.uC(rho) : Non finite negative log-likelihood
+  at iteration 16
+2: In update.uC(rho) : Non finite negative log-likelihood
+  at iteration 16
+3: In summary.clmm(f) :
+  Variance-covariance matrix of the parameters is not defined
+4: In update.uC(rho) : Non finite negative log-likelihood
+  at iteration 16
+5: In update.uC(rho) : Non finite negative log-likelihood
+  at iteration 16
+6: In summary.clmm(f) :
+  Variance-covariance matrix of the parameters is not defined
+clm -88.195681 se 0.3288726 0.27760625 0.28540904 0.35940395 0.00041563833 

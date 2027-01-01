@@ -605,9 +605,11 @@ describe("polr's warnings and separated data (experiments/fuzz1351-regression-or
     close(Object.values(f.coefficients), num(c.r.value.coefficients), 1e-7);
     close([f.deviance], num(c.r.value.deviance), 1e-12);
   });
-  it("throws \"did not converge\" on separated data from a given start whose Hessian is not positive definite at the end (seed 1351010 #377: \"the matrix is not positive definite\")", () => {
+  it("fits separated data from a given start whose Hessian is not positive definite at the end, with a warning (seed 1351010 #377: an error until 1.52.1)", () => {
     const c = cases[377]!;
-    expect(() => polr(String(c.input.formula), frame(c.input), { reltol: 1e-10, start: num(c.opts.start), weights: "w", levels: { g: strs((c.opts.levels as Record<string, unknown>).g) as string[] } })).toThrow(/^ordinal regression did not converge: the Hessian is not positive definite/);
+    const f = polr(String(c.input.formula), frame(c.input), { reltol: 1e-10, start: num(c.opts.start), weights: "w", levels: { g: strs((c.opts.levels as Record<string, unknown>).g) as string[] } });
+    expect(f.warnings).toContain("the data are separated: some coefficients have no finite maximum likelihood estimate");
+    expect(Object.values(f.coefficients).every(Number.isFinite)).toBe(true);
   });
 });
 
@@ -809,8 +811,9 @@ describe("clm, polr and cv.glmnet: the fixes of 1.35.1 P3 p3r (R's values: exper
   });
   it("polr gives the warning of R's starting glm on fractional weights (\"non-integer #successes in a binomial glm!\"; seed 1351015 #568)", () => {
     const c = s15["568"]!;
+    // (and that of separated data since 1.52.2, which R does not have)
     const f = polr("y ~ x1 + g + x3", frame(c.input), { maxit: 500, weights: "w", offset: num(c.opts.offset), levels: { g: ["c", "a", "b"] } });
-    expect(f.warnings).toEqual(c.r.warnings);
+    expect(f.warnings).toEqual([...c.r.warnings as string[], "the data are separated: some coefficients have no finite maximum likelihood estimate"]);
   });
   it("polr reaches the maximum under a weight of 1e8 (its score tolerance grew with the total weight: a deviance 5.3e-5 above R's; seed 1351016 #625, experiments/check1351-p3r-polrdev2.txt)", () => {
     const c = s16["625"]!;

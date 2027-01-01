@@ -77,7 +77,7 @@ import { withSubset, type MixedSubset } from "./mixedSubset.js";
 import { snapshotOf } from "./wholeData.js";
 import { controlSettings, type MixedControl } from "./mixedControl.js";
 import { rowValues } from "./glmerStructure.js";
-import { LARGEST, criterionOf, fromNormalised, growthOfCriterion, isEndless, lowerMinimum, normalised, toNormalised } from "./mixedGlobal.js";
+import { LARGEST, criterionOf, fromNormalised, growthOfCriterion, isEndless, lowerMinimum, normalised, problemOf, toNormalised } from "./mixedGlobal.js";
 import { criterionParts } from "./mixedCondensed.js";
 import { columnBasis, effectsFromBases, farOriginBases, onBases, slopeBases, solveUpper, thetaOnBases } from "./mixedBasis.js";
 import { withGroups } from "../internal/dataUsage.js";
@@ -870,9 +870,34 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
       // (the first minimum, or its failure, stands)
     }
   };
+  /**
+   * The minimum from a point of the search where both minimisations above fail: on the normalised structure, with the
+   * minimiser that ends at the rounding of the criterion. With one far value of a covariate that has a random slope, or a
+   * very large weight, theta is 1e4 there and the steps of the others go back and forth until their limit
+   * (lmer#7000185808; 1.52.2, experiments/lmer-far-value-1522/log.ja.md)
+   */
+  const minimiseOnNormalised = (from: readonly number[]): void => {
+    const n = norm.structure;
+    const blocks = n.terms.map((t) => Array.from({ length: (t.columns.length * (t.columns.length + 1)) / 2 }, (_, i) => t.thetaOffset + i));
+    let there: { theta: number[]; f: number; converged: boolean };
+    try {
+      there = minimiseWithRestarts(problemOf(n, valueAt, OPTIMISATION_FAILED), from, blocks, { bestOnFailure: true });
+    } catch {
+      return;
+    }
+    // (where the criterion's rounding hides whether it is a minimum, the failure stands)
+    if (!there.converged || endless(there)) return;
+    const given = fromNorm(there.theta);
+    const theta = every === undefined || far === every ? given : thetaOnBases(sScaled, every, given, false);
+    const exponents = thetaColumnExponents(structureOn(every)).theta;
+    [minimum, at, bases] = [{ theta, scaled: theta.map((v, k) => ldexp(v, exponents[k]!)) }, there, every];
+  };
   if (start === undefined || escaped) {
     const lower = lowerMinimum(norm.structure, reml, at, { parts, bounded: growth === "rises", starts: extraStart === undefined ? s.theta.length === 1 ? [] : [1, 1 / 2, 2].map((c) => s.theta.map((v) => c * v)) : [toNorm(far === undefined ? extraStart : thetaOnBases(sScaled, far, extraStart, false))] });
-    if (lower !== undefined) minimiseFrom(lower, (at?.f ?? Infinity) - 1e-8 * Math.max(1, Math.abs(at?.f ?? 0)));
+    if (lower !== undefined) {
+      minimiseFrom(lower, (at?.f ?? Infinity) - 1e-8 * Math.max(1, Math.abs(at?.f ?? 0)));
+      if (minimum === undefined) minimiseOnNormalised(lower);
+    }
     // (a minimum on the boundary that the columns as given only came near, a variance 1e-10 of the others: the one on
     // the boundary, since the degrees of freedom next to it are those of no estimate)
     else if (every !== undefined && far === undefined && at !== undefined) {

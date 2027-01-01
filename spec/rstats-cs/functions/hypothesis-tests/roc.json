@@ -1141,6 +1141,7 @@
       "test/fix1492-p7-tests.test.ts",
       "test/fix1492-p9-output.test.ts",
       "test/fix1492-review-roc.test.ts",
+      "test/found1522b.test.ts",
       "test/fuzz1351-tests-Croc.test.ts",
       "test/fuzz1351-tests-cicoords.test.ts",
       "test/fuzz1351-tests-roc.test.ts",

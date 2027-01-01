@@ -64,7 +64,8 @@ export const rocCases: AreaCase[] = [
   c("ciThresholds", "points", [r1, [0, 0.5], { bootN: 100, confLevel: 0.9, bootStratified: false }], { r: "function(x) c(t(x$sensitivity), t(x$specificity))", js: (r) => [r.sensitivity, r.specificity] }, { ...curve, ...seeded }),
   c("ciThresholds", "best", [r1, "best", { bootN: 100, bestMethod: "closest.topleft", bestWeights: [1, 0.4], bootStratified: true }], { r: "function(x) c(t(x$sensitivity), t(x$specificity))", js: (r) => [r.sensitivity, r.specificity] }, { ...curve, ...seeded }),
   c("ciCoords", "points", [r1, [0, 0.5], { bootN: 100, ret: ["specificity", "sensitivity", "accuracy"], input: "threshold", confLevel: 0.9, bootStratified: false }], { r: "function(x) unlist(lapply(x, function(m) t(m)))", js: (r) => r.ret.map((k: string) => r.ci[k]) }, { ...curve, ...seeded }),
-  c("ciCoords", "best", [r1, "best", { bootN: 100, bestMethod: "topleft", bestWeights: [1, 0.4], bestPolicy: "random", bootStratified: true }], { r: "function(x) unlist(lapply(x, function(m) t(m)))", js: (r) => r.ret.map((k: string) => r.ci[k]) }, { ...curve, ...seeded }),
+  // (0.37: with 0.4 some bootstrap samples have tied thresholds, which pROC splits by rounding and rStats.js keeps since 1.52.2)
+  c("ciCoords", "best", [r1, "best", { bootN: 100, bestMethod: "topleft", bestWeights: [1, 0.37], bestPolicy: "random", bootStratified: true }], { r: "function(x) unlist(lapply(x, function(m) t(m)))", js: (r) => r.ret.map((k: string) => r.ci[k]) }, { ...curve, ...seeded }),
   c("coords", "all", [r1], COORDS, curve),
   c("coords", "points", [r1, [0, 0.5], { input: "threshold" }], COORDS, curve),
   c("coords", "sensitivity", [r1, 0.75, { input: "sensitivity" }], COORDS, curve),

@@ -499,9 +499,10 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
   const spread = 1e6 * theta.reduce((s, v) => s + v * v, 1);
   const P0 = wide ? Array.from({ length: r }, (_, i) => Array.from({ length: r }, (_, j) => (i === j ? spread : 0))) : stationaryCovariance(phi, theta, r);
   const ph = new Float64Array(r); for (let i = 0; i < p; i++) ph[i] = phi[i]!;
-  const dl = Float64Array.from(delta);
+  const dl = Float64Array.from(delta), lags: number[] = [];
+  for (let k = 0; k < nd; k++) if (dl[k] !== 0) lags.push(k);
   let a = new Float64Array(rd);
-  let P = new Float64Array(rd * rd);
+  let P = new Float64Array(rd * (rd + r + 1));
   for (let i = 0; i < rd; i++) for (let j = 0; j < rd; j++) P[i * rd + j] = i < r && j < r ? P0[i]![j]! : i === j ? kappa : 0;
   const Rv = new Float64Array(r); Rv[0] = 1; for (let i = 1; i < r; i++) Rv[i] = theta[i - 1] ?? 0;
   // light (the objective's evaluations): without the residuals and the final state, whose arrays took much of the time
@@ -515,45 +516,66 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
     const x0 = x[off]!;
     for (let i = 0; i < r; i++) out[oo + ostride * i] = ph[i]! * x0 + (i + 1 < r ? x[off + stride * (i + 1)]! : 0);
     if (nd > 0) {
-      let z = x0; for (let k = 0; k < nd; k++) z += dl[k]! * x[off + stride * (r + k)]!;
+      let z = x0; for (let l = 0; l < lags.length; l++) z += dl[lags[l]!]! * x[off + stride * (r + lags[l]!)]!;
       out[oo + ostride * r] = z;
       for (let k = 1; k < nd; k++) out[oo + ostride * (r + k)] = x[off + stride * (r + k - 1)]!;
     }
   };
-  const M = new Float64Array(rd * rd); let a2 = new Float64Array(rd); const PZ = new Float64Array(rd);
-  let Pn = new Float64Array(rd * rd);
+  let a2 = new Float64Array(rd); const PZ = new Float64Array(rd);
+  // the rows of T that combine elements (`from` is -1), and where each row of T P is in the buffer of P
+  const from = new Int32Array(rd), rowOf = new Int32Array(rd), combining: number[] = [];
+  for (let i = 0; i < rd; i++) {
+    from[i] = i < r ? (i + 1 < r && ph[i] === 0 ? i + 1 : -1) : i === r ? -1 : i - 1;
+    rowOf[i] = from[i]! >= 0 ? from[i]! * rd : (rd + combining.length) * rd;
+    if (from[i]! < 0) combining.push(i);
+  }
+  let Pn = new Float64Array(P.length);
+  // the elements of the state with a variance at time t: the ARMA block, and the past levels y_{t-1-k} not observed
+  const isUncertain = new Uint8Array(rd).fill(1, 0, r);
+  let uncertain: number[] = [], openLags: number[] = [];
+  const findUncertain = (t: number): void => {
+    uncertain = []; openLags = [];
+    for (let i = 0; i < r; i++) uncertain.push(i);
+    for (let k = 0; k < nd; k++) {
+      const past = t - 1 - k, open = past >= 0 ? Number.isNaN(y[past]!) : kappa !== 0;
+      isUncertain[r + k] = open ? 1 : 0;
+      if (open) { uncertain.push(r + k); if (dl[k] !== 0) openLags.push(k); }
+    }
+  };
+  findUncertain(0);
   // (without a missing value every past level is an observation from t = nd on)
   const known = light && !beside && !wide && n > nd && !hasMissing(y);
   for (let t = 0; t < n; t++) {
     if (t > 0) {
       applyT(a, 0, 1, a2, 0, 1); { const tmp = a; a = a2; a2 = tmp; }
       for (let c = 0; c < states.length; c++) { applyT(states[c]!, 0, 1, next, 0, 1); const tmp = states[c]!; states[c] = next; next = tmp; }
-      // M = T P (T on each column of P), then P = T M' (T on each row of M) = T P T'; plus R R' on the ARMA block.
-      // Written row by row over contiguous memory with the buffers reused (1.20.0, log 112: the same operations in the
-      // same order as applyT on each column, so the same bits; the Kalman filter dominated autoArima's seasonal
-      // searches): (T x)_i = phi_i x_0 + x_{i+1}, (T x)_r = x_0 + sum_k delta_k x_{r+k}, (T x)_{r+k} = x_{r+k-1}
-      for (let i = 0; i < r; i++) {
-        const pi = ph[i]!; const o = i * rd;
-        if (i + 1 < r) { const o1 = o + rd; for (let j = 0; j < rd; j++) M[o + j] = pi * P[j]! + P[o1 + j]!; }
-        else for (let j = 0; j < rd; j++) M[o + j] = pi * P[j]! + 0;
+      // P = T P T' + R R', from M = T P and then T on each row of M, the two triangles averaged. Most rows of T only
+      // move an element (T x)_i = x_{from[i]}: those rows of M are rows of P, read where they are. The others are written
+      // behind P in the same buffer, without the terms whose coefficient is 0. A past level that was observed has the
+      // variance 0 and is left out: only the ARMA block and the levels of missing values are computed (1.52.2)
+      const before = uncertain, unknownLags = openLags;
+      findUncertain(t);
+      for (let c = 0; c < combining.length; c++) {
+        const i = combining[c]!, o = rowOf[i]!;
+        if (i < r) {
+          const pi = ph[i]!, o1 = (i + 1) * rd;
+          if (i + 1 < r) for (const j of before) P[o + j] = pi * P[j]! + P[o1 + j]!;
+          else for (const j of before) P[o + j] = pi * P[j]!;
+        } else if (isUncertain[r]) for (const j of before) { let z = P[j]!; for (const k of unknownLags) z += dl[k]! * P[(r + k) * rd + j]!; P[o + j] = z; }
       }
-      if (nd > 0) {
-        const o = r * rd;
-        for (let j = 0; j < rd; j++) { let z = P[j]!; for (let k = 0; k < nd; k++) z += dl[k]! * P[(r + k) * rd + j]!; M[o + j] = z; }
-        for (let k = 1; k < nd; k++) { const o2 = (r + k) * rd, o3 = (r + k - 1) * rd; for (let j = 0; j < rd; j++) M[o2 + j] = P[o3 + j]!; }
+      const m = uncertain.length;
+      for (let u = 0; u < m; u++) {
+        // row i of T M', whose element j is (T M_j)_i
+        const i = uncertain[u]!, f = from[i]!, o = i * rd;
+        if (f >= 0) for (let v = 0; v < m; v++) { const j = uncertain[v]!; Pn[o + j] = P[rowOf[j]! + f]!; }
+        else if (i < r) {
+          const pi = ph[i]!;
+          if (i + 1 < r) for (let v = 0; v < m; v++) { const j = uncertain[v]!, q = rowOf[j]!; Pn[o + j] = pi * P[q]! + P[q + i + 1]!; }
+          else for (let v = 0; v < m; v++) { const j = uncertain[v]!; Pn[o + j] = pi * P[rowOf[j]!]!; }
+        } else for (let v = 0; v < m; v++) { const j = uncertain[v]!, q = rowOf[j]!; let z = P[q]!; for (const k of unknownLags) z += dl[k]! * P[q + r + k]!; Pn[o + j] = z; }
       }
-      // Pn = (T applied to each row of M) transposed into the columns: Pn[j][i] = (T M_i)_j
-      for (let i = 0; i < rd; i++) {
-        const o = i * rd; const x0 = M[o]!;
-        for (let j = 0; j < r; j++) Pn[j * rd + i] = ph[j]! * x0 + (j + 1 < r ? M[o + j + 1]! : 0);
-        if (nd > 0) {
-          let z = x0; for (let k = 0; k < nd; k++) z += dl[k]! * M[o + r + k]!;
-          Pn[r * rd + i] = z;
-          for (let k = 1; k < nd; k++) Pn[(r + k) * rd + i] = M[o + r + k - 1]!;
-        }
-      }
-      for (let i = 0; i < r; i++) for (let j = 0; j < r; j++) Pn[i * rd + j]! += Rv[i]! * Rv[j]!;
-      for (let i = 0; i < rd; i++) for (let j = i + 1; j < rd; j++) { const m = (Pn[i * rd + j]! + Pn[j * rd + i]!) / 2; Pn[i * rd + j] = m; Pn[j * rd + i] = m; }
+      for (let i = 0; i < r; i++) { const Ri = Rv[i]!; if (Ri !== 0) for (let j = 0; j < r; j++) Pn[i * rd + j]! += Ri * Rv[j]!; }
+      for (let u = 0; u < m; u++) for (let v = u + 1; v < m; v++) { const i = uncertain[u]!, j = uncertain[v]!, z = (Pn[i * rd + j]! + Pn[j * rd + i]!) / 2; Pn[i * rd + j] = z; Pn[j * rd + i] = z; }
       { const tmp = P; P = Pn; Pn = tmp; }
     }
     if (t === nd && known) {
@@ -563,25 +585,25 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
     const yt = y[t]!;
     if (Number.isNaN(yt)) continue;
     // Z = (1, 0, ..., 0, delta_1, ..., delta_nd)
-    let fc = a[0]!; for (let k = 0; k < nd; k++) fc += dl[k]! * a[r + k]!;
-    for (let i = 0; i < rd; i++) { let v = P[i * rd]!; for (let k = 0; k < nd; k++) v += P[i * rd + r + k]! * dl[k]!; PZ[i] = v; }
-    let F = PZ[0]!; for (let k = 0; k < nd; k++) F += PZ[r + k]! * dl[k]!;
+    let fc = a[0]!; for (const k of lags) fc += dl[k]! * a[r + k]!;
+    for (const i of uncertain) { let v = P[i * rd]!; for (const k of openLags) v += P[i * rd + r + k]! * dl[k]!; PZ[i] = v; }
+    let F = PZ[0]!; for (const k of openLags) F += PZ[r + k]! * dl[k]!;
     const v = yt - fc;
     if (!light) resid[t] = v / Math.sqrt(F);
     if (diffuse ? !diffuse.has(t) : F < 1e4) { ssq += (v * v) / F; sumlog += Math.log(F); nu++; if (!light) counted.push(t); }
     if (innovations && beside) {
       const root = Math.sqrt(F);
       states.forEach((b, c) => {
-        let e = beside[c]![t]! - b[0]!; for (let k = 0; k < nd; k++) e -= dl[k]! * b[r + k]!;
+        let e = beside[c]![t]! - b[0]!; for (let l = 0; l < lags.length; l++) e -= dl[lags[l]!]! * b[r + lags[l]!]!;
         innovations[c]!.push(e / root);
-        for (let k = 0; k < rd; k++) b[k]! += (PZ[k]! * e) / F;
+        for (const k of uncertain) b[k]! += (PZ[k]! * e) / F;
       });
       innovations[states.length]!.push(v / root);
     }
-    for (let k = 0; k < rd; k++) a[k]! += (PZ[k]! * v) / F;
-    for (let i = 0; i < rd; i++) { const pi = PZ[i]! / F; for (let j = 0; j < rd; j++) P[i * rd + j]! -= pi * PZ[j]!; }
+    for (const k of uncertain) a[k]! += (PZ[k]! * v) / F;
+    for (const i of uncertain) { const pi = PZ[i]! / F, o = i * rd; for (let u = 0; u < uncertain.length; u++) { const j = uncertain[u]!; P[o + j]! -= pi * PZ[j]!; } }
   }
-  void M;
+  for (let i = 0; i < rd; i++) for (let j = 0; j < rd; j++) if (!isUncertain[i] || !isUncertain[j]) P[i * rd + j] = 0;
   if (light) return { ssq, sumlog, nu, resid, a: [], P: [], counted, ...(innovations && { innovations }) };
   // An AR part that is not stationary (CSS does not exclude it) has no stationary covariance to start from: what comes out
   // of its equations can overflow or be no covariance, and the state, the forecasts or their standard errors were NaN
@@ -852,12 +874,29 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
   // the fit of x / c for a power of two c (exact), mapped back (log 104). Not at ordinary scales, where the fit is
   // R's: the kappa prior is absolute (the fits at 1e+-150 equal the unit-scale fit to 1e-7, as R's).
   const c = powerOfTwoScale(x);
-  if (Math.abs(Math.log2(c)) <= 200) return reported("arima", arimaHighest(x, options));
   const narma0 = (options.order?.[0] ?? 0) + (options.order?.[2] ?? 0) + (() => { const { P, Q } = normalizeSeasonal(options); return P + Q; })();
-  const regScale = (v: readonly number[] | undefined): number[] | undefined => v?.map((u, i) => (i >= narma0 ? u / c : u));
-  const fs = arimaHighest(x.map((v) => v / c), { ...options,
-    ...(options.fixed ? { fixed: regScale(options.fixed)! } : {}), ...(options.init ? { init: regScale(options.init)! } : {}) });
-  return reported("arima", unscaleArima(fs, c, x));
+  /** The fit of x / unit, mapped back */
+  const inUnit = (unit: number, fitOf: (x: number[], options: ArimaOptions) => ArimaResult): ArimaResult => {
+    const regScale = (v: readonly number[] | undefined): number[] | undefined => v?.map((u, i) => (i >= narma0 ? u / unit : u));
+    return unscaleArima(fitOf(x.map((v) => v / unit), { ...options,
+      ...(options.fixed ? { fixed: regScale(options.fixed)! } : {}), ...(options.init ? { init: regScale(options.init)! } : {}) }), unit, x);
+  };
+  if (Math.abs(Math.log2(c)) > 200) return reported("arima", inUnit(c, arimaHighest));
+  return reported("arima", arimaHighest(x, options, (e) => {
+    // The search went over the edge of stationarity (a series far from 0 without a mean, whose AR part comes near a unit
+    // root). Another unit adds a constant to the log-likelihood and changes nothing else, but the search takes other
+    // steps: the highest of the fits in such units (1.52.2; until then the error, in one unit and not in another)
+    if (!(e instanceof Error && /^non-finite (finite-difference value|value supplied by optim)/.test(e.message)) || options.kappa !== undefined) throw e;
+    let best: ArimaResult | undefined;
+    for (const power of [20, -20, 10, -10, 40, -40]) {
+      try {
+        const fit = inUnit(2 ** power, arimaOfStarts);
+        if (Number.isFinite(fit.loglik) && !(best && best.loglik >= fit.loglik)) best = fit;
+      } catch { /* the other units */ }
+    }
+    if (!best) throw e;
+    return best;
+  }));
 }
 
 /**
@@ -922,10 +961,58 @@ const UNIT_ROOT = 1 + 1e-4;
 const NEAR_UNIT_ROOT = 1.005;
 
 /**
- * `arimaFit`; where the estimates by CSS are not stationary and were moved inside for the start of ML, the fit of method
- * "ML" (from its own starting values) too, and of the two the one with the higher likelihood (1.49.3).
+ * The highest fit: `arimaOfStarts` (where that stops with an error, `afterError`) and, for a series far from 0 without a
+ * mean, `besideUnitRoot`.
  */
-function arimaHighest(x: number[], options: ArimaOptions): ArimaResult {
+function arimaHighest(x: number[], options: ArimaOptions, afterError?: (e: unknown) => ArimaResult): ArimaResult {
+  let fit: ArimaResult | undefined, failure: unknown;
+  try {
+    try { fit = arimaOfStarts(x, options); } catch (e) { if (!afterError) throw e; fit = afterError(e); }
+  } catch (e) { failure = e; }
+  const beside = besideUnitRoot(x, options);
+  if (beside && !(fit && fit.loglik >= beside.loglik - LEVEL_LOGLIK)) return beside;
+  if (!fit) throw failure;
+  return fit;
+}
+
+/** How many standard deviations from 0 the mean of a series lies for {@link besideUnitRoot} */
+const FAR_FROM_ZERO = 20;
+
+/**
+ * A series far from 0 fitted without a mean has its highest likelihood beside a unit root (the sum of the AR coefficients
+ * 1e-9 to 1e-15 below 1), and the search stops on the way there, at a place that also changes with the unit of the series.
+ * The model is nearly that of the differences with one AR term less: the highest of the fits from the estimates of that
+ * one, its AR polynomial times (1 - rho B) with three values of rho. Undefined for other series and models (1.52.2; on
+ * 365 random series of this kind 64 were higher by 0.01 or more, 20 by 1 or more).
+ */
+function besideUnitRoot(x: number[], options: ArimaOptions): ArimaResult | undefined {
+  const [p, d, q] = (options.order ?? [0, 0, 0]) as [number, number, number], { D } = normalizeSeasonal(options);
+  if (options.includeMean !== false || p < 1 || d + D > 0 || options.method === "CSS" || !isSearching()) return undefined;
+  if (options.init !== undefined || options.kappa !== undefined || options.transformPars === false || (options.xreg?.length ?? 0) > 0) return undefined;
+  if (options.fixed?.some((v) => !Number.isNaN(Number(v)))) return undefined;
+  const seen = x.filter((v) => !Number.isNaN(v)), top = maxOf(seen.map(Math.abs));
+  const mean = seen.reduce((s, v) => s + v / top, 0) / seen.length, spread = Math.sqrt(seen.reduce((s, v) => s + (v / top - mean) ** 2, 0) / seen.length);
+  if (!(spread > 0 && Math.abs(mean) > FAR_FROM_ZERO * spread)) return undefined;
+  let best: ArimaResult | undefined;
+  try {
+    const { coef } = arimaFit(x, { ...options, order: [p - 1, 1, q], method: "ML", hessian: "R" });
+    const ar = coef.slice(0, p - 1), rest = coef.slice(p - 1);
+    for (const gap of [1e-4, 1e-8, 1e-12]) {
+      const rho = 1 - gap, init = [...[...ar, 0].map((v, i) => v + (i === 0 ? rho : -rho * ar[i - 1]!)), ...rest];
+      try {
+        const fit = arimaFit(x, { ...options, method: "ML", init });
+        if (Number.isFinite(fit.loglik) && !(best && best.loglik >= fit.loglik)) best = fit;
+      } catch { /* the other starts */ }
+    }
+  } catch { /* no fit of the differences */ }
+  return best && { ...best, method: options.method === "ML" || seen.length < x.length ? "ML" : "CSS-ML" };
+}
+
+/**
+ * `arimaFit`; where the estimates by CSS are not stationary and were moved inside for the start of ML, the fit of method
+ * "ML" (from its own starting values) too, and of the two the one with the higher likelihood (1.49.3)
+ */
+function arimaOfStarts(x: number[], options: ArimaOptions): ArimaResult {
   const start = { moved: false };
   let fit: ArimaResult | undefined, failure: unknown;
   try { fit = arimaFit(x, options, start); } catch (e) { if (!start.moved) throw e; failure = e; }

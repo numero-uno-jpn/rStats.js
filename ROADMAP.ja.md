@@ -29,6 +29,10 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.52.2: 同じ比較で見つけた誤りの直し。多くは推定値が無限大になる分離したデータ (`glm`・`glmer`・`multinom`・`polr`・`geeglm`・`coxph`・
+`coxZph`)。ほかに、尤度の低い山での停止 (`scale` のある `clm`、単位根のそばの `arima`、cauchit リンクの `clmm`)、群の人数が割り切れない
+ときの比率の検出力 (`epiSsequb`)。追加: `gamesHowellIntervals`。
+
 1.52.1: 誤りの直しだけ。乱数のデータでの R との比較を昼夜続けて見つけたもの: 尤度の低い山での停止 (`xreg` のある `arima`、`rmaMv`、
 cauchit リンクの `clm`・`polr`・`clmm`・`glm`)、尺度の悪いデータでの標準誤差 (`rlm`・`geeglm`・`clm`・`emmeans`)、エラーで止まる
 当てはめ (`nls`・`glmNb`・`geeglm`・`structTS`)、`step` の既定の向き。

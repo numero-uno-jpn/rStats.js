@@ -740,6 +740,7 @@
       "test/degenerate134c-htest2.test.ts",
       "test/fix1492-htest-power.test.ts",
       "test/fix1492-j8-power.test.ts",
+      "test/found1522.test.ts",
       "test/fuzz1351-tests-Bss.test.ts",
       "test/numerics15.test.ts",
       "test/sampleSize.test.ts",

@@ -642,11 +642,6 @@ export const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "polr",
-    when: (c) => /did not converge/.test(thrownBy(c)) && stackedSeparated(c),
-    reason: "D0104's kind: separated data (checked: the binomial glm of the data stacked over the cuts warns of fitted probabilities 0 or 1; R's start, a binomial glm, may warn too, or not: seed 1351011, #429): the likelihood has no maximum; R returns the point where its BFGS stops, rStats.js's Newton steps do not bring the score below its tolerance and it throws \"did not converge\"",
-  },
-  {
-    fn: "polr",
     when: (c) => STARTFAIL.test(c.r.error ?? "") && thrownBy(c) === "",
     reason: "D1287 (NEW-reg-35, r-fails): R's polr finds its start from a binomial glm of a split of the response; where that glm fails (separation, few rows, weights of 0 or 1e8: \"attempt to find suitable starting values failed\", or a start of infinite deviance: \"initial value in 'vmmin' is not finite\") R stops; rStats.js starts from the cumulative proportions (slopes 0) and fits",
   },

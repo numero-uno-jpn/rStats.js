@@ -11,7 +11,7 @@ import { pf1 } from "../distributions/f.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { ldexp, ldexpWide } from "../internal/summary.js";
 import { nestedColumns } from "./estimable.js";
-import { glmDispersion, refit, scaledDispersion, scaledView, type GlmModel, type GlmResult, type IrlsFit } from "./glm.js";
+import { combinedColumns, glmDispersion, refit, scaledDispersion, scaledView, type GlmModel, type GlmResult, type IrlsFit } from "./glm.js";
 import { makeFamily } from "./glmFamily.js";
 import { reported, Warnings } from "../internal/warnings.js";
 import { scoreStatistic } from "./glmConfint.js";
@@ -194,16 +194,19 @@ function glmAnovaScaled(list: readonly GlmResult[], compare: boolean, options: G
     // columns one at a time); a fit from a matrix adds the columns one at a time (rows x1, x2, ...)
     const nTerms = terms !== undefined ? terms.labels.length : model.x.length > 0 ? model.x[0]!.length - (model.intercept ? 1 : 0) : 0;
     const base = terms !== undefined ? terms.assign.flatMap((a, j) => (a === 0 ? [j] : [])) : model.intercept ? [0] : [];
+    // (without the columns that the fit leaves out as combinations of those before them: a refit decides its rank anew,
+    // and rounding could give x3 = x2 - x1 a degree of freedom and a p-value in the table: 1.52.2, glm#2600003825)
+    const left = combinedColumns(fit);
     const colsOf = (k: number) =>
-      terms !== undefined
+      (terms !== undefined
         ? [...base, ...terms.assign.flatMap((a, j) => (a >= 1 && a <= k ? [j] : []))]
-        : [...base, ...Array.from({ length: k }, (_, j) => j + base.length)];
+        : [...base, ...Array.from({ length: k }, (_, j) => j + base.length)]).filter((j) => !left.has(j));
     const nameOf = (k: number) => (terms !== undefined ? terms.labels[k - 1]! : `x${k}`);
     const fitRows: (Row | undefined)[] = [];
     // the refits with the first k terms; the last is the fit itself
     for (let k = 0; k <= nTerms; k++) {
       if (k === nTerms) {
-        fitRows.push({ dfRes: fit.dfResidual, dev: fit.deviance, fit: asIrls(fit), x: model.x, intercept: model.intercept });
+        fitRows.push({ dfRes: fit.dfResidual, dev: fit.deviance, fit: asIrls(fit), x: left.size === 0 ? model.x : model.x.map((r) => colsOf(k).map((j) => r[j]!)), intercept: model.intercept });
       } else if (k > 0 || test === "Rao") fitRows.push(rowOf(model, colsOf(k), warnings));
       else fitRows.push(undefined);
     }

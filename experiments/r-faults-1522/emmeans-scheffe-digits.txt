@@ -1,0 +1,28 @@
+critical values for rank 2 and 3: 2.69582 3.117148 
+digits 7 : critical value 2.69582 , p 0.005412909 0.607062787 0.000247305 
+    | Conf-level adjustment: scheffe method with rank 2 | P value adjustment: scheffe method with rank 2
+digits 10 : critical value 2.69582 , p 0.005412909 0.607062787 0.000247305 
+    | Conf-level adjustment: scheffe method with rank 2 | P value adjustment: scheffe method with rank 2
+digits 15 : critical value 2.69582 , p 0.005412909 0.607062787 0.000247305 
+    | Conf-level adjustment: scheffe method with rank 2 | P value adjustment: scheffe method with rank 2
+digits 16 : critical value 3.117148 , p 0.013228563 0.794358193 0.000683216 
+    | Conf-level adjustment: scheffe method with rank 3 | P value adjustment: scheffe method with rank 3
+digits 17 : critical value 3.117148 , p 0.013228563 0.794358193 0.000683216 
+    | Conf-level adjustment: scheffe method with rank 3 | P value adjustment: scheffe method with rank 3
+digits 22 : critical value 3.117148 , p 0.013228563 0.794358193 0.000683216 
+    | Conf-level adjustment: scheffe method with rank 3 | P value adjustment: scheffe method with rank 3
+the contrasts:
+                (Intercept)                   gb                   gc
+[1,] 1.1102230246251565e-16 -0.33333333333333331 -0.33333333333333331
+[2,] 1.1102230246251565e-16  0.66666666666666674 -0.33333333333333331
+[3,] 1.1102230246251565e-16 -0.33333333333333331  0.66666666666666674
+[4,] 1.1102230246251565e-16 -0.33333333333333331 -0.33333333333333331
+[5,] 1.1102230246251565e-16  0.66666666666666674 -0.33333333333333331
+[6,] 1.1102230246251565e-16 -0.33333333333333331  0.66666666666666674
+                         hq
+[1,] 0.0000000000000000e+00
+[2,] 0.0000000000000000e+00
+[3,] 0.0000000000000000e+00
+[4,] 1.1102230246251565e-16
+[5,] 1.1102230246251565e-16
+[6,] 1.1102230246251565e-16

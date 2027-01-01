@@ -1,0 +1,9 @@
+logit : rank of the design 4 , of the fit 4 , df.residual 3 , deviance 5.553121 , converged TRUE 
+  (Intercept)            x2            gB         x2:gB 
+-1.956607e+01  1.359723e-06  2.538407e+01 -1.061584e+00 
+probit : rank of the design 4 , of the fit 4 , df.residual 3 , deviance 5.509374 , converged TRUE 
+  (Intercept)            x2            gB         x2:gB 
+-5.749933e+00 -1.174611e-08  9.443424e+00 -6.754707e-01 
+cauchit : rank of the design 4 , of the fit 3 , df.residual 4 , deviance 5.743394 , converged TRUE 
+  (Intercept)            x2            gB         x2:gB 
+-2.308042e+07 -7.696698e-01  2.308042e+07            NA 

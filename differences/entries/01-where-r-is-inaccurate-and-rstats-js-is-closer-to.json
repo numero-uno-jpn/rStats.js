@@ -10284,8 +10284,8 @@
       },
       "version": null,
       "text": {
-        "en": "| pROC's `coords(x = \"best\")` | the criteria (se + r sp, the distance to the corner) compared with `==` after rounding: thresholds tied mathematically are lost (controls 7, 10, 12, 6, 10, 6 and cases 5, 2, 3, 1, 12, 14, 12, 14, 3, 14, 8, 13: only 11 for 11 and 12.5, both se + sp = 4/3) | `coords`: the criteria compared exactly (integer cross-products with the exact rational of the weights); every tied row |",
-        "ja": "| pROC の `coords(x = \"best\")` | 基準 (se + r sp、隅までの距離) を丸めたあと `==` で比べるので、数学的に同点の閾値が落ちる (対照 7, 10, 12, 6, 10, 6、症例 5, 2, 3, 1, 12, 14, 12, 14, 3, 14, 8, 13: 11 と 12.5 がともに se + sp = 4/3 なのに 11 だけ) | `coords`: 基準を厳密に比べる (重みの厳密な有理数での整数の積)。同点の行をすべて返す |"
+        "en": "| pROC's `coords(x = \"best\")` | the criteria (se + r sp, the distance to the corner) compared with `==` after rounding: thresholds tied mathematically are lost (controls 7, 10, 12, 6, 10, 6 and cases 5, 2, 3, 1, 12, 14, 12, 14, 3, 14, 8, 13: only 11 for 11 and 12.5, both se + sp = 4/3) | `coords`: the criteria compared exactly (integer cross-products with the weights as decimals: 0.4 is 2/5); every tied row |",
+        "ja": "| pROC の `coords(x = \"best\")` | 基準 (se + r sp、隅までの距離) を丸めたあと `==` で比べるので、数学的に同点の閾値が落ちる (対照 7, 10, 12, 6, 10, 6、症例 5, 2, 3, 1, 12, 14, 12, 14, 3, 14, 8, 13: 11 と 12.5 がともに se + sp = 4/3 なのに 11 だけ) | `coords`: 基準を厳密に比べる (重みは小数のまま、0.4 なら 2/5 とした整数の積)。同点の行をすべて返す |"
       },
       "functions": [
         "coords"
@@ -10314,7 +10314,6 @@
       "tags": [
         "area:hypothesis-tests",
         "pkg:pROC",
-        "topic:exact",
         "topic:ties",
         "topic:weights"
       ]

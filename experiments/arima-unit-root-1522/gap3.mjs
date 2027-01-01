@@ -1,0 +1,3 @@
+import {caseOf} from "/Users/umetaninaoyuki/repos/EMUYN/rstats-fuzz/src/cases.mjs";
+const V={now:await import(process.env.T+"/next.mjs"),gap:await import(process.env.T+"/gap.mjs")},best={2400010359:1011.2431,2600003692:-127.5948,2600018182:-37.4734};
+for(const id in best){const c=caseOf("arima#"+id);for(const n in V)for(const e of [0,20,-20]){try{const f=V[n].arima(c.frames.d.y.map(v=>v===null?NaN:v*2**e),c.args),p=c.args.order[0];console.log(id,n,"2^"+e,(f.loglik+e*Math.LN2*f.nobs).toFixed(4),"best",best[id],"1-sum(ar)",(1-f.coef.slice(0,p).reduce((a,b)=>a+b,0)).toExponential(2))}catch(x){console.log(id,n,"2^"+e,x.message.slice(0,60))}}}

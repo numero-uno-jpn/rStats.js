@@ -10,6 +10,7 @@ import { alternativeOption } from "./means.js";
 import { booleanOption, callOf, chosen, isObject, numberOption, optionsOf } from "./options.js";
 import { matrixCode } from "./tables.js";
 import { isRef, isVector, rArg, rCall, rScalar, rString, rVector } from "./text.js";
+import { binomialAdds, fisherAdds, isTwoSided, largerFisherAdds, strataAdd, tieNote } from "./ties.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 const isMatrix = (x: unknown): boolean => isVector(x) && x.length > 0 && isVector(x[0]);
@@ -59,12 +60,17 @@ export const fisherTestCode: RCodeFunction = {
     if (options === undefined || x === undefined) return undefined;
     const small = x.rows === undefined || (x.rows.length === 2 && x.rows[0]!.length === 2);
     const midp = options.midp === true;
+    // (the mid-p test is the central one, and a simulated p-value has a slack for rounding only)
+    const adds = midp || (small ? !isTwoSided(options) : options.simulatePValue === true) ? false
+      : x.rows === undefined || isRef(options.or) || isRef(options.alternative) ? undefined
+        : small ? fisherAdds(x.rows as [number[], number[]], (options.or as number | undefined) ?? 1) : largerFisherAdds(x.rows);
     if (small) {
-      draft.note("different-in-r", "for a 2 x 2 table the odds ratio and its limits: R finds them by a search with a coarse tolerance, rStats.js solves for them exactly. The p-value is the same.", { difference: midp ? "D0069" : "D0061" });
+      draft.note("different-in-r", `for a 2 x 2 table the odds ratio and its limits: R finds them by a search with a coarse tolerance, rStats.js solves for them exactly.${adds === false ? " The p-value is the same." : ""}`, { difference: midp ? "D0069" : "D0061" });
     }
     if (x.rows === undefined || !small) {
       draft.note("different-in-r", "for a table larger than 2 x 2, R stops where its 'workspace' is too small (give a larger one).", { difference: "D1462" });
     }
+    tieNote(draft, adds);
     if (!midp) {
       return callOf("fisher.test", [
         x.code, numberOption(options, "or", "or", draft), alternativeOption(options, draft), booleanOption(options, "confInt", "conf.int", draft),
@@ -116,6 +122,10 @@ export const binomTestCode: RCodeFunction = {
     if (!isVector(x) && !isNumber(x)) return draft.refuse("value", "the number of successes must be a count, a pair of counts or an R expression");
     if (n !== undefined && !isNumber(n)) return draft.refuse("value", "the number of trials must be a count or an R expression");
     if (n === undefined && typeof x === "number") return draft.refuse("form", "the number of trials is missing");
+    if (isTwoSided(options)) {
+      const [k, size] = isVector(x) ? [x[0], Number(x[0]) + Number(x[1])] : [x, n], p = options.p ?? 0.5;
+      tieNote(draft, typeof k === "number" && typeof size === "number" && typeof p === "number" && !isRef(options.alternative) ? binomialAdds(k, size, p) : undefined);
+    }
     return callOf("binom.test", [
       isVector(x) ? rVector(x) : rScalar(x), n === undefined || isVector(x) ? "" : rScalar(n), numberOption(options, "p", "p", draft), alternativeOption(options, draft),
       numberOption(options, "confLevel", "conf.level", draft),
@@ -178,7 +188,7 @@ export const mantelhaenTestCode: RCodeFunction = {
   write([strata, given], draft) {
     const options = optionsOf(given, draft);
     if (options === undefined) return undefined;
-    let x: string;
+    let x: string, adds: boolean | undefined;
     if (isRef(strata)) x = strata.text;
     else {
       const tables = isVector(strata) ? Array.from(strata).map((s) => countsCode(s, draft)?.rows) : [];
@@ -186,8 +196,10 @@ export const mantelhaenTestCode: RCodeFunction = {
       if (first === undefined || tables.some((t) => t?.length !== first.length || t[0]!.length !== first[0]!.length)) return draft.refuse("form", "the strata must be tables of one shape");
       const values = tables.flatMap((t) => first[0]!.flatMap((_, j) => t!.map((row) => row[j]!)));
       x = rCall("array", [rVector(values), rArg("dim", rVector([first.length, first[0]!.length, tables.length]))]);
+      if (options.exact === true && first.length === 2 && first[0]!.length === 2 && !isRef(options.alternative)) adds = strataAdd(tables as number[][][]);
     }
     if (options.exact === true) draft.note("different-in-r", "the exact odds ratio and its limits: R finds them by a search with a coarse tolerance, rStats.js solves for them exactly.", { option: "exact", difference: "D0061" });
+    if (options.exact === true && isTwoSided(options)) tieNote(draft, adds);
     return callOf("mantelhaen.test", [
       x, alternativeOption(options, draft), booleanOption(options, "correct", "correct", draft), booleanOption(options, "exact", "exact", draft), numberOption(options, "confLevel", "conf.level", draft),
     ]);

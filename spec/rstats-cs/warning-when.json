@@ -330,6 +330,7 @@
   "models.nls.profile-limits-unavailable": "profile confidence limits are requested for a parameter that has no profile",
   "models.nls.step-factor-minimum": "the step factor is halved below the minimum without an acceptable step",
   "models.polr.rank-deficient-design": "some design columns are in the span of the intercept and earlier columns and are dropped",
+  "models.polr.separated": "the categories can be ordered by a combination of the covariates (complete or quasi-complete separation), so that the likelihood has no maximum",
   "models.rlm.deterministic-search-incomplete": "the deterministic search does not examine all elemental subsets",
   "models.rlm.majority-exact-fit": "more than half of the observations fit the line exactly",
   "models.rlm.minimum-c": "the tuning constant c is below its minimum and is ignored",

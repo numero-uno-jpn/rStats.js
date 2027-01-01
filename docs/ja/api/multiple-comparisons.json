@@ -94,6 +94,71 @@
     "en": "The long form (y, groups, blocks): the order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels =\n...)` (values matched by their text; the empty string is missing): the first is the control group (otherwise the\nfirst sorted label). Every label must be listed.",
     "ja": "長い形 (y, groups, blocks): 群の順序で、`{ groups: [...] }` です。R の `factor(groups, levels =\n...)` と同じです (値は文字で照合し、空文字は欠測です): 1 番目が対照群です (与えないときは並べ替えて\n最初のラベル)。すべてのラベルを並べる必要があります。"
   },
+  "GamesHowellIntervalsOptions#summary": {
+    "hash": "d3d1032eb711",
+    "en": "Options for {@link gamesHowellIntervals}.",
+    "ja": "{@link gamesHowellIntervals} のオプション。"
+  },
+  "GamesHowellIntervalsOptions.confLevel#summary": {
+    "hash": "d779cc3bc1a3",
+    "en": "Family-wise confidence level in [0, 1] (a RangeError otherwise). Default `0.95`.",
+    "ja": "族単位の信頼水準です ([0, 1] の範囲内。範囲外では RangeError の例外を投げます)。既定は `0.95`。"
+  },
+  "GamesHowellIntervalsResult#summary": {
+    "hash": "150731830c77",
+    "en": "Result of {@link gamesHowellIntervals}: one entry per pair of groups, in the order of {@link TukeyHSD} (2-1, 3-1, ...,\nk-1, 3-2, ...).",
+    "ja": "{@link gamesHowellIntervals} の結果: 群の組ごとに 1 つの要素があり、順序は {@link TukeyHSD} と同じです (2-1, 3-1, ...,\nk-1, 3-2, ...)。"
+  },
+  "GamesHowellIntervalsResult.confLevel#summary": {
+    "hash": "8a3fa26cc735",
+    "en": "The confidence level of the intervals.",
+    "ja": "区間の信頼水準。"
+  },
+  "GamesHowellIntervalsResult.df#summary": {
+    "hash": "45d2b3ef3b66",
+    "en": "Welch's degrees of freedom of each pair.",
+    "ja": "各組の Welch の自由度。"
+  },
+  "GamesHowellIntervalsResult.diff#summary": {
+    "hash": "a1a6b324e560",
+    "en": "Difference of means, group i minus group j.",
+    "ja": "平均の差 (群 i の平均から群 j の平均を引いたもの)。"
+  },
+  "GamesHowellIntervalsResult.i#summary": {
+    "hash": "09b6d517c9ad",
+    "en": "The group compared (1-based position among the groups compared, i > j).",
+    "ja": "比較される群 (比較対象の群の中での 1 始まりの位置。i > j)。"
+  },
+  "GamesHowellIntervalsResult.j#summary": {
+    "hash": "a82799a40565",
+    "en": "The group it is compared with (1-based position).",
+    "ja": "比較の相手の群 (1 始まりの位置)。"
+  },
+  "GamesHowellIntervalsResult.lwr#summary": {
+    "hash": "4f3bd96640cb",
+    "en": "Lower ends of the simultaneous intervals.",
+    "ja": "同時信頼区間の下端。"
+  },
+  "GamesHowellIntervalsResult.names#summary": {
+    "hash": "243b63ab0919",
+    "en": "Labels of the comparisons, `\"a-b\"`: the group labels when given, otherwise the positions of the samples in the\nlist (from 1). Groups without data are left out.",
+    "ja": "比較のラベル `\"a-b\"` です。群のラベルが与えられていればそれを使い、そうでなければ、リストの中での標本の位置\n(1 から数えた位置) を使います。データのない群は除かれます。"
+  },
+  "GamesHowellIntervalsResult.pAdj#summary": {
+    "hash": "a0225fcd5664",
+    "en": "p-values adjusted for the multiple comparisons, those of {@link gamesHowellTest}.",
+    "ja": "多重比較のために調整された p 値。{@link gamesHowellTest} の p 値と同じです。"
+  },
+  "GamesHowellIntervalsResult.pAdjusted#summary": {
+    "hash": "18a40262f92e",
+    "en": "Alias of `pAdj`: the same array.",
+    "ja": "`pAdj` の別名。同じ配列です。"
+  },
+  "GamesHowellIntervalsResult.upr#summary": {
+    "hash": "75f27c79b169",
+    "en": "Upper ends.",
+    "ja": "上端。"
+  },
   "GlhtDunnettOptions#summary": {
     "hash": "c250a66d17bb",
     "en": "Options of {@link glhtDunnett}.",
@@ -823,6 +888,31 @@
     "hash": "0c0d25531c23",
     "en": "Nemenyi's many-to-one test from long data: responses, group labels and block labels (each combination once).",
     "ja": "縦形式のデータからの Nemenyi の多対一検定です。反応値、群のラベル、ブロックのラベルを指定します (各組み合わせは 1 回ずつ)。"
+  },
+  "gamesHowellIntervals#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "gamesHowellIntervals#@param g": {
+    "hash": "0e915999931a",
+    "en": "Group labels parallel to `x`, or {@link GamesHowellIntervalsOptions} in the second position when `x` is an array of samples.",
+    "ja": "`x` と対応する群ラベルです。または、`x` が標本の配列の場合は、2 番目の位置に {@link GamesHowellIntervalsOptions} を指定します。"
+  },
+  "gamesHowellIntervals#@param options": {
+    "hash": "689c759cf0b6",
+    "en": "See {@link GamesHowellIntervalsOptions}.",
+    "ja": "{@link GamesHowellIntervalsOptions} を参照してください。"
+  },
+  "gamesHowellIntervals#@param x": {
+    "hash": "44f797358d11",
+    "en": "An array of samples (groups), or one sample with group labels `g` (then `options` comes third).",
+    "ja": "群ごとの標本の配列です。または、群のラベル `g` を付けた 1 つの標本です (その場合、`options` は 3 番目の引数になります)。"
+  },
+  "gamesHowellIntervals#summary": {
+    "hash": "89ef38ca218d",
+    "en": "Differences of the group means with the simultaneous confidence intervals of Games and Howell (1976), for groups with\nunequal variances: the difference ± `qtukey(confLevel, k, df)` sqrt((s_i^2 / n_i + s_j^2 / n_j) / 2), with Welch's\ndegrees of freedom of the pair. The p-values are those of {@link gamesHowellTest}, so an interval leaves out 0 where\nits p-value is below 1 - confLevel. `PMCMRplus::gamesHowellTest()` in R has the p-values without the intervals.\n\nThe limits and the p-value are NaN where the pair has no test: a group of one value, two groups without variance, or\nfewer than 2 degrees of freedom (the studentized range starts at 2).\nNot an R function.",
+    "ja": "分散が等しくない群について、群の平均の差と、Games と Howell (1976) の同時信頼区間を求めます。区間は、\n差 ± `qtukey(confLevel, k, df)` sqrt((s_i^2 / n_i + s_j^2 / n_j) / 2) で、自由度は組ごとの Welch の\n自由度です。p 値は {@link gamesHowellTest} の p 値と同じなので、p 値が 1 - confLevel より小さい組の区間は\n0 を含みません。R の `PMCMRplus::gamesHowellTest()` は、同じ p 値を区間なしで返します。\n\n検定のできない組では、区間の両端と p 値が NaN になります。値が 1 つだけの群、分散のない 2 つの群、\n自由度が 2 未満の組 (スチューデント化された範囲の自由度は 2 から) の場合です。\nR の関数ではありません。"
   },
   "gamesHowellTest#@example": {
     "hash": "f2167be5edf2",

@@ -208,6 +208,106 @@
       ]
     },
     {
+      "id": "D1776",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **A warning of an infinite coefficient in `coxph` where a column loses its information during the iterations** (1.52.2): a column that had information at the start and none at the end (separated data) is a coefficient of NaN with \"Loglik converged before variable N ; coefficient may be infinite.\". survival gives NA for it without a warning.",
+        "ja": "- **反復の途中で列の情報が消えたときの、`coxph` の係数が無限大という警告** (1.52.2): 最初は情報があり、最後にはなくなった列 (分離したデータ) は、係数を NaN とし、\"Loglik converged before variable N ; coefficient may be infinite.\" と警告します。survival は警告なしで NA を返します。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/coxph.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1773",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **The log-likelihood that `coxph` reports on separated data**: where the coefficients run off (|x beta| near 890) survival's log partial likelihood loses its digits and rises beyond the maximum: -9.8917 is reported where the likelihood at the coefficients returned is -10.3259 (12 rows, 9 events), and the standard errors are near 0.05 for coefficients that are infinite. The likelihood ratio test follows. rStats.js gives -10.2991 with the warning that a coefficient may be infinite.",
+        "ja": "- **分離したデータで `coxph` が報告する対数尤度**: 係数が発散する所 (|xβ| が 890 付近) では、survival の対数部分尤度は桁落ちし、最大値を超えて上がります。返された係数での尤度が -10.3259 のところを -9.8917 と報告し (12 行、イベント 9 件)、無限大のはずの係数の標準誤差も 0.05 ほどになります。尤度比検定も同じだけずれます。rStats.js は -10.2991 を、係数が無限大かもしれないという警告付きで返します。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "the partial likelihood written out at survival's own coefficients is -10.3259, not -9.8917; R-bug-report 2027-01-01 (#282): extreme data only (R warns that the fit did not converge); the same in survival 3.8-15"
+      },
+      "reports": [
+        "R154"
+      ],
+      "evidence": [
+        "experiments/r-faults-1522/coxph-loglik-separated.R",
+        "experiments/r-faults-1522/coxph-loglik-separated.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:cancellation",
+        "topic:output",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D1768",
       "kind": "item",
       "section": {
@@ -1508,6 +1608,104 @@
       ]
     },
     {
+      "id": "D1778",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **`glm` with the cauchit link on separated data counts a column too few**: where a group has only one outcome, its weights vanish during the iterations and R leaves out a column that is not a combination of the others (7 rows, `y ~ x2 + g + g:x2`: rank 3 and 4 residual degrees of freedom, with `converged` TRUE; the design and R's own logit and probit fits have rank 4). rStats.js keeps the column (since 1.52.2), with 3 degrees of freedom and the same deviance.",
+        "ja": "- **分離したデータの cauchit リンクの `glm` は、列を 1 つ少なく数えます**: 群の結果が 1 種類だけのとき、反復の途中でその群の重みが消え、R はほかの列の組み合わせではない列を除きます (7 行の `y ~ x2 + g + g:x2` で、階数 3、残差の自由度 4、`converged` は TRUE。計画行列の階数も、R 自身の logit と probit の当てはめの階数も 4)。rStats.js は列を残し (1.52.2 から)、自由度は 3、逸脱度は同じです。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "not-a-bug",
+        "basis": "the design has rank 4, and so have R's logit and probit fits of the same data; R-bug-report 2027-01-01 (#282): extreme data only (7 separated rows)"
+      },
+      "reports": [
+        "R156"
+      ],
+      "evidence": [
+        "experiments/r-faults-1522/glm-cauchit-rank.R",
+        "experiments/r-faults-1522/glm-cauchit-rank.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1779",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **The highest maximum of a `clm` with scale covariates** (`clm` with `scale`, 1.52.2): the likelihood can have several maxima, above all with an observation far from the others or with nominal effects of the same covariate. R's `clm` searches from the fit without the scale part and can end on a lower one with code 0 (120 rows, `y ~ g` with `scale = ~ x + I(x^2)` and `nominal = ~ x`: a log-likelihood of -151.0219 for -144.7692). rStats.js also searches in centred and orthogonal coordinates and from halves of the rows, and gives the highest maximum it finds.",
+        "ja": "- **散らばりの共変量がある `clm` の最も高い山** (`scale` を指定した `clm`、1.52.2): 尤度には山が複数あることがあります。ほかから遠く離れた観測があるときや、同じ共変量を `nominal` にも入れたときに多く起きます。R の `clm` は散らばりの部分を除いた当てはめから探すため、低い山で終わり、コード 0 を返すことがあります (120 行の `y ~ g`、`scale = ~ x + I(x^2)`、`nominal = ~ x` で、対数尤度は -151.0219。最大は -144.7692)。rStats.js は、中心化して直交させた座標と、行の半分への当てはめからも探し、見つかった中で最も高い山を返します。"
+      },
+      "functions": [
+        "clm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1522/clm-scale-lower-maximum.R",
+        "experiments/r-faults-1522/clm-scale-lower-maximum.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r"
+      ]
+    },
+    {
       "id": "D1743",
       "kind": "item",
       "section": {
@@ -2385,6 +2583,57 @@
       ]
     },
     {
+      "id": "D1785",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **Standard errors of `clmm` where the variance of the random effect is nearly 0** (1.52.2): on 55 rows with a standard deviation of the random effect of 0.003, ordinal gives a standard error of 0.3298 for the first threshold, and `NaN` for all of them in other orders of the same rows. rStats.js gives 0.3410 in every order, the value of a separate computation with derivatives in the variance. Where the information on the variance is lost in rounding, rStats.js also warns that the standard errors cannot be relied on.",
+        "ja": "- **変量効果の分散がほぼ 0 のときの `clmm` の標準誤差** (1.52.2): 変量効果の標準偏差が 0.003 になる 55 行のデータで、ordinal は最初の閾値の標準誤差を 0.3298 とし、同じ行を別の順に並べるとすべて `NaN` になります。rStats.js はどの順でも 0.3410 で、分散で微分した別の計算の値と一致します。分散の情報が丸めに埋もれるときは、rStats.js も標準誤差が信頼できないと警告します。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/clmm-variance-near-zero-1522/log.ja.md",
+        "experiments/clmm-variance-near-zero-1522/r.R",
+        "experiments/clmm-variance-near-zero-1522/r.txt",
+        "experiments/clmm-variance-near-zero-1522/reference.mjs",
+        "test/found1522b.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:ordinal",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1748",
       "kind": "item",
       "section": {
@@ -2571,6 +2820,105 @@
         "area:mixed-models",
         "pkg:base-r",
         "topic:random"
+      ]
+    },
+    {
+      "id": "D1782",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **`coxZph` where a coefficient of the Cox fit goes to infinity** (1.52.2): the information about it falls to 0 and the test of it is 0/0. survival's `cox.zph` mostly stops with \"system is computationally singular\". rStats.js leaves the column out of the test, with its share kept in the linear predictors, as both do for a coefficient that is NA, and tests the others. Only where the fit warns that a coefficient may be infinite.",
+        "ja": "- **Cox 回帰の係数が無限大へ向かうときの `coxZph`** (1.52.2): その係数についての情報が 0 に近づき、検定は 0/0 になります。survival の `cox.zph` は、多くの場合 \"system is computationally singular\" で止まります。rStats.js は、係数が NA のときに両者がするのと同じように、その列を検定から外し (線形予測子には残します)、ほかの列を検定します。当てはめが「係数が無限大かもしれない」と警告したときだけです。"
+      },
+      "functions": [
+        "coxZph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/coxzph-separated-1522/log.ja.md",
+        "test/found1522b.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1783",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **`geeglm` with one far value of a covariate** (1.52.2): geepack's iterations run off on binary data with a working correlation (coefficients near 1e15, `geese$error` 1, no warning), also when started at the solution of the estimating equations. rStats.js then takes short steps and Newton's method and gives the solution (checked in 40 digits).",
+        "ja": "- **飛び離れた値が 1 点ある共変量の `geeglm`** (1.52.2): 二値のデータに作業相関を付けると、geepack の反復は、推定方程式の解から始めても発散します (係数が 1e15 ほど、`geese$error` が 1、警告なし)。rStats.js は、短い歩みとニュートン法でやり直し、解を返します (40 桁の計算で確認)。"
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/geeglm-newton-1522/log.ja.md",
+        "experiments/geeglm-newton-1522/from-solution.R",
+        "test/found1522b.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:convergence",
+        "topic:output",
+        "topic:validation"
       ]
     }
   ]

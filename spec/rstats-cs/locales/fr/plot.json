@@ -35,7 +35,7 @@
 "coefPlotData:options.level:label":{"text":"Niveau de confiance","en":"679326f4a3dc","source":"machine"},
 "coefPlotData:options:help":{"text":"Le niveau de confiance et l'indication d'inclure ou non l'ordonnée à l'origine.","en":"d6f73b8ea230","source":"machine"},
 "coefPlotData:options:label":{"text":"Options","en":"d0db8b5e364b","source":"machine"},
-"coxphForestData:fit:help":{"text":"L'ajustement de Cox à risques proportionnels, à partir d'une formule, dont les rapports de risques et les bornes de confiance sont tracés.","en":"2514650d0320","source":"machine"},
+"coxphForestData:fit:help":{"text":"L'ajustement de Cox à risques proportionnels, à partir d'une formule, dont les rapports de risques instantanés et les bornes de confiance sont tracés.","en":"2514650d0320","source":"machine"},
 "coxphForestData:fit:label":{"text":"Ajustement du modèle de Cox","en":"cefb13a30ff5","source":"machine"},
 "cumincPlotData:fit:help":{"text":"Le résultat d'incidence cumulée en présence de risques concurrents dont les courbes spécifiques au groupe et à la cause sont tracées.","en":"4b3c379642b9","source":"machine"},
 "cumincPlotData:fit:label":{"text":"Ajustement de l'incidence cumulée","en":"109755866416","source":"machine"},

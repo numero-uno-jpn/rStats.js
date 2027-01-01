@@ -465,6 +465,21 @@ function weightedLeastSquares(x: readonly (readonly number[])[], y: readonly num
  return (qrCoef(decomposition, response.map((v) => v / ys)) as number[]).map((b, j) => (b * ys) / scales[j]!);
 }
 
+/**
+ * Whether a column is a combination of the earlier ones but for the rounding of its own computation: x3 = x1 + x2 with
+ * values near 1e10 leaves about 1e-16 of the terms, which can be more than 1e-12 of what the column has outside the
+ * constant, so that the decomposition takes it as a column of its own (rstats-fuzz rlm#170004882, 1.52.2).
+ */
+function hasRoundedCombination(x: readonly (readonly number[])[], weights: readonly number[]): boolean {
+ const p = x[0]?.length ?? 0;
+ const rows = x.map((row, i) => { const sw = Math.sqrt(weights[i]!); return row.map((v) => v * sw); });
+ const scales = Array.from({ length: p }, (_, j) => {
+   const m = rows.reduce((a, row) => Math.max(a, Math.abs(row[j]!)), 0);
+   return m > 0 && Number.isFinite(m) ? 2 ** Math.min(1023, Math.round(Math.log2(m))) : 1;
+ });
+ return designBasis(rows.map((row) => row.map((v, j) => v / scales[j]!))).aliased.size > 0;
+}
+
 function crossProduct(x: readonly (readonly number[])[], weights: readonly number[]): number[][] {
  const p = x[0]?.length ?? 0;
  const out = Array.from({ length: p }, () => new Array<number>(p).fill(0));
@@ -858,6 +873,7 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
  if (p === 0) throw new Error("model has no coefficients");
  // Reject an aliased design before any robust-start search can discard singular subsets.
  const leastSquaresCoefficients = weightedLeastSquares(x, y, observationWeights);
+ if (hasRoundedCombination(x, observationWeights)) throw new Error("'x' is singular: singular fits are not implemented in 'rlm'");
  const nameWarnings: string[] = [];
  const columnNames = distinctNames(d.colNames, nameWarnings);
  const model: RlmModel = {
