@@ -787,8 +787,11 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
         const own = centring === undefined ? [...there.psi.slice(0, at).map((v) => Math.exp(log) * v), ...zeta] : centring.to([...there.psi.slice(0, at), ...zeta], log);
         if (!own.every(Number.isFinite)) continue;
         const again = newtonFit(evaluate, own, limits);
-        if (again.status !== 0 || !(again.evaluation.value < fit.evaluation.value - 1e-6)) continue;
-        fit = again;
+        // (from a maximum the steps may not settle, as nothing but rounding is left of them: the maximum found is taken all the
+        // same. It was thrown away by the order of the rows before 1.52.3)
+        const settled = again.status === 0 || (there.status === 0 && Math.abs(again.evaluation.value - there.evaluation.value) <= 1e-9 * Math.max(1, Math.abs(there.evaluation.value)));
+        if (!settled || !(again.evaluation.value < fit.evaluation.value - 1e-6)) continue;
+        fit = { ...again, status: 0 };
       } catch {
         // (no likelihood on the way)
       }
