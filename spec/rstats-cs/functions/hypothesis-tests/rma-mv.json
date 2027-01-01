@@ -2384,6 +2384,7 @@
       "test/fix1492-review-format.test.ts",
       "test/fix1492-review-meta.test.ts",
       "test/fix1492-review3-meta.test.ts",
+      "test/found1522.test.ts",
       "test/fuzz1351-gaps-meta.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/fuzz1351-tests-metamv.test.ts",

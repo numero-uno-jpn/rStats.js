@@ -477,6 +477,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "timeseries.na-kalman.all-equal": "관측값이 모두 같습니다: 결측값은 그 값으로 채웁니다",
   "io.haven.ascii-read-as-utf8": "파일에는 \"ASCII\"로만 선언되어 있습니다. 문자열을 UTF-8로 읽었습니다",
   "models.clmm.no-ordinary-maximum": "여기서는 라플라스 근사에 통상적인 최댓값이 없습니다 (cauchit 연결에서는 조건부 최빈값에서의 정보량이 0에 가까워질 수 있고 최빈값이 건너뛸 수 있습니다): 대신 기대 정보량을 사용하여 적합했습니다. 로그 가능도는 다른 적합의 로그 가능도와 비교할 수 없습니다. 임의 절편 또는 임의 기울기가 하나이면 nAGQ(예: 10)로 이 근사를 피할 수 있습니다",
+  "models.clmm.quadrature-no-ordinary-maximum": "여기서는 적응 구적법에 통상적인 최댓값이 없습니다 (cauchit 연결에서는 조건부 최빈값에서의 정보량이 0에 가까워질 수 있고 최빈값이 건너뛸 수 있습니다): 대신 기대 정보량으로 구적점의 간격을 정했습니다. 로그 가능도는 다른 적합의 로그 가능도와 비교할 수 없습니다. nAGQ를 크게 하면(예: 25) 이 영향이 줄어듭니다",
   "models.gee.independence-no-solution": "독립 작업 상관을 사용한 적합에 해가 없습니다: QIC, CIC, QICC는 NaN입니다",
   "htest.smooth-roc.density-on-one-point-controls": "대조군에 적합한 {family} 밀도가 곡선의 점 {count}개 중 한 점 또는 점과 점 사이에 몰려 있습니다 (다른 값에서 멀리 떨어진 관측값이 있습니까?): 곡선과 그 면적은 신뢰할 수 없습니다",
   "htest.smooth-roc.density-on-one-point-cases": "사례군에 적합한 {family} 밀도가 곡선의 점 {count}개 중 한 점 또는 점과 점 사이에 몰려 있습니다 (다른 값에서 멀리 떨어진 관측값이 있습니까?): 곡선과 그 면적은 신뢰할 수 없습니다",

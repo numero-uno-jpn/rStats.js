@@ -1,0 +1,68 @@
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 50
+Warning in update.uC(rho) :
+  iteration limit reached when updating the random effects
+  at iteration 157
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 236
+Warning in update.uC(rho) :
+  iteration limit reached when updating the random effects
+  at iteration 339
+Warning in update.uC(rho) :
+  iteration limit reached when updating the random effects
+  at iteration 430
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 479
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 481
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 530
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 567
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 571
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 664
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 701
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 754
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 801
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 838
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 885
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 937
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 983
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 987
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 1036
+Warning in update.uC(rho) :
+  step factor reduced below minimum when updating the random effects
+  at iteration 1073
+Warning in update.uC(rho) :
+  iteration limit reached when updating the random effects
+  at iteration 1131
+Error: optimizer nlminb terminated with an error
+Execution halted

@@ -3161,6 +3161,7 @@
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/formulasDoc.test.ts",
+      "test/found1522b.test.ts",
       "test/fuzz135-survival.test.ts",
       "test/fuzz1351-gaps-surv.test.ts",
       "test/fuzz1351-mixed-coxme.test.ts",

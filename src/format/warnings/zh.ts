@@ -477,6 +477,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "timeseries.na-kalman.all-equal": "观测值全部相等：缺失值以该值填补",
   "io.haven.ascii-read-as-utf8": "文件仅声明为 \"ASCII\"；字符串已按 UTF-8 读取",
   "models.clmm.no-ordinary-maximum": "此处拉普拉斯近似没有通常的最大值 (使用 cauchit 连接时，条件众数处的信息量可能接近 0，众数可能跳跃)：已改用期望信息量进行拟合；其对数似然不能与其他拟合的对数似然比较。对于单个随机截距或随机斜率，使用 nAGQ (例如 10) 可避免该近似",
+  "models.clmm.quadrature-no-ordinary-maximum": "此处自适应求积没有通常的最大值 (使用 cauchit 连接时，条件众数处的信息量可能接近 0，众数可能跳跃)：已改用期望信息量确定求积节点的分布范围；其对数似然不能与其他拟合的对数似然比较。增大 nAGQ (例如 25) 可减小这一影响",
   "models.gee.independence-no-solution": "独立工作相关结构下的拟合无解：QIC、CIC 和 QICC 为 NaN",
   "htest.smooth-roc.density-on-one-point-controls": "对对照组拟合的 {family} 密度集中在曲线 {count} 个点中的一个点上或点与点之间 (是否有远离其他值的观测值？)：该曲线及其面积不可靠",
   "htest.smooth-roc.density-on-one-point-cases": "对病例组拟合的 {family} 密度集中在曲线 {count} 个点中的一个点上或点与点之间 (是否有远离其他值的观测值？)：该曲线及其面积不可靠",

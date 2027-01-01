@@ -154,3 +154,22 @@ describe("coxZph with a coefficient on its way to infinity", () => {
     expect(z.df).toEqual([1, 1]);
   });
 });
+
+describe("clmm with the cauchit link and adaptive quadrature", () => {
+  // clmm#9700000309: log-likelihoods of -120.6 to -127.4 by the order of the rows, on peaks of the quadrature alone
+  it("does not end on a peak that the likelihood does not have", () => {
+    const x1 = [203, 175, 271, 329, 221, 135, 214, 237, 280, 246, 251, 201, 197, 268, 312, 229, 275, 351, 299, 274, 320, 179, 265, 144, 155, 196, 332, 213, 242, 363, 123, 215, 344, 314, 411, 213, 281, 373, 202, 378, 157, 320, 208, 291, 192, 193, 291, 254, 218, 276, 259, 206, 136, 251, 306, 243, 232, 315, 195, 301, 324, 267, 304, 158, 300, 198, 317, 169, 348, 256, 234, 188, 215, 152, 181, 293, 240, 224, 385, 323, 321, 225, 326, 237, 318, 193, 208, 228, 169, 237, 288, 237, 182, 210, 190];
+    const y = [..."41123454342255451235225313435131134245341415241123525143234441114125325235352135425342224151133"];
+    const id = x1.map((_, i) => `s${(i % 15) + 1}`);
+    const fits = [1, 7].map((step) => {
+      const at = <T>(v: T[]): T[] => v.map((_, i) => v[(i * step + step - 1) % v.length]!);
+      return clmm("y ~ x1 + (1 | id)", { x1: at(x1), id: at(id), y: at(y) }, { link: "cauchit", nAGQ: 5 });
+    });
+    for (const fit of fits) {
+      expect(fit.warnings.join()).toContain("the adaptive quadrature has no ordinary maximum here");
+      expect(fit.logLik).toBeCloseTo(-129.814, 2);
+      expect(clmmSummary(fit).values.at(-1)![1]).toBeCloseTo(0.00465, 4);
+    }
+    expect(fits[1]!.logLik).toBeCloseTo(fits[0]!.logLik, 6);
+  }, 60000);
+});

@@ -477,6 +477,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "timeseries.na-kalman.all-equal": "観測値がすべて等しいため、欠損値はその値で補います",
   "io.haven.ascii-read-as-utf8": "ファイルの宣言は \"ASCII\" だけです。文字列は UTF-8 として読み込みました",
   "models.clmm.no-ordinary-maximum": "ここではラプラス近似に通常の最大がありません (cauchit リンクでは、条件付きモードでの情報量が 0 に近づき、モードが飛ぶことがあります)。代わりに期待情報量を使って当てはめました。対数尤度はほかの当てはめと比べられません。変量切片または変量傾きが 1 つなら、nAGQ (たとえば 10) でこの近似を避けられます",
+  "models.clmm.quadrature-no-ordinary-maximum": "ここでは適応求積に通常の最大がありません (cauchit リンクでは、条件付きモードでの情報量が 0 に近づき、モードが飛ぶことがあります)。代わりに期待情報量で求積点の広がりを決めました。対数尤度はほかの当てはめと比べられません。nAGQ を大きくすると (たとえば 25)、この影響は小さくなります",
   "models.gee.independence-no-solution": "独立の作業相関での当てはめに解がありません: QIC、CIC、QICC は NaN です",
   "htest.smooth-roc.density-on-one-point-controls": "対照群に当てはめた {family} 密度が、曲線の {count} 個の点のうちの 1 点か、点と点の間に集中しています (ほかから遠く離れた観測値はありませんか?): 曲線とその面積は信頼できません",
   "htest.smooth-roc.density-on-one-point-cases": "症例群に当てはめた {family} 密度が、曲線の {count} 個の点のうちの 1 点か、点と点の間に集中しています (ほかから遠く離れた観測値はありませんか?): 曲線とその面積は信頼できません",

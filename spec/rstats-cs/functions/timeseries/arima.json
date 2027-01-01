@@ -1342,6 +1342,7 @@
     "tests": [
       "test/arima.test.ts",
       "test/arimaMaxima.test.ts",
+      "test/arimaUnit1522.test.ts",
       "test/check1351Fixes-p2f.test.ts",
       "test/debug144.test.ts",
       "test/degenerate134-ts.test.ts",

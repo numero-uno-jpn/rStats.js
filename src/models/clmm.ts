@@ -225,6 +225,7 @@ export function clmmState(fit: object): ClmmState | undefined {
 export type { ClmmState };
 
 const EXPECTED_WARNING = "the Laplace approximation has no ordinary maximum here (with the cauchit link the information at a conditional mode can come near 0, and the mode can jump): fitted with the expected information in its place; the log-likelihood is not comparable with that of other fits. nAGQ (10, say) avoids the approximation for one random intercept or slope";
+const EXPECTED_NODES_WARNING = "the adaptive quadrature has no ordinary maximum here (with the cauchit link the information at a conditional mode can come near 0, and the mode can jump): the nodes are spread by the expected information in its place; the log-likelihood is not comparable with that of other fits. A larger nAGQ (25, say) depends less on it";
 
 /** The Laplace or quadrature approximation of the log-likelihood for given parameters */
 interface Approximation {
@@ -264,7 +265,7 @@ function expectedInformation(p: ClmProblem, thetaVec: readonly number[], base: r
 /**
  * The approximation at (thresholds θ, location base, A = ZΛ): the conditional modes û by Newton's method on
  * h(u) = Σ w log P_i − ½ uᵀu, then Laplace (h(û) − ½ log det(AᵀWA + I)) or, for one scalar term, Gauss-Hermite.
- * `expected`: Laplace with the expected information in the determinant
+ * `expected`: the expected information in the determinant of Laplace, and for the spread of the nodes of Gauss-Hermite
  */
 function approximate(
   p: ClmProblem, thetaVec: readonly number[], base: readonly number[], A: ClmmState["A"], q: number, nAGQ: number,
@@ -377,7 +378,7 @@ function approximate(
       };
       const terms: number[] = [];
       if (nAGQ > 0) {
-        const D = cur.H[c]![c]!, sd = 1 / Math.sqrt(D);
+        const D = expected ? L[c]![c]! ** 2 : cur.H[c]![c]!, sd = 1 / Math.sqrt(D);
         for (let k = 0; k < rule.nodes.length; k++) {
           const z = rule.nodes[k]!, uk = u[c]! + z * sd;
           const e = ell(uk);
@@ -743,8 +744,9 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
  * highest maximum is taken. A `convergence` of 1 is also in
  * `warnings`.
  *
- * With the cauchit link the Laplace approximation can have a peak that the likelihood does not have. Where the search ends
- * on one, the fit uses the expected information in place of the observed one, and `warnings` says so.
+ * With the cauchit link the Laplace approximation and the adaptive quadrature can have a peak that the likelihood does not
+ * have. Where the search ends on one, the fit uses the expected information in place of the observed one, and `warnings`
+ * says so.
  *
  * @param formula A formula such as `"rating ~ temp + contact + (1 | judge)"`.
  * @param data The data frame: an object of columns.
@@ -1129,10 +1131,10 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, wa
   const A = zLambdaRows(s, theta, n);
   const finOrNot = approximate(problem, thresholdsOf(psi), baseOf(psi), A, q, nAGQ, uWarm, true, expected);
   // With the cauchit link log P is not concave: where the information at a conditional mode comes near 0 the Laplace
-  // approximation grows without bound, to a peak that the likelihood does not have, and the search can end on it. Fitted
+  // approximation (and the spread of the nodes of the quadrature) grows without bound, to a peak that the likelihood does not have, and the search can end on it. Fitted
   // again with the expected information, as Hartmann and Vanhatalo (2019) do for the Student-t likelihood. In ordinary fits
   // the smallest eigenvalue was 0.78 or more, on such peaks 0.31 or less (experiments/fuzz-data-again/log.ja.md)
-  if (link === "cauchit" && !expected && Math.abs(nAGQ) <= 1 && !(finOrNot?.hInv !== undefined && eigenRange(finOrNot.hInv).max < 2)) {
+  if (link === "cauchit" && !expected && nAGQ >= -1 && !(finOrNot?.hInv !== undefined && eigenRange(finOrNot.hInv).max < 2)) {
     if (way.from !== undefined) return undefined;
     try {
       return clmmFitExpected(formula, data, options);
@@ -1140,7 +1142,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, wa
       // (not defined that way either: as it is)
     }
   }
-  if (expected) warnings.push(EXPECTED_WARNING);
+  if (expected) warnings.push(nAGQ > 1 ? EXPECTED_NODES_WARNING : EXPECTED_WARNING);
   way.psi = psi.slice();
   if (finOrNot === undefined || !Number.isFinite(nll)) throw new RangeError("clmm: the Laplace approximation is not defined at the estimates (the conditional modes' information is not positive definite): the data may be separated or degenerate");
   const fin = finOrNot;
@@ -1223,7 +1225,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, wa
   if (code !== 0 && scalarPath && !tauBound[0] && theta[0]! < NEAR_ZERO) covInt = covarianceInVariance() ?? covInt;
   // (the other way for a search to end nowhere with the cauchit link: a conditional mode that jumps to another one)
   if (code !== 0 && way.from !== undefined) return undefined;
-  if (code !== 0 && link === "cauchit" && !expected && Math.abs(nAGQ) <= 1) {
+  if (code !== 0 && link === "cauchit" && !expected && nAGQ >= -1) {
     try {
       const other = clmmFitExpected(formula, data, options);
       if (other.convergence.code === 0) return other;
