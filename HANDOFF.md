@@ -17,6 +17,7 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **`mauchlyTest`** (1 次従属な測定で p が NaN、`4d464b7ca`、D1802) と **`predictRmaMv`** (HCS・UN の切片だけのモデルで予測区間が NaN) も直した。D1801 は `timeROCCompare` の意図的な違い。
 - **`glmConfint`** の土台の当てはめ (`2e8dfe9ce`) と **`lmerStep`** (階数の落ちたモデル。region と site など。D1803、R の側の件は R172)、**`lsMeans`** (2 値の共変量を平均でなく中間で計算していた。R の側の別の件は D1804・R173) も直した。
 - **登録した R との違い**: D1797 (`regtest` の 1/n、R168)・D1798 (`ICC`・lme4、R169)・D1799 (metafor の REML が tau2 0 で止まる、R170)・D1800 (`nlm`、R171)、どれも未送信。D1788 (`ls_means` と文字列の列、候補 R161、未送信)・D1789 (Egger)・D1790 (`rmst2`)・D1791 (`joint_tests`、R162)・D1792 (`test(joint)`、R163)・D1793 (`meta` の群間の検定、R164)。D1794 (`survreg` の発散、R165)・D1795 (pROC、R166)・D1796 (mcr、R167)。R162〜R167 も未送信。R159 は R-bug-report の判定 (仕様) で取り下げ、R160 は先方が報告の準備済みで保留。
+- **公開の時期 (ユーザーの判断、2027-01-01 23:30)**: `watch1523l` を 2027-01-02 の朝まで続けて流し、報告を判定してから 1.52.3 の公開の準備 (版の番号・CHANGELOG) に入る。それまで準備は始めない。push・タグ・npm・#284 への連絡は、その都度確認する。
 - **次にやること (この順)**:
   1. `watch1523l` の新しい種類の判定 (`watch1523l` は 2027-01-01 23:21 の報告まで済み)。`tables(glmConfint) | value` は台帳に入れていない (直した誤りの再発を隠さないため)。0 と 1 を入れ替えたデータと比べて判定する。
   - **`ppr` の `beta`**: R と同じ応答の単位を既定にし、以前の単位に戻す `betaScale: "standardized"` を付けた (ユーザーの判断、2027-01-01。CHANGELOG の Changed)。結果に `betaScale` がないもの (1.52.2 以前で保存) は、`pprPredict` が以前の単位として読む。
