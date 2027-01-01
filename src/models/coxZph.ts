@@ -222,12 +222,14 @@ class SingularTest extends Error {
   override name = "Error";
 }
 
-/** The least spread of a coefficient's part of the linear predictors that can be one on its way to infinity: e^-15 */
-const INFINITE_SPREAD = 15;
+/** The least spread of a coefficient's part of the linear predictors that can be one on its way to infinity: the fit stops at
+ * 9 to 15 on most such data, and the statistics of the other columns are within 3e-6 of their limits there */
+const INFINITE_SPREAD = 8;
 /** The most columns left out together */
 const MOST_INFINITE = 3;
-/** The least condition of the test without them: below it the statistics have lost their digits (3e-5 off at 3e-12) */
-const LEAST_CONDITION = 1e-9;
+/** The least condition of the test without them: below it a direction without information is left, which adds nothing to the
+ * statistic and 1 to its degrees of freedom (and the statistics lose their digits: 3e-5 off at 3e-12) */
+const LEAST_CONDITION = 1e-6;
 /** The set of columns left out is another one of the same size where the test without them is this much better conditioned */
 const CLEARLY_BETTER = 100;
 

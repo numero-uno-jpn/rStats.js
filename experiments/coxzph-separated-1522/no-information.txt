@@ -1,0 +1,50 @@
+## coxZph#9803023341
+b 0.21380890573674322 -0.42599057642587901 -3.1043859894002757 
+ERR Error in solve.default(imat, u) : 
+  Lapack routine dgesv: system is exactly singular: U[4,4] = 0
+ 
+## coxZph#9803037369
+b 3.6414810271261229 0.4204243604515463 
+ERR Error in solve.default(imat, u) : 
+  system is computationally singular: reciprocal condition number = 4.41209e-35
+ 
+## coxZph#9802007923
+b 1.0657852701909289 1.5789348544745441 3.6720948616707307 
+ERR Error in solve.default(imat, u) : 
+  Lapack routine dgesv: system is exactly singular: U[5,5] = 0
+ 
+## coxZph#9802037501
+b 0.0018599204476886747 4.6418546862170249 0.34871022119255529 
+ERR Error in solve.default(imat, u) : 
+  system is computationally singular: reciprocal condition number = 1.1008e-38
+ 
+## coxZph#9801004138
+b 0.029876047249531676 -4.6611310991397144 -4.4435504297284352 
+ERR Error in solve.default(imat, u) : 
+  system is computationally singular: reciprocal condition number = 3.99943e-21
+ 
+## coxZph#9801031021
+b -11504.375681605728 -2.2134900420579289 -0.00016503638252157496 0.00020751706442304391 -0.00023406496466129052 
+ERR Error in solve.default(imat, u) : 
+  system is computationally singular: reciprocal condition number = 2.48438e-18
+ 
+## coxZph#9804021207
+b -0.40639053503687106 -0.6615597979641975 -0.60750328865131364 3.4024785300292257 
+ERR Error in solve.default(imat, u) : 
+  system is computationally singular: reciprocal condition number = 5.63981e-19
+ 
+## coxZph#9804046993
+b 0.058423100460779281 0.75249127137398564 -4.4673131691916135 3.0475329333151033 1.1938483080098923 NA 
+ERR Error in solve.default(imat, u) : 
+  system is computationally singular: reciprocal condition number = 3.24336e-19
+ 
+## coxZph#9805010587
+b -0.026426610645036819 -2.7106326550706483 
+ERR Error in solve.default(imat, u) : 
+  Lapack routine dgesv: system is exactly singular: U[3,3] = 0
+ 
+## coxZph#9805033860
+b 0.40789269444853121 0.14348193800183773 -78.473423602074789 5.7312192365876236 13.898824182186484 1.6213313457894085 -0.15372263902953121 -0.29353476044723814 
+ERR Error in solve.default(imatr, u) : 
+  system is computationally singular: reciprocal condition number = 3.72645e-21
+ 

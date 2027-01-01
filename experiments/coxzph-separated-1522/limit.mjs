@@ -1,0 +1,8 @@
+// the statistics at spread >= 8 against those of the fit taken further (the limit)
+import {readFileSync} from "node:fs";const F="/Users/umetaninaoyuki/repos/EMUYN/rstats-fuzz/src/";const {caseOf}=await import(F+"cases.mjs"),{functions}=await import(F+"functions.mjs");const R=await import(process.env.T+"/zph/sp8c.mjs");
+const d=[];for(const l of readFileSync(process.env.T+"/zph/left.txt","utf8").trim().split("\n")){const[id,w]=l.trim().split(" ");if(w!=="W")continue;const c=caseOf(id),st=functions.coxZph.steps(c);const ks=Object.keys(c.frames),vs=Object.values(c.frames);
+ const far=st[0].js.includes("}")?st[0].js.replace(/\{ /,"{ control: { eps: 1e-14, iterMax: 60 }, "):st[0].js.replace(/, d\)$/,", d, { control: { eps: 1e-14, iterMax: 60 } })");
+ const run=(js)=>{const f=new Function("R",...ks,"return "+js)(R,...vs);return[f,new Function("R","fit","return "+st[1].js)(R,f)]};let a,b;try{a=run(st[0].js)}catch{continue}try{b=run(far)}catch(e){d.push([NaN,id,e.message.slice(0,60)]);continue}
+ const A=a[1][0],B=b[1][0];const names=JSON.stringify(A[1])===JSON.stringify(B[1]);const dist=names?Math.max(...A[2].map((v,i)=>v===B[2][i]||(Number.isNaN(v)&&Number.isNaN(B[2][i]))?0:Math.abs(v-B[2][i])/Math.max(1e-3,Math.abs(B[2][i])))):NaN;
+ const br=x=>x[0].coefficients.map(v=>v.toPrecision(3)).join(" ");d.push([dist,id,names?"":"表が違う "+A[1]+" / "+B[1],br(a),"→",br(b),A[2].map(v=>v.toPrecision(5)).join(" "),"/",B[2].map(v=>v.toPrecision(5)).join(" ")])}
+d.sort((x,y)=>(Number.isNaN(y[0])?9e9:y[0])-(Number.isNaN(x[0])?9e9:x[0]));console.log(d.length,"中央",d[d.length>>1][0],"1e-3 超",d.filter(x=>!(x[0]<=1e-3)).length,"1e-4 超",d.filter(x=>!(x[0]<=1e-4)).length);console.log(d.slice(0,16).map(x=>x.join(" ")).join("\n"));

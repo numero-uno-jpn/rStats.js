@@ -140,3 +140,17 @@ describe("clmm with a variance near 0", () => {
     }
   });
 });
+
+describe("coxZph with a coefficient on its way to infinity", () => {
+  // coxZph#9803022892: the fit stops at a coefficient of -13.6, short of the spread of 15 that was asked for before
+  it("tests the other column", () => {
+    const d = { x1: [10, 5, 10, 8, 3, 4, 7, 6, 4, 7, 8, 6, 7, 8, 4, 10, 7, 8, 5, 4, 6, 7, 9, 2, 2, 4, 5, 5, 7, 6, 6, 6, 3, 6, 8, 6, 5, 7, 5, 6, 5, 4], g: ["B", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A"], time: [2.8, 2.9, 35, 4.8, 4.67, 29, 17, 3, 8.35, 3.84, 19, 11, 9.6, 38, 10.6, 9.87, 9.4, 19, 5, 23.7, 28, 5.2, 13, 2.66, 25.2, 16.2, 22, 9.04, 5.8, 13, 3.6, 3.59, 20.6, 11.4, 10, 2.1, 9.8, 13.1, 9.85, 26, 6, 7.4], status: [0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1] };
+    const fit = coxph("Surv(time, status) ~ x1 + g", d);
+    expect(fit.warnings.join()).toContain("may be infinite");
+    const z = coxZph(fit);
+    expect(z.rowNames).toEqual(["x1", "GLOBAL"]);
+    // survival 3.x with g as an offset, and the same test of the fit taken further (experiments/coxzph-separated-1522)
+    expect(z.chisq[0]).toBeCloseTo(0.0019983, 7);
+    expect(z.df).toEqual([1, 1]);
+  });
+});
