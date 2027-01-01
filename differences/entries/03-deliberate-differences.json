@@ -9861,7 +9861,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "experiments/fuzz-judge-1523/bootstrap-stops.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor); to be reported. With the default numbers of samples it did not stop in 18 runs on 10 to 20 points."
+        "basis": "experiments/fuzz-judge-1523/bootstrap-stops.R; R-bug-report 2027-01-02 (claude-code-work #282, corrected): a bug; an e-mail to the maintainer is written, not sent. It is met with the default numbers of samples too: with x rounded to one decimal LinReg, nestedbootstrap and tBoot stopped in 7 of 8 runs on 8 points and in 2 or 3 of 8 on 10. Without the nested bootstrap the interval can be wrong instead (Deming's slope 0.826 to Inf for 6 points, 4 of them with the same x); TS, PBequi and PaBaLarge stop with another error there."
       },
       "reports": [
         "R167"
