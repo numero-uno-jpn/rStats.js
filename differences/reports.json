@@ -6861,5 +6861,59 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R159",
+    "title": "anova.loess() drops the sign of F: a larger model that fits worse can look better",
+    "package": "stats",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1786"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R160",
+    "title": "grubbs.test() gives a p-value of 0 for constant data",
+    "package": "outliers",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1787"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

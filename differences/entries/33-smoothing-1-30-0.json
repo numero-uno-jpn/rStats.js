@@ -358,6 +358,58 @@
       ]
     },
     {
+      "id": "D1786",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **`anovaLoess` where the fit with more parameters has the larger residual sum of squares** (1.52.2): F is negative and its p-value 1, by the formula of the test. R's `anova.loess` gives F without its sign: on 16 points, a fit with 4.72 equivalent parameters and a residual sum of squares of 26.18 against one with 3.00 and 0.452 has F 3.07 and p 0.078 in R, as if the larger model were the better one.",
+        "ja": "- **パラメーターの多い当てはめのほうが残差平方和の大きいときの `anovaLoess`** (1.52.2): 検定の式のとおり F は負で、p 値は 1 です。R の `anova.loess` は符号のない F を返します: 16 点のデータで、等価パラメーター数 4.72・残差平方和 26.18 の当てはめと、3.00・0.452 の当てはめを比べると、R は F 3.07、p 0.078 となり、大きいモデルのほうが良いかのように見えます。"
+      },
+      "functions": [
+        "anovaLoess"
+      ],
+      "rFunctions": [
+        "anova.loess()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/r.txt"
+      },
+      "reports": [
+        "R159"
+      ],
+      "evidence": [
+        "experiments/fuzz-judge-1523/r.R",
+        "experiments/fuzz-judge-1523/r.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D1672",
       "kind": "item",
       "section": {

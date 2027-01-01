@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1783 件 (箇条書き 1336、表の行 447)、報告 158 件。
+項目 1785 件 (箇条書き 1338、表の行 447)、報告 160 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 301 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 432 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 168 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 170 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 740 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1549 | 該当しない |
-| `suspected` | 11 | 疑い |
+| `suspected` | 13 | 疑い |
 | `confirmed` | 171 | 確定 |
 | `not-a-bug` | 52 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1783 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1785 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -44,7 +44,7 @@
 | 試験デザインの標本サイズと検出力 | 36 | 6 | 5 | 11 | 14 |  |  |  |
 | メタアナリシス | 5 | 1 |  |  | 3 | 1 |  |  |
 | 混合モデルの confint と simulate | 23 | 5 | 8 | 3 | 7 |  |  |  |
-| 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 15 |  | 2 | 4 | 8 | 1 |  |  |
+| 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 16 |  | 2 | 5 | 8 | 1 |  |  |
 | 多変量解析: manova・lda・cancor | 12 |  | 2 | 2 | 5 |  |  | 3 |
 | クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 33 | 4 | 7 | 7 | 14 | 1 |  |  |
 | 自己相関・対応分析・非計量の尺度法 (1.11.0) | 36 |  | 4 | 7 | 21 | 1 | 1 | 2 |
@@ -66,7 +66,7 @@
 | メタ分析の続き (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | 検定の残り (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 2 | 6 |  | 1 | 1 |
-| 平滑化 (1.30.0) | 28 | 1 | 2 | 7 | 16 |  | 1 | 1 |
+| 平滑化 (1.30.0) | 29 | 1 | 2 | 8 | 16 |  | 1 | 1 |
 | 最適化と尤度 (1.31.0) | 35 | 5 | 5 | 4 | 16 | 2 | 1 | 2 |
 | スペクトル・核・状態空間モデル (1.32.0) | 17 | 1 | 1 | 5 | 9 |  | 1 |  |
 | スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0) | 29 | 2 | 7 | 4 | 14 |  | 1 | 1 |
@@ -84,7 +84,7 @@
 | 記述統計 (`descriptive-statistics`) | 71 | 9 | 21 | 5 | 29 | 5 | 1 | 1 |
 | データフレーム (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
 | データファイル (`data-files`) | 22 |  | 1 | 1 | 20 |  |  |  |
-| 検定 (`hypothesis-tests`) | 214 | 48 | 48 | 26 | 78 | 10 | 2 | 2 |
+| 検定 (`hypothesis-tests`) | 215 | 48 | 48 | 27 | 78 | 10 | 2 | 2 |
 | 多重比較 (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 65 | 11 | 21 | 11 | 22 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 40 | 9 | 7 | 4 | 18 |  | 1 | 1 |
@@ -99,7 +99,7 @@
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 79 | 5 | 15 | 15 | 35 | 3 | 1 | 5 |
 | 時系列 (`time-series`) | 107 | 17 | 9 | 23 | 46 | 4 |  | 8 |
-| 平滑化 (`smoothing`) | 49 | 3 | 6 | 12 | 25 |  | 1 | 2 |
+| 平滑化 (`smoothing`) | 50 | 3 | 6 | 13 | 25 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 64 | 6 | 22 |  | 24 | 8 | 2 | 2 |
 | 数値計算 (`numerical-methods`) | 78 | 5 | 34 | 9 | 19 | 8 | 2 | 1 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 505 | 78 | 118 | 39 | 241 | 13 | 8 | 8 |
+| `base-r` | 506 | 78 | 118 | 40 | 241 | 13 | 8 | 8 |
 | `lme4` | 74 | 12 | 15 | 8 | 34 |  | 3 | 2 |
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 51 | 9 | 11 | 4 | 21 |  | 4 | 2 |
@@ -163,13 +163,13 @@
 | `TrialSize` | 6 |  | 4 |  | 2 |  |  |  |
 | `Ckmeans.1d.dp` | 5 | 1 | 2 | 1 | 1 |  |  |  |
 | `nortest` | 5 |  | 1 | 1 | 3 |  |  |  |
+| `outliers` | 5 | 1 |  | 3 | 1 |  |  |  |
 | `WeightIt` | 5 |  |  | 1 | 3 |  | 1 |  |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 |  | 3 |  |  |  |
 | `epitools` | 4 | 2 | 1 |  | 1 |  |  |  |
 | `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `lawstat` | 4 | 1 |  |  | 3 |  |  |  |
-| `outliers` | 4 | 1 |  | 2 | 1 |  |  |  |
 | `polycor` | 4 | 1 | 3 |  |  |  |  |  |
 | `powerSurvEpi` | 4 | 1 | 1 | 1 | 1 |  |  |  |
 | `qvcalc` | 4 | 1 | 2 |  |  |  |  | 1 |
@@ -206,7 +206,7 @@
 | `overflow` | 329 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 197 | 4 | 70 | 2 |  | 4 |
 | `scale` | 199 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 38 | 106 | 4 | 49 |  |  | 2 |
 | `ties` | 83 | 同順位 | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
-| `degenerate` | 282 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 28 | 69 | 22 | 133 | 13 | 1 | 16 |
+| `degenerate` | 283 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 28 | 69 | 23 | 133 | 13 | 1 | 16 |
 | `missing` | 181 | 欠測値 (データの NA・NaN) | 3 | 62 | 18 | 85 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 240 | 入力の検査: 一方でエラー、他方で通るもの | 7 | 29 | 13 | 175 | 10 | 4 | 2 |
@@ -217,7 +217,7 @@
 | `interface` | 132 | 入出力: 名前、引数、オプション、結果の形 | 1 | 24 | 8 | 85 | 5 | 9 |  |
 | `output` | 274 | メッセージ、警告、表示、ラベル | 18 | 50 | 21 | 160 | 10 | 5 | 10 |
 | `intervals` | 174 | 信頼区間と予測区間 | 20 | 39 | 27 | 71 | 9 | 6 | 2 |
-| `p-values` | 111 | p 値と検定統計量 | 22 | 15 | 16 | 52 | 6 |  |  |
+| `p-values` | 113 | p 値と検定統計量 | 22 | 15 | 18 | 52 | 6 |  |  |
 | `r-version` | 95 | R やパッケージの版による | 34 | 12 | 23 | 20 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
@@ -279,7 +279,7 @@
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
-| 1.52.2 | 14 | 7 | 1 | 3 | 3 |  |  |  |
+| 1.52.2 | 16 | 7 | 1 | 5 | 3 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -443,6 +443,8 @@
 | R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | 取り下げ |  | 2027-01-01 | D1778 |
 | R157 | stats | arima() reports too high a log-likelihood beside a unit root | 候補 |  |  | D1746 |
 | R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | 候補 |  | 2027-01-01 | D1781 |
+| R159 | stats | anova.loess() drops the sign of F: a larger model that fits worse can look better | 候補 |  |  | D1786 |
+| R160 | outliers | grubbs.test() gives a p-value of 0 for constant data | 候補 |  |  | D1787 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -527,6 +529,7 @@
 | D1053 | 確定 | lme4 |  | 二項分布の cbind() の応答で newdata を与えた simulate (simulateGlmer、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 … |
 | D1105 | 確定 | lme4 | R138 | 2 つの変量項のうち最初を残す re.form での simulate と bootMer (simulateLmer、bootMerLmer; 1.35.1): re.form が ~ (1 — S) の y ~ A … |
 | D1564 | 確定 | outliers | R084 | Grubbs の検定の両側の p 値 (grubbsTest、twoSided: true、1.48.0。rStats Studio の 1.47.0 への意見から): outliers の … |
+| D1787 | 疑い | outliers | R160 | すべて同じ値のデータの Grubbs の検定 (grubbsTest、1.52.2): 値がすべて等しいと統計量は 0/0 です。outliers の grubbs.test は G を NaN、p 値を 0 … |
 | D1328 | 確定 | PMCMRplus |  | 段階的減少の傾向検定での最初の用量の置換 p 値 (1.35.1): PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js … |
 | D1596 | 確定 | PMCMRplus | R096, R102 | PMCMRplus が誤る manyOneUTest・pageTest・quadeTest (1.49.2): 群の人数が違うと、PMCMRplus の対照群との U 検定は統計量の中心が誤ります (中心は n1 nj … |
 | D1658 | 確定 | PMCMRplus | R104 | shirleyWilliamsTest の両側の並べ替え検定 (method: "boot"、1.49.2): 2 つの向きの統計量の大きい方を使うので、x と −x の p は同じです。PMCMRplus … |
@@ -609,6 +612,7 @@
 | D0898 | 確定 |  | R046 | psmirnov の log.p: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、 「computation of … |
 | D0904 | 確定 | base-r | R047 | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
 | D1671 | 確定 | base-r | R093 | 重みが等しくない loess (1.49.2): one.delta と two.delta、したがって s・標準誤差・anovaLoess の F は重みつき平方和に対応し、span がとても大きいとき s は lm … |
+| D1786 | 疑い | base-r | R159 | パラメーターの多い当てはめのほうが残差平方和の大きいときの anovaLoess (1.52.2): 検定の式のとおり F は負で、p 値は 1 です。R の anova.loess は符号のない F を返します … |
 | D0907 | 確定 |  | R048 | smooth (tukeySmooth): R 4.6.2 までは、S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す。R 4.6.2 patched … |
 | D0908 | 疑い |  | R049 | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
 | D1511 | 確定 | base-r |  | 5 点より少ない周期の super smoother (supsmu の periodic: true; 1.47.0): 移動直線の窓は少なくとも 5 点です。それより少ない点では R … |
@@ -738,6 +742,8 @@
 - R153 candidate: decide whether to send (emmeans: adjust = "scheffe": the rank can be too high, and so the intervals too wide and the p-values too large)
 - R157 candidate: decide whether to send (stats: arima() reports too high a log-likelihood beside a unit root)
 - R158 candidate: decide whether to send (epiR: epi.ssequc() rounds up twice and can return group sizes that are not whole numbers)
+- R159 candidate: decide whether to send (stats: anova.loess() drops the sign of F: a larger model that fits worse can look better)
+- R160 candidate: decide whether to send (outliers: grubbs.test() gives a p-value of 0 for constant data)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

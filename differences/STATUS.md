@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1783 entries (1336 list items, 447 table rows) and 158 reports.
+1785 entries (1338 list items, 447 table rows) and 160 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 301 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 432 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 168 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 170 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 740 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1549 | not a question of a bug in R |
-| `suspected` | 11 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 13 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 171 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 52 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1783 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1785 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -44,7 +44,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Sample size and power for trial designs | 36 | 6 | 5 | 11 | 14 |  |  |  |
 | Meta-analysis | 5 | 1 |  |  | 3 | 1 |  |  |
 | Mixed models: confint and simulate | 23 | 5 | 8 | 3 | 7 |  |  |  |
-| Small tests: Tamhane's T2, Page's test and Grubbs' test | 15 |  | 2 | 4 | 8 | 1 |  |  |
+| Small tests: Tamhane's T2, Page's test and Grubbs' test | 16 |  | 2 | 5 | 8 | 1 |  |  |
 | Multivariate analysis: manova, lda and cancor | 12 |  | 2 | 2 | 5 |  |  | 3 |
 | Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale | 33 | 4 | 7 | 7 | 14 | 1 |  |  |
 | Autocorrelation, correspondence analysis and non-metric scaling (1.11.0) | 36 |  | 4 | 7 | 21 | 1 | 1 | 2 |
@@ -66,7 +66,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Meta-analysis, continued (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | Tests, the rest (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 2 | 6 |  | 1 | 1 |
-| Smoothing (1.30.0) | 28 | 1 | 2 | 7 | 16 |  | 1 | 1 |
+| Smoothing (1.30.0) | 29 | 1 | 2 | 8 | 16 |  | 1 | 1 |
 | Optimisation and likelihood (1.31.0) | 35 | 5 | 5 | 4 | 16 | 2 | 1 | 2 |
 | Spectra, kernels and state-space models (1.32.0) | 17 | 1 | 1 | 5 | 9 |  | 1 |  |
 | Splines, ANOVA helpers, free1way, medpolish and line (1.33.0) | 29 | 2 | 7 | 4 | 14 |  | 1 | 1 |
@@ -84,7 +84,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Descriptive statistics (`descriptive-statistics`) | 71 | 9 | 21 | 5 | 29 | 5 | 1 | 1 |
 | Data frames (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
 | Data files (`data-files`) | 22 |  | 1 | 1 | 20 |  |  |  |
-| Hypothesis tests (`hypothesis-tests`) | 214 | 48 | 48 | 26 | 78 | 10 | 2 | 2 |
+| Hypothesis tests (`hypothesis-tests`) | 215 | 48 | 48 | 27 | 78 | 10 | 2 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 65 | 11 | 21 | 11 | 22 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 40 | 9 | 7 | 4 | 18 |  | 1 | 1 |
@@ -99,7 +99,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Causal inference (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 79 | 5 | 15 | 15 | 35 | 3 | 1 | 5 |
 | Time series (`time-series`) | 107 | 17 | 9 | 23 | 46 | 4 |  | 8 |
-| Smoothing (`smoothing`) | 49 | 3 | 6 | 12 | 25 |  | 1 | 2 |
+| Smoothing (`smoothing`) | 50 | 3 | 6 | 13 | 25 |  | 1 | 2 |
 | Plot data (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 64 | 6 | 22 |  | 24 | 8 | 2 | 2 |
 | Numerical methods (`numerical-methods`) | 78 | 5 | 34 | 9 | 19 | 8 | 2 | 1 |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 505 | 78 | 118 | 39 | 241 | 13 | 8 | 8 |
+| `base-r` | 506 | 78 | 118 | 40 | 241 | 13 | 8 | 8 |
 | `lme4` | 74 | 12 | 15 | 8 | 34 |  | 3 | 2 |
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 51 | 9 | 11 | 4 | 21 |  | 4 | 2 |
@@ -163,13 +163,13 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `TrialSize` | 6 |  | 4 |  | 2 |  |  |  |
 | `Ckmeans.1d.dp` | 5 | 1 | 2 | 1 | 1 |  |  |  |
 | `nortest` | 5 |  | 1 | 1 | 3 |  |  |  |
+| `outliers` | 5 | 1 |  | 3 | 1 |  |  |  |
 | `WeightIt` | 5 |  |  | 1 | 3 |  | 1 |  |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 |  | 3 |  |  |  |
 | `epitools` | 4 | 2 | 1 |  | 1 |  |  |  |
 | `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `lawstat` | 4 | 1 |  |  | 3 |  |  |  |
-| `outliers` | 4 | 1 |  | 2 | 1 |  |  |  |
 | `polycor` | 4 | 1 | 3 |  |  |  |  |  |
 | `powerSurvEpi` | 4 | 1 | 1 | 1 | 1 |  |  |  |
 | `qvcalc` | 4 | 1 | 2 |  |  |  |  | 1 |
@@ -206,7 +206,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 329 | overflow and underflow beyond the double range | 52 | 197 | 4 | 70 | 2 |  | 4 |
 | `scale` | 199 | invariance under the units: data scaled by powers of ten or two, a large common value | 38 | 106 | 4 | 49 |  |  | 2 |
 | `ties` | 83 | ties and tied ranks | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
-| `degenerate` | 282 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 28 | 69 | 22 | 133 | 13 | 1 | 16 |
+| `degenerate` | 283 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 28 | 69 | 23 | 133 | 13 | 1 | 16 |
 | `missing` | 181 | missing values (NA, NaN in data) | 3 | 62 | 18 | 85 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 240 | checking of the input: what is an error in one and accepted in the other | 7 | 29 | 13 | 175 | 10 | 4 | 2 |
@@ -217,7 +217,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `interface` | 132 | the interface: names, arguments, options, the shape of results | 1 | 24 | 8 | 85 | 5 | 9 |  |
 | `output` | 274 | messages, warnings, printing and labels | 18 | 50 | 21 | 160 | 10 | 5 | 10 |
 | `intervals` | 174 | confidence and prediction intervals | 20 | 39 | 27 | 71 | 9 | 6 | 2 |
-| `p-values` | 111 | p-values and test statistics | 22 | 15 | 16 | 52 | 6 |  |  |
+| `p-values` | 113 | p-values and test statistics | 22 | 15 | 18 | 52 | 6 |  |  |
 | `r-version` | 95 | depends on the version of R or of the package | 34 | 12 | 23 | 20 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
@@ -279,7 +279,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
-| 1.52.2 | 14 | 7 | 1 | 3 | 3 |  |  |  |
+| 1.52.2 | 16 | 7 | 1 | 5 | 3 |  |  |  |
 
 ## Reports to R and package authors
 
@@ -443,6 +443,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | withdrawn |  | 2027-01-01 | D1778 |
 | R157 | stats | arima() reports too high a log-likelihood beside a unit root | candidate |  |  | D1746 |
 | R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | candidate |  | 2027-01-01 | D1781 |
+| R159 | stats | anova.loess() drops the sign of F: a larger model that fits worse can look better | candidate |  |  | D1786 |
+| R160 | outliers | grubbs.test() gives a p-value of 0 for constant data | candidate |  |  | D1787 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -527,6 +529,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1053 | confirmed | lme4 |  | simulate with newdata for a binomial cbind() response (simulateGlmer, 1.35.0): lme4 takes the numbers of … |
 | D1105 | confirmed | lme4 | R138 | simulate and bootMer with re.form keeping the first of two random terms (simulateLmer, bootMerLmer; 1.35.1) … |
 | D1564 | confirmed | outliers | R084 | Grubbs' test: the two-sided p-value (grubbsTest, twoSided: true; 1.48.0, rStats Studio's feedback on 1.47.0) … |
+| D1787 | suspected | outliers | R160 | Grubbs' test of constant data (grubbsTest, 1.52.2): with all values equal the statistic is 0/0. outliers' … |
 | D1328 | confirmed | PMCMRplus |  | The permutation p-value of the first dose in the step-down trend tests (1.35.1): PMCMRplus takes min(1, 2 P(Z … |
 | D1596 | confirmed | PMCMRplus | R096, R102 | manyOneUTest, pageTest, quadeTest where PMCMRplus is wrong (1.49.2): with unequal group sizes PMCMRplus's … |
 | D1658 | confirmed | PMCMRplus | R104 | The two-sided permutation test of shirleyWilliamsTest (method: "boot", 1.49.2): the larger of the statistics … |
@@ -609,6 +612,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0898 | confirmed |  | R046 | psmirnov with log.p: rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the … |
 | D0904 | confirmed | base-r | R047 | loess with span > 1: the neighbourhood radius is the largest distance times span^(1/p), as R's help page … |
 | D1671 | confirmed | base-r | R093 | loess with unequal prior weights (1.49.2): one.delta and two.delta, and with them s, the standard errors and … |
+| D1786 | suspected | base-r | R159 | anovaLoess where the fit with more parameters has the larger residual sum of squares (1.52.2): F is negative … |
 | D0907 | confirmed |  | R048 | smooth (tukeySmooth): up to R 4.6.2 the flag of a changed S step is wrong in some cases and then skips the … |
 | D0908 | suspected |  | R049 | runmed with na.action = "na.omit": R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives … |
 | D1511 | confirmed | base-r |  | The periodic super smoother on fewer than 5 points (supsmu with periodic: true; 1.47.0): the running lines' … |
@@ -738,6 +742,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R153 candidate: decide whether to send (emmeans: adjust = "scheffe": the rank can be too high, and so the intervals too wide and the p-values too large)
 - R157 candidate: decide whether to send (stats: arima() reports too high a log-likelihood beside a unit root)
 - R158 candidate: decide whether to send (epiR: epi.ssequc() rounds up twice and can return group sizes that are not whole numbers)
+- R159 candidate: decide whether to send (stats: anova.loess() drops the sign of F: a larger model that fits worse can look better)
+- R160 candidate: decide whether to send (outliers: grubbs.test() gives a p-value of 0 for constant data)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
