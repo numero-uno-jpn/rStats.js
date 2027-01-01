@@ -121,3 +121,12 @@
 - `lsMeansDummy`: 1.52.2 は 12 例中 8 例で R と違い、今のコードは 60 例すべて一致。
 - **rStats.js の誤り**: `jointTests` が、2 つの要因の群が 1 対 1 のとき「(confounded)」の行を落としていた (1.49.2 から)。`offset()` だけの共変量を外す判定 `movesLinfct` が要因まで外していた。`test/jointTestsAliased1523.test.ts`、R は `joint-aliased-covariate.R`。
 - D1805: 入れ子の要因と共変量の交互作用を、R は「(confounded)」に含める。
+
+## `watch1523l` の 2027-01-02 01:05 までの種類 (約 258 万件)
+
+rStats.js の誤りはなかった。
+
+- `multinomPredict` (`12200659633`): 2 つの階級の確率の差が 2e-6 (0.42525115 と 0.42524918)。独立なニュートン法の解と rStats.js が一致し、R は手前で順が逆。
+- `coords` (`12200705400`): 閾値 0.375 と 0.795 が正確に同点。`coxph` (`12200639160`): D0352。`balTab` (`12200664023`): D0731。
+- `meta | survreg | rows permuted` (`survreg#12200019607`): `drug2` の群がすべて打ち切りで、推定値が無限大。途中で止まる位置が行の順で違うだけ。
+- `tables(glmConfint) | value` は 56 件。別の種の範囲の 453 例も、限界がすべて定義どおり。
