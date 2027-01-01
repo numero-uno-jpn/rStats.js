@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (171)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (302)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (303)
 - [Deliberate differences](#design-choice) (740)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1290,6 +1290,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1713 | 1.50.0 | Curves of a Cox model for rows whose linear predictor is far above its centre | (`survfit`, `survfitCoxph`; about 30 or more, as with an interaction of a factor with a covariate far from 0): R raises the baseline survival, rounded to a double, to the power of the relative risk. With a difference of 37.3 the curve was 1 up to the last event and then 0.169 instead of 0.238; less 37 from the covariate, R gives rStats.js's curve. (D1695 is the case where the hazard leaves the range of doubles.) | R: survival |
 | D1768 | 1.52.1 | An unweighted `coxph` with one covariate value far from the others | with 10242 among 33 values of 1 to 25, survival runs out of iterations at a log-likelihood of −48.20697, with a warning; with `eps = 1e-14` and more iterations it reports −47.90151 at a coefficient whose log-likelihood, by the formula, is −48.16834. The maximum is −47.93798, which rStats.js returns. | R: survival; error of R: not a bug; reports: R149 |
 | D1773 | 1.52.2 | The log-likelihood that `coxph` reports on separated data | where the coefficients run off (\|x beta\| near 890) survival's log partial likelihood loses its digits and rises beyond the maximum: -9.8917 is reported where the likelihood at the coefficients returned is -10.3259 (12 rows, 9 events), and the standard errors are near 0.05 for coefficients that are infinite. The likelihood ratio test follows. rStats.js gives -10.2991 with the warning that a coefficient may be infinite. | R: survival; error of R: not a bug; reports: R154 |
+| D1790 | 1.52.3 | The adjusted RMTL ratio where an arm has no event before tau | (`rmst2` with covariates, 1.52.3): the time lost in that arm is 0, so the log-linear model has no finite coefficient for the arm. survRM2 gives the place where its iterations stop as an estimate (ratio 6.9e−9, limits 1.6e−9 to 3.0e−8, p 0); rStats.js gives `NaN`. The adjusted difference and the ratio of the RMST agree. | R: survRM2 |
 
 <a id="r-inaccurate-meta-analysis"></a>
 
