@@ -1,0 +1,3 @@
+export PATH=$HOME/.local/share/fnm/node-versions/v24.24.0/installation/bin:$PATH; date
+node -e 'const s=JSON.parse(require("fs").readFileSync(process.env.HOME+"/fuzz/watch1522j/state.json")),l=JSON.parse(require("fs").readFileSync(process.env.HOME+"/repos/rstats-fuzz/config/ledger.json"));for(const f of ["dist","tests","examples"])console.log("#",f,s.functions[f]?.run,JSON.stringify(s.functions[f]?.spent));let one=0;
+for(const [k,e] of Object.entries(s.kinds).filter(([k,e])=>!(k in l)).sort((a,b)=>b[1].count-a[1].count)){if(e.count===1)one++;console.log(e.count+"\t"+k+"\t"+(e.examples??[]).map(x=>x.id??x).slice(0,2).join(" "))}'
