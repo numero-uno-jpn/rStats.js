@@ -417,7 +417,8 @@ export interface PredictRmaMvOptions {
  * Predicted values of an {@link rmaMv} fit with confidence and prediction intervals. Equivalent to `metafor::predict.rma()` in R.
  * Without `newmods` a model with moderators gives its fitted values (one per row used; the inner levels are then
  * ignored, with metafor's warning, and an inner term with several tau^2 gives no prediction interval), and an
- * intercept-only model one prediction per given inner level.
+ * intercept-only model one prediction per given inner level (without levels, one for every level with a variance of its
+ * own, and for every pair of them with two such terms).
  * The prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given inner levels (or
  * of the only one: CAR and the spatial structures); a GEN term's variance depends on its columns, and its fits have no
  * prediction interval (NaN; R gives none).
@@ -480,6 +481,16 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     // (with newmods given one of the levels is enough: test/options134.test.ts, gamma2.levels)
     if (hasTau && hasGamma && (options.tau2Levels === undefined) !== (options.gamma2Levels === undefined)) {
       throw new RangeError("Either specify both of 'tau2.levels' and 'gamma2.levels' or neither.");
+    }
+    // without levels, every level of an inner term with a variance for each, and every pair with two such terms, the
+    // first's outermost, as R (1.52.3; one prediction with NaN limits before). A GEN term has no
+    // levels (its variance depends on the values of its columns)
+    if (options.tau2Levels === undefined && options.gamma2Levels === undefined) {
+      const own = (vals: number[], levels: string[]): number => (vals.length > 1 && levels.length === vals.length ? vals.length : 0);
+      const a = own(fit.tau2, fit["g.levels"]), b = own(fit.gamma2, fit["h.levels"]);
+      const pairs = Array.from({ length: Math.max(a, 1) * Math.max(b, 1) }, (_, i) => i);
+      if (a > 0) options = { ...options, tau2Levels: pairs.map((i) => Math.floor(i / Math.max(b, 1)) + 1) };
+      if (b > 0) options = { ...options, gamma2Levels: pairs.map((i) => (i % b) + 1) };
     }
     const n = Math.max(1, hasTau ? (options.tau2Levels?.length ?? 0) : 0, hasGamma ? (options.gamma2Levels?.length ?? 0) : 0);
     rows = Array.from({ length: n }, () => Array.from({ length: p }, (_, j) => (j === m.icol ? 1 : NaN)));

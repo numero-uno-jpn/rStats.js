@@ -24,6 +24,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `classIntervals` with `style: "box"`: where a fence fell on the smallest or the largest value itself, that break was infinite; it is the value, as in classInt.
 - `glmConfint`: on separated data (a group whose responses are all 1, or predictors that separate the responses completely or nearly) a limit could be `NaN`, infinite where the likelihood does have a limit, or finite where it has none. Such limits are now checked with fits that cannot stop short of the maximum (logit and log links).
 - `mauchlyTest`: where the measurements are linearly dependent (one the sum of two others, or few subjects with small whole numbers) the p-value could be `NaN`; W and the p-value are 0.
+- `predictRmaMv`: for an intercept-only model whose inner levels have variances of their own (`struct` "HCS", "UN", ...) and no levels given, the result was one prediction with `NaN` prediction limits. It is one prediction per level (per pair of levels with two such terms), as metafor's.
 
 ## 1.52.2 - 2027-01-01
 

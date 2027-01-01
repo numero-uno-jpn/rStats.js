@@ -778,6 +778,7 @@
       "test/fix1492-r12-mauchly.test.ts",
       "test/fuzz1351-tests-htestAmisc.test.ts",
       "test/issue342.test.ts",
+      "test/mauchlySingular1523.test.ts",
       "test/mauchlyTest.test.ts",
       "test/review32.test.ts",
       "test/review38.test.ts",

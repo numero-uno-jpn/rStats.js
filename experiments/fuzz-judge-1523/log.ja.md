@@ -62,3 +62,9 @@
 - `timeROCCompare` (`examples#11700069026`): AUC のない時点。意図的な違い (D1801)。
 - `optim` の L-BFGS-B の終了コード 52 (`numeric#11700033223`): 最小値は同じ。R も同じ形の関数 4000 個中 5 個で 52、rStats.js は 6 個 (`optim-52.R`)。丸めで決まる。
 - `timeROCConfint`: 台帳に登録済み (同時帯の分位点は乱数による)。
+
+## `after` と `rmaMv` に足した 3 関数 (2027-01-01)
+
+- `refGrid`: 14 例で一致。`lmerStep`: 欠損の行を除いたデータを R に渡して 16 例で一致 (欠損があると R は "number of rows in use has changed" で止まる)。
+- `predictRmaMv`: **rStats.js の誤り**。HCS・UN などの切片だけのモデルで水準を与えないと、予測区間が知らせなく NaN の 1 行だった。R と同じく水準 (2 項なら組) ごとに返す (`rma-mv-levels.R`)。
+- `clmmPredict` は R に同じ関数がなく、`timeROCAucCurve` は R では作図だけの値なので足さない。

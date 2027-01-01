@@ -2396,6 +2396,7 @@
       "test/meta1443.test.ts",
       "test/metafor135.test.ts",
       "test/options134.test.ts",
+      "test/predictRmaMvLevels1523.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/rmaMvMaxima.test.ts",
       "test/rmamv135.test.ts",
