@@ -7158,5 +7158,59 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R170",
+    "title": "rma with REML sets tau2 to 0 where its own restricted log-likelihood is higher at a positive tau2",
+    "package": "metafor",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1799"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R171",
+    "title": "nlm stops short of the minimum, or with an error, on a sum of exponentials",
+    "package": "stats",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-01",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1800"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

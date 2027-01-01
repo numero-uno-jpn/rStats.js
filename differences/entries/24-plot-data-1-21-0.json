@@ -762,6 +762,62 @@
         "topic:convergence",
         "topic:output"
       ]
+    },
+    {
+      "id": "D1799",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Plot data (1.21.0)",
+          "meta's REML tau2 (a change from 1.20.0)"
+        ],
+        "ja": [
+          "描画用のデータ (1.21.0)",
+          "meta の REML tau2 (1.20.0 からの変更)"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **metafor's REML estimate that ends at tau2 = 0** (`metarate`, and `rma`, `metagen` with REML; 1.52.3): for the incidence rates of 10 studies (events 60, 6, 0, 2, 0, 5, 7, 0, 0, 0 in 51, 330, 85, 370, 17, 470, 350, 90, 140, 390; `sm = \"IR\"`, `method = \"Inverse\"`) metafor warns that the Fisher scoring may be stuck at a local maximum and sets tau2 to 0 (the random effects estimate 0.00438), also with `stepadj` 0.5 or 0.1. Its own log-likelihood is -2.92 there and -1.44 at the 1.857e-5 of rStats.js (estimate 0.00733), the largest maximum.",
+        "ja": "- **tau2 = 0 で終わる metafor の REML の推定** (`metarate`、REML の `rma` と `metagen`; 1.52.3): 10 研究の発生率 (発生数 60, 6, 0, 2, 0, 5, 7, 0, 0, 0、観察時間 51, 330, 85, 370, 17, 470, 350, 90, 140, 390; `sm = \"IR\"`、`method = \"Inverse\"`) で、metafor は、Fisher scoring が局所的な最大で止まった可能性があると警告して tau2 を 0 にします (変量効果の推定値 0.00438)。`stepadj` を 0.5 や 0.1 にしても同じです。metafor 自身の対数尤度は、そこで -2.92、rStats.js の 1.857e-5 (推定値 0.00733) で -1.44 です。後者が最大です。"
+      },
+      "functions": [
+        "metarate",
+        "metagen",
+        "rma"
+      ],
+      "rFunctions": [
+        "metarate",
+        "rma"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-8.R"
+      },
+      "reports": [
+        "R170"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:r-version",
+        "topic:random"
+      ]
     }
   ]
 }

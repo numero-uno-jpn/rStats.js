@@ -8798,6 +8798,57 @@
       ]
     },
     {
+      "id": "D1800",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.3",
+      "text": {
+        "en": "- **nlm stopping before the minimum** (`nlm`, 1.52.3): for f(p) = sum exp(s (p - c)) - s p with s = (1.8, 3.94, 1.81), c = (1.74, -1.79, -1.31) from (-0.03, 0.68, 0.69), R stops at its 100 iterations (code 4) with f = 46.31; the minimum is 9.2917 at c, which rStats.js reaches in 45 iterations. With s = (1.5, 1.98), c = (-1.94, -0.8) from (0.79, 0.14) R stops with the error \"non-finite value supplied by 'nlm'\".",
+        "ja": "- **最小値の手前で止まる nlm** (`nlm`, 1.52.3): f(p) = sum exp(s (p - c)) - s p、s = (1.8, 3.94, 1.81)、c = (1.74, -1.79, -1.31) を (-0.03, 0.68, 0.69) から始めると、R は 100 回の反復で止まり (コード 4)、f = 46.31 を返します。最小値は c での 9.2917 で、rStats.js は 45 回で届きます。s = (1.5, 1.98)、c = (-1.94, -0.8) を (0.79, 0.14) から始めると、R は \"non-finite value supplied by 'nlm'\" で止まります。"
+      },
+      "functions": [
+        "nlm"
+      ],
+      "rFunctions": [
+        "nlm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1523/new-kinds-8.R"
+      },
+      "reports": [
+        "R171"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
       "id": "D1071",
       "kind": "item",
       "section": {

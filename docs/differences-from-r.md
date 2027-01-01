@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (179)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (303)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (305)
 - [Deliberate differences](#design-choice) (740)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1324,6 +1324,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1712 | 1.50.0 | `rma` where some studies are far more precise than the others | (as many as there are coefficients, by about 1e6 or more in the variances): the traces of the projection matrix cancel. In 120 random sets with variances down to 1e-12, R's tau2 of DerSimonian-Laird or its standard error was off in 3 (0.0037 instead of 0) and one REML fit did not converge. `rma` forms the traces, Q and the projection matrix from contrasts to the precise studies there: 500 sets agree with 70 digits to 5e-9. | R: base R |
 | D1747 | 1.52.1 | The tolerance of the Paule-Mandel estimate | (`metabin` and the other functions of meta with `methodTau: "PM"`): the generalised Q equals its degrees of freedom at the estimate. For six 2 x 2 tables meta stops at tau2 1.923064, and the root is 1.923052 (rStats.js's value); the difference can be larger on other data. | R: meta |
 | D1789 | 1.52.3 | Egger's test of studies with the same effect | (`metabias`, `regtest` with `model: "lm"`, 1.52.3): with all effects equal there are no residuals and the test is 0/0. meta's `metabias` and metafor's `regtest` test the rounding (t 0.18 for eight effects of 5, −0.66 for 5.3) and give NaN only for effects of 0; rStats.js gives `NaN` for every common effect. | R: meta, metafor |
+| D1799 | 1.52.3 | metafor's REML estimate that ends at tau2 = 0 | (`metarate`, and `rma`, `metagen` with REML; 1.52.3): for the incidence rates of 10 studies (events 60, 6, 0, 2, 0, 5, 7, 0, 0, 0 in 51, 330, 85, 370, 17, 470, 350, 90, 140, 390; `sm = "IR"`, `method = "Inverse"`) metafor warns that the Fisher scoring may be stuck at a local maximum and sets tau2 to 0 (the random effects estimate 0.00438), also with `stepadj` 0.5 or 0.1. Its own log-likelihood is -2.92 there and -1.44 at the 1.857e-5 of rStats.js (estimate 0.00733), the largest maximum. | R: meta, metafor; error of R: suspected; reports: R170 |
 
 <a id="r-inaccurate-estimated-marginal-means"></a>
 
@@ -1408,6 +1409,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D0915 | 1.31.0 | nlminb on an exactly quadratic objective | R 4.6.2 on Linux reports "false convergence (8)" with convergence 1 although it is at the optimum; rStats.js converges (convergence 0). Also from a start at the minimum of a quadratic: R ends with "function evaluation limit reached without convergence (9)" (convergence 1); rStats.js converges at the start with "both X-convergence and relative convergence (5)" (1.34.0 check). | error of R: not a bug; reports: R051 |
 | D0956 | 1.34.0 | `polyroot` at multiple roots | R's `polyroot` splits a complex double or triple root by 7e-9 to 3e-8 (`polyroot(c(4, -8, 8, -4, 1))` gives 0.99999998 + 1.00000004i and 1.00000002 + 0.99999996i for 1 + i twice), returns a multiple root next to other roots as two roots that are not conjugate, 1e-8 to 1e-7 off, and for the roots 1 and 1.000001 of a cubic is 5.6e-8 off, with imaginary parts. rStats.js returns a multiple root (to the rounding of the coefficients) as equal copies of it, within 2e-15 of the roots the polynomial was built from; real multiple roots agree with R's centres (2e-10), and roots that are not close to others keep the bits of D0918's method. | R: base R |
 | D1507 | 1.47.0 | constrOptim's barrier.value | (`constrOptim`; 1.47.0): R's barrier.value is its inner optim's value less f at par, which keeps only the digits of the barrier above f's rounding: 0 for a barrier of 1e-3 next to f of 1e300, 1e-9 off at an offset of 1e8. rStats.js computes the barrier at par from its formula, -mu sum(s_old log s - ui par) (equal to R's elsewhere to the last digits). experiments/w147/w3/03b-constroptim-value.R. | R: base R |
+| D1800 | 1.52.3 | nlm stopping before the minimum | (`nlm`, 1.52.3): for f(p) = sum exp(s (p - c)) - s p with s = (1.8, 3.94, 1.81), c = (1.74, -1.79, -1.31) from (-0.03, 0.68, 0.69), R stops at its 100 iterations (code 4) with f = 46.31; the minimum is 9.2917 at c, which rStats.js reaches in 45 iterations. With s = (1.5, 1.98), c = (-1.94, -0.8) from (0.79, 0.14) R stops with the error "non-finite value supplied by 'nlm'". | R: base R; error of R: suspected; reports: R171 |
 
 <a id="design-choice"></a>
 

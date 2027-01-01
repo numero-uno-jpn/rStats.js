@@ -22,7 +22,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (179)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (432)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (303)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (305)
 - [意図的な違い](#design-choice) (740)
 - [R に合わせた挙動](#matched) (68)
 - [対応していないもの](#unsupported) (35)
@@ -1325,6 +1325,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1712 | 1.50.0 | ほかの研究より極端に精度の高い研究があるときの `rma` | (係数の数以下の研究で、分散が約 1e6 倍以上違うとき): 射影行列のトレースで桁落ちが起きます。分散を 1e-12 まで小さくした乱数の 120 組のうち、R では 3 組で DerSimonian-Laird などの tau2 や標準誤差がずれ (0 のはずが 0.0037)、REML の 1 組が収束しませんでした。`rma` は、そのときだけ、トレース・Q・射影行列を精度の高い研究との対比から求めます。500 組で 70 桁の計算と 5e-9 まで一致します。 | R: R 本体 |
 | D1747 | 1.52.1 | Paule-Mandel 推定の許容差 | (`metabin` など meta の関数の `methodTau: "PM"`): 推定値では、一般化した Q が自由度と等しくなります。6 つの 2 x 2 の表で、meta は tau2 1.923064 で止まりますが、方程式の解は 1.923052 (rStats.js の値) です。データによっては、差がもっと大きくなることがあります。 | R: meta |
 | D1789 | 1.52.3 | 効果量がすべて同じ研究の Egger の検定 | (`metabias`、`model: "lm"` の `regtest`、1.52.3): 効果量がすべて等しいと残差がなく、検定は 0/0 です。meta の `metabias` と metafor の `regtest` は丸め誤差を検定し (8 つの効果量がすべて 5 なら t は 0.18、5.3 なら −0.66)、NaN になるのは効果量が 0 のときだけです。rStats.js は共通の値によらず `NaN` を返します。 | R: meta, metafor |
+| D1799 | 1.52.3 | tau2 = 0 で終わる metafor の REML の推定 | (`metarate`、REML の `rma` と `metagen`; 1.52.3): 10 研究の発生率 (発生数 60, 6, 0, 2, 0, 5, 7, 0, 0, 0、観察時間 51, 330, 85, 370, 17, 470, 350, 90, 140, 390; `sm = "IR"`、`method = "Inverse"`) で、metafor は、Fisher scoring が局所的な最大で止まった可能性があると警告して tau2 を 0 にします (変量効果の推定値 0.00438)。`stepadj` を 0.5 や 0.1 にしても同じです。metafor 自身の対数尤度は、そこで -2.92、rStats.js の 1.857e-5 (推定値 0.00733) で -1.44 です。後者が最大です。 | R: meta, metafor; R の誤り: 疑い; 報告: R170 |
 
 <a id="r-inaccurate-estimated-marginal-means"></a>
 
@@ -1409,6 +1410,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0915 | 1.31.0 | ちょうど 2 次の目的関数の nlminb | Linux の R 4.6.2 は (Windows の R 4.5.2 では起きない)、最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束(convergence 0) とします。2 次の目的関数の最小点から始めたときも、R は "function evaluation limit reached without convergence (9)" (convergence 1) で終わります。rStats.js はその場で "both X-convergence and relative convergence (5)" として収束します (1.34.0 の照合)。 | R の誤り: 誤りではない; 報告: R051 |
 | D0956 | 1.34.0 | 重根での `polyroot` | R の `polyroot` は複素の 2 重・3 重根を 7e-9〜3e-8 割り (`polyroot(c(4, -8, 8, -4, 1))` は 1 + i の二重根に 0.99999998 + 1.00000004i と 1.00000002 + 0.99999996i)、他の根の隣の重根を共役でない 2 根として 1e-8〜1e-7 ずらして返し、根 1 と 1.000001 を持つ 3 次式では虚部を持って 5.6e-8 ずれます。rStats.js は (係数の丸めの範囲で) 重根を同じ値の組で返し、作りの根から 2e-15 以内です。実の重根は R の中心と一致し (2e-10)、他の根に近くない根は D0918 の方法のビットのままです。 | R: R 本体 |
 | D1507 | 1.47.0 | constrOptim の barrier.value | (`constrOptim`; 1.47.0): R の barrier.value は内側の optim の値から par での f を引いたもので、f の丸めより上の桁しか残りません (f が 1e300 の隣の 1e-3 の障壁は 0、1e8 のずれでは 1e-9 の誤差)。rStats.js は par での障壁をその式 -mu sum(s_old log s - ui par) から計算します (ほかの所では R と最後の桁まで一致)。experiments/w147/w3/03b-constroptim-value.R。 | R: R 本体 |
+| D1800 | 1.52.3 | 最小値の手前で止まる nlm | (`nlm`, 1.52.3): f(p) = sum exp(s (p - c)) - s p、s = (1.8, 3.94, 1.81)、c = (1.74, -1.79, -1.31) を (-0.03, 0.68, 0.69) から始めると、R は 100 回の反復で止まり (コード 4)、f = 46.31 を返します。最小値は c での 9.2917 で、rStats.js は 45 回で届きます。s = (1.5, 1.98)、c = (-1.94, -0.8) を (0.79, 0.14) から始めると、R は "non-finite value supplied by 'nlm'" で止まります。 | R: R 本体; R の誤り: 疑い; 報告: R171 |
 
 <a id="design-choice"></a>
 
