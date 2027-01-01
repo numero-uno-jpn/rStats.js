@@ -298,12 +298,21 @@ export function glmConfint(
   // 1.52.3: on separated data the iterations to the last digit can leave the fit for a point that is no maximum (deviance 426
   // for the fit's 9e-10), whose limits were infinite where they are finite, or not converge: from the coefficients of the fit instead, else the
   // fit as it was given, where its deviance is the least one (to 1e-6, by descend); the limits are NaN where it is not
-  const worse = (f: IrlsFit | undefined): boolean => f === undefined || f.deviance - fit.deviance > 1e-6 * (1 + Math.abs(fit.deviance));
+  // (or lower than any fit's: coefficients of 4e14 that cancel, whose rounded predictors gave 8.97 where the least deviance
+  // is 9.10; every limit was NaN)
+  const zeros = model.x.map(() => 0);
+  let lowest: number | undefined;
+  const impossible = (f: IrlsFit): boolean => {
+    if (!(fit.deviance - f.deviance > 1e-6 * (1 + Math.abs(fit.deviance)))) return false;
+    lowest ??= descend(model, cols, zeros, [zeros])?.deviance ?? NaN;
+    return lowest - f.deviance > 1e-6 * (1 + lowest);
+  };
+  const worse = (f: IrlsFit | undefined): boolean => f === undefined || f.deviance - fit.deviance > 1e-6 * (1 + Math.abs(fit.deviance)) || impossible(f);
   if (canonical && zScale === 0 && worse(fullFit)) {
     fullFit = convergedRefit(model, cols, new Warnings(), { start: cols.map((j) => fit.coefficients[j]!), qrTol });
     if (worse(fullFit)) {
       fullFit = undefined;
-      const zero = model.x.map(() => 0), d = descend(model, cols, zero, [zero]);
+      const d = descend(model, cols, zeros, [zeros]);
       if (d !== undefined) {
         try {
           const one = refit(model, cols, new Warnings(), { qrTol, start: model.start === undefined ? undefined : cols.map((j) => model.start![j]!) }).fit;

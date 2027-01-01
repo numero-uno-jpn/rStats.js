@@ -122,4 +122,21 @@ describe("glmConfint on a separated group", () => {
     const none = glm("y ~ x1 + x2 + low + high", o, { family: "poisson", epsilon: 1e-12, weights: rest }).deviance;
     expect(Math.sqrt(at - none)).toBeCloseTo(qnorm(0.975) as number, 6);
   });
+
+  it("a fit whose coefficients of 4e14 cancel: its deviance is below the least one (tables#11900011868)", () => {
+    // every limit was NaN; those of the data with 0 and 1 exchanged were found
+    const d = {
+      x1: [132, 136, 129, 125, 115, 115, 137, 126, 136, 141, 103, 84, 118, 128, 134, 144, 152, 127, 134, 123, 95],
+      x2: [119, 132, 122, 126, 134, 124, 133, 130, 116, 134, 97, 100, 116, 124, 130, 135, 155, 134, 120, 128, 106],
+      g: [..."CCCCCCCCDDDDDBBBBAAAA"], y: [1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0],
+    };
+    const q = glmConfint(glm("y ~ x1 + x2 + g", d, { family: "binomial" }));
+    const e = glmConfint(glm("y ~ x1 + x2 + g", { ...d, y: d.y.map((v) => 1 - v) }, { family: "binomial" }));
+    const same = (a: number, b: number): void => { if (Number.isFinite(a)) expect(Math.abs(a - b)).toBeLessThan(1e-4 * Math.abs(a)); else expect(a).toBe(b); };
+    q.lower.forEach((v, j) => same(v, -e.upper[j]!));
+    q.upper.forEach((v, j) => same(v, -e.lower[j]!));
+    expect(q.lower[1]).toBeCloseTo(-0.41823125, 6);
+    expect(q.lower[0]).toBe(-Infinity);
+    expect(q.upper[5]).toBe(Infinity);
+  });
 });
