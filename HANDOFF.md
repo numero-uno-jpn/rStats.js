@@ -15,7 +15,7 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
   1. **足した 2 組 `pooled` (メタ分析 10) と `after` (混合モデル・emmeans の続き 11) の判定**: 未確認が多く、運転の中で止まっている。まだどれも判定していない。初めの見立て: `lsMeans` の "subscript out of bounds" と PIRLS・"tau2.max" などは R が止まる例。`lmerPredict`・`glmerPredict`・`glmerCount` の小さな違いは最適化の止まる所か許容幅の違いらしいが、`lmerPredict` には小さいデータで 0.6 ずれる例 (`after#10500000023`) があるので、対数尤度を比べて確かめる。`glmerSummary` の p 値 (0.134 と 0.132) は標準誤差の求め方を確かめる。Thompson 法の `metabias`、`metacum`・`metainf`・`metaSubgroup` の 1e-3 ほどの違いは tau2 の収束の幅を疑う。許容幅か R の側の `control` を直すと、大半が消える見込み。
   2. `examples` の新しい種類 (`ses`・`rmst2`・`ciThresholds`・`caCoord`・`mcreg`・`clmm`、`watch1523a` の `free1wayConfint`・`ca`・`timeROCCompare`・`numDEpi`)。`rmst2` (rStats.js だけ NaN) と `ciThresholds` を先に。
   3. 残る対象外の約 140 関数 (`examples` の 765 と専用の組で、948 のうち約 810 が対象になった。正確な数は数え直す) と、`clm#9900006772`。
-- **新着の依頼 #284** (rStats Studio、急がない): 対応のある割合の差と Tango (1998) の信頼区間の関数。作るかどうかはユーザーに確認する。#285 (R-bug-report) は返信不要で、`clm` の信頼区間を一部だけ比べる案は実施済み。
+- **新着の依頼 #284** (rStats Studio、急がない): 対応のある割合の差と Tango (1998) の信頼区間の関数。**1.52.3 に入れる** (ユーザーの承認、2027-01-01。#284 に予定を返信済み)。式は自分で確かめ、`PropCIs::scoreci.mp` の出力 (向きは逆) と依頼の 5 例で照合し、Tango (1998) を references.json に足す。`mcnemarTest` の返り値は変えない。名前と形が決まったとき、公開したときに #284 へ知らせる。#285 (R-bug-report) は返信不要で、`clm` の信頼区間を一部だけ比べる案は実施済み。
 - **方針**: これから見つかる修正は 1.52.3。`clmConfint` の高速化はしない (ユーザーの判断、2027-01-01。時間がかかるのは正しい限界を見落とさないため)。
 
 ## 1.52.2 の公開の記録 (2027-01-01)
