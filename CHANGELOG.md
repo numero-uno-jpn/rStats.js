@@ -12,6 +12,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 ### Fixed
 
 - `refGrid`, `emmeans` and the functions on their grids: in a model with an interaction that has empty cells, a prediction for an empty cell is `NaN`. With a covariate asked for very far from the data (about 1e9 times their spread, `at: { x: [...] }`) it was a number without a warning. Whether a cell is estimable is now judged by the columns that take part in its relation only, and agrees with exact arithmetic in 230,000 cells of random designs.
+- `lmer` with a random slope or several terms: the fit could end at a nearly singular minimum when a slightly lower one lay close beside it (seen once in about 280,000 random fits; the log-likelihood was 0.000025 lower and the predictions differed by 0.001). The search now also looks a little further from 0 along each standard deviation that is nearly 0.
 
 ## 1.52.3 - 2027-01-02
 

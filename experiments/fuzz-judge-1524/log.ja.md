@@ -20,3 +20,5 @@
 - `after(lsMeans)`: R が低い山で止まる (`lsmeans-seven-rows.R`)。`after(lmerStep)`: 一方がもう一方をまとめただけの要因 (D1803)。`binomDiffEquivalenceTest` の区間: 比べ方の側 (-1〜1 に収める処理)。
 - 図のデータ 10 関数と `cpgram` を足した (ファジングの対象は 884)。
 - 15 種類を判定し、rStats.js の誤りはなし。R が低い山で止まる (`step-start.R`、`mixed-three.R`)、原点から遠い値の R の `NaN` (`refgrid-units.R`、`ansari-nan.R`)、`ansariTest` の区間の端が 1 つに決まらない例 (`ansari-ci.R`、R も同じ値)、箱ひげ図の境界ちょうどの値 (D1680)、R の使い回し (`netcomb-ni.R`)。`rq`・`lsMeans`・`aggregate` の 3 種類は桁落ち、`regrid` は分かれたデータの 0 に近い標準誤差。
+- **rStats.js の誤り** `after(lmerPredict)` (`after#12800619065p`、ふつうのデータ): `lmer` がほぼ特異な山 (対数尤度 -83.0972958) で止まり、すぐ隣の高い山 (-83.0972705、R と同じ) を見落とした。探索が「見た点に近い」として打ち切るため (`lmer-beside-singular.py`: 基準を独立に書き、30 の開始値がすべて高い山に着く)。`src/models/mixedGlobal.ts` を直し、28,328 例で前後を比べて悪くなった例は 0。
+- p 値の許容差 0.001 に隠れていた違いを、貯めた例で調べた。反復計算と `jointTests` (D0842) 以外は、条件をそろえた R が rStats.js と一致するか、登録済みの違い (D0005、D0075、D0114、D0127、D0274、D0829、D0836、D1650、D1747)。許容差を 1e-6 にし、0.001 以下の違いは別の種類 (small) にした。
