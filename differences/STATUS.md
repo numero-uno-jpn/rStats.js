@@ -21,8 +21,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1554 | not a question of a bug in R |
-| `suspected` | 13 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 181 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `suspected` | 12 | an error in R is suspected (from the output; not yet confirmed) |
+| `confirmed` | 182 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 57 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
@@ -548,7 +548,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1053 | confirmed | lme4 |  | simulate with newdata for a binomial cbind() response (simulateGlmer, 1.35.0): lme4 takes the numbers of … |
 | D1105 | confirmed | lme4 | R138 | simulate and bootMer with re.form keeping the first of two random terms (simulateLmer, bootMerLmer; 1.35.1) … |
 | D1564 | confirmed | outliers | R084 | Grubbs' test: the two-sided p-value (grubbsTest, twoSided: true; 1.48.0, rStats Studio's feedback on 1.47.0) … |
-| D1787 | suspected | outliers | R160 | Grubbs' test of constant data (grubbsTest, 1.52.2): with all values equal the statistic is 0/0. outliers' … |
+| D1787 | confirmed | outliers | R160 | Grubbs' test of constant data (grubbsTest, 1.52.2): with all values equal the statistic is 0/0. outliers' … |
 | D1328 | confirmed | PMCMRplus |  | The permutation p-value of the first dose in the step-down trend tests (1.35.1): PMCMRplus takes min(1, 2 P(Z … |
 | D1596 | confirmed | PMCMRplus | R096, R102 | manyOneUTest, pageTest, quadeTest where PMCMRplus is wrong (1.49.2): with unequal group sizes PMCMRplus's … |
 | D1658 | confirmed | PMCMRplus | R104 | The two-sided permutation test of shirleyWilliamsTest (method: "boot", 1.49.2): the larger of the statistics … |

@@ -50,8 +50,8 @@ all of the data, and faults that were repaired on the way are counted too.
 <!-- reliability:random -->
 | | |
 |---|---|
-| Data sets (all runs together) | 192,038,670 (61 runs up to 2027-01-01, of the versions from 1.49.2 to 1.52.3) |
-| With results of both to compare | 174,408,530 |
+| Data sets (all runs together) | 193,501,390 (62 runs up to 2027-01-02, of the versions from 1.49.2 to 1.52.3) |
+| With results of both to compare | 175,835,578 |
 | Functions or sets of functions | 59 |
 | No unexplained difference | `chisqTest`, `fisherTest`, `prcomp`, `roc` |
 | Kinds of differences | 890 (on R's side 530, neither better 255, faults of rStats.js 70, of the comparison itself 35, not judged yet 0) |
@@ -72,6 +72,53 @@ better one are under "Known weak points".
 
 What this does not show: a fault that rStats.js and R share is not seen; the share of differences is that of the
 generated data, not of real use; and the other functions are compared on designed cases only.
+
+### What the random comparison found, release by release
+
+The runs are grouped by the release that repaired what they found: those on 1.52.1, and on the versions under development
+after it, led to 1.52.2. A serious fault is one marked "high" in the list of [fixes](fixes.md) (our own grading).
+
+<!-- reliability:random-faults -->
+| Repaired in | Runs from | Function sets | Compared with R | Faults of rStats.js | Per million | Serious ones | Serious, per million |
+|---|---|--:|--:|--:|--:|--:|--:|
+| 1.49.3 | 2026-12-24 | 42 | 4,108,129 | 12 | 2.92 | 4 | 0.97 |
+| 1.50.0 | 2026-12-25 | 44 | 50,888,222 | 15 | 0.29 | 6 | 0.12 |
+| 1.51.0 | 2026-12-27 | 44 | 20,561,611 | 5 | 0.24 | 0 | 0.00 |
+| 1.52.0 | 2026-12-28 | 44 | 5,902,858 | 2 | 0.34 | 0 | 0.00 |
+| 1.52.1 | 2026-12-28 | 52 | 53,680,998 | 23 | 0.43 | 5 | 0.09 |
+| 1.52.2 | 2026-12-31 | 55 | 19,658,041 | 22 | 1.12 | 1 | 0.05 |
+| 1.52.3 | 2027-01-01 | 59 | 19,625,775 | 11 | 0.56 | 1 | 0.05 |
+| (1.52.3 itself) | 2027-01-01 | 59 | 1,409,944 | 0 | 0.00 | 0 | 0.00 |
+<!-- /reliability:random-faults -->
+
+The rate is not a steady decline, and the rows are not equal tests. It fell by a factor of ten after the first runs, and was
+higher again for 1.52.1 and 1.52.2, whose runs took in new sets of functions and more extreme data (`rmaMv`, `clmm`, `structTS`, the
+examples of the documentation with random data, and others). The rate of serious faults is much lower than at the start: 0.97 per million
+in the first runs, 0.12 or less since, and 0.05 for the last two releases. Most of the later faults need special
+data, such as groups that a predictor separates completely. The last row is the released 1.52.3, whose run is still short: no fault
+found in it yet does not mean that there is none. A fault is counted once, however many data sets show it, and the rate is
+that of this generated data, not of real use. 1.51.1 is not listed: it repaired nothing found in this way.
+
+**Where the two differ, R is not therefore wrong.** Most kinds of differences on R's side are limits of
+floating-point arithmetic or of an iterative search on extreme data, some of them documented or announced by a warning, and others
+are a choice between two defensible definitions. Only what still looked like a fault after the
+checks above became a candidate for a report. The candidates are then judged apart from this project, by a reader of R's
+sources (which rStats.js is written without); "not a bug" there means by design, a known limit, or data that cannot be
+estimated.
+
+<!-- reliability:random-r -->
+| Release | Compared with R | Candidates | Per million | Confirmed as bugs | Not bugs | Not judged yet |
+|---|--:|--:|--:|--:|--:|--:|
+| up to 1.52.1 | 135,141,818 | 20 | 0.15 | 16 | 4 | 0 |
+| 1.52.2 | 19,658,041 | 7 | 0.36 | 3 | 4 | 0 |
+| 1.52.3 | 19,625,775 | 14 | 0.71 | 10 | 3 | 1 |
+| **all** | 174,425,634 | 41 | 0.24 | 29 | 11 | 1 |
+<!-- /reliability:random-r -->
+
+"Confirmed" is that reader's verdict, not the authors' answer: most of these are not reported yet, and some are already
+corrected in a development version. Most are in packages, not in R itself, and some are minor or need unusual data. The candidates were
+collected from 1.52.1 on, so its row takes in the earlier runs as well. Each has a page under
+[reports](../differences/reports/README.md).
 
 ## Known weak points
 

@@ -21,8 +21,8 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1554 | 該当しない |
-| `suspected` | 13 | 疑い |
-| `confirmed` | 181 | 確定 |
+| `suspected` | 12 | 疑い |
+| `confirmed` | 182 | 確定 |
 | `not-a-bug` | 57 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
@@ -548,7 +548,7 @@
 | D1053 | 確定 | lme4 |  | 二項分布の cbind() の応答で newdata を与えた simulate (simulateGlmer、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 … |
 | D1105 | 確定 | lme4 | R138 | 2 つの変量項のうち最初を残す re.form での simulate と bootMer (simulateLmer、bootMerLmer; 1.35.1): re.form が ~ (1 — S) の y ~ A … |
 | D1564 | 確定 | outliers | R084 | Grubbs の検定の両側の p 値 (grubbsTest、twoSided: true、1.48.0。rStats Studio の 1.47.0 への意見から): outliers の … |
-| D1787 | 疑い | outliers | R160 | すべて同じ値のデータの Grubbs の検定 (grubbsTest、1.52.2): 値がすべて等しいと統計量は 0/0 です。outliers の grubbs.test は G を NaN、p 値を 0 … |
+| D1787 | 確定 | outliers | R160 | すべて同じ値のデータの Grubbs の検定 (grubbsTest、1.52.2): 値がすべて等しいと統計量は 0/0 です。outliers の grubbs.test は G を NaN、p 値を 0 … |
 | D1328 | 確定 | PMCMRplus |  | 段階的減少の傾向検定での最初の用量の置換 p 値 (1.35.1): PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js … |
 | D1596 | 確定 | PMCMRplus | R096, R102 | PMCMRplus が誤る manyOneUTest・pageTest・quadeTest (1.49.2): 群の人数が違うと、PMCMRplus の対照群との U 検定は統計量の中心が誤ります (中心は n1 nj … |
 | D1658 | 確定 | PMCMRplus | R104 | shirleyWilliamsTest の両側の並べ替え検定 (method: "boot"、1.49.2): 2 つの向きの統計量の大きい方を使うので、x と −x の p は同じです。PMCMRplus … |

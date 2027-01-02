@@ -110,7 +110,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1656 | 1.49.2 | `p` を与えた 2 群の `propTest` の連続修正 | : 1 群のときの R と同じく、修正は隔たりを超えません (`p` を与えた 2 群について、R のヘルプに記述はありません)。`prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` は完全に合うデータで X-squared 0.15 を出しますが、rStats.js は 0、p 1 です。 | R: R 本体; R の誤り: 確定; 報告: R088 |
 | D1657 | 1.49.2 | 2 つの率の比較の期待度数 | (2 つの度数と 1 以外の `r` の `poissonTest`、1.49.2): 比が r のとき 1 つ目の度数の期待値は n r T1 / (r T1 + T2) で、R の p 値が使う二項分布もこれです。R の "expected count1" は n r T1 / (T1 + r T2) です (度数 11 と 23、T 800 と 3011、r 2 で、11.798 のところ 7.974)。p 値・区間・推定値は一致します。 | R: R 本体; R の誤り: 確定; 報告: R085 |
 | D1723 | 1.52.1 | 丸めだけが違う値のある Kendall の検定 | (`corTest`): rStats.js は渡された値のまま順位を付け、同じ値だけを同順位と数えます (計算で作った 37 個の値で z は 1.2945 で、式どおりの計算と一致)。R の `cor.test(method = "kendall")` は 1.2874 で、統計量と、その分散に入る同順位の数え方がそろっていません。先に 12 桁に丸めて、等しいはずの値を同順位にすると、どちらも 1.4071 です。 | R: R 本体; R の誤り: 確定; 報告: R130 |
-| D1787 | 1.52.2 | すべて同じ値のデータの Grubbs の検定 | (`grubbsTest`、1.52.2): 値がすべて等しいと統計量は 0/0 です。outliers の `grubbs.test` は G を `NaN`、p 値を 0 とし、確かな外れ値があるように読めます。rStats.js はどちらも `NaN` です。 | R: outliers; R の誤り: 疑い; 報告: R160 |
+| D1787 | 1.52.2 | すべて同じ値のデータの Grubbs の検定 | (`grubbsTest`、1.52.2): 値がすべて等しいと統計量は 0/0 です。outliers の `grubbs.test` は G を `NaN`、p 値を 0 とし、確かな外れ値があるように読めます。rStats.js はどちらも `NaN` です。 | R: outliers; R の誤り: 確定; 報告: R160 |
 | D1795 | 1.52.3 | `boot.stratified = FALSE` で、片方の群がない標本を引いたときの pROC の `ci.thresholds` と `ci.se` | (`ciThresholds`・`ciSe`、1.52.3。`ci.coords` は D1516): 40 例中 3 例が陽性のデータでは、約 25 回に 1 回、陽性のない標本になります。`ci.thresholds` は止まり ("missing values and NaN's not allowed if 'na.rm' is FALSE")、特異度が 1 つの `ci.se` も止まります ("dim(X) must have a positive length")。rStats.js はその標本を除き、警告で知らせます。 | R: pROC; R の誤り: 確定; 報告: R166 |
 
 <a id="r-bug-multiple-comparisons"></a>

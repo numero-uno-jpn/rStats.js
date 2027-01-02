@@ -21,12 +21,31 @@ for (const run of Object.values(runs)) {
 }
 const total = { run: 0, compared: 0, unexplained: 0 };
 for (const f of Object.values(functions)) for (const key of Object.keys(total)) total[key] += f[key];
+// the runs by the release that repaired what they found: a run on 1.49.2 led to 1.49.3, one on 1.52.1 or on the versions
+// under development after it ("v1.52.1-fix-...") to 1.52.2. `tested` is set for a release's own code: nothing to repair yet
+const LED_TO = [["v1.52.2-fix-fdb725cda", null, "1.52.3"], ["v1.52.2", "1.52.3"], ["v1.52.1", "1.52.2"], ["v1.52.0", "1.52.1"], ["v1.51.1", "1.52.0"], ["w-1.51", "1.51.0"],
+  ["w-1.50", "1.50.0"], ["1.49.3", "1.50.0"], ["1.49.2", "1.49.3"]];
+const batches = [];
+for (const run of Object.values(runs).sort((a, b) => a.started.localeCompare(b.started))) {
+  const led = LED_TO.find(([start]) => run.version.startsWith(start));
+  if (led === undefined) throw new Error(`version ${run.version}: add it to LED_TO`);
+  const [, release, tested] = led;
+  let b = batches.find((e) => e.release === release && e.tested === (tested ?? null));
+  if (b === undefined) batches.push(b = { release, tested: tested ?? null, from: run.started.slice(0, 10), runs: 0, functions: [], run: 0, compared: 0 });
+  b.runs++;
+  for (const [name, v] of Object.entries(run.functions)) {
+    if (!b.functions.includes(name)) b.functions.push(name);
+    b.run += v.run ?? 0;
+    b.compared += v.compared ?? 0;
+  }
+}
+for (const b of batches) b.functions = b.functions.length;
 // the kinds of differences: those of the comparison with R; the checks without R ("meta | ...") apart
 const kinds = { r: 0, tie: 0, fault: 0, tool: 0, open: 0 }, withoutR = { ...kinds };
 for (const [name, v] of Object.entries(json("config/ledger.json"))) (name.startsWith("meta |") ? withoutR : kinds)[v.status]++;
 writeFileSync(new URL("../reliability/random.json", import.meta.url), `${JSON.stringify({
   about: "Counts of the random comparison with R over all runs and versions; written by scripts/reliability-random.mjs. unexplained: before they were judged.",
-  read, version, runs: Object.keys(runs).length, total, kinds, withoutR,
+  read, version, runs: Object.keys(runs).length, total, kinds, withoutR, batches,
   functions: Object.fromEntries(Object.entries(functions).sort(([a], [b]) => a.localeCompare(b))),
 }, null, 1)}\n`);
 console.log(read, total, kinds, withoutR);
