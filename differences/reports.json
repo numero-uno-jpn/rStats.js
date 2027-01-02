@@ -5985,7 +5985,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": "2026-12-31",
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -5998,7 +5998,7 @@
       "D1722"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready. Second reply (2026-12-31): with equal error sums of squares it is wrong only about half of the time, by rounding.",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready. Second reply (2026-12-31): with equal error sums of squares it is wrong only about half of the time, by rounding. R-bug-report 2027-01-02 (claude-code-work #288): reported by R-bug-report (afex GitHub issue #140); the date was not given. Do not open it: a report may quote the package's source.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6140,7 +6140,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": "2026-12-31",
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -6153,7 +6153,7 @@
       "D1736"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready. Reproduced on R 4.6.2 and R-devel r91079.",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready. Reproduced on R 4.6.2 and R-devel r91079. R-bug-report 2027-01-02 (claude-code-work #288): reported by R-bug-report (R Bugzilla Bug 19445); the date was not given. Do not open it: a report may quote the package's source.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6613,7 +6613,7 @@
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": "2026-12-31",
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -6624,7 +6624,7 @@
       "D1769"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready.",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready. R-bug-report 2027-01-02 (claude-code-work #288): reported by R-bug-report (car GitHub issue #9); the date was not given. Do not open it: a report may quote the package's source.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6846,7 +6846,7 @@
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": "2027-01-01",
+      "lastChecked": "2027-01-02",
       "resolved": null
     },
     "drafts": [],
@@ -6857,7 +6857,7 @@
       "D1781"
     ],
     "summary": "",
-    "response": "R-bug-report 2027-01-01 (#282): a bug; the report is ready. Also in epiR 3.0.3.",
+    "response": "R-bug-report 2027-01-01 (#282): a bug; the report is ready. Also in epiR 3.0.3. R-bug-report 2027-01-02 (claude-code-work #288): reported by R-bug-report (an e-mail to the maintainer of epiR); the date was not given. Do not open it: a report may quote the package's source.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -7100,7 +7100,7 @@
       "D1796"
     ],
     "summary": "",
-    "response": "R-bug-report 2027-01-02 (claude-code-work #282, corrected): a bug; an e-mail to the maintainer is written, not sent. It is met with the default numbers of samples too: with x rounded to one decimal LinReg, nestedbootstrap and tBoot stopped in 7 of 8 runs on 8 points and in 2 or 3 of 8 on 10. Without the nested bootstrap the interval can be wrong instead (Deming's slope 0.826 to Inf for 6 points, 4 of them with the same x); TS, PBequi and PaBaLarge stop with another error there.",
+    "response": "R-bug-report 2027-01-02 (claude-code-work #282, corrected): a bug; an e-mail to the maintainer is written, not sent. It is met with the default numbers of samples too: with x rounded to one decimal LinReg, nestedbootstrap and tBoot stopped in 7 of 8 runs on 8 points and in 2 or 3 of 8 on 10. Without the nested bootstrap the interval can be wrong instead (Deming's slope 0.826 to Inf for 6 points, 4 of them with the same x); TS, PBequi and PaBaLarge stop with another error there. R-bug-report 2027-01-02 (claude-code-work #288): reported by R-bug-report (an e-mail to the maintainer of mcr); the date was not given. Do not open it: a report may quote the package's source.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""

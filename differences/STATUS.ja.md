@@ -414,12 +414,12 @@
 | R126 | cellranger, readxl | read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1 | 候補 |  | 2026-12-30 | D1685 |
 | R127 | pwr | pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level | 候補 |  | 2026-12-30 | D1606 |
 | R128 | R (stats) | wilcox.test (conf.int = TRUE, normal approximation): the limits depend on the unit of the data | 取り下げ |  | 2026-12-30 | D1651 |
-| R129 | afex | aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345) | 候補 |  | 2026-12-31 | D1722 |
+| R129 | afex | aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345) | 候補 |  | 2027-01-02 | D1722 |
 | R130 | R (stats) | cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula) | 候補 |  | 2026-12-31 | D1723 |
 | R131 | forecast | ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable | 取り下げ |  | 2026-12-31 | D1730 |
 | R132 | metafor | print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero | 候補 |  | 2026-12-31 | D1731 |
 | R133 | survival | survfit of a coxph fit without events and with a missing covariate value stops (NA/NaN/Inf in foreign function call; subscript out of bounds) | 候補 |  | 2026-12-31 | D1735 |
-| R134 | R (stats) | aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows | 候補 |  | 2026-12-31 | D1736 |
+| R134 | R (stats) | aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows | 候補 |  | 2027-01-02 | D1736 |
 | R135 | R (stats) | optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14 | 候補 |  | 2026-12-31 | D1744 |
 | R136 | ordinal | clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150) | 候補 |  | 2026-12-31 | D1726 |
 | R137 | nnet | multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002 | 取り下げ |  | 2026-12-31 | D1741 |
@@ -435,7 +435,7 @@
 | R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | 取り下げ |  | 2026-12-31 | D1766 |
 | R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | 取り下げ |  | 2026-12-31 | D1767 |
 | R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | 取り下げ |  | 2026-12-31 | D1768 |
-| R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | 候補 |  | 2026-12-31 | D1769 |
+| R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | 候補 |  | 2027-01-02 | D1769 |
 | R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | 候補 |  | 2026-12-31 | D1770 |
 | R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | 候補 |  | 2026-12-31 | D1771 |
 | R153 | emmeans | adjust = "scheffe": the rank can be too high, and so the intervals too wide and the p-values too large | 候補 |  | 2027-01-01 | D1772 |
@@ -443,7 +443,7 @@
 | R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | 取り下げ |  | 2027-01-01 | D1774 |
 | R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | 取り下げ |  | 2027-01-01 | D1778 |
 | R157 | stats | arima() reports too high a log-likelihood beside a unit root | 候補 |  |  | D1746 |
-| R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | 候補 |  | 2027-01-01 | D1781 |
+| R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | 候補 |  | 2027-01-02 | D1781 |
 | R159 | stats | anova.loess() drops the sign of F: a larger model that fits worse can look better | 取り下げ |  |  | D1786 |
 | R160 | outliers | grubbs.test() gives a p-value of 0 for constant data | 候補 |  |  | D1787 |
 | R161 | lmerTest | ls_means() stops with 'subscript out of bounds' for a model with character columns | 候補 |  | 2027-01-02 | D1788 |
