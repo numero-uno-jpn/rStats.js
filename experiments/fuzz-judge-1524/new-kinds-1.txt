@@ -1,0 +1,12 @@
+type II: y ~ x1 * g + (1 | id) | F 3.0156214 0.2065475 0.2056271 | df 34.85389 34.11491 34.36226 
+type II: y ~ x2 * g + (1 | id) | F 24.4291608  0.2065475  0.2056271 | df 33.97756 34.11491 34.36226 
+1: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+2: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+four rows, x1 : logLik -1.4188924 sigma 0.398663 
+five rows, x1 : logLik -7.33775127 population 86.6804 52.4075 57.7599 57.0909 51.7385 
+four rows, x2 : logLik -1.41893853 sigma 0.292 
+five rows, x2 : logLik -0.429996022 population 68.9058 52.4077 57.7615 57.0923 51.7385 
+Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 

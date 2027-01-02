@@ -6,6 +6,8 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 
 ## ここから再開 (2027-01-02): 1.52.3 を公開した。次は 1.52.4
 
+**1.52.4 の途中 (2027-01-02)**: `watch1523m` の新しい種類は 10:00 までの分を判定済み (`experiments/fuzz-judge-1524/log.ja.md`)。`refGrid`・`emmeans` が、遠い共変量でデータのない組に数値を出す誤りを直した (`src/models/emmEstimable.ts`)。公開のときに `reliability/bugs.json` へ 1 件足す (`foundBy: fuzz`、`data: special`)。次は、ファジングの対象外の計算関数の追加と、直した版への運転の差し替え。
+
 - **rStats.js 1.52.3**: npm で公開済み (2027-01-02)。main は `36b126775`、タグ `v1.52.3`。コードは `fdb725cda` と同じ。CI は run 53212528299 (`1db329151`) で Node 22・24 とも合格。CDN とサイトも 1.52.3。#284 へ番号を知らせた (close は先方)。
 - **次**: `watch1523m` (1.52.3 と同じコード) の新しい種類の判定。ファジングの対象外の計算関数 (約 35、`sobelTest`・`ssizePaired2x2` など) を、比べられるものから足す。見つけた誤りは 1.52.4。
 - **R の報告**: R161〜R173 の判定は反映済み。R174 (D1806、metafor の ML) の判定待ち。報告先の issue (meta #138、lmerTest #75) は、ソースの引用があるので開かない。
