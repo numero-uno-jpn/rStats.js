@@ -52,6 +52,17 @@ const earlier = (() => {
   }
   return releases;
 })();
+// what the random comparison took in for each release, for the table random-faults (from the history of rstats-fuzz)
+const WIDENED = {
+  "1.49.3": ["the start: common tests, regression, mixed models, survival, time series", "開始: よく使う検定、回帰、混合モデル、生存時間、時系列"],
+  "1.50.0": ["exponential smoothing (`ets`), many covariates, a share of data without anything unusual", "指数平滑 (`ets`)、多くの共変量、特別なところのないデータ"],
+  "1.51.0": ["–", "–"],
+  "1.52.0": ["–", "–"],
+  "1.52.1": ["models with a difficult search (`clmm`, `rmaMv`, `structTS`, `factanal`, …), options left at their defaults before", "探索の難しいモデル (`clmm`・`rmaMv`・`structTS`・`factanal` など)、それまで既定値のままだったオプション"],
+  "1.52.2": ["distributions to the far tails, many more tests, the documented examples with random data; 261 kinds of differences left from earlier runs judged", "分布関数の遠い裾、多くの検定、説明文書の例に乱数のデータを入れたもの。前の運転から残っていた差 261 種類の判定"],
+  "1.52.3": ["what follows a fit (tests, means, predictions), tables of counts, effect sizes, numerical tools", "当てはめの後の計算 (検定、平均、予測)、件数の表、効果量、数値計算の道具"],
+  "1.52.3 itself": ["–", "–"],
+};
 const reports = ((r) => r.reports ?? r)(json("differences/reports.json"));
 const diffs = readdirSync(`${root}differences/entries`).flatMap((f) => {
   const d = json(`differences/entries/${f}`);
@@ -130,13 +141,21 @@ const blocks = {
   },
   "random-faults": (lang) => {
     const per = (n, compared) => (n / (compared / 1e6)).toFixed(2);
+    // the functions of a fault: those with a wrong result, else the names in its text
+    const namesOf = (e) => e.wrong?.functions ?? [...e.en.matchAll(/`([A-Za-z]\w*)`/g)].map((m) => m[1]);
     const rows = random.batches.map((b) => {
       const found = b.release === null ? [] : bugs.bugs.filter((e) => e.foundBy === "fuzz" && e.fixed === b.release), high = found.filter((e) => e.severity === "high").length;
       const name = b.release ?? (ja(lang) ? `(${b.tested} そのもの)` : `(${b.tested} itself)`);
-      return `| ${name} | ${b.from} | ${b.functions} | ${fmt(b.compared)} | ${found.length} | ${per(found.length, b.compared)} | ${high} | ${per(high, b.compared)} |`;
+      const known = new Set(random.batches.slice(0, random.batches.indexOf(b)).flatMap((e) => e.added ?? random.first));
+      const isNew = (e) => { const of = namesOf(e); return of.some((f) => b.added.includes(f)) && !of.some((f) => known.has(f)); };
+      const widened = WIDENED[b.release ?? `${b.tested} itself`];
+      if (widened === undefined) throw new Error(`WIDENED: no text for ${b.release ?? b.tested}`);
+      const functions = b.added === null || b.added.length === 0 ? fmt(b.functions) : `${fmt(b.functions)} (+${b.added.length})`;
+      return `| ${name} | ${b.from} | ${functions} | ${widened[ja(lang) ? 1 : 0]} | ${fmt(b.compared)} | ${found.length} | ${b.added === null ? "–" : found.filter(isNew).length} | ${per(found.length, b.compared)} | ${high} | ${per(high, b.compared)} |`;
     });
-    return [ja(lang) ? "| 直した版 | 運転の開始 | 関数の組 | R と比べた件数 | rStats.js の誤り | 100 万件あたり | うち重大 | 重大、100 万件あたり |"
-      : "| Repaired in | Runs from | Function sets | Compared with R | Faults of rStats.js | Per million | Serious ones | Serious, per million |", "|---|---|--:|--:|--:|--:|--:|--:|", ...rows].join("\n");
+    return [ja(lang) ? "| 直した版 | 運転の開始 | 対象の関数 | 新しく加えたもの | R と比べた件数 | rStats.js の誤り | うち新しい対象の関数 | 100 万件あたり | うち重大 | 重大、100 万件あたり |"
+      : "| Repaired in | Runs from | Functions covered | What was added | Compared with R | Faults of rStats.js | In newly covered functions | Per million | Serious ones | Serious, per million |",
+    "|---|---|--:|---|--:|--:|--:|--:|--:|--:|", ...rows].join("\n");
   },
   "random-r": (lang) => {
     const entries = new Map(diffs.map((e) => [e.id, e]));
@@ -151,12 +170,12 @@ const blocks = {
       const compared = i === first ? random.batches.slice(0, i + 1).reduce((t, e) => t + e.compared, 0) : b.compared;
       const row = [compared, of.length, n("confirmed"), n("not-a-bug"), n("suspected")];
       row.forEach((v, k) => (sum[k] += v));
-      rows.push([i === first ? (ja(lang) ? `${b.release} まで` : `up to ${b.release}`) : b.release, row]);
+      rows.push([b.functions, i === first ? (ja(lang) ? `${b.release} まで` : `up to ${b.release}`) : b.release, row]);
     });
-    rows.push([ja(lang) ? "**合計**" : "**all**", sum]);
-    return [ja(lang) ? "| 版 | R と比べた件数 | 不具合の候補 | 100 万件あたり | 不具合と確認 | 不具合ではない | 判定待ち |"
-      : "| Release | Compared with R | Candidates | Per million | Confirmed as bugs | Not bugs | Not judged yet |", "|---|--:|--:|--:|--:|--:|--:|",
-      ...rows.map(([name, [c, n, ...v]]) => `| ${name} | ${fmt(c)} | ${n} | ${(n / (c / 1e6)).toFixed(2)} | ${v.join(" | ")} |`)].join("\n");
+    rows.push(["", ja(lang) ? "**合計**" : "**all**", sum]);
+    return [ja(lang) ? "| 版 | 対象の関数 | R と比べた件数 | 不具合の候補 | 100 万件あたり | 不具合と確認 | 不具合ではない | 判定待ち |"
+      : "| Release | Functions covered | Compared with R | Candidates | Per million | Confirmed as bugs | Not bugs | Not judged yet |", "|---|--:|--:|--:|--:|--:|--:|--:|",
+      ...rows.map(([functions, name, [c, n, ...v]]) => `| ${name} | ${functions} | ${fmt(c)} | ${n} | ${(n / (c / 1e6)).toFixed(2)} | ${v.join(" | ")} |`)].join("\n");
   },
   coverage: (lang) => {
     const head = ja(lang) ? "| 分野 | 行 | 網羅率 | 呼ばれない関数 |" : "| Area | Lines | Covered | Functions never called |";

@@ -1,6 +1,7 @@
 // Writes reliability/random.json, the counts of the random comparison with R (differential fuzzing), from the records of
 // the tool, a repository of its own (rstats-fuzz: records/runs.json, written by its ops/totals.sh, and config/ledger.json).
-// scripts/reliability.mjs makes the block `random` of docs/reliability.md from it. At each release, after ops/totals.sh:
+// scripts/reliability.mjs makes the block `random` of docs/reliability.md from it. At each release, after ops/totals.sh
+// and tools/reached-by-release.mjs there (a new release also in WIDENED of scripts/reliability.mjs):
 //
 //   node scripts/reliability-random.mjs <folder of rstats-fuzz> <version of rStats.js>
 import { readFileSync, writeFileSync } from "node:fs";
@@ -39,13 +40,23 @@ for (const run of Object.values(runs).sort((a, b) => a.started.localeCompare(b.s
     b.compared += v.compared ?? 0;
   }
 }
-for (const b of batches) b.functions = b.functions.length;
+// the functions that the cases called at the end of each batch (records/reached.json, by tools/reached-by-release.mjs there)
+const reached = json("records/reached.json");
+for (const b of batches) {
+  b.sets = b.functions.length;
+  const now = reached[b.release ?? b.tested]?.functions;
+  if (now === undefined) throw new Error(`records/reached.json: no release ${b.release ?? b.tested}`);
+  const before = reached[batches[batches.indexOf(b) - 1]?.release]?.functions;
+  b.functions = now.length;
+  // (null: the first batch)
+  b.added = b.tested ? [] : before === undefined ? null : now.filter((f) => !before.includes(f));
+}
 // the kinds of differences: those of the comparison with R; the checks without R ("meta | ...") apart
 const kinds = { r: 0, tie: 0, fault: 0, tool: 0, open: 0 }, withoutR = { ...kinds };
 for (const [name, v] of Object.entries(json("config/ledger.json"))) (name.startsWith("meta |") ? withoutR : kinds)[v.status]++;
 writeFileSync(new URL("../reliability/random.json", import.meta.url), `${JSON.stringify({
   about: "Counts of the random comparison with R over all runs and versions; written by scripts/reliability-random.mjs. unexplained: before they were judged.",
-  read, version, runs: Object.keys(runs).length, total, kinds, withoutR, batches,
+  read, version, runs: Object.keys(runs).length, total, kinds, withoutR, first: reached[batches[0].release].functions, batches,
   functions: Object.fromEntries(Object.entries(functions).sort(([a], [b]) => a.localeCompare(b))),
 }, null, 1)}\n`);
 console.log(read, total, kinds, withoutR);
