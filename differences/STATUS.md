@@ -21,9 +21,9 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1554 | not a question of a bug in R |
-| `suspected` | 13 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 12 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 182 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
-| `not-a-bug` | 57 | R's behaviour is intended or defensible |
+| `not-a-bug` | 58 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
@@ -460,7 +460,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R171 | stats | nlm stops short of the minimum, or with an error, on a sum of exponentials | withdrawn |  | 2027-01-02 | D1800 |
 | R172 | lmerTest | drop1 and step test a factor beside its coarsening with the df of the order of the terms | sent | 2027-01-02 | 2027-01-02 | D1803 |
 | R173 | lmerTest | ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula | candidate |  | 2027-01-02 | D1804 |
-| R174 | metafor | rma with method = "ML" ends on the lower of two maxima of the likelihood without a warning | candidate |  |  | D1806 |
+| R174 | metafor | rma with method = "ML" ends on the lower of two maxima of the likelihood without a warning | withdrawn |  |  | D1806 |
 | R175 | survival | summary.survfit(times =): n.event is wrong, without a warning, when a time is given twice | candidate |  |  | D1808 |
 
 ## Entries with a suspected or confirmed bug in R
@@ -604,7 +604,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1744 | confirmed | forecast | R135 | auto.arima leaves out the mean of a series in large units (autoArima): for 24 values from 9.9e13 to 1.4e14 … |
 | D0962 | confirmed | meta | R064 | metacont with sm: "ROM" and metamean with sm: "MLN" at a mean of 0: meta gives the study TE -Inf and no … |
 | D1751 | confirmed | meta, metafor | R140 | metagen and trimfill where metafor's Fisher scoring does not converge: on six studies with effects from 0.35 … |
-| D1806 | suspected | metafor | R174 | metafor's ML estimate of tau2 on a lower maximum (rma, and metarate, metainc, metaprop, metacum, metainf with … |
 | D1696 | confirmed | survival | R100 | se(rmean) of a robust curve (survfit, 1.49.2): the standard error of the restricted mean is that of the … |
 | D1548 | confirmed | emmeans, ordinal | R080, R081 | emtrends of a clm (emtrends; 1.47.0): in the mean.class mode emmeans' trends can be wrong without a scale … |
 | D1791 | confirmed | emmeans | R162 | joint_tests with an interaction of a factor and a covariate in thousands (jointTests, 1.52.3): with an empty … |
@@ -780,7 +779,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R168 candidate: decide whether to send (metafor: regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000)
 - R172 sent 2027-01-02: check for an answer (lmerTest: drop1 and step test a factor beside its coarsening with the df of the order of the terms)
 - R173 candidate: decide whether to send (lmerTest: ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula)
-- R174 candidate: decide whether to send (metafor: rma with method = "ML" ends on the lower of two maxima of the likelihood without a warning)
 - R175 candidate: decide whether to send (survival: summary.survfit(times =): n.event is wrong, without a warning, when a time is given twice)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says

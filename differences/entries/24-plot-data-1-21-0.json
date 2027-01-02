@@ -855,8 +855,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/ml-lower-maximum.R"
+        "verdict": "not-a-bug",
+        "basis": "experiments/fuzz-judge-1523/ml-lower-maximum.R; R-bug-report 2027-01-02 (claude-code-work #288): a documented limit of the optimisation (?profile.rma; the start can be set with tau2.init); not reported."
       },
       "reports": [
         "R174"

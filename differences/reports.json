@@ -7271,10 +7271,10 @@
     "id": "R174",
     "title": "rma with method = \"ML\" ends on the lower of two maxima of the likelihood without a warning",
     "package": "metafor",
-    "component": "",
+    "component": "rma (ML with two maxima)",
     "channel": "unknown",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2027-01-02",
@@ -7288,11 +7288,11 @@
     "entries": [
       "D1806"
     ],
-    "summary": "",
+    "summary": "the lower of two maxima of the likelihood is returned without a warning: tau2 5.17e-4 with log-likelihood 13.8071 where 2.23e-5 has 14.4813.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": ""
+    "notes": "R-bug-report (claude-code-work issue 288, 2027-01-02): reproduced on metafor 5.2-1 and 5.3-7; a documented limit of the optimisation (?profile.rma: with several peaks the estimate may be a local optimum; ?rma.uni: tau2.init). With control = list(tau2.init = 0) the higher maximum is reached. Not reported; the same as R122."
   },
   {
     "id": "R175",

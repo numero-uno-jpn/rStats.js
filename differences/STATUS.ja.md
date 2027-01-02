@@ -21,9 +21,9 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1554 | 該当しない |
-| `suspected` | 13 | 疑い |
+| `suspected` | 12 | 疑い |
 | `confirmed` | 182 | 確定 |
-| `not-a-bug` | 57 | 誤りではない |
+| `not-a-bug` | 58 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
@@ -460,7 +460,7 @@
 | R171 | stats | nlm stops short of the minimum, or with an error, on a sum of exponentials | 取り下げ |  | 2027-01-02 | D1800 |
 | R172 | lmerTest | drop1 and step test a factor beside its coarsening with the df of the order of the terms | 送付済み | 2027-01-02 | 2027-01-02 | D1803 |
 | R173 | lmerTest | ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula | 候補 |  | 2027-01-02 | D1804 |
-| R174 | metafor | rma with method = "ML" ends on the lower of two maxima of the likelihood without a warning | 候補 |  |  | D1806 |
+| R174 | metafor | rma with method = "ML" ends on the lower of two maxima of the likelihood without a warning | 取り下げ |  |  | D1806 |
 | R175 | survival | summary.survfit(times =): n.event is wrong, without a warning, when a time is given twice | 候補 |  |  | D1808 |
 
 ## R の誤りが疑われる・確かめられた項目
@@ -604,7 +604,6 @@
 | D1744 | 確定 | forecast | R135 | auto.arima が大きな単位の系列の平均を落とす (autoArima): 9.9e13 から 1.4e14 までの 24 個の値に対し、forecast 9.1.0 は平均 0 の ARIMA(0,0,0) … |
 | D0962 | 確定 | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
 | D1751 | 確定 | meta, metafor | R140 | metafor の Fisher scoring が収束しない場合の metagen と trimfill: 効果が 0.35 から 1.1 の 6 研究の例で、meta の metagen は "Fisher … |
-| D1806 | 疑い | metafor | R174 | 低い山で止まる、metafor の tau2 の ML 推定 (rma、method.tau = "ML" の metarate・metainc・metaprop・metacum・metainf、1.52.3) … |
 | D1696 | 確定 | survival | R100 | 頑健な分散の曲線の se(rmean) (survfit、1.49.2): 制限つき平均の標準誤差は、曲線のものと同じく (無限小) ジャックナイフのものです。survival のものは頑健ではありません。 |
 | D1548 | 確定 | emmeans, ordinal | R080, R081 | clm の emtrends (emtrends; 1.47.0): emmeans の mean.class の傾きは、尺度のモデルがなくても、項の順番によって誤ります。 y ~ x * B では 1 行だけで … |
 | D1791 | 確定 | emmeans | R162 | 因子と、数千の大きさの共変量の交互作用がある joint_tests (jointTests、1.52.3): 空のセルがあると、emmeans の自由度は共変量を 1000 倍しただけで変わります (因子が 2 … |
@@ -780,7 +779,6 @@
 - R168 candidate: decide whether to send (metafor: regtest(predictor = "ninv") stops with "Model matrix not of full rank" for sample sizes near 1000)
 - R172 sent 2027-01-02: check for an answer (lmerTest: drop1 and step test a factor beside its coarsening with the df of the order of the terms)
 - R173 candidate: decide whether to send (lmerTest: ls_means fails, or has a row for the covariate, where a covariate is transformed in the formula)
-- R174 candidate: decide whether to send (metafor: rma with method = "ML" ends on the lower of two maxima of the likelihood without a warning)
 - R175 candidate: decide whether to send (survival: summary.survfit(times =): n.event is wrong, without a warning, when a time is given twice)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says

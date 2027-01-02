@@ -10,7 +10,7 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 
 - **rStats.js 1.52.3**: npm で公開済み (2027-01-02)。main は `36b126775`、タグ `v1.52.3`。コードは `fdb725cda` と同じ。CI は run 53212528299 (`1db329151`) で Node 22・24 とも合格。CDN とサイトも 1.52.3。#284 へ番号を知らせた (close は先方)。
 - **次**: `watch1523m` (1.52.3 と同じコード) の新しい種類の判定。ファジングの対象外の計算関数 (約 35、`sobelTest`・`ssizePaired2x2` など) を、比べられるものから足す。見つけた誤りは 1.52.4。
-- **R の報告**: R161〜R173 の判定は反映済み。R174 (D1806、metafor の ML) の判定待ち。報告先の issue (meta #138、lmerTest #75) は、ソースの引用があるので開かない。
+- **R の報告**: R161〜R174 の判定は反映済み (R174 は説明書にある限界で、報告しない)。R175 (D1808) は R-bug-report に未連絡。報告先の issue (meta #138、lmerTest #75) は、ソースの引用があるので開かない。
 - **push の注意**: zsh では `$C:refs/heads/main` の `:r` が変数の加工になる。`"${C}:refs/heads/main"` と書く。1.52.3 では main の push が失敗し、タグが先に出た (中身は正しく、すぐ push し直した)。
 
 - **rStats.js 1.52.2**: npm で公開済み。main は `8822ea2ba`、タグ `v1.52.2`。CDN の `dist` の JS 663 ファイルはすべて 200、Pages は英日とも 1.52.2、デモは 537 例すべて R と一致、エラー 0。
