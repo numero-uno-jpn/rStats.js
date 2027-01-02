@@ -17,3 +17,5 @@
 - `after(lmerContest)`: R が低い山で止まる (`contest-two-maxima.R`)。`numeric(hessian)`: 数値微分の丸め。
 - `survTableData` を R と比べて見つけた R の誤り: 同じ時刻を 2 回渡すと `summary.survfit` の `n.event` が誤る (`summary-survfit-events.R`、D1808、R175)。
 - ファジングの対象は 873 関数 (1.52.3 の 854 に 19 を足した)。
+- `after(lsMeans)`: R が低い山で止まる (`lsmeans-seven-rows.R`)。`after(lmerStep)`: 一方がもう一方をまとめただけの要因 (D1803)。`binomDiffEquivalenceTest` の区間: 比べ方の側 (-1〜1 に収める処理)。
+- 図のデータ 10 関数と `cpgram` を足した (ファジングの対象は 884)。
