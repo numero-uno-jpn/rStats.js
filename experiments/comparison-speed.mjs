@@ -1,0 +1,10 @@
+// Time per call (docs/comparison.md): node comparison-speed.mjs rstats|jstat|ss|stdlib
+// one library per process; the best of 7 rounds
+import { createRequire } from "node:module"; const q = createRequire(import.meta.url), lib = process.argv[2]; let s = 1; const u = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const n = 1e5, big = Array.from({ length: n }, u), a = Array.from({ length: 50 }, u), b = Array.from({ length: 50 }, () => u() + .1), N = 10000, X = Array.from({ length: N }, () => [1, u(), u(), u(), u(), u()]), y = X.map((r) => r.reduce((t, v, i) => t + v * i, 0) + u());
+let sink = 0; const best = (f, k) => { let m = 1e9; for (let r = 0; r < 7; r++) { const t = performance.now(); for (let i = 0; i < k; i++) sink += f(i) || 0; m = Math.min(m, (performance.now() - t) / k); } return m; };
+const o = {}; if (lib === "rstats") { const R = await import("@numero-uno-jpn/rstats"); o.pnorm = best((i) => R.pnorm(-3 + i * 6e-5), 1e5); o.ttest = best(() => R.tTest(a, b).pValue, 2000); o.mean = best(() => R.mean(big), 30); o.variance = best(() => R.variance?.(big) ?? R.var_?.(big), 30); const Z = X.map((r) => r.slice(1)); o.lm = best(() => (R.lm(Z, y).coefficients ? 1 : 0), 5); }
+if (lib === "jstat") { const m = (await import("jstat")).default, j = m.jStat ?? m; o.pnorm = best((i) => j.normal.cdf(-3 + i * 6e-5, 0, 1), 1e5); o.ttest = best(() => j.welchttest(a, b), 2000); o.mean = best(() => j.mean(big), 30); o.variance = best(() => j.variance(big, true), 30); o.lm = best(() => (j.models.ols(y, X).coef ? 1 : 0), 5); }
+if (lib === "ss") { const m = await import("simple-statistics"); o.pnorm = best((i) => m.cumulativeStdNormalProbability(-3 + i * 6e-5), 1e5); o.mean = best(() => m.mean(big), 30); o.variance = best(() => m.sampleVariance(big), 30); }
+if (lib === "stdlib") { const c = q("@stdlib/stats/base/dists/normal/cdf"), t = q("@stdlib/stats/ttest2"); o.pnorm = best((i) => c(-3 + i * 6e-5, 0, 1), 1e5); o.ttest = best(() => t(a, b).pValue, 2000); }
+console.log(lib, Object.entries(o).map(([k, v]) => `${k} ${v < .1 ? (v * 1e3).toFixed(3) + " µs" : v.toFixed(2) + " ms"}`).join(" | "), sink ? "" : "!");

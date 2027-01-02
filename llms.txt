@@ -433,6 +433,7 @@ km.layers.steps;  // [{ x: 0, y: 1, ymin: 1, ymax: 1, group: "all" }, ...]: draw
 - [API reference](https://numero-uno-jpn.github.io/rStats.js/api/): every function with its options, results and an example
 - [R functions](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/r-functions.md): the R function each rStats.js function corresponds to
 - [Guide for JavaScript developers](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide-for-js-developers.md): data frames, missing values, factors, formulas and a worked analysis
+- [Which library to choose](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/comparison.md): rStats.js compared with jStat, simple-statistics, stdlib and webR
 - [Migrating from jStat](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/migrating-from-jstat.md): the replacement for every jStat function
 - [Model formulas](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/formulas.md): R's calls in a formula (log, poly, ns, bs, scale, factor, offset, Surv, strata, cluster), safe prediction, R code and its rStats.js form
 - [Analysis guide](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/README.md): the contents of its 11 chapters, which follow

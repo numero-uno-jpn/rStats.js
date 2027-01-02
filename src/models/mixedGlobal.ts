@@ -448,6 +448,11 @@ function columnsOf(s: MixedModelStructure): number[][] {
   });
 }
 
+/** An element of the diagonal below this times the largest element of theta is near 0 (see the end of lowerMinimum) ... */
+const NEAR_ZERO = 0.05;
+/** ... and is tried at these times the largest */
+const RELEASED = [0.02, 0.04, 0.08, 0.16];
+
 /** The minimisation problem of a criterion of theta (src/models/mixedMinimiser.ts) */
 export function problemOf(s: MixedModelStructure, criterion: Criterion, failure = "mixed model: the minimisation did not converge"): MinimiserProblem {
   return {
@@ -526,6 +531,18 @@ export function lowerMinimum(
   };
   follow(points);
   for (const [size, count] of FROM_LARGE) if (!follow(largePoints(s, value, size, count))) break;
+  // A minimum with an element of the diagonal near 0 (nearly singular) can have a lower one a little further from 0, so near
+  // that a descent to it is taken for one to the same minimum: the criterion at some sizes of that element
+  for (const [d] of columns) {
+    if (best === undefined) break;
+    const from: { theta: number[]; f: number } = best, large = Math.max(...from.theta.map(Math.abs));
+    if (Math.abs(from.theta[d!]!) >= NEAR_ZERO * large) continue;
+    const beside = RELEASED.map((v) => from.theta.map((w, j) => (j === d ? v * large : w))).map((theta) => ({ theta, f: value(theta) }));
+    const lowest = beside.reduce((x, y) => (y.f < x.f ? y : x));
+    if (!(lowest.f < from.f - clearly(from.f))) continue;
+    const e = descend(criterion, lowest.theta, [], sameSign);
+    best = e !== undefined && e.f < lowest.f && !isEndless(value, e) ? e : lowest;
+  }
   return best === undefined || (known !== undefined && best.f === known.f) ? undefined : best.theta;
 }
 
