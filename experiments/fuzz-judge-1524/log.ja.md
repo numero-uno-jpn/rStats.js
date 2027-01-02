@@ -19,3 +19,4 @@
 - ファジングの対象は 873 関数 (1.52.3 の 854 に 19 を足した)。
 - `after(lsMeans)`: R が低い山で止まる (`lsmeans-seven-rows.R`)。`after(lmerStep)`: 一方がもう一方をまとめただけの要因 (D1803)。`binomDiffEquivalenceTest` の区間: 比べ方の側 (-1〜1 に収める処理)。
 - 図のデータ 10 関数と `cpgram` を足した (ファジングの対象は 884)。
+- 15 種類を判定し、rStats.js の誤りはなし。R が低い山で止まる (`step-start.R`、`mixed-three.R`)、原点から遠い値の R の `NaN` (`refgrid-units.R`、`ansari-nan.R`)、`ansariTest` の区間の端が 1 つに決まらない例 (`ansari-ci.R`、R も同じ値)、箱ひげ図の境界ちょうどの値 (D1680)、R の使い回し (`netcomb-ni.R`)。`rq`・`lsMeans`・`aggregate` の 3 種類は桁落ち、`regrid` は分かれたデータの 0 に近い標準誤差。

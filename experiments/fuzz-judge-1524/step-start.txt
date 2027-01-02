@@ -1,0 +1,4 @@
+start 0.01 logLik -458.21460038 theta 0.2422867 LRT 0.1478387 
+start 1 logLik -456.97278357 theta 2.152423 LRT 2.631472 
+start 2 logLik -456.97278357 theta 2.152423 LRT 2.631472 
+start 5 logLik -456.97278357 theta 2.152423 LRT 2.631472 
