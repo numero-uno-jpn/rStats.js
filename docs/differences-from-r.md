@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (178)
+- [Where R is in error](#r-bug) (179)
 - [Where R fails and rStats.js returns a value](#r-fails) (433)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (310)
 - [Deliberate differences](#design-choice) (742)
@@ -188,6 +188,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1263 | 1.35.1 | geeglm with scaleFix true | (`geeglm`, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's Pearson moment whatever scale.value, against its help page; rStats.js holds scaleValue (with scaleValue set to the scale geepack held, the two agree). | R: geepack; error of R: confirmed |
 | D1296 | 1.35.1 | rq's rho with weights | (`rq`, 1.35.1): R reports the unweighted sum of the check losses at its solution, not the weighted objective it minimises (its help: "the value(s) of objective function at the solution"); rStats.js reports the weighted objective. | error of R: confirmed |
 | D1648 | 1.49.2 | `geeAnova` of a fit with jackknife standard errors | (`stdErr` "jack", "j1s", "fij", 1.49.2): every row uses the fit's own covariance. geepack's `anova(fit)` uses the sandwich covariance, although its `anova(a, b)` uses the fit's own. | Linear models and ANOVA; R: geepack, sandwich; error of R: confirmed; reports: R120 |
+| D1808 | 1.52.4 | `summary(survfit, times =)` with the same time twice | (`survTableData`; 1.52.4): with `times = c(4, 4, 8)`, survival's `n.event` is 1, 1, 1 for 8 subjects whose events by then are 3 and 6, without a warning; the count at the later, different time is wrong too. With each time once it is right. rStats.js counts the events since the previous time, 0 for a repeated one. | Plot data; R: stats4, survival; error of R: suspected; reports: R175 |
 
 <a id="r-bug-mixed-models"></a>
 

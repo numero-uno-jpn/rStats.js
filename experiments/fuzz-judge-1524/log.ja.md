@@ -14,3 +14,6 @@
 - `new-kinds-1.R`: lmerTest の Type II (共変量が 0.001 ほど) と `predict(re.form = NA)` (共変量が 10000) は、単位を変えた R が rStats.js と一致。
 - `new-kinds-2.R`: 共変量が 1e5 付近の Type II の分子の自由度。原点を移した R が rStats.js と一致。
 - `watch1524a` (新しい関数): `gamesHowellIntervals` の限界の差は R の `qtukey` の精度 (D0005。分位点を数値積分で検算)。`tsdiag` の残差の差は R の `arima` の打ち切り (`arima-first-residual.R`)。
+- `after(lmerContest)`: R が低い山で止まる (`contest-two-maxima.R`)。`numeric(hessian)`: 数値微分の丸め。
+- `survTableData` を R と比べて見つけた R の誤り: 同じ時刻を 2 回渡すと `summary.survfit` の `n.event` が誤る (`summary-survfit-events.R`、D1808、R175)。
+- ファジングの対象は 873 関数 (1.52.3 の 854 に 19 を足した)。

@@ -7293,5 +7293,32 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R175",
+    "title": "summary.survfit(times =): n.event is wrong, without a warning, when a time is given twice",
+    "package": "survival",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-02",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1808"
+    ],
+    "summary": "With times = c(4, 4, 8) n.event is 1, 1, 1 where 3, 0, 3 (or 3, 3, 3) events are expected; also the count at the later distinct time is wrong (R 4.6.2).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

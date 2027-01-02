@@ -1,0 +1,10 @@
+times 0 4 8 extend FALSE | time 0 4 8 | n.event 0 3 3 | cumulative 0 3 6 | counted 0 3 6 
+times 0 4 8 extend TRUE | time 0 4 8 | n.event 0 3 3 | cumulative 0 3 6 | counted 0 3 6 
+times 0 4 8 12 extend FALSE | time 0 4 8 | n.event 0 3 3 | cumulative 0 3 6 | counted 0 3 6 
+times 0 4 8 12 extend TRUE | time 0 4 8 12 | n.event 0 3 3 0 | cumulative 0 3 6 6 | counted 0 3 6 6 
+times 4 4 8 extend FALSE | time 4 4 8 | n.event 1 1 1 | cumulative 1 2 3 | counted 3 3 6 
+times 4 4 8 extend TRUE | time 4 4 8 | n.event 1 1 1 | cumulative 1 2 3 | counted 3 3 6 
+times 0 0 8 extend FALSE | time 0 0 8 | n.event 0 0 1 | cumulative 0 0 1 | counted 0 0 6 
+times 0 0 8 extend TRUE | time 0 0 8 | n.event 0 0 1 | cumulative 0 0 1 | counted 0 0 6 
+times 2 5 extend FALSE | time 2 5 | n.event 2 2 | cumulative 2 4 | counted 2 4 
+times 2 5 extend TRUE | time 2 5 | n.event 2 2 | cumulative 2 4 | counted 2 4 

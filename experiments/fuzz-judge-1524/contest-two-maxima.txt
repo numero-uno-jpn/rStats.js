@@ -1,0 +1,6 @@
+as given | logLik -155.649921994 | theta 0 | sigma 198.391 | F 1.726067 
+start 0 | logLik -155.649921994 | theta 0 | sigma 198.391 | F 1.726067 
+start 0.1 | logLik -155.649921994 | theta 0 | sigma 198.391 | F 1.726067 
+start 5 | logLik -143.928888876 | theta 20.579 | sigma 43.91901 | F 181.3858 
+y - 1e5 | logLik -155.649921994 | theta 0 | sigma 198.391 | F 1.726067 Warning messages:
+x1 / 1000 too (logLik + 2 log 1000) | logLik -141.834411436 | theta 1.11333e-06 | sigma 198.391 | F 1.726067 

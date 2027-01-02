@@ -7865,6 +7865,59 @@
       ]
     },
     {
+      "id": "D1808",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.4",
+      "text": {
+        "en": "- **`summary(survfit, times =)` with the same time twice** (`survTableData`; 1.52.4): with `times = c(4, 4, 8)`, survival's `n.event` is 1, 1, 1 for 8 subjects whose events by then are 3 and 6, without a warning; the count at the later, different time is wrong too. With each time once it is right. rStats.js counts the events since the previous time, 0 for a repeated one.",
+        "ja": "- **同じ時刻を 2 回渡した `summary(survfit, times =)`** (`survTableData`; 1.52.4): `times = c(4, 4, 8)` とすると、そこまでの死亡が 3 と 6 の 8 人のデータで、survival の `n.event` は警告なしに 1、1、1 になります。後の別の時刻の件数も誤ります。同じ時刻がなければ正しい値です。rStats.js は前の時刻からの死亡を数え、重なった時刻では 0 です。"
+      },
+      "functions": [
+        "survTableData"
+      ],
+      "rFunctions": [
+        "summary"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/fuzz-judge-1524/summary-survfit-events.R"
+      },
+      "reports": [
+        "R175"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-02"
+      },
+      "notes": "",
+      "tags": [
+        "area:plot-data",
+        "area:regression",
+        "pkg:stats4",
+        "pkg:survival",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0482",
       "kind": "item",
       "section": {

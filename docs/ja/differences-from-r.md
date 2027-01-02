@@ -20,7 +20,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (178)
+- [R の誤り](#r-bug) (179)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (433)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (310)
 - [意図的な違い](#design-choice) (742)
@@ -189,6 +189,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1263 | 1.35.1 | scaleFix が true のときの geeglm | (`geeglm`, 1.35.1): geepack の scale.fix = TRUE は、そのヘルプページに反して、scale.value が何であっても尺度を開始時の glm の Pearson のモーメントに固定します。rStats.js は scaleValue に固定します (scaleValue を geepack が固定した尺度に設定すると、両者は一致します)。 | R: geepack; R の誤り: 確定 |
 | D1296 | 1.35.1 | 重み付きの rq の rho | (`rq`, 1.35.1): R は、最小化している重み付きの目的関数ではなく、解でのチェック損失の重みなしの和を報告します (ヘルプ: "the value(s) of objective function at the solution")。rStats.js は重み付きの目的関数を報告します。 | R の誤り: 確定 |
 | D1648 | 1.49.2 | ジャックナイフの標準誤差の当てはめの `geeAnova` | (`stdErr` が "jack"・"j1s"・"fij"、1.49.2): どの行もその当てはめの共分散を使います。geepack の `anova(fit)` はサンドイッチの共分散を使いますが、`anova(a, b)` は当てはめの共分散を使います。 | 線形モデルと分散分析; R: geepack, sandwich; R の誤り: 確定; 報告: R120 |
+| D1808 | 1.52.4 | 同じ時刻を 2 回渡した `summary(survfit, times =)` | (`survTableData`; 1.52.4): `times = c(4, 4, 8)` とすると、そこまでの死亡が 3 と 6 の 8 人のデータで、survival の `n.event` は警告なしに 1、1、1 になります。後の別の時刻の件数も誤ります。同じ時刻がなければ正しい値です。rStats.js は前の時刻からの死亡を数え、重なった時刻では 0 です。 | 描画用のデータ; R: stats4, survival; R の誤り: 疑い; 報告: R175 |
 
 <a id="r-bug-mixed-models"></a>
 
