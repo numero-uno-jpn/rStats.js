@@ -1,5 +1,5 @@
 {
- "about": "Bugs found in released versions, from the debugging stage after 1.44.0 on (experiments/debug144-log.md). Read by scripts/reliability.mjs for docs/reliability.md. since: the first version with the bug when known; fixed: the version with the fix (null while open); foundBy: review, contract, nist, fuzz, user, test, audit (a machine check, as the dictionaries' gaps), jev (Jev, a judging model). wrong: only where a valid call returned a wrong number (or NaN): the functions, the kind of the cause (formula, argument, missing, rounding, optimum, extreme), whether ordinary data and usage or only special ones showed it, the condition and the result, for the tables of docs/reliability.md; every entry is in docs/fixes.md.",
+ "about": "Bugs found in released versions, from the debugging stage after 1.44.0 on (experiments/debug144-log.md). Read by scripts/reliability.mjs for docs/reliability.md. since: the first version with the bug when known; fixed: the version with the fix (null while open); foundBy: review, contract, nist, fuzz, user, test, audit (a machine check, as the dictionaries' gaps), jev (Jev, a judging model). wrong: only where a valid call returned a wrong number (or NaN): the functions, the kind of the cause (formula, argument, missing, rounding, optimum, extreme), whether ordinary data and usage or only special ones showed it, the condition and the result, for the tables of docs/reliability.md; every entry is in docs/fixes.md. data: for the faults found by fuzz that gave an error, a wrong warning or no end instead of a wrong number, the same judgement (ordinary or special); where the condition is not known, ordinary.",
  "bugs": [
   {
    "id": "F1",
@@ -12463,7 +12463,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`rlm`: with a group of one row some fits warned of no convergence after 1000 steps, at the solution",
-   "ja": "1 行だけの群があると、`rlm` が解に着いているのに 1000 回で収束しないと警告することがあった"
+   "ja": "1 行だけの群があると、`rlm` が解に着いているのに 1000 回で収束しないと警告することがあった",
+   "data": "ordinary"
   },
   {
    "id": "RV458",
@@ -12499,7 +12500,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`geeglm`: one outlying covariate value whose fitted probability or mean is almost 0 stopped the fit with \"singular working information matrix\"",
-   "ja": "当てはめた確率や平均がほぼ 0 になる共変量の外れ値が 1 つあると、`geeglm` が \"singular working information matrix\" で止まった"
+   "ja": "当てはめた確率や平均がほぼ 0 になる共変量の外れ値が 1 つあると、`geeglm` が \"singular working information matrix\" で止まった",
+   "data": "special"
   },
   {
    "id": "RV460",
@@ -12509,7 +12511,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`nls`: with an outlier or other large residuals the fit ended in \"number of iterations exceeded\" though it was at the solution",
-   "ja": "外れ値などで残差が大きいと、`nls` が解に着いているのに \"number of iterations exceeded\" で止まった"
+   "ja": "外れ値などで残差が大きいと、`nls` が解に着いているのに \"number of iterations exceeded\" で止まった",
+   "data": "ordinary"
   },
   {
    "id": "RV461",
@@ -12519,7 +12522,8 @@
    "foundBy": "fuzz",
    "area": "survival",
    "en": "`survreg`, `tobit`: some fits stopped far short of the maximum likelihood, with the warning \"Ran out of iterations\"",
-   "ja": "`survreg`・`tobit` の反復が、尤度の最大のずっと手前で \"Ran out of iterations\" の警告とともに止まることがあった"
+   "ja": "`survreg`・`tobit` の反復が、尤度の最大のずっと手前で \"Ran out of iterations\" の警告とともに止まることがあった",
+   "data": "ordinary"
   },
   {
    "id": "RV462",
@@ -12554,7 +12558,8 @@
    "foundBy": "fuzz",
    "area": "multivariate",
    "en": "`lda`: nearly collinear variables stopped with \"appear to be constant within groups\"",
-   "ja": "ほぼ共線の変数があると、`lda` が \"appear to be constant within groups\" で止まった"
+   "ja": "ほぼ共線の変数があると、`lda` が \"appear to be constant within groups\" で止まった",
+   "data": "special"
   },
   {
    "id": "RV464",
@@ -12574,7 +12579,8 @@
    "foundBy": "fuzz",
    "area": "survival",
    "en": "`crr`: an outlying covariate value of a subject in no risk set any more stopped the iterations short of the maximum, or gave the error \"empty Fine-Gray risk set\"",
-   "ja": "どのリスク集合にももう入らない人の共変量に外れ値があると、`crr` の反復が最大の手前で止まるか、\"empty Fine-Gray risk set\" のエラーになった"
+   "ja": "どのリスク集合にももう入らない人の共変量に外れ値があると、`crr` の反復が最大の手前で止まるか、\"empty Fine-Gray risk set\" のエラーになった",
+   "data": "special"
   },
   {
    "id": "RV466",
@@ -12629,7 +12635,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`rlm` with `psi` \"bisquare\" or \"hampel\" stopped with \"'x' is singular\" where the weights of all the rows of a small group reached 0 on the way",
-   "ja": "`psi` が \"bisquare\"・\"hampel\" の `rlm` が、途中で小さな群のすべての行の重みが 0 になると \"'x' is singular\" で止まった"
+   "ja": "`psi` が \"bisquare\"・\"hampel\" の `rlm` が、途中で小さな群のすべての行の重みが 0 になると \"'x' is singular\" で止まった",
+   "data": "special"
   },
   {
    "id": "RV470",
@@ -12639,7 +12646,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`multinom`: on separated data with a covariate near 1e8 the coefficients stopped halfway (with the warning that there is no maximum), with a deviance far above the limit",
-   "ja": "分離したデータに 1e8 規模の共変量があると、`multinom` の係数が (最大値がないという警告つきで) 途中で止まり、逸脱度が下限よりずっと大きかった"
+   "ja": "分離したデータに 1e8 規模の共変量があると、`multinom` の係数が (最大値がないという警告つきで) 途中で止まり、逸脱度が下限よりずっと大きかった",
+   "data": "special"
   },
   {
    "id": "RV471",
@@ -12674,7 +12682,8 @@
    "foundBy": "fuzz",
    "area": "linalg",
    "en": "`eigen` of a matrix that is not symmetric could go on without converging",
-   "ja": "対称でない行列の `eigen` が収束しないことがあった"
+   "ja": "対称でない行列の `eigen` が収束しないことがあった",
+   "data": "ordinary"
   },
   {
    "id": "RV473",
@@ -12684,7 +12693,8 @@
    "foundBy": "fuzz",
    "area": "timeseries",
    "en": "`arima`: some seasonal fits stopped with \"the eigendecomposition did not converge\", and series that change seldom with \"non-finite finite-difference value\"",
-   "ja": "季節のある `arima` の一部が \"the eigendecomposition did not converge\" で、値のほとんど変わらない系列が \"non-finite finite-difference value\" で止まった"
+   "ja": "季節のある `arima` の一部が \"the eigendecomposition did not converge\" で、値のほとんど変わらない系列が \"non-finite finite-difference value\" で止まった",
+   "data": "ordinary"
   },
   {
    "id": "RV474",
@@ -12694,7 +12704,8 @@
    "foundBy": "fuzz",
    "area": "timeseries",
    "en": "`holtWinters` with `seasonal: \"multiplicative\"` stopped with \"L-BFGS-B needs finite values of 'fn'\" for some series",
-   "ja": "`seasonal: \"multiplicative\"` の `holtWinters` が、一部の系列で \"L-BFGS-B needs finite values of 'fn'\" で止まった"
+   "ja": "`seasonal: \"multiplicative\"` の `holtWinters` が、一部の系列で \"L-BFGS-B needs finite values of 'fn'\" で止まった",
+   "data": "ordinary"
   },
   {
    "id": "RV475",
@@ -12704,7 +12715,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`nls` that had reached the solution could end in \"step factor reduced below minFactor\"",
-   "ja": "解に着いた `nls` が \"step factor reduced below minFactor\" で止まることがあった"
+   "ja": "解に着いた `nls` が \"step factor reduced below minFactor\" で止まることがあった",
+   "data": "ordinary"
   },
   {
    "id": "RV476",
@@ -12714,7 +12726,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`rqSummary` with `se: \"rank\"` stopped with \"the path of the test could not be followed\" for some data with ties and for a response that is constant or fitted exactly",
-   "ja": "`se: \"rank\"` の `rqSummary` が、タイのある一部のデータと、一定の応答やぴったり当てはまる応答で \"the path of the test could not be followed\" で止まった"
+   "ja": "`se: \"rank\"` の `rqSummary` が、タイのある一部のデータと、一定の応答やぴったり当てはまる応答で \"the path of the test could not be followed\" で止まった",
+   "data": "ordinary"
   },
   {
    "id": "RV477",
@@ -12724,7 +12737,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`rq` with about 12 or more coefficients often stopped with \"quantile regression vertex walk did not converge within maxit\"",
-   "ja": "係数が 12 個ほど以上の `rq` が、よく \"quantile regression vertex walk did not converge within maxit\" で止まった"
+   "ja": "係数が 12 個ほど以上の `rq` が、よく \"quantile regression vertex walk did not converge within maxit\" で止まった",
+   "data": "ordinary"
   },
   {
    "id": "RV478",
@@ -12734,7 +12748,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`glm`: a row whose fitted mean is almost 0 or 1 and whose response is far from it could stop the fit with \"inner loop 1; cannot correct step size\"",
-   "ja": "当てはめた平均がほぼ 0 か 1 で応答がそこから遠い行があると、`glm` が \"inner loop 1; cannot correct step size\" で止まることがあった"
+   "ja": "当てはめた平均がほぼ 0 か 1 で応答がそこから遠い行があると、`glm` が \"inner loop 1; cannot correct step size\" で止まることがあった",
+   "data": "special"
   },
   {
    "id": "RV479",
@@ -13118,7 +13133,8 @@
    "foundBy": "fuzz",
    "area": "timeseries",
    "en": "`ets`: \"no model able to be fitted\" for a series that a model fits exactly",
-   "ja": "モデルが完全に当てはまる系列で、`ets` が \"no model able to be fitted\" のエラーになった"
+   "ja": "モデルが完全に当てはまる系列で、`ets` が \"no model able to be fitted\" のエラーになった",
+   "data": "special"
   },
   {
    "id": "RV495",
@@ -13179,7 +13195,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`glmnet`, `cvGlmnet`: with columns of very different units or nearly collinear ones a fit could run for minutes or end unconverged; the automatic path went on after R's had ended",
-   "ja": "単位が大きく違う列や、ほぼ共線の列があると、`glmnet`・`cvGlmnet` が何分もかかるか、収束せずに終わった。自動の系列も R より長く続いた"
+   "ja": "単位が大きく違う列や、ほぼ共線の列があると、`glmnet`・`cvGlmnet` が何分もかかるか、収束せずに終わった。自動の系列も R より長く続いた",
+   "data": "ordinary"
   },
   {
    "id": "RV498",
@@ -13614,7 +13631,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`nls`: \"step factor reduced below minFactor\" or \"singular gradient\" where R's `nls` has a result",
-   "ja": "R の `nls` が結果を返すデータで、`nls` が \"step factor reduced below minFactor\" か \"singular gradient\" で止まった"
+   "ja": "R の `nls` が結果を返すデータで、`nls` が \"step factor reduced below minFactor\" か \"singular gradient\" で止まった",
+   "data": "ordinary"
   },
   {
    "id": "RV516",
@@ -13624,7 +13642,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`glmNb` with the square-root link stopped where a fitted mean is 0",
-   "ja": "平方根リンクの `glmNb` が、当てはめた平均が 0 になるときに止まった"
+   "ja": "平方根リンクの `glmNb` が、当てはめた平均が 0 になるときに止まった",
+   "data": "special"
   },
   {
    "id": "RV517",
@@ -13634,7 +13653,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`geeglm`: \"singular working information matrix\" where geepack has a result",
-   "ja": "geepack が結果を返すデータで、`geeglm` が \"singular working information matrix\" で止まった"
+   "ja": "geepack が結果を返すデータで、`geeglm` が \"singular working information matrix\" で止まった",
+   "data": "ordinary"
   },
   {
    "id": "RV518",
@@ -13797,7 +13817,8 @@
    "foundBy": "fuzz",
    "area": "mixed",
    "en": "`glmer` on separated data could run for nearly a minute and then stop with an error",
-   "ja": "分離したデータの `glmer` が、1 分近くかかってエラーで止まった"
+   "ja": "分離したデータの `glmer` が、1 分近くかかってエラーで止まった",
+   "data": "special"
   },
   {
    "id": "RV525",
@@ -13833,7 +13854,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`nls` stopped with an error near the solution",
-   "ja": "`nls` が解のすぐそばでエラーで止まった"
+   "ja": "`nls` が解のすぐそばでエラーで止まった",
+   "data": "ordinary"
   },
   {
    "id": "RV527",
@@ -13868,7 +13890,8 @@
    "foundBy": "fuzz",
    "area": "mixed",
    "en": "`lmer` with a random slope: \"did not converge\" from one origin of the covariate and not from another",
-   "ja": "ランダムな傾きのある `lmer` が、共変量の原点によって「収束しない」と止まった"
+   "ja": "ランダムな傾きのある `lmer` が、共変量の原点によって「収束しない」と止まった",
+   "data": "special"
   },
   {
    "id": "RV529",
@@ -13878,7 +13901,8 @@
    "foundBy": "fuzz",
    "area": "survival",
    "en": "`coxZph` stopped with an error where a coefficient goes to infinity",
-   "ja": "係数が無限大へ向かうとき、`coxZph` がエラーで止まった"
+   "ja": "係数が無限大へ向かうとき、`coxZph` がエラーで止まった",
+   "data": "special"
   },
   {
    "id": "RV530",
@@ -13913,7 +13937,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`polr` on separated data, or beside a far row, stopped with an error in some orders of the rows",
-   "ja": "分離したデータや遠く離れた行があるデータの `polr` が、行の順によってエラーで止まった"
+   "ja": "分離したデータや遠く離れた行があるデータの `polr` が、行の順によってエラーで止まった",
+   "data": "special"
   },
   {
    "id": "RV532",
@@ -14052,7 +14077,8 @@
    "foundBy": "fuzz",
    "area": "regression",
    "en": "`glmNb` of separated data stopped with an error in some orders of the rows",
-   "ja": "分離したデータの `glmNb` が、行の順によってエラーで止まった"
+   "ja": "分離したデータの `glmNb` が、行の順によってエラーで止まった",
+   "data": "special"
   },
   {
    "id": "RV538",
@@ -14250,7 +14276,8 @@
    "foundBy": "fuzz",
    "area": "emmeans",
    "en": "`jointTests` left out the row \"(confounded)\" where two factors have the same groups",
-   "ja": "2 つの要因の群が同じとき、`jointTests` が「(confounded)」の行を落とした"
+   "ja": "2 つの要因の群が同じとき、`jointTests` が「(confounded)」の行を落とした",
+   "data": "special"
   },
   {
    "id": "RV547",

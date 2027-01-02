@@ -79,26 +79,33 @@ The runs are grouped by the release that repaired what they found: those on 1.52
 after it, led to 1.52.2. A serious fault is one marked "high" in the list of [fixes](fixes.md) (our own grading).
 
 <!-- reliability:random-faults -->
-| Repaired in | Runs from | Functions covered | What was added | Compared with R | Faults of rStats.js | In newly covered functions | Per million | Serious ones | Serious, per million |
-|---|---|--:|---|--:|--:|--:|--:|--:|--:|
-| 1.49.3 | 2026-12-24 | 98 | the start: common tests, regression, mixed models, survival, time series | 4,108,129 | 12 | – | 2.92 | 4 | 0.97 |
-| 1.50.0 | 2026-12-25 | 100 (+2) | exponential smoothing (`ets`), many covariates, a share of data without anything unusual | 50,888,222 | 15 | 0 | 0.29 | 6 | 0.12 |
-| 1.51.0 | 2026-12-27 | 100 | – | 20,561,611 | 5 | 0 | 0.24 | 0 | 0.00 |
-| 1.52.0 | 2026-12-28 | 100 | – | 5,902,858 | 2 | 0 | 0.34 | 0 | 0.00 |
-| 1.52.1 | 2026-12-28 | 126 (+26) | models with a difficult search (`clmm`, `rmaMv`, `structTS`, `factanal`, …), options left at their defaults before | 53,680,998 | 23 | 8 | 0.43 | 5 | 0.09 |
-| 1.52.2 | 2026-12-31 | 789 (+663) | distributions to the far tails, many more tests, the documented examples with random data; 261 kinds of differences left from earlier runs judged | 19,658,041 | 22 | 2 | 1.12 | 1 | 0.05 |
-| 1.52.3 | 2027-01-01 | 854 (+65) | what follows a fit (tests, means, predictions), tables of counts, effect sizes, numerical tools | 19,625,775 | 11 | 7 | 0.56 | 1 | 0.05 |
-| (1.52.3 itself) | 2027-01-01 | 854 | – | 1,409,944 | 0 | 0 | 0.00 | 0 | 0.00 |
+| Repaired in | Runs from | Functions covered | What was added | Compared with R | Faults of rStats.js | Per million | In newly covered functions | Serious ones | Possible with ordinary data (wrong values) | Ordinary data, per million |
+|---|---|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1.49.3 | 2026-12-24 | 98 | the start: common tests, regression, mixed models, survival, time series | 4,108,129 | 12 | 2.92 | – | 4 | 6 (3) | 1.46 |
+| 1.50.0 | 2026-12-25 | 100 (+2) | exponential smoothing (`ets`), many covariates, a share of data without anything unusual | 50,888,222 | 15 | 0.29 | 0 | 6 | 8 (2) | 0.16 |
+| 1.51.0 | 2026-12-27 | 100 | – | 20,561,611 | 5 | 0.24 | 0 | 0 | 2 (2) | 0.10 |
+| 1.52.0 | 2026-12-28 | 100 | – | 5,902,858 | 2 | 0.34 | 0 | 0 | 0 | 0.00 |
+| 1.52.1 | 2026-12-28 | 126 (+26) | models with a difficult search (`clmm`, `rmaMv`, `structTS`, `factanal`, …), options left at their defaults before | 53,680,998 | 23 | 0.43 | 8 | 5 | 8 (5) | 0.15 |
+| 1.52.2 | 2026-12-31 | 789 (+663) | distributions to the far tails, many more tests, the documented examples with random data; 261 kinds of differences left from earlier runs judged | 19,658,041 | 22 | 1.12 | 2 | 1 | 2 (1) | 0.10 |
+| 1.52.3 | 2027-01-01 | 854 (+65) | what follows a fit (tests, means, predictions), tables of counts, effect sizes, numerical tools | 19,625,775 | 11 | 0.56 | 7 | 1 | 2 (2) | 0.10 |
+| (1.52.3 itself) | 2027-01-01 | 854 | – | 1,409,944 | 0 | 0.00 | 0 | 0 | 0 | 0.00 |
 <!-- /reliability:random-faults -->
 
 "Functions covered" counts the exported functions that the generated calls use at the end of those runs (in brackets: the new ones),
 not every combination of their options. The mix of data stayed much the same throughout: in 74 to 79 % of the cases (without the
 share of plain data) something is unusual, such as an outlier or extreme units.
 
+"Possible with ordinary data" counts the faults that a user could meet in an ordinary analysis, by the rule of
+["Wrong results with ordinary data and usage"](#wrong-results-with-ordinary-data-and-usage) below; in brackets those that gave a wrong value, while the others stopped with an
+error, a needless warning or without an end. The others need special conditions: extreme values, separated or degenerate data, rare options. That is our own
+judgement, and not a sharp line: groups that a predictor separates completely also occur in small real studies. Where the condition
+of a fault is not known, it is counted as possible with ordinary data.
+
 The rate is not a steady decline, and the rows are not equal tests. It fell by a factor of ten after the first runs. It was
 higher again for 1.52.1, where 8 of the 23 faults were in newly covered functions, and for 1.52.2. There only 2 of the 22 were in
 new functions, although 663 were added; many came from differences left from earlier runs, which were judged together then, so
-that row also counts faults that the runs before it had met. For 1.52.3 it was 7 of the 11. The rate of serious faults is much lower than at the start: 0.97 per million
+that row also counts faults that the runs before it had met. For 1.52.3 it was 7 of the 11. The faults possible with
+ordinary data fell from 1.46 per million to between 0 and 0.16 since 1.50.0; the last two releases had 2 each. The rate of serious faults is also much lower than at the start: 0.97 per million
 in the first runs, 0.12 or less since, and 0.05 for the last two releases. Most of the later faults need special
 data, such as groups that a predictor separates completely. The last row is the released 1.52.3, whose run is still short: no fault
 found in it yet does not mean that there is none. A fault is counted once, however many data sets show it, and the rate is

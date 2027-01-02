@@ -147,15 +147,17 @@ const blocks = {
       const found = b.release === null ? [] : bugs.bugs.filter((e) => e.foundBy === "fuzz" && e.fixed === b.release), high = found.filter((e) => e.severity === "high").length;
       const name = b.release ?? (ja(lang) ? `(${b.tested} そのもの)` : `(${b.tested} itself)`);
       const known = new Set(random.batches.slice(0, random.batches.indexOf(b)).flatMap((e) => e.added ?? random.first));
+      const dataOf = (e) => { const d = e.wrong?.data ?? e.data; if (d !== "ordinary" && d !== "special") throw new Error(`${e.id}: data ordinary or special?`); return d; };
+      const ordinary = found.filter((e) => dataOf(e) === "ordinary"), values = ordinary.filter((e) => e.wrong !== undefined && e.wrong !== null).length;
       const isNew = (e) => { const of = namesOf(e); return of.some((f) => b.added.includes(f)) && !of.some((f) => known.has(f)); };
       const widened = WIDENED[b.release ?? `${b.tested} itself`];
       if (widened === undefined) throw new Error(`WIDENED: no text for ${b.release ?? b.tested}`);
       const functions = b.added === null || b.added.length === 0 ? fmt(b.functions) : `${fmt(b.functions)} (+${b.added.length})`;
-      return `| ${name} | ${b.from} | ${functions} | ${widened[ja(lang) ? 1 : 0]} | ${fmt(b.compared)} | ${found.length} | ${b.added === null ? "–" : found.filter(isNew).length} | ${per(found.length, b.compared)} | ${high} | ${per(high, b.compared)} |`;
+      return `| ${name} | ${b.from} | ${functions} | ${widened[ja(lang) ? 1 : 0]} | ${fmt(b.compared)} | ${found.length} | ${per(found.length, b.compared)} | ${b.added === null ? "–" : found.filter(isNew).length} | ${high} | ${ordinary.length}${ordinary.length > 0 ? ` (${values})` : ""} | ${per(ordinary.length, b.compared)} |`;
     });
-    return [ja(lang) ? "| 直した版 | 運転の開始 | 対象の関数 | 新しく加えたもの | R と比べた件数 | rStats.js の誤り | うち新しい対象の関数 | 100 万件あたり | うち重大 | 重大、100 万件あたり |"
-      : "| Repaired in | Runs from | Functions covered | What was added | Compared with R | Faults of rStats.js | In newly covered functions | Per million | Serious ones | Serious, per million |",
-    "|---|---|--:|---|--:|--:|--:|--:|--:|--:|", ...rows].join("\n");
+    return [ja(lang) ? "| 直した版 | 運転の開始 | 対象の関数 | 新しく加えたもの | R と比べた件数 | rStats.js の誤り | 100 万件あたり | うち新しい対象の関数 | うち重大 | うちふつうのデータで起きうるもの (値が違うもの) | ふつうのデータ、100 万件あたり |"
+      : "| Repaired in | Runs from | Functions covered | What was added | Compared with R | Faults of rStats.js | Per million | In newly covered functions | Serious ones | Possible with ordinary data (wrong values) | Ordinary data, per million |",
+    "|---|---|--:|---|--:|--:|--:|--:|--:|--:|--:|", ...rows].join("\n");
   },
   "random-r": (lang) => {
     const entries = new Map(diffs.map((e) => [e.id, e]));
