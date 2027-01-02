@@ -129,6 +129,28 @@ More than 850 functions have been compared with R on random data, over 170 milli
 
 If you need exactly what R gives, use webR, which is R, or R on a server.
 
+## License and commercial use
+
+All five can be used commercially, free of charge. What differs is what you must do when you ship them in a product.
+
+| | License | Main conditions |
+|---|---|---|
+| rStats.js, jStat | MIT | keep the copyright and license notice |
+| simple-statistics | ISC | the same |
+| stdlib | Apache-2.0 | the same, plus the NOTICE file and a statement of any changes |
+| webR | GPL-3 for the distributed binaries | distributing it brings the obligations of the GPL, such as providing the source |
+
+**Building rStats.js into an app does not require you to publish the app's source.** It contains no code from R or from GPL packages.
+
+Serving webR's files from your own site to your users' browsers is likely to count as distribution. Whether the GPL then extends to your app depends on how the two are combined. Packages you add may be under the GPL too, as `lme4` and `metafor` are. Check this before using webR in a closed-source product.
+
+When you ship rStats.js in a product, two things need attention:
+
+- **Notices**: rStats.js includes code ported from SciPy, LAPACK, Boost and others (BSD, MIT and similar licenses). Bundling and minifying may drop their notices. Put the contents of `LICENSE` and [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md), both in the npm package, on a "licenses" screen or the like in your app.
+- **Sample data**: the MIT license does not cover the datasets in the repository. Follow [the license of each dataset](datasets.md).
+
+This section is general information, not legal advice.
+
 ## How this was measured
 
 - **Environment**: Apple M1, Node.js 24.19.0, Chromium 156 (headless)
