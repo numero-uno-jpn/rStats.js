@@ -10,6 +10,8 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 
 **1.52.4 の直し 2 件目 (2027-01-02 夜)**: `lmer` がほぼ特異な山で止まる誤り (`src/models/mixedGlobal.ts`、ふつうのデータなので `bugs.json` は `data: ordinary`)。全体の試験 22,413 件合格。**運転は `~/fuzz/watch1524c`** (種 13200000000 から、束 `v1.52.3-fix-beside`)。R と rStats.js の答えを関数ごとに 1 万件まで nucbox の `~/fuzz-archive` に貯めている。新しい版は `node tools/replay.mjs <束> ~/fuzz-archive/<…>` で R なしに確かめられる。p 値の許容差は 1e-6 (反復計算の組は 0.001 のまま)。SciPy との突き合わせは `rstats-fuzz/tools/scipy/`。運転は直した版の `watch1524a`。ファジングの対象は 30 関数を足して 884。残る 65 は、読み込み・表示・言語・乱数を使う関数と、R に同じ関数のないものが中心 (比べられそうなのは `timeROCAucDiff`・`cumincPlotData`・`funnelPlotData` くらい)。次は、運転の新しい種類の判定。R175 (D1808) は R-bug-report に未連絡。
 
+**広める作業 (2027-01-03)**: 論文より利用者を増やすことを優先する。比較ページ `docs/comparison.md`・`docs/ja/comparison.md` (jStat 2.0.0・simple-statistics・stdlib・webR、測定コードは `experiments/comparison-*`) を作った。公開中の比較記事 (Qiita・dev.to) は jStat 2.0.0 に合わせて更新済み。jStat の移行ガイドは 1.9.6 向けのままにし、2.0.0 からの移行記事は後回し。次の候補は Studio・Sheets を使用例として見せること。
+
 - **rStats.js 1.52.3**: npm で公開済み (2027-01-02)。main は `36b126775`、タグ `v1.52.3`。コードは `fdb725cda` と同じ。CI は run 53212528299 (`1db329151`) で Node 22・24 とも合格。CDN とサイトも 1.52.3。#284 へ番号を知らせた (close は先方)。
 - **次**: `watch1523m` (1.52.3 と同じコード) の新しい種類の判定。ファジングの対象外の計算関数 (約 35、`sobelTest`・`ssizePaired2x2` など) を、比べられるものから足す。見つけた誤りは 1.52.4。
 - **R の報告**: R161〜R174 の判定は反映済み (R174 は説明書にある限界で、報告しない)。R175 (D1808) は R-bug-report に未連絡。報告先の issue (meta #138、lmerTest #75) は、ソースの引用があるので開かない。

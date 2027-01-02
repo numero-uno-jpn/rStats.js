@@ -3,7 +3,8 @@
 English | [日本語](README.ja.md)
 
 R-compatible statistical functions for JavaScript and the browser, written in TypeScript.
-[Try it in the browser](https://numero-uno-jpn.github.io/rStats.js/demo/) (every function, with the values R gives).
+[Try it in the browser](https://numero-uno-jpn.github.io/rStats.js/demo/) (every function, with the values R gives), or see
+[how it compares with jStat, simple-statistics, stdlib and webR](docs/comparison.md).
 
 - **Same numbers as R.** Function names, defaults and results follow R. Every function is
   tested against R 4.6.2 (relative error 1e-14 for distributions), and where R itself is
@@ -276,6 +277,8 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 - [Model formulas](docs/formulas.md): R's calls in a formula (`log()`, `poly()`, `ns()`, `Surv()`, ...) and safe
   prediction.
 - [Plotting the results](docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js.
+- [Which library to choose](docs/comparison.md): rStats.js, jStat, simple-statistics, stdlib and webR compared (features,
+  size, accuracy, speed), with the cases where another one fits better.
 - [Migrating from jStat](docs/migrating-from-jstat.md): the replacement for every jStat function.
 - [Differences from R](docs/differences-from-r.md), [accuracy](docs/accuracy.md) and
   [performance](docs/performance.md) (speed, bundle sizes, limits).

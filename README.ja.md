@@ -6,6 +6,7 @@
 
 JavaScript とブラウザで使える、R と互換の統計関数のライブラリです。TypeScript で書いています。
 [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/) (すべての関数を、R が出す値と並べて試せます)。
+ほかのライブラリとの違いは、[jStat、simple-statistics、stdlib、webR との比較](docs/ja/comparison.md)を見てください。
 
 - **R と同じ数値を返します。** 関数名・既定値・結果は R に合わせています。すべての関数を R 4.6.2 と
   比べてテストしています (分布関数は相対誤差 1e-14)。R 自身が不正確なところでは、高精度の参照値と
@@ -274,6 +275,8 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 - [モデル式](docs/ja/formulas.md): formula の中の R の呼び出し (`log()`、`poly()`、`ns()`、`Surv()` など) と
   safe prediction。
 - [結果の描画](docs/ja/plotting.md): `/plot` の描画用のデータを Observable Plot と Plotly.js で描く方法。
+- [どのライブラリを選ぶか](docs/ja/comparison.md): rStats.js、jStat、simple-statistics、stdlib、webR の比較 (機能、容量、精度、速さ)。
+  ほかのライブラリが向いている場合も書いています。
 - [jStat からの移行](docs/ja/migrating-from-jstat.md): jStat のすべての関数の置き換え。
 - [R との違い](docs/ja/differences-from-r.md)、[精度](docs/ja/accuracy.md)、[性能](docs/ja/performance.md) (速さ、
   バンドルの大きさ、上限)。
