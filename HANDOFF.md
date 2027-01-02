@@ -102,7 +102,7 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
   0. (2026-12-30) `watch1521j` の 531 万件の種類を調べ、`ets` と `smoothRoc` を直した (`6dbd52f4e`、手元だけ)。この版は `watch1521k` で運転中 (ユーザーの了承済み)。未調査: `coxph#2100030554` (8 行、外れ値 34300、標準誤差が R と 13 % 違う。R は収束しないと警告)。
      - 公開の準備に残すもの: 1.52.1 で足した警告 (`clmm` の cauchit、`smoothRoc` の 1 点) は 8 言語の訳と警告の一覧 (`src/format/warnings/`、`src/format/warningCatalog.ts`、`experiments/w147/`) が未登録。
      - `step`・`stepAIC` の仕様 (`spec/rstats-cs/functions/hypothesis-tests/step.json`・`step-aic.json`) の既定値 `"both"` と、8 言語の「(既定)」の文を、直した動き (`scope` があれば both、なければ backward) に合わせる。rstats-ui が既定値を明示して渡していないかも見る。
-     - Qiita の記事の下書き: `drafts-articles/article-fuzzing.ja.md` (第 2 稿、未追跡、ユーザーの確認待ち)。公開後に件数などを更新して投稿する。
+     - Qiita の記事 (差分ファジング): ユーザーが 2027-01-02 に投稿した (https://qiita.com/numero-uno-jpn/items/74e12501f06261454251)。英語版を dev.to にも投稿した (https://dev.to/naoyuki_umetani/differential-fuzzing-a-javascript-statistics-library-against-r-lessons-from-175-million-comparisons-53h8、原稿は `drafts-articles/article-fuzzing-devto.md`)。原稿は `drafts-articles/article-fuzzing.ja.md` (未追跡)、R-bug-report のレビューは claude-code-work #288。
   1. `watch1521k` の報告を読む (丸 1 日が目安、2026-12-31 07:40 ごろ)。台帳の「誤り」の種類 (`omega`・`factanal`・`glm`) は未確認に数えられないので、件数と例を直接見る。直しの要る種類がなければ 1.52.1 の公開を相談する。残る弱点: 分離したデータの `cauchit` で、反復の後半に階数が落ちて収束しない例 (警告は出る)。
   1. `watch1521i` の報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。`ets` を 10 万件に届かせるには 1 日以上かかるので、小さな直しのたびには差し替えない。
   3. 残った小さなもの: `clmm#1950001019` (最大より 1.8e-5 低い、原因未確認)、台帳の「open」、下の「次にやること」。
