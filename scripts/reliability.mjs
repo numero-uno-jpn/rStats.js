@@ -6,6 +6,9 @@
 //                arrays (briefs/check-1.35.1/coverage.json), the tests and the line coverage (briefs/debug/coverage.json)
 //   random       the random comparison with R: the counts over all runs (reliability/random.json, written before this
 //                by scripts/reliability-random.mjs)
+//   random-faults   the faults of rStats.js found by the random comparison, by the release that repaired them, per million
+//                comparisons (reliability/random.json's batches, reliability/bugs.json's foundBy "fuzz")
+//   random-r     the candidates for a report on R or its packages found by it, and the verdicts (differences/reports.json)
 //   coverage     the line coverage of src/ per area (briefs/debug/coverage.json; scripts/fuzz-branches.mjs --all)
 //   nist         NIST's Statistical Reference Datasets: the smallest log relative error of each dataset, rStats.js's
 //                (test/nist.test.ts, run here) and R's (test/fixtures/nist/r-estimates.json; scripts/nist-r.mjs)
@@ -49,6 +52,18 @@ const earlier = (() => {
   }
   return releases;
 })();
+// what the random comparison took in for each release, for the table random-faults (from the history of rstats-fuzz)
+const WIDENED = {
+  "1.49.3": ["the start: common tests, regression, mixed models, survival, time series", "開始: よく使う検定、回帰、混合モデル、生存時間、時系列"],
+  "1.50.0": ["exponential smoothing (`ets`), many covariates, a share of data without anything unusual", "指数平滑 (`ets`)、多くの共変量、特別なところのないデータ"],
+  "1.51.0": ["–", "–"],
+  "1.52.0": ["–", "–"],
+  "1.52.1": ["models with a difficult search (`clmm`, `rmaMv`, `structTS`, `factanal`, …), options left at their defaults before", "探索の難しいモデル (`clmm`・`rmaMv`・`structTS`・`factanal` など)、それまで既定値のままだったオプション"],
+  "1.52.2": ["distributions to the far tails, many more tests, the documented examples with random data; 261 kinds of differences left from earlier runs judged", "分布関数の遠い裾、多くの検定、説明文書の例に乱数のデータを入れたもの。前の運転から残っていた差 261 種類の判定"],
+  "1.52.3": ["what follows a fit (tests, means, predictions), tables of counts, effect sizes, numerical tools", "当てはめの後の計算 (検定、平均、予測)、件数の表、効果量、数値計算の道具"],
+  "1.52.3 itself": ["–", "–"],
+};
+const reports = ((r) => r.reports ?? r)(json("differences/reports.json"));
 const diffs = readdirSync(`${root}differences/entries`).flatMap((f) => {
   const d = json(`differences/entries/${f}`);
   return Array.isArray(d) ? d : (d.entries ?? []);
@@ -123,6 +138,46 @@ const blocks = {
           ["Kinds of differences", `${fmt(all)} (on R's side ${kinds.r}, neither better ${kinds.tie}, faults of rStats.js ${kinds.fault}, of the comparison itself ${kinds.tool}, not judged yet ${kinds.open})`],
         ];
     return [ja(lang) ? "| 項目 | 値 |" : "| | |", "|---|---|", ...rows.map(([a, b]) => `| ${a} | ${b} |`)].join("\n");
+  },
+  "random-faults": (lang) => {
+    const per = (n, compared) => (n / (compared / 1e6)).toFixed(2);
+    // the functions of a fault: those with a wrong result, else the names in its text
+    const namesOf = (e) => e.wrong?.functions ?? [...e.en.matchAll(/`([A-Za-z]\w*)`/g)].map((m) => m[1]);
+    const rows = random.batches.map((b) => {
+      const found = b.release === null ? [] : bugs.bugs.filter((e) => e.foundBy === "fuzz" && e.fixed === b.release), high = found.filter((e) => e.severity === "high").length;
+      const name = b.release ?? (ja(lang) ? `(${b.tested} そのもの)` : `(${b.tested} itself)`);
+      const known = new Set(random.batches.slice(0, random.batches.indexOf(b)).flatMap((e) => e.added ?? random.first));
+      const dataOf = (e) => { const d = e.wrong?.data ?? e.data; if (d !== "ordinary" && d !== "special") throw new Error(`${e.id}: data ordinary or special?`); return d; };
+      const ordinary = found.filter((e) => dataOf(e) === "ordinary"), values = ordinary.filter((e) => e.wrong !== undefined && e.wrong !== null).length;
+      const isNew = (e) => { const of = namesOf(e); return of.some((f) => b.added.includes(f)) && !of.some((f) => known.has(f)); };
+      const widened = WIDENED[b.release ?? `${b.tested} itself`];
+      if (widened === undefined) throw new Error(`WIDENED: no text for ${b.release ?? b.tested}`);
+      const functions = b.added === null || b.added.length === 0 ? fmt(b.functions) : `${fmt(b.functions)} (+${b.added.length})`;
+      return `| ${name} | ${b.from} | ${functions} | ${widened[ja(lang) ? 1 : 0]} | ${fmt(b.compared)} | ${found.length} | ${per(found.length, b.compared)} | ${b.added === null ? "–" : found.filter(isNew).length} | ${high} | ${ordinary.length}${ordinary.length > 0 ? ` (${values})` : ""} | ${per(ordinary.length, b.compared)} |`;
+    });
+    return [ja(lang) ? "| 直した版 | 運転の開始 | 対象の関数 | 新しく加えたもの | R と比べた件数 | rStats.js の誤り | 100 万件あたり | うち新しい対象の関数 | うち重大 | うちふつうのデータで起きうるもの (値が違うもの) | ふつうのデータ、100 万件あたり |"
+      : "| Repaired in | Runs from | Functions covered | What was added | Compared with R | Faults of rStats.js | Per million | In newly covered functions | Serious ones | Possible with ordinary data (wrong values) | Ordinary data, per million |",
+    "|---|---|--:|---|--:|--:|--:|--:|--:|--:|--:|", ...rows].join("\n");
+  },
+  "random-r": (lang) => {
+    const entries = new Map(diffs.map((e) => [e.id, e]));
+    // (the version at which the difference was entered; those of 1.52.1 on come from the random comparison, the earlier ones from reviews)
+    const at = random.batches.map((b) => b.release ?? b.tested), first = at.indexOf("1.52.1");
+    const rows = [], sum = [0, 0, 0, 0, 0];
+    random.batches.forEach((b, i) => {
+      if (i < first || b.release === null) return;
+      const of = reports.filter((r) => entries.get(r.entries[0])?.version === b.release).map((r) => entries.get(r.entries[0]).bug.verdict);
+      const n = (v) => of.filter((e) => e === v).length;
+      // (the candidates of the runs before 1.52.1 were collected with that release's)
+      const compared = i === first ? random.batches.slice(0, i + 1).reduce((t, e) => t + e.compared, 0) : b.compared;
+      const row = [compared, of.length, n("confirmed"), n("not-a-bug"), n("suspected")];
+      row.forEach((v, k) => (sum[k] += v));
+      rows.push([b.functions, i === first ? (ja(lang) ? `${b.release} まで` : `up to ${b.release}`) : b.release, row]);
+    });
+    rows.push(["", ja(lang) ? "**合計**" : "**all**", sum]);
+    return [ja(lang) ? "| 版 | 対象の関数 | R と比べた件数 | 不具合の候補 | 100 万件あたり | 不具合と確認 | 不具合ではない | 判定待ち |"
+      : "| Release | Functions covered | Compared with R | Candidates | Per million | Confirmed as bugs | Not bugs | Not judged yet |", "|---|--:|--:|--:|--:|--:|--:|--:|",
+      ...rows.map(([functions, name, [c, n, ...v]]) => `| ${name} | ${functions} | ${fmt(c)} | ${n} | ${(n / (c / 1e6)).toFixed(2)} | ${v.join(" | ")} |`)].join("\n");
   },
   coverage: (lang) => {
     const head = ja(lang) ? "| 分野 | 行 | 網羅率 | 呼ばれない関数 |" : "| Area | Lines | Covered | Functions never called |";
@@ -214,7 +269,7 @@ function wrongTables(lang, data) {
 }
 // the blocks of each page
 const pages = {
-  "reliability.md": ["summary", "random", "coverage", "nist", "differences", "wrong-summary", "wrong-ordinary", "wrong-special"],
+  "reliability.md": ["summary", "random", "random-faults", "random-r", "coverage", "nist", "differences", "wrong-summary", "wrong-ordinary", "wrong-special"],
   "fixes.md": ["earlier", "bugs"],
 };
 

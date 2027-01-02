@@ -364,8 +364,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/fuzz-judge-1523/r.txt"
+        "verdict": "confirmed",
+        "basis": "experiments/fuzz-judge-1523/r.txt; R-bug-report 2027-01-01 (claude-code-work #282): a bug (minor), in outliers 0.15 on CRAN"
       },
       "reports": [
         "R160"

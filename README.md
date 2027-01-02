@@ -8,8 +8,8 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Same numbers as R.** Function names, defaults and results follow R. Every function is
   tested against R 4.6.2 (relative error 1e-14 for distributions), and where R itself is
   inaccurate, against high-precision reference values.
-- **Checked, with the faults on view.** More than 840 functions are compared with R on some 150,000 designed cases, 20 of
-  the most used ones also on 100,000 random data sets, and with NIST's certified results. [Reliability](docs/reliability.md)
+- **Checked, with the faults on view.** More than 840 functions are compared with R on some 150,000 designed cases, most
+  of them also on 176 million random data sets (all versions since 1.49.2 together), and with NIST's certified results. [Reliability](docs/reliability.md)
   gives the numbers, what the checks cannot see, the known weak points and every wrong result found in a released version;
   [Differences from R](docs/differences-from-r.md) lists where the results differ from R's, and why.
 - **JavaScript-style calls.** Required arguments are positional, optional ones go in an object
