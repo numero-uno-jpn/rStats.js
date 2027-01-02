@@ -7,6 +7,12 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.52.4 - unreleased
+
+### Fixed
+
+- `refGrid`, `emmeans` and the functions on their grids: in a model with an interaction that has empty cells, a prediction for an empty cell is `NaN`. With a covariate asked for very far from the data (about 1e9 times their spread, `at: { x: [...] }`) it was a number without a warning. Whether a cell is estimable is now judged by the columns that take part in its relation only, and agrees with exact arithmetic in 230,000 cells of random designs.
+
 ## 1.52.3 - 2027-01-02
 
 ### Changed results

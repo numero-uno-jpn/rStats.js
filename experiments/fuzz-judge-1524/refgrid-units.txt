@@ -1,0 +1,35 @@
+         
+          no yes
+  no       0  15
+  other    0  16
+  unknown 14   0
+  yes     14   0
+NOTE: A nesting structure was detected in the fitted model:
+    g %in% h
+unit 1 rank 5 
+         g   h  x1
+3  unknown  no 0.0
+4      yes  no 0.0
+5       no yes 0.0
+6    other yes 0.0
+11 unknown  no 1.5
+12     yes  no 1.5
+13      no yes 1.5
+14   other yes 1.5
+[1] "55.188418" "44.743964" "53.766805" "55.421139" "55.188418" "44.743964"
+[7] "53.766805" "55.421139"
+NOTE: A nesting structure was detected in the fitted model:
+    g %in% h
+unit 1000 rank 5 
+[1] "55.188418" "44.743964" "53.766805" "55.421139" "55.188418" "44.743964"
+[7] "53.766805" "55.421139"
+NOTE: A nesting structure was detected in the fitted model:
+    g %in% h
+unit 1e+06 rank 5 
+[1] "55.188418" "44.743964" "53.766805" "55.421139" "55.188418" "44.743964"
+[7] "53.766805" "55.421139"
+NOTE: A nesting structure was detected in the fitted model:
+    g %in% h
+unit 1e+11 rank 5 
+[1] "55.188418" "44.743964" "53.766805" "55.421139" "55.188418" "44.743964"
+[7] "53.766805" "55.421139"

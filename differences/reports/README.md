@@ -104,7 +104,7 @@ worth reporting; nothing drafted or decided yet
 | [R167](R167.md) | mcr |  |  |  | D1796 |
 | [R168](R168.md) | metafor |  |  |  | D1797 |
 | [R173](R173.md) | lmerTest |  |  |  | D1804 |
-| [R174](R174.md) | metafor |  |  |  | D1806 |
+| [R175](R175.md) | survival |  |  |  | D1808 |
 
 ## sent (16)
 
@@ -161,7 +161,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (57)
+## withdrawn (58)
 
 not to be reported (decided against)
 
@@ -224,3 +224,4 @@ not to be reported (decided against)
 | [R169](R169.md) | lme4 |  |  |  | D1798 |
 | [R170](R170.md) | metafor |  |  |  | D1799 |
 | [R171](R171.md) | stats |  |  |  | D1800 |
+| [R174](R174.md) | metafor | rma (ML with two maxima) |  |  | D1806 |

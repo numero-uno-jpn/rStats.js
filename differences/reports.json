@@ -6968,7 +6968,7 @@
     "response": "R-bug-report 2027-01-02 (claude-code-work #282): a bug with a large effect (corrected the same day); the report is written, to be sent after the answer to the earlier emmeans report. emmeans() has it too: in lm(y ~ a * b + income) with an empty cell and an income near 52,700 the mean of the empty cell is a number (12.2, or 12.8 with another base level of b) instead of nonEst, without a warning; with income divided by 1000 it is nonEst. There it began between a covariate mean of 9,999 and 10,001.",
     "fixedIn": null,
     "followUp": [],
-    "notes": ""
+    "notes": "Also with at = (emmeans 2.0.2, R 4.6.2): in lm(y ~ g * h + x) with an empty cell and x of 1 to 19, the empty cell has a number when x is asked for at 1e4 or more (experiments/fuzz-judge-1524/estimable-far.R). Not yet told to R-bug-report."
   },
   {
     "id": "R163",
@@ -7271,6 +7271,33 @@
     "id": "R174",
     "title": "rma with method = \"ML\" ends on the lower of two maxima of the likelihood without a warning",
     "package": "metafor",
+    "component": "rma (ML with two maxima)",
+    "channel": "unknown",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2027-01-02",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1806"
+    ],
+    "summary": "the lower of two maxima of the likelihood is returned without a warning: tau2 5.17e-4 with log-likelihood 13.8071 where 2.23e-5 has 14.4813.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "R-bug-report (claude-code-work issue 288, 2027-01-02): reproduced on metafor 5.2-1 and 5.3-7; a documented limit of the optimisation (?profile.rma: with several peaks the estimate may be a local optimum; ?rma.uni: tau2.init). With control = list(tau2.init = 0) the higher maximum is reached. Not reported; the same as R122."
+  },
+  {
+    "id": "R175",
+    "title": "summary.survfit(times =): n.event is wrong, without a warning, when a time is given twice",
+    "package": "survival",
     "component": "",
     "channel": "unknown",
     "url": null,
@@ -7286,9 +7313,9 @@
     "drafts": [],
     "reproductions": [],
     "entries": [
-      "D1806"
+      "D1808"
     ],
-    "summary": "",
+    "summary": "With times = c(4, 4, 8) n.event is 1, 1, 1 where 3, 0, 3 (or 3, 3, 3) events are expected; also the count at the later distinct time is wrong (R 4.6.2).",
     "response": "",
     "fixedIn": null,
     "followUp": [],

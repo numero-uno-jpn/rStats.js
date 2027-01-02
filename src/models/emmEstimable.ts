@@ -79,13 +79,42 @@ export function nullBasisOf(x: readonly (readonly number[])[], aliased: readonly
     kept.forEach((k, i) => {
       v[k] = -b[i]!;
     });
+    // (a column that is nearly a constant, such as a date, is judged by its spread below)
+    const varies = spreads[j]! === 0 || spreads[j]! >= ILL_CONDITIONED;
+    const sparse = varies && own.aliased.has(at) ? relationWithout(own.r, at, kept.map((_, i) => Math.abs(b[i]!)), kept.map((k) => spreads[k]!)) : undefined;
+    if (sparse !== undefined) kept.forEach((k, i) => (v[k] = sparse[i]! === 0 ? 0 : -sparse[i]!));
     const norm = Math.hypot(...v);
     basis.push(v.map((t) => t / norm));
-    if (!near || !own.aliased.has(at)) return void judged.push(undefined);
+    if (!near || !own.aliased.has(at) || sparse !== undefined) return void judged.push(undefined);
     // (rounding: a value of a column has an error of about 1e-16 of the largest, multiplied by its coefficient)
     judged.push({ order, r: own.r, at, tolerance: 1e-8 * spreads[j]! + 1e-13 * maxOf(v.map(Math.abs)) });
   });
   return { basis, scales, ...(judged.some((t) => t !== undefined) ? { judged } : {}) };
+}
+
+/**
+ * The coefficients of an aliased column on the kept ones (the first columns of `r`) when some of them have no part in the
+ * relation: exactly 0 there. Those with a coefficient that looks like rounding are left out, and the column must still be
+ * a combination of the others, which must be far from collinear; otherwise undefined. Without this, the rounding of the
+ * coefficient of a covariate, times its value far from the data, hides an empty cell or makes one (1.52.4)
+ */
+function relationWithout(r: readonly (readonly number[])[], at: number, size: readonly number[], spreads: readonly number[]): number[] | undefined {
+  const inside = size.flatMap((b, i) => (b > 1e-9 && (spreads[i] === 0 || b * spreads[i]! > 1e-9) ? [i] : []));
+  if (inside.length === size.length || inside.length === 0) return undefined;
+  // (the rows of R have the products of the columns themselves; the diagonal of an aliased column is a mark, not a value)
+  const rows = r.slice(0, size.length);
+  const own = designBasis(rows.map((row) => [...inside, at].map((j) => row[j]!)));
+  const last = inside.length;
+  if (own.aliased.size !== 1 || !own.aliased.has(last) || own.smallest < ILL_CONDITIONED) return undefined;
+  const b = new Array<number>(last).fill(0);
+  for (let i = last - 1; i >= 0; i--) {
+    let t = own.r[i]![last]!;
+    for (let k = i + 1; k < last; k++) t -= own.r[i]![k]! * b[k]!;
+    b[i] = t / own.r[i]![i]!;
+  }
+  const out = new Array<number>(size.length).fill(0);
+  inside.forEach((j, i) => (out[j] = b[i]!));
+  return out;
 }
 
 /** The null basis of a model of k responses with the same model matrix, its coefficients stacked by response */
@@ -100,6 +129,9 @@ export function stackedNullBasis(of: NullBasis, k: number): NullBasis {
   };
 }
 
+/** The rounding of a linear function beside its largest entry, whatever the relation */
+const FUNCTION_ROUNDING = 1e-13;
+
 /** The components of a linear function along the null vectors, 0 where they are rounding: all 0 for an estimable one */
 export function nullComponents(of: Pick<NullBasis, "basis" | "scales">, l: readonly number[]): number[] {
   // (a grid's type, which is public, does not show `judged`)
@@ -111,7 +143,9 @@ export function nullComponents(of: Pick<NullBasis, "basis" | "scales">, l: reado
     const t = judged?.[i];
     if (t === undefined) {
       const v = dot(ls, n);
-      return Math.abs(v) > 1e-8 * size ? v : 0;
+      // (beside the entries in the columns of the relation: a covariate far from the data with no part in it does not count)
+      const among = maxOf(ls.map((t, j) => (n[j] === 0 ? 0 : Math.abs(t))));
+      return Math.abs(v) > Math.max(1e-8 * among, FUNCTION_ROUNDING * size) ? v : 0;
     }
     const m = rowOnBasis(t.r, t.order.map((j) => ls[j]!));
     return Math.abs(m[t.at]!) > t.tolerance * maxOf(m.map(Math.abs)) ? m[t.at]! * n[t.order[t.at]!]! : 0;

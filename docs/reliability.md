@@ -123,8 +123,8 @@ estimated.
 |---|--:|--:|--:|--:|--:|--:|--:|
 | up to 1.52.1 | 126 | 135,141,818 | 20 | 0.15 | 16 | 4 | 0 |
 | 1.52.2 | 789 | 19,658,041 | 7 | 0.36 | 3 | 4 | 0 |
-| 1.52.3 | 854 | 19,625,775 | 14 | 0.71 | 10 | 3 | 1 |
-| **all** |  | 174,425,634 | 41 | 0.24 | 29 | 11 | 1 |
+| 1.52.3 | 854 | 19,625,775 | 14 | 0.71 | 10 | 4 | 0 |
+| **all** |  | 174,425,634 | 41 | 0.24 | 29 | 12 | 0 |
 <!-- /reliability:random-r -->
 
 "Confirmed" is that reader's verdict, not the authors' answer: most of these are not reported yet, and some are already
@@ -310,11 +310,11 @@ where R is at fault, the report sent to R's maintainers.
 | design choice | 742 |
 | R fails | 433 |
 | R inaccurate | 310 |
-| R bug | 178 |
+| R bug | 179 |
 | matched to R | 68 |
 | note | 39 |
 | unsupported | 35 |
-| **total** | 1805 |
+| **total** | 1806 |
 <!-- /reliability:differences -->
 
 ## Wrong results found in released versions

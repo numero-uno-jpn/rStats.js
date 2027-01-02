@@ -1,0 +1,8 @@
+contest start 0.01 logLik -25.459734446 theta 6.94817e-08 | 5.00000 1.28105 
+contest start 1 logLik -25.459734446 theta 0 | 5.00000 1.28105 
+contest start 20 logLik -20.762750664 theta 1531.25 |      2.0 280782.2 
+contest start 10000 logLik -20.762750664 theta 1531.25 |      2.0 280781.7 
+dummy start 0.01 logLik -7.442348888 theta 999412 | 4329.621       NA       NA       NA 
+dummy start 1 logLik -10.547059229 theta 22442.7 | 3062.428       NA       NA       NA 
+dummy start 20 logLik -8.3643247414 theta 207543 | 3126.938       NA       NA       NA 
+dummy start 10000 logLik -7.449833156 theta 886407 | 4091.97      NA      NA      NA 
