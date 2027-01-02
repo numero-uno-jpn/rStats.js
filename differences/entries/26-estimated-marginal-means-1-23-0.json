@@ -1416,7 +1416,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "experiments/fuzz-judge-1523/joint-tests-interaction-units.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug (minor). To be reported after the answer to the earlier emmeans report."
+        "basis": "experiments/fuzz-judge-1523/joint-tests-interaction-units.R; R-bug-report 2027-01-02 (claude-code-work #282): a bug with a large effect (corrected the same day); the report is written, to be sent after the answer to the earlier emmeans report. emmeans() has it too: in lm(y ~ a * b + income) with an empty cell and an income near 52,700 the mean of the empty cell is a number (12.2, or 12.8 with another base level of b) instead of nonEst, without a warning; with income divided by 1000 it is nonEst. There it began between a covariate mean of 9,999 and 10,001."
       },
       "reports": [
         "R162"
